@@ -3073,9 +3073,9 @@
   function receiptCell(s, runIndex){
     const key = s.week + "|" + s.model + "|" + s.prompt + "|" + scoreConfigKey(s);
     const path = runIndex[key];
-    const value = s.value + '<span class="pm">/' + s.max + "</span>";
-    if (!path) return '<td class="num measured">' + value + "</td>";
-    return '<td class="num measured"><a class="score-link" href="../' + path + '" target="_blank" rel="noopener">' + value + "</a></td>";
+    const value = esc(String(s.value)) + '<span class="pm">/' + esc(String(s.max)) + "</span>";
+    if (!path || !/^runs\/[A-Za-z0-9._\/-]+\.json$/.test(path)) return '<td class="num measured">' + value + "</td>";
+    return '<td class="num measured"><a class="score-link" href="../' + esc(path) + '" target="_blank" rel="noopener">' + value + "</a></td>";
   }
   const RECEIPT_HINT = '<p class="hint">اضغط أي رقم لرؤية الإيصال الخام — الطلب، الناتج الكامل، وعدد الرموز، وسبب التوقف، والإعداد، والبيئة. <span dir="ltr">فحص ↗</span> · <a class="methodology-link" href="#methodology-panel">رتبة التقييم والمنهجية ↓</a></p>';
 
@@ -3151,9 +3151,9 @@
       const b = byModel[id];
       const pp = b.metrics.pp512_tok_s, tg = b.metrics.tg128_tok_s;
       return "<tr><td>" + ltr(b.model.quantization) + "</td>"
-        + '<td class="num">' + b.model.size_mib + " " + ltr("MiB") + "</td>"
-        + '<td class="num measured">' + pp.mean + ' <span class="pm">± ' + pp.stdev + "</span></td>"
-        + '<td class="num measured">' + tg.mean + ' <span class="pm">± ' + tg.stdev + "</span></td>"
+        + '<td class="num">' + esc(String(b.model.size_mib)) + " " + ltr("MiB") + "</td>"
+        + '<td class="num measured">' + esc(String(pp.mean)) + ' <span class="pm">± ' + esc(String(pp.stdev)) + "</span></td>"
+        + '<td class="num measured">' + esc(String(tg.mean)) + ' <span class="pm">± ' + esc(String(tg.stdev)) + "</span></td>"
         + "</tr>";
     }).join("");
     area.innerHTML = '<table class="data-table"><thead><tr>'
@@ -3183,8 +3183,8 @@
         : '<span class="valid-tag bad">غير صالح</span>';
       return '<tr class="' + cls.trim() + '">'
         + "<td>" + esc(m.condition_ar) + "<div class=\"cond-note\">" + esc(m.condition_en) + "</div></td>"
-        + '<td class="num' + (m.valid ? " measured" : "") + '">' + m.tg128 + " " + ltr("tg128") + "</td>"
-        + '<td class="num">' + '<span class="pm">± ' + m.stdev + "</span></td>"
+        + '<td class="num' + (m.valid ? " measured" : "") + '">' + esc(String(m.tg128)) + " " + ltr("tg128") + "</td>"
+        + '<td class="num">' + '<span class="pm">± ' + esc(String(m.stdev)) + "</span></td>"
         + "<td>" + tag + "</td>"
         + "</tr>";
     }).join("");
@@ -3193,8 +3193,8 @@
     (finding.discarded || []).forEach(d => {
       discardedRows += '<tr class="row-invalid">'
         + "<td>" + esc(d.measurement) + "<div class=\"cond-note\">" + esc(d.reason_en) + "</div></td>"
-        + '<td class="num">' + d.value + " " + ltr("pp512") + "</td>"
-        + '<td class="num"><span class="pm">± ' + d.stdev + "</span></td>"
+        + '<td class="num">' + esc(String(d.value)) + " " + ltr("pp512") + "</td>"
+        + '<td class="num"><span class="pm">± ' + esc(String(d.stdev)) + "</span></td>"
         + '<td><span class="valid-tag bad">مستبعد</span></td>'
         + "</tr>";
     });
@@ -3347,7 +3347,7 @@
         html += '<tr class="row-invalid"><td>' + ltr(g.model) + ' <span class="valid-tag bad">مساندة</span></td>'
           + "<td>" + esc(machineLabel[g.machine] || g.machine) + "</td>"
           + "<td>" + stateCell + "</td>"
-          + '<td class="num measured">' + r.metrics.eval_rate + '<div class="cond-note">خارج نافذة الوسيط الثلاثي (' + esc(r.timestamp) + ")؛ لا تُحتسب فيه</div></td>"
+          + '<td class="num measured">' + esc(String(r.metrics.eval_rate)) + '<div class="cond-note">خارج نافذة الوسيط الثلاثي (' + esc(r.timestamp) + ")؛ لا تُحتسب فيه</div></td>"
           + '<td class="num">—</td></tr>';
       });
       return html;

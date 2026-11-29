@@ -1,5 +1,6 @@
 """Write index.html for bf-01 from results.json: every number on the page is read from there, none is typed.
 Run after make_results.py."""
+import html
 import json
 
 D = json.load(open("findings/bf01-adapter-backfill/results.json", encoding="utf-8"))
@@ -62,7 +63,8 @@ for r in D["common_setup_two_paths"]:
     diff = pts(r["adapter_minus_own_format"]) if r["adapter_minus_own_format"] else "<td>—</td>"
     src = PATHNOTE[r["note"]]
     cls = ' class="this"' if r["note"].startswith("bf-01") else ""
-    trows.append(f'    <tr{cls}><td dir="ltr">{name}</td>{own}{pct(r["prompted_json_adapter"])}{diff}<td>{src}</td></tr>')
+    trows.append(f'    <tr{cls}><td dir="ltr">{html.escape(name)}</td>{own}{pct(r["prompted_json_adapter"])}{diff}'
+                 f'<td>{html.escape(src)}</td></tr>')
 table = "\n".join(trows)
 
 rep = []
@@ -71,7 +73,7 @@ for k in ORDER:
     same = m["runs_with_identical_replies"]
     rep.append(f'    <tr><td dir="ltr">{NAME[k]}</td><td class="num">{m["published"]["success_pct"]}%</td>'
                f'<td class="num">{M[k]["own_format"]["success_pct"]}%</td>{pts(m["this_run_minus_published"])}'
-               f'<td class="num">{same[0]}/{same[1]}</td><td dir="ltr">{m["published_run"]}</td></tr>')
+               f'<td class="num">{same[0]}/{same[1]}</td><td dir="ltr">{html.escape(str(m["published_run"]))}</td></tr>')
 rep = "\n".join(rep)
 any_excl = any(M[k]["reproducibility"]["ci_excludes_zero"] for k in ORDER)
 j37 = M["jais3-3.7b"]

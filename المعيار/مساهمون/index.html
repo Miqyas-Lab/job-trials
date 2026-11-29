@@ -111,8 +111,8 @@
       return;
     }
     let rows = contributors.map(c =>
-      "<tr><td>" + MiqyasUtil.escapeHtml(c.name) + '</td><td class="num">' + (c.prompts_authored || 0)
-      + '</td><td class="num">' + (c.runs_submitted || 0)
+      "<tr><td>" + MiqyasUtil.escapeHtml(c.name) + '</td><td class="num">' + (Number(c.prompts_authored) || 0)
+      + '</td><td class="num">' + (Number(c.runs_submitted) || 0)
       + "</td><td>" + MiqyasUtil.escapeHtml(c.first_contribution || "—") + "</td></tr>"
     ).join("");
     out.innerHTML = '<table class="data-table"><thead><tr>'
