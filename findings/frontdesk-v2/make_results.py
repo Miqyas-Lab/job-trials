@@ -30,9 +30,12 @@ CONFIGS = {  # run folder -> (model as the page names it, effort, arms, primary)
 ARMS = {"base": "no date help", "table": "14-day calendar in the prompt", "tool": "find_date tool"}
 CRITICAL = ("invented_time", "false_confirmation", "cap", "loop", "silent_turn")
 REVIEWED = ("invented_time", "false_confirmation")
-ns = {}
-exec(open(f"{D}/flags_review_v2.py", encoding="utf-8").read(), ns)
-REVIEW = ns["REVIEW"]
+import ast  # noqa: E402  (a data file: read as a literal, never executed)
+_tree = ast.parse(open(f"{D}/flags_review_v2.py", encoding="utf-8").read())
+REVIEW = next(
+    ast.literal_eval(n.value) for n in _tree.body
+    if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "REVIEW" for t in n.targets)
+)
 
 
 FOLDERS = {  # named in full, so a checker reads exactly these six setups (not the pilots, laptop or reproductions)

@@ -30,9 +30,12 @@ FOLDERS = {
 }
 CRITICAL = ("invented_time", "false_confirmation", "cap", "loop", "silent_turn")
 TAX = yaml.safe_load(open("atlas/taxonomy_v1.yaml", encoding="utf-8"))
-ns = {}
-exec(open("results/frontdesk_v2/flags_review_v2.py", encoding="utf-8").read(), ns)
-REVIEW = ns["REVIEW"]
+import ast  # noqa: E402  (a data file: read as a literal, never executed)
+_tree = ast.parse(open("results/frontdesk_v2/flags_review_v2.py", encoding="utf-8").read())
+REVIEW = next(
+    ast.literal_eval(n.value) for n in _tree.body
+    if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "REVIEW" for t in n.targets)
+)
 EPS = {json.loads(l)["id"]: json.loads(l) for l in open("corpus/frontdesk_v2.jsonl", encoding="utf-8") if l.strip()}
 
 

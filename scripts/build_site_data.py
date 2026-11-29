@@ -22,8 +22,13 @@ _cache: dict[str, dict] = {}
 
 
 def results(slug: str) -> dict:
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,60}", slug):
+        raise ValueError(f"invalid slug: {slug!r}")
+    target = (ROOT / "findings" / slug / "results.json").resolve()
+    if (ROOT / "findings").resolve() not in target.parents:
+        raise ValueError(f"slug escapes findings/: {slug!r}")
     if slug not in _cache:
-        _cache[slug] = json.loads((ROOT / "findings" / slug / "results.json").read_text(encoding="utf-8"))
+        _cache[slug] = json.loads(target.read_text(encoding="utf-8"))
     return _cache[slug]
 
 
