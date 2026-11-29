@@ -25,6 +25,8 @@ URL="${OLLAMA_URL:-http://localhost:11434}"
 LEVELS=("q4:qwen3:8b" "q8_0:qwen3:8b-q8_0" "fp16:qwen3:8b-fp16")   # label:tag
 SEEDS=(42 $(seq 1 19))
 mkdir -p "$OUT"
+BODY_FILE=$(mktemp) || exit 1
+trap 'rm -f "$BODY_FILE"' EXIT
 
 serve () {
   curl -s "$URL/api/version" >/dev/null && return 0
@@ -37,14 +39,14 @@ one () {   # one sample, written exactly as quality.sh wrote the original: a hea
   local label=$1 tag=$2 seed=$3 f="$OUT/$1/s$3.json"
   [ -s "$f" ] && return 0
   mkdir -p "$OUT/$label"
-  python3 - "$tag" "$seed" > /tmp/qt06_body.json <<'PY' || return 1
+  python3 - "$tag" "$seed" > "$BODY_FILE" <<'PY' || return 1
 import json, sys
 p = open("prompts/p1.txt", encoding="utf-8").read().replace("\n", "")   # quality.sh: tr -d '\n'
 print(json.dumps({"model": sys.argv[1], "prompt": p, "stream": False,
                   "options": {"num_predict": 500, "temperature": 0.7, "seed": int(sys.argv[2])}, "think": False},
                  ensure_ascii=False))
 PY
-  local r; r=$(curl -s --max-time 600 "$URL/api/generate" -d @/tmp/qt06_body.json) || return 1
+  local r; r=$(curl -s --max-time 600 "$URL/api/generate" -d @"$BODY_FILE") || return 1
   echo "$r" | python3 -c "import json,sys; d=json.load(sys.stdin); assert d.get('done') and 'response' in d" 2>/dev/null \
     || { echo "sample $label s$seed failed: ${r:0:300}"; return 1; }
   { echo "=== p1 | $tag think:false seed:$seed | $(date -u +%Y%m%dT%H%M%SZ) ==="; echo "$r"; } > "$f.tmp" && mv "$f.tmp" "$f"

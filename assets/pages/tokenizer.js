@@ -64,7 +64,7 @@
   }
 
   function renderLoadingStatus(){
-    const total = DATA.tokenizers.length;
+    const total = DATA.tokenizers.filter(t => t.hf_model).length;
     const done = Object.values(progressById).filter(p => p.status === "ready" || p.status === "error").length;
     els.loading.textContent = "جارٍ تحميل المقسّمات لأول مرة… (" + done + "/" + total + ") — تُحمَّل مرة واحدة وتبقى في المتصفح";
   }

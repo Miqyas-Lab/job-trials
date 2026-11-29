@@ -205,11 +205,15 @@ def framed(text: str, skin: bool = False) -> str:
     text = re.sub(r"\n?<!-- mq:skin -->.*?<!-- /mq:skin -->", "", text, flags=re.S)
     if skin:
         i = text.find("</head>")
+        if i < 0:
+            raise ValueError("missing </head> or </body>")
         text = text[:i] + SKIN + "\n" + text[i:]
     text = re.sub(r"\n?<!-- mq:header -->.*?<!-- /mq:header -->", "", text, flags=re.S)
     text = re.sub(r"\n?<!-- mq:footer -->.*?<!-- /mq:footer -->", "", text, flags=re.S)
     text = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + HEADER, text, count=1)
     i = text.rfind("</body>")
+    if i < 0:
+        raise ValueError("missing </head> or </body>")
     return text[:i] + FOOTER + "\n" + text[i:]
 
 
