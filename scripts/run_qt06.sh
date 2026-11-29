@@ -5,7 +5,7 @@
 # Here: the same request on the same Ollama version at three precisions — qwen3:8b (4-bit, the control on this card),
 # qwen3:8b-q8_0, qwen3:8b-fp16 — 20 samples each, sample 1 at the original seed 42.
 # Pod: RTX 4090, any CUDA template, CONTAINER/VOLUME DISK >= 50 GB. Run every step DETACHED:
-#   setsid nohup bash scripts/run_qt06.sh setup > qt06_setup.log 2>&1 < /dev/null &   (~25 min: Ollama + ~30 GB pulls)
+#   setsid nohup bash scripts/run_qt06.sh setup > qt06_setup.log 2>&1 < /dev/null &   (~25 min: Ollama tarball + ~30 GB pulls)
 #        -> share the SETUP lines (Ollama version, GPU, one ID line per model)
 #   setsid nohup bash scripts/run_qt06.sh pilot > qt06_pilot.log 2>&1 < /dev/null &   (~2 min) -> share the 3 PILOT lines
 #   setsid nohup bash scripts/run_qt06.sh test  > qt06_test.log  2>&1 < /dev/null &   (~10 min, 60 samples)
@@ -20,6 +20,7 @@ exec 9> /tmp/run_qt06.lock
 if ! flock -n 9; then echo "Another run_qt06.sh is already running — not starting a second one."; exit 1; fi
 OUT="results/qt06"
 OLLAMA_VERSION="0.32.14"
+OLLAMA_SHA256="c620917a71e146ab3a7f893084f066069c4c65d144ef8379a91c3cbe8b27de8f"   # ollama-linux-amd64.tar.zst, v0.32.14 sha256sum.txt
 URL="${OLLAMA_URL:-http://localhost:11434}"
 LEVELS=("q4:qwen3:8b" "q8_0:qwen3:8b-q8_0" "fp16:qwen3:8b-fp16")   # label:tag
 SEEDS=(42 $(seq 1 19))
@@ -55,7 +56,12 @@ case "${1:-}" in
   setup)
     if ! ollama --version 2>/dev/null | grep -q "$OLLAMA_VERSION"; then
       command -v zstd >/dev/null || (apt-get update -q && apt-get install -y -q zstd curl)
-      curl -fsSL https://ollama.com/install.sh | OLLAMA_VERSION="$OLLAMA_VERSION" sh || exit 1
+      # the release tarball, checked against the sha256 in the release's sha256sum.txt before anything is unpacked
+      curl -fsSL -o /tmp/ollama-linux-amd64.tar.zst \
+        "https://github.com/ollama/ollama/releases/download/v${OLLAMA_VERSION}/ollama-linux-amd64.tar.zst" || exit 1
+      echo "$OLLAMA_SHA256  /tmp/ollama-linux-amd64.tar.zst" | sha256sum -c - \
+        || { echo "STOP: ollama tarball sha256 does not match"; exit 1; }
+      tar --zstd -xf /tmp/ollama-linux-amd64.tar.zst -C /usr/local || exit 1
     fi
     serve || exit 1
     for lv in "${LEVELS[@]}"; do ollama pull "${lv#*:}" || exit 1; done
