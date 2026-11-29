@@ -52,7 +52,10 @@ async function inlineFile(path) {
     if (!jsonCache.has(dataSrc)) {
       const jsonPath = join(ROOT, dataSrc.replace(/^\//, ""));
       const raw = await readFile(jsonPath, "utf8");
-      jsonCache.set(dataSrc, JSON.stringify(JSON.parse(raw), null, 2));
+      // inside <script type="application/json">: "<" as \u003c (no "</script>" breakout), and the two Unicode
+      // line separators escaped too; JSON.parse reads all three back unchanged
+      jsonCache.set(dataSrc, JSON.stringify(JSON.parse(raw), null, 2)
+        .replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029"));
     }
     const pretty = jsonCache.get(dataSrc);
     const next = `${open}\n${pretty}\n${close}`;
@@ -72,7 +75,7 @@ async function replaceAsync(str, regex, asyncFn) {
   let result = str;
   for (const m of matches) {
     const replacement = await asyncFn(...m);
-    result = result.replace(m[0], replacement);
+    result = result.replace(m[0], () => replacement);   // a function: "$&" or "$$" in the JSON stays literal
   }
   return result;
 }

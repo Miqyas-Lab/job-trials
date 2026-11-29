@@ -21,10 +21,11 @@ OUT="results/qt05"
 CTX=32768
 NPRED=8192
 LL="$HOME/llama.cpp-qt05"
-LL_COMMIT="${LL_COMMIT:-master}"   # setup records the exact commit; the trial file registers it by amendment before the pilot
+LL_COMMIT="40fe9164f43b4e7b4bf2a261813eed768c367468"   # registered in trials/qt-05 amendment 1; never master
 MREPO="thinkingmachines/Inkling-2-Mini"
 MREV="7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6"
 GREPO="ggml-org/Inkling-2-Mini-GGUF"
+GGUF_SHA256="cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"   # registered in trials/qt-05 amendment 2
 EFF="none"                         # the lowest reasoning effort the template offers (effort_map: none 0.0)
 SAMP="--sampling inkling-2-mini"   # temperature 1.0 (generation_config.json), other samplers neutral
 # label  mode  arm
@@ -40,7 +41,7 @@ gguf () { ls models/gpu/qt05/*.gguf 2>/dev/null | grep -v -i mmproj | head -1; }
 build () {
   [ -x "$LL/build/bin/llama-server" ] && return 0
   echo "== building llama.cpp $LL_COMMIT with CUDA (about 10 minutes) =="
-  pip install -q -U cmake huggingface_hub jinja2
+  pip install -q --require-hashes -r requirements-pod.txt || exit 1
   command -v git >/dev/null || (apt-get update -q && apt-get install -y -q git)
   [ -d "$LL" ] || git clone https://github.com/ggml-org/llama.cpp "$LL"
   (cd "$LL" && git fetch -q origin && git checkout -q "$LL_COMMIT" && cmake -B build -DGGML_CUDA=ON -DLLAMA_CURL=OFF \
@@ -138,15 +139,17 @@ run_part () {   # $1 label  $2 mode  $3 arm  $4 split  $5 reps  $6 safety
 case "${1:-}" in
 setup)
   build
-  command -v hf >/dev/null || pip install -q -U huggingface_hub
+  command -v hf >/dev/null || pip install -q --require-hashes -r requirements-pod.txt || exit 1
   mkdir -p models/gpu/qt05 "$OUT"; df -h . | tail -1
   [ -n "$(gguf)" ] || hf download "$GREPO" --include "*IQ4_NL*.gguf" --local-dir models/gpu/qt05 >/dev/null \
     || { echo "DOWNLOAD FAILED: $GREPO IQ4_NL"; exit 1; }
   [ -n "$(gguf)" ] || { echo "STOP: no IQ4_NL GGUF in $GREPO"; exit 1; }
+  echo "$GGUF_SHA256  $(gguf)" | sha256sum -c - \
+    || { echo "STOP: the GGUF sha256 does not match the registered $GGUF_SHA256"; exit 1; }
   hf download "$MREPO" chat_template.jinja LICENSE --revision "$MREV" --local-dir "$OUT/ref" >/dev/null \
     || { echo "DOWNLOAD FAILED: $MREPO@$MREV chat_template.jinja"; exit 1; }
   cp "$OUT/ref/chat_template.jinja" "$OUT/chat_template.jinja"
-  GREV=$(python3 -c "from huggingface_hub import HfApi; print(HfApi().model_info('$GREPO').sha)")
+  GREV=$(python3 -c "import sys; from huggingface_hub import HfApi; print(HfApi().model_info(sys.argv[1]).sha)" "$GREPO")
   { echo "llama.cpp $(cd "$LL" && git rev-parse HEAD)"; echo "repo commit $(git rev-parse --short HEAD)";
     echo "gguf repo $GREPO@$GREV"; echo "model repo $MREPO@$MREV";
     (cd models/gpu/qt05 && sha256sum "$(basename "$(gguf)")"); } > "$OUT/model_provenance.txt"

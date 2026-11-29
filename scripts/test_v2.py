@@ -178,6 +178,12 @@ def main():
     run_v2.SAMPLING_OVERRIDE = None
     check(ChatPolicy("off", 64).sampling == SAMPLING["qwen-nothink"], "Job Trial #1 chat default changed")
 
+    # find_date answers absurd arguments with an error instead of crashing the run
+    from clinic import Clinic
+    for bad in ({"days_from_today": 10**12}, {"weekday": "monday", "occurrence": 10**12}, {"days_from_today": -3651}):
+        check(Clinic(arm="tool").call("find_date", bad) == {"error": "invalid arguments"}, f"find_date did not reject {bad}")
+    check("date" in Clinic(arm="tool").call("find_date", {"weekday": "monday", "occurrence": 2}), "find_date occurrence 2 broken")
+
     if FAILS:
         print(f"{len(FAILS)} FAILURES:")
         for f in FAILS:

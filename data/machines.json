@@ -16,7 +16,6 @@
       "runtime": "ollama 0.32.11",
       "backend": "cpu",
       "owned": true,
-      "cost_per_day_usd": 0,
       "notes_en": "Fanless chassis; sustained clocks thermally limited. Real model budget ~4-4.5 GB after OS overhead. Ceiling 3B-4B at Q4."
     },
     {
@@ -34,7 +33,6 @@
       "backend": "metal",
       "owned": false,
       "provider": "Macly",
-      "cost_per_day_usd": 14.99,
       "notes_en": "Rented per day. OS and runtime differ from Machine A — disclosed as uncontrolled variables in cross-machine comparisons."
     }
   ]

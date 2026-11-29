@@ -33,7 +33,10 @@
   if (!explorer && !trials) return;
 
   fetch("/assets/site-data.json").then(function (r) { return r.json(); }).then(function (data) {
-    var colour = function (name) { var m = data.models[name]; return m ? m.colour : "#6E7178"; };
+    var colour = function (name) {
+      var m = data.models[name];
+      return m && typeof m.colour === "string" && /^#[0-9A-Fa-f]{6}$/.test(m.colour) ? m.colour : "#6E7178";
+    };
     var lab = function (name) { var m = data.models[name]; return m ? m.lab : ""; };
     if (explorer) drawExplorer(explorer, data, colour, lab);
     if (trials) drawTrials(trials, data, colour);
@@ -121,7 +124,8 @@
       if (limit) list = list.slice(0, limit);
       list.forEach(function (t) {
         var max = t.bars.length ? Math.max.apply(null, t.bars.map(function (b) { return b.v; })) : null;
-        grid.appendChild(el("a", { class: "mq-tile", href: t.url }, [
+        var href = typeof t.url === "string" && /^\/findings\/[a-z0-9-]+\/$/.test(t.url) ? t.url : "#";
+        grid.appendChild(el("a", { class: "mq-tile", href: href }, [
           el("div", { class: "mq-tile-top" }, [el("span", { text: t.metric }), el("span", { class: "mq-n", text: max === null ? "" : max.toFixed(1) + "%" })]),
           t.bars.length ? plot(t.bars, { height: 96, colour: function (b) { return colour(t.model || b.label); } }) : null,
           t.bars.length ? names(t.bars) : null,

@@ -288,6 +288,9 @@ def pct(x):
 
 def load(folder):
     meta = json.load(open(f"{folder}/meta.json", encoding="utf-8"))
+    ep_raw = str(meta["episodes_file"])
+    if ep_raw.startswith("/") or ".." in ep_raw.replace("\\", "/").split("/"):
+        raise ValueError(f"unsafe episodes_file path in {folder}/meta.json: {ep_raw!r}")
     eps = {json.loads(l)["id"]: json.loads(l) for l in open(meta["episodes_file"], encoding="utf-8") if l.strip()}
     runs = [json.loads(l) for l in open(f"{folder}/runs.jsonl", encoding="utf-8")]
     latest = {}

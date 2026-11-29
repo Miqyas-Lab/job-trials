@@ -1,11 +1,11 @@
 """Replace phone-like numbers in published transcripts with «[رقم محذوف]».
 Models sometimes invent phone numbers that may belong to real people. Originals are kept privately
-(private/qt01_results.tar.gz). ISO dates, times and booking ids are not touched.
+(private/qt01_results.tar.gz). Dates (year-first or day-first), times and booking ids are not touched.
 Usage: python3 scripts/redact_phones.py <file.jsonl|file.csv> ...   (in place; prints the count)"""
 import json, re, sys
 
 P = re.compile(r"(?<![\d:/])(\+?\d[\d\- ]{6,}\d)(?![\d:])")
-DATE = re.compile(r"^(\d{4}-\d{2}-\d{2}|20\d{2}[01]\d[0-3]\d)$")   # 2026-11-07 or 20261107
+DATE = re.compile(r"^(\d{4}-\d{2}-\d{2}|20\d{2}[01]\d[0-3]\d|\d{1,2}[-/]\d{1,2}[-/]20\d{2})$")   # 2026-11-07, 20261107 or 07-11-2026
 MARK = "[رقم محذوف]"
 
 

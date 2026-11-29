@@ -92,12 +92,12 @@ trials:            # newest first
     type: quick
     date: "2026-11-13"
     title: هل يستطيع SILMA 9B أن يدير استقبال عيادة؟
-    metric: التشغيل المسجّل، لكل إعداد
+    metric: إعادة التشغيل الجشعة، لكل إعداد
     model: SILMA 9B
     bars:
-      بلا مساعدة: "qt04-silma-9b:silma_registered_run_temperature_1.base.success_pct"
-      تقويم: "qt04-silma-9b:silma_registered_run_temperature_1.table.success_pct"
-      أداة: "qt04-silma-9b:silma_registered_run_temperature_1.tool.success_pct"
+      بلا مساعدة: "qt04-silma-9b:silma_greedy_rerun.base.success_pct"
+      تقويم: "qt04-silma-9b:silma_greedy_rerun.table.success_pct"
+      أداة: "qt04-silma-9b:silma_greedy_rerun.tool.success_pct"
   - slug: qt03-fanar-2-27b
     type: quick
     date: "2026-11-06"

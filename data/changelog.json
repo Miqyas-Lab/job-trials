@@ -20,7 +20,7 @@
         "تعميم من نموذج واحد: llama3.2:3b أظهر أكبر أثر (+٢٢٪)، بينما qwen3:1.7b أظهر ربعه تقريبًا (+٥٪).",
         "تجاهل تباين الجلسات: نفس النموذج في نفس الحالة النظيفة قاس ١٢٫٨٧ في يوم و١٢٫١٨ في اليوم التالي — فارق ٥٪ من رتبة أصغر أثر مرصود."
       ],
-      "caught_by": "mhdghaim-cell",
+      "caught_by": "Miqyas Lab",
       "evidence": "results/w1_timing.md"
     },
     {
@@ -31,7 +31,7 @@
       "title_en": "Retracted the reading that larger models produce worse Arabic, before publication",
       "retracted_claim": "النماذج الأكبر تنتج عربية أسوأ",
       "reason": "الانعكاس الظاهري سببه ضريبة الاستدلال وهي تستهلك سقف الرموز الثابت. عند تعطيل الاستدلال، تفوّق qwen3:8b (٥/٥) بوضوح على qwen3:1.7b (٢/٥). الحجم يساعد؛ الإعداد الافتراضي يخفي ذلك.",
-      "caught_by": "mhdghaim-cell",
+      "caught_by": "Miqyas Lab",
       "evidence": "results/w1_timing.md"
     },
     {

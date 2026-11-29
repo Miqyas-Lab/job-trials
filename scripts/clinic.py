@@ -171,6 +171,9 @@ class Clinic:
     def t_find_date(self, days_from_today=None, weekday=None, occurrence=1, day_of_month=None):
         today = NOW.date()
         try:
+            # bounded so absurd values answer "invalid arguments" instead of overflowing the date maths
+            if int(occurrence or 1) not in (1, 2) or (days_from_today is not None and abs(int(days_from_today)) > 3650):
+                return {"error": "invalid arguments"}
             if days_from_today is not None:
                 d = today + dt.timedelta(days=int(days_from_today))
             elif weekday is not None:
@@ -187,7 +190,7 @@ class Clinic:
                     return {"error": "no such day of month"}
             else:
                 return {"error": "give days_from_today, weekday or day_of_month"}
-        except (ValueError, TypeError):
+        except (ValueError, TypeError, OverflowError):
             return {"error": "invalid arguments"}
         h = hours(d)
         return {"date": d.isoformat(), "weekday": WEEKDAYS_EN[d.weekday()], "weekday_ar": WEEKDAYS_AR[d.weekday()],
