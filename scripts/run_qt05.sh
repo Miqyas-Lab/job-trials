@@ -149,7 +149,7 @@ setup)
   hf download "$MREPO" chat_template.jinja LICENSE --revision "$MREV" --local-dir "$OUT/ref" >/dev/null \
     || { echo "DOWNLOAD FAILED: $MREPO@$MREV chat_template.jinja"; exit 1; }
   cp "$OUT/ref/chat_template.jinja" "$OUT/chat_template.jinja"
-  GREV=$(python3 -c "from huggingface_hub import HfApi; print(HfApi().model_info('$GREPO').sha)")
+  GREV=$(python3 -c "import sys; from huggingface_hub import HfApi; print(HfApi().model_info(sys.argv[1]).sha)" "$GREPO")
   { echo "llama.cpp $(cd "$LL" && git rev-parse HEAD)"; echo "repo commit $(git rev-parse --short HEAD)";
     echo "gguf repo $GREPO@$GREV"; echo "model repo $MREPO@$MREV";
     (cd models/gpu/qt05 && sha256sum "$(basename "$(gguf)")"); } > "$OUT/model_provenance.txt"

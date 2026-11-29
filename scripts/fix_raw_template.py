@@ -3,7 +3,7 @@ literally, so each one is replaced by an equivalent string expression. The conve
 renders byte-identical to the original (Python jinja2, HF settings) on test conversations: no tools / tools,
 tool call + tool result, thinking on / off, with and without a generation prompt.
 usage: python3 scripts/fix_raw_template.py <chat_template.jinja> <out.jinja>"""
-import json, re, sys, datetime
+import json, re, signal, sys, datetime
 sys.path.insert(0, "scripts")
 from jinja2.sandbox import ImmutableSandboxedEnvironment
 from jinja2.ext import loopcontrols
@@ -39,6 +39,11 @@ convs = [
      {"role": "assistant", "content": "تمام"}, {"role": "user", "content": "شكرا"}],
     [{"role": "user", "content": "ما هي عاصمة قطر؟"}],
 ]
+def _render_timeout(signum, frame):
+    raise TimeoutError("template render took longer than 5 s")
+
+
+signal.signal(signal.SIGALRM, _render_timeout)
 a, b = env().from_string(src), env().from_string(out)
 checked = 0
 for msgs in convs:
@@ -49,8 +54,11 @@ for msgs in convs:
                           bos_token="<bos>", eos_token="<eos>")
                 if tl: kw["tools"] = tl
                 def r(t):
+                    signal.alarm(5)   # an untrusted template must not hang the process
                     try: return t.render(**kw)
+                    except TimeoutError: raise
                     except Exception as ex: return f"EXC {type(ex).__name__}: {ex}"
+                    finally: signal.alarm(0)
                 ra, rb = r(a), r(b)
                 if ra != rb:
                     print("MISMATCH", {"tools": bool(tl), "no_thinking": nt, "gen_prompt": gp}); sys.exit(1)

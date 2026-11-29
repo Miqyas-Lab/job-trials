@@ -9,6 +9,7 @@ every test conversation, including the adapter's multi-turn shape. Usage:
 """
 import json
 import re
+import signal
 import sys
 
 from jinja2.sandbox import ImmutableSandboxedEnvironment
@@ -27,10 +28,19 @@ CONVERSATIONS = [
 ]
 
 
+def _render_timeout(signum, frame):
+    raise TimeoutError("template render took longer than 5 s")
+
+
 def render(t, msgs, gen):
     env = ImmutableSandboxedEnvironment(trim_blocks=True, lstrip_blocks=True)
     env.globals["raise_exception"] = lambda m: (_ for _ in ()).throw(ValueError(m))
-    return env.from_string(t).render(messages=msgs, add_generation_prompt=gen, bos_token="<bos>", eos_token="<eos>")
+    signal.signal(signal.SIGALRM, _render_timeout)
+    signal.alarm(5)   # an untrusted template must not hang the process
+    try:
+        return env.from_string(t).render(messages=msgs, add_generation_prompt=gen, bos_token="<bos>", eos_token="<eos>")
+    finally:
+        signal.alarm(0)
 
 
 def main(src, dst):
