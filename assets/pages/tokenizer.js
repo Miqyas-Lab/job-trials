@@ -174,7 +174,7 @@
     await MiqyasCard.renderCard({
       canvas: cv,
       label: "مقياس · الأداة   " + def.name,
-      footerUrl: "miqyas.ai/الأداة",
+      footerUrl: "miqyaslab.com/الأداة",
       draw(ctx, g){
         let y = 300;
         ctx.font = "700 150px 'IBM Plex Mono'";

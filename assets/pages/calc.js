@@ -127,7 +127,7 @@
     await MiqyasCard.renderCard({
       canvas: cv,
       label: "مقياس · الحاسبة",
-      footerUrl: "miqyas.ai/الحاسبة",
+      footerUrl: "miqyaslab.com/الحاسبة",
       draw(ctx, g){
         let y = 240;
         ctx.font = "500 34px 'IBM Plex Sans Arabic'";
