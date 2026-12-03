@@ -95,7 +95,7 @@ class EagerBooker:
 # ------------------------------------------------------------------ closed-frontier API reference adapter (Standard v1.3)
 # Offline: a fake transport answers in each provider's native format with what the oracle would do, and checks every
 # request it receives (roles, tool-call ids, replayed native turns, explicit effort). No test touches the network.
-API_KEY = "sk-test-NEVER-WRITTEN-0123456789"
+API_KEY = "FAKE-TEST-CREDENTIAL-NEVER-WRITTEN-0123"   # not shaped like a real key, so secret scans stay quiet
 
 
 class FakeProvider:
