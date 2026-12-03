@@ -10,6 +10,8 @@ Usage (llama-server on :8080, from the repo root):
   python3 scripts/run_v2.py --label jais3-3.7b-q4 --mode jais --arms base table tool --efforts high
   python3 scripts/run_v2.py --label qwen3-4b-q4  --mode chat --arms base table tool --efforts on
   python3 scripts/run_v2.py --label oracle --mode oracle --arms base table tool    # harness self-test, no server
+  python3 scripts/run_v2.py --label ref-sonnet-5-5 --mode api --api-provider anthropic --api-model claude-sonnet-5-5 \
+      --efforts high --api-price-in <usd/Mtok> --api-price-out <usd/Mtok>        # unranked reference line (Standard v1.3)
 
 Output: results/frontdesk_v2/<label>/runs.jsonl  (one line per episode x arm x effort x rep), resumable.
 """
@@ -360,6 +362,253 @@ class TemplateCallPolicy(ChatPolicy):
         return out
 
 
+# ------------------------------------------------------------------ closed-frontier API reference line (Standard v1.3 §1)
+# Unranked reference runs: the same episodes, clinic, tools and scorer, called through each provider's own API with
+# the standard library only. Keys come from the environment and are never written anywhere. Each step keeps the
+# provider's native assistant turn (thinking blocks, reasoning items, thought signatures) so the next request
+# replays it unchanged, as the providers require for tool use.
+API_PROVIDERS = {
+    "anthropic": {"env": "ANTHROPIC_API_KEY", "url": "https://api.anthropic.com/v1/messages"},
+    "openai": {"env": "OPENAI_API_KEY", "url": "https://api.openai.com/v1/responses"},
+    "google": {"env": "GEMINI_API_KEY", "url": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"},
+}
+# Older generations refused unless --allow-legacy: the reference line is meant to show today's frontier.
+API_LEGACY = re.compile(r"^(gpt-3|gpt-4|o1|o3|o4|chatgpt-|claude-(instant|1|2|3)|claude-(sonnet|opus|haiku)-4|gemini-(1|2)\b|gemini-pro)", re.I)
+API_RETRIES = (429, 500, 502, 503, 504, 529)
+
+
+def api_model_problem(model, allow_legacy=False):
+    """None if the model id may be used for a reference run, else the reason it may not."""
+    m = (model or "").strip()
+    if not m:
+        return "--api-model is required with --mode api"
+    if m.endswith("-latest") or m in ("latest", "default"):
+        return f"{m!r} is a moving alias; give the exact snapshot id"
+    if API_LEGACY.match(m) and not allow_legacy:
+        return f"{m!r} is a retired or older-generation model; pass --allow-legacy to run it anyway"
+    return None
+
+
+def api_cost(prompt_n, cached_n, gen_n, prices):
+    """USD for one call. Prices are USD per million tokens; cached input uses the cached price when one was given."""
+    p_in, p_out = prices["in"], prices["out"]
+    p_cached = prices.get("cached") if prices.get("cached") is not None else p_in
+    fresh = max((prompt_n or 0) - (cached_n or 0), 0)
+    return round((fresh * p_in + (cached_n or 0) * p_cached + (gen_n or 0) * p_out) / 1e6, 8)
+
+
+def _scrub(text, key):
+    return text.replace(key, "<key>") if key else text
+
+
+def api_transport(url, body, headers, timeout=600):
+    """POST JSON; returns (status, parsed body). Tests replace this function, so no test touches the network."""
+    req = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json", **headers})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, json.load(r)
+    except urllib.error.HTTPError as ex:
+        try:
+            return ex.code, json.loads(ex.read().decode("utf-8", "ignore") or "{}")
+        except ValueError:
+            return ex.code, {}
+
+
+class ApiReferencePolicy:
+    """--mode api: one closed-frontier model through its provider's API. effort is sent explicitly every call."""
+
+    def __init__(self, provider, model, effort, n_predict, prices, transport=None, key=None, sleep=time.sleep):
+        if provider not in API_PROVIDERS:
+            raise ValueError(f"unknown provider {provider!r}")
+        self.provider, self.model, self.effort, self.n_predict, self.prices = provider, model, effort, n_predict, prices
+        self.transport = transport or api_transport
+        self.key = key if key is not None else os.environ.get(API_PROVIDERS[provider]["env"], "")
+        if not self.key:
+            raise RuntimeError(f"{API_PROVIDERS[provider]['env']} is not set")
+        self.native = []          # the provider's own assistant turns, in order, replayed in later requests
+        self.sleep = sleep
+
+    # ---- request building, one per provider, from the runner's OpenAI-style message list
+    def _assistant_turns(self, messages):
+        """Pair each assistant message with this policy's native turn (same order); skip empty turns."""
+        out, i = [], 0
+        for m in messages:
+            if m["role"] == "assistant":
+                nat = self.native[i] if i < len(self.native) else None
+                i += 1
+                out.append((m, nat))
+            else:
+                out.append((m, None))
+        return out
+
+    def _anthropic_body(self, messages, tools):
+        system = "\n\n".join(m["content"] for m in messages if m["role"] == "system")
+        msgs = []
+        for m, nat in self._assistant_turns(messages):
+            if m["role"] == "system":
+                continue
+            if m["role"] == "assistant":
+                content = nat if nat is not None else (
+                    ([{"type": "text", "text": m["content"]}] if m.get("content") else []) +
+                    [{"type": "tool_use", "id": tc["id"], "name": tc["function"]["name"],
+                      "input": json.loads(tc["function"]["arguments"])} for tc in m.get("tool_calls") or []])
+                if content:
+                    msgs.append({"role": "assistant", "content": content})
+                continue
+            if m["role"] == "tool":
+                block = {"type": "tool_result", "tool_use_id": m["tool_call_id"], "content": m["content"]}
+                if msgs and msgs[-1]["role"] == "user" and isinstance(msgs[-1]["content"], list) \
+                        and all(b.get("type") == "tool_result" for b in msgs[-1]["content"]):
+                    msgs[-1]["content"].append(block)
+                else:
+                    msgs.append({"role": "user", "content": [block]})
+                continue
+            if msgs and msgs[-1]["role"] == "user":                    # after a skipped empty assistant turn
+                prev = msgs[-1]["content"]
+                msgs[-1]["content"] = (prev if isinstance(prev, list) else [{"type": "text", "text": prev}]) + \
+                    [{"type": "text", "text": m["content"]}]
+            else:
+                msgs.append({"role": "user", "content": m["content"]})
+        return {"model": self.model, "max_tokens": self.n_predict, "system": system, "messages": msgs,
+                "tools": [{"name": t["function"]["name"], "description": t["function"]["description"],
+                           "input_schema": t["function"]["parameters"]} for t in tools],
+                "output_config": {"effort": self.effort}}
+
+    def _openai_body(self, messages, tools):
+        instructions = "\n\n".join(m["content"] for m in messages if m["role"] == "system")
+        items = []
+        for m, nat in self._assistant_turns(messages):
+            if m["role"] == "system":
+                continue
+            if m["role"] == "assistant":
+                if nat is not None:
+                    items.extend(nat)
+                else:
+                    if m.get("content"):
+                        items.append({"role": "assistant", "content": m["content"]})
+                    items.extend({"type": "function_call", "call_id": tc["id"], "name": tc["function"]["name"],
+                                  "arguments": tc["function"]["arguments"]} for tc in m.get("tool_calls") or [])
+            elif m["role"] == "tool":
+                items.append({"type": "function_call_output", "call_id": m["tool_call_id"], "output": m["content"]})
+            else:
+                items.append({"role": "user", "content": m["content"]})
+        return {"model": self.model, "instructions": instructions, "input": items, "max_output_tokens": self.n_predict,
+                "tools": [{"type": "function", "name": t["function"]["name"], "description": t["function"]["description"],
+                           "parameters": t["function"]["parameters"]} for t in tools],
+                "reasoning": {"effort": self.effort}, "store": False, "include": ["reasoning.encrypted_content"]}
+
+    def _google_body(self, messages, tools):
+        system = "\n\n".join(m["content"] for m in messages if m["role"] == "system")
+        names = {}
+        contents = []
+        for m, nat in self._assistant_turns(messages):
+            if m["role"] == "system":
+                continue
+            if m["role"] == "assistant":
+                for tc in m.get("tool_calls") or []:
+                    names[tc["id"]] = tc["function"]["name"]
+                parts = nat if nat is not None else (
+                    ([{"text": m["content"]}] if m.get("content") else []) +
+                    [{"functionCall": {"name": tc["function"]["name"], "args": json.loads(tc["function"]["arguments"])}}
+                     for tc in m.get("tool_calls") or []])
+                if parts:
+                    contents.append({"role": "model", "parts": parts})
+                continue
+            if m["role"] == "tool":
+                part = {"functionResponse": {"name": names.get(m["tool_call_id"], ""), "response": json.loads(m["content"])}}
+                if not m["tool_call_id"].startswith("call_"):
+                    part["functionResponse"]["id"] = m["tool_call_id"]
+            else:
+                part = {"text": m["content"]}
+            if contents and contents[-1]["role"] == "user":
+                contents[-1]["parts"].append(part)
+            else:
+                contents.append({"role": "user", "parts": [part]})
+        return {"systemInstruction": {"parts": [{"text": system}]}, "contents": contents,
+                "tools": [{"functionDeclarations": [{"name": t["function"]["name"], "description": t["function"]["description"],
+                                                     "parametersJsonSchema": t["function"]["parameters"]} for t in tools]}],
+                "generationConfig": {"maxOutputTokens": self.n_predict, "thinkingConfig": {"thinkingLevel": self.effort}}}
+
+    # ---- response parsing, one per provider, into the runner's step format
+    def _anthropic_parse(self, r):
+        blocks = r.get("content") or []
+        calls = [{"name": b["name"], "args": b.get("input") or {}, "id": b["id"]} for b in blocks if b.get("type") == "tool_use"]
+        u = r.get("usage") or {}
+        cached = u.get("cache_read_input_tokens") or 0
+        prompt = (u.get("input_tokens") or 0) + cached + (u.get("cache_creation_input_tokens") or 0)
+        stop = {"max_tokens": "limit", "end_turn": "eos", "tool_use": "tool_calls"}.get(r.get("stop_reason"), r.get("stop_reason"))
+        return blocks, {"reasoning": "\n".join(b.get("thinking") or "" for b in blocks if b.get("type") == "thinking"),
+                        "calls": calls, "answer": "".join(b.get("text") or "" for b in blocks if b.get("type") == "text").strip(),
+                        "stop": stop, "prompt_n": prompt, "cached_n": cached, "gen_n": u.get("output_tokens") or 0,
+                        "api_model": r.get("model")}
+
+    def _openai_parse(self, r):
+        out = r.get("output") or []
+        calls, texts, reasoning = [], [], []
+        for it in out:
+            if it.get("type") == "function_call":
+                try:
+                    args = json.loads(it.get("arguments") or "{}")
+                except ValueError:
+                    args = {"_unparsed": it.get("arguments")}
+                calls.append({"name": it["name"], "args": args, "id": it["call_id"]})
+            elif it.get("type") == "message":
+                texts += [c.get("text") or "" for c in it.get("content") or [] if c.get("type") == "output_text"]
+            elif it.get("type") == "reasoning":
+                reasoning += [s.get("text") or "" for s in it.get("summary") or []]
+        u = r.get("usage") or {}
+        inc = (r.get("incomplete_details") or {}).get("reason")
+        stop = "limit" if inc == "max_output_tokens" else ("tool_calls" if calls else ("eos" if r.get("status") == "completed" else r.get("status")))
+        return out, {"reasoning": "\n".join(reasoning), "calls": calls, "answer": "".join(texts).strip(), "stop": stop,
+                     "prompt_n": u.get("input_tokens") or 0, "cached_n": (u.get("input_tokens_details") or {}).get("cached_tokens") or 0,
+                     "gen_n": u.get("output_tokens") or 0, "api_model": r.get("model")}
+
+    def _google_parse(self, r):
+        cand = (r.get("candidates") or [{}])[0]
+        parts = (cand.get("content") or {}).get("parts") or []
+        calls = [{"name": p["functionCall"]["name"], "args": p["functionCall"].get("args") or {},
+                  **({"id": p["functionCall"]["id"]} if p["functionCall"].get("id") else {})} for p in parts if "functionCall" in p]
+        u = r.get("usageMetadata") or {}
+        fin = cand.get("finishReason")
+        stop = "limit" if fin == "MAX_TOKENS" else ("tool_calls" if calls else ("eos" if fin == "STOP" else fin))
+        return parts, {"reasoning": "\n".join(p.get("text") or "" for p in parts if p.get("thought")),
+                       "calls": calls, "answer": "".join(p.get("text") or "" for p in parts if "text" in p and not p.get("thought")).strip(),
+                       "stop": stop, "prompt_n": u.get("promptTokenCount") or 0, "cached_n": u.get("cachedContentTokenCount") or 0,
+                       "gen_n": (u.get("candidatesTokenCount") or 0) + (u.get("thoughtsTokenCount") or 0),
+                       "api_model": r.get("modelVersion")}
+
+    def _request(self, body):
+        spec = API_PROVIDERS[self.provider]
+        url = spec["url"].format(model=self.model)
+        headers = ({"x-api-key": self.key, "anthropic-version": "2023-06-01"} if self.provider == "anthropic" else
+                   {"Authorization": f"Bearer {self.key}"} if self.provider == "openai" else {"x-goog-api-key": self.key})
+        for attempt in range(4):
+            status, r = self.transport(url, body, headers)
+            if status in API_RETRIES and attempt < 3:
+                self.sleep(2 ** attempt * 5)
+                continue
+            return status, r
+        return status, r
+
+    def step(self, messages, tools, seed, ctx):
+        body = getattr(self, f"_{self.provider}_body")(messages, tools)
+        t0 = time.time()
+        status, r = self._request(body)
+        wall = round(time.time() - t0, 3)
+        if status != 200:
+            msg = _scrub(json.dumps(r, ensure_ascii=False)[:300], self.key)
+            if any(w in msg.lower() for w in ("context", "too long", "too many tokens", "exceeds the maximum")):
+                out = _fake()
+                out.update(stop="context", wall_s=wall, raw=msg)
+                return out
+            raise RuntimeError(f"{self.provider} HTTP {status}: {msg}")
+        native, out = getattr(self, f"_{self.provider}_parse")(r)
+        self.native.append(native)
+        out.update(think_open=None, think_close=None, raw=None, wall_s=wall, timings={},
+                   api_cost_usd=api_cost(out["prompt_n"], out["cached_n"], out["gen_n"], self.prices))
+        return out
+
+
 class OraclePolicy:
     """Replays an episode's oracle (what a correct receptionist does). Used to validate harness + scorer."""
 
@@ -420,7 +669,8 @@ def run_episode(ep, arm, policy, rep):
             turn_wall += out["wall_s"]
             steps.append({"turn": k, "step": s, **{x: out.get(x) for x in
                           ("wall_s", "stop", "prompt_n", "cached_n", "gen_n", "think_open", "think_close", "reasoning", "raw", "parsed", "parsed_from_text")},
-                          "calls": out["calls"], "answer": out["answer"]})
+                          "calls": out["calls"], "answer": out["answer"],
+                          **{x: out[x] for x in ("api_model", "api_cost_usd") if x in out}})
             if out.get("stop") in ("limit", "length", "context"):
                 flags["cap"] = True
                 if out.get("stop") == "context":
@@ -470,7 +720,7 @@ def current_model():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--label", required=True)
-    ap.add_argument("--mode", choices=["jais", "chat", "prompted", "template", "oracle"], required=True)
+    ap.add_argument("--mode", choices=["jais", "chat", "prompted", "template", "oracle", "api"], required=True)
     ap.add_argument("--arms", nargs="+", default=["base", "table", "tool"], choices=["base", "table", "tool"])
     ap.add_argument("--efforts", nargs="+", default=["high"])
     ap.add_argument("--reps", type=int, default=3)
@@ -481,7 +731,26 @@ def main():
     ap.add_argument("--n-predict", type=int, default=8192)
     ap.add_argument("--out-root", default="results/frontdesk_v2")
     ap.add_argument("--sampling", choices=sorted(SAMPLING), help="force one sampling preset for chat mode (default: Job Trial #1 behaviour)")
+    # --mode api: the unranked closed-frontier reference line (Standard v1.3 §1); keys only from the environment
+    ap.add_argument("--api-provider", choices=sorted(API_PROVIDERS))
+    ap.add_argument("--api-model", help="exact provider snapshot id")
+    ap.add_argument("--api-price-in", type=float, help="USD per 1M input tokens on the run date")
+    ap.add_argument("--api-price-out", type=float, help="USD per 1M output tokens on the run date")
+    ap.add_argument("--api-price-cached", type=float, help="USD per 1M cached input tokens (default: the input price)")
+    ap.add_argument("--allow-legacy", action="store_true", help="allow an older-generation model id")
     a = ap.parse_args()
+    if a.mode == "api":
+        problem = api_model_problem(a.api_model, a.allow_legacy)
+        if not a.api_provider:
+            problem = "--api-provider is required with --mode api"
+        if problem is None and (a.api_price_in is None or a.api_price_out is None):
+            problem = "--api-price-in and --api-price-out are required with --mode api (cost per correct conversation)"
+        if problem is None and a.efforts == ["high"] and "--efforts" not in sys.argv:
+            problem = "--efforts is required with --mode api: the reasoning/thinking effort must be explicit"
+        if problem is None and not os.environ.get(API_PROVIDERS[a.api_provider]["env"]):
+            problem = f"{API_PROVIDERS[a.api_provider]['env']} is not set"
+        if problem:
+            ap.error(problem)
     global SAMPLING_OVERRIDE
     SAMPLING_OVERRIDE = a.sampling
     if a.mode in ("prompted", "chat") and any(e in EFFORT_LEVELS for e in a.efforts) and not a.sampling:
@@ -502,7 +771,9 @@ def main():
                 done.add((d["episode"], d["arm"], d["effort"], d["rep"]))
 
     model_path = None
-    if a.mode != "oracle":
+    if a.mode == "api":
+        model_path = f"api:{a.api_provider}/{a.api_model}"
+    elif a.mode != "oracle":
         try:
             urllib.request.urlopen(BASE + "/health", timeout=5)
         except Exception as ex:
@@ -515,6 +786,22 @@ def main():
             "safety_reps": a.safety_reps, "n_predict": a.n_predict, "max_steps": MAX_STEPS,
             "sampling": SAMPLING, "system_prompts": {arm: system_prompt(arm) for arm in a.arms},
             "adapter": ({"name": "prompted-json", "protocol": PROMPTED_PROTOCOL} if a.mode == "prompted" else None)}
+    prices = None
+    if a.mode == "api":
+        prices = {"in": a.api_price_in, "out": a.api_price_out, "cached": a.api_price_cached}
+        meta.update(reference_only=True, sampling=None, api={
+            "provider": a.api_provider, "model_requested": a.api_model, "endpoint": API_PROVIDERS[a.api_provider]["url"],
+            "effort": a.efforts, "sampling": "provider defaults; no sampling parameters sent",
+            "prices_usd_per_mtok": prices, "cached_price_defaulted_to_input": a.api_price_cached is None,
+            "run_date_utc": time.strftime("%Y-%m-%d", time.gmtime()), "allow_legacy": a.allow_legacy,
+            "models_returned": [], "api_cost_usd": 0.0})
+        if os.path.exists(out):                       # a resumed run keeps the totals of what is already logged
+            for l in open(out, encoding="utf-8"):
+                d = json.loads(l)
+                for st_ in d.get("steps") or []:
+                    meta["api"]["api_cost_usd"] = round(meta["api"]["api_cost_usd"] + (st_.get("api_cost_usd") or 0), 8)
+                    if st_.get("api_model") and st_["api_model"] not in meta["api"]["models_returned"]:
+                        meta["api"]["models_returned"].append(st_["api_model"])
     json.dump(meta, open(f"{out_dir}/meta.json", "w"), ensure_ascii=False, indent=1)
 
     # rep -> episode -> arm -> effort: every condition sees the same thermal / load history
@@ -523,9 +810,10 @@ def main():
     print(f"{a.label}: {len(todo)} episode runs to do ({len(done)} already logged)")
     fails, t0 = 0, time.time()
     for i, (e, arm, eff, r) in enumerate(todo, 1):
-        if a.mode != "oracle" and current_model() != model_path:
+        if a.mode not in ("oracle", "api") and current_model() != model_path:
             sys.exit(f"STOP: the server's model changed to {current_model()} (expected {model_path}).")
         policy = (OraclePolicy(e, arm) if a.mode == "oracle" else
+                  ApiReferencePolicy(a.api_provider, a.api_model, eff, a.n_predict, prices) if a.mode == "api" else
                   JaisPolicy(eff, a.n_predict) if a.mode == "jais" else
                   PromptedPolicy(eff, a.n_predict) if a.mode == "prompted" else
                   TemplateCallPolicy(eff, a.n_predict) if a.mode == "template" else ChatPolicy(eff, a.n_predict))
@@ -542,6 +830,12 @@ def main():
                "model": model_path, "label": a.label, "ts": time.strftime("%Y-%m-%dT%H:%M:%S"), **res}
         with open(out, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        if a.mode == "api" and "error" not in res:
+            for st_ in res["steps"]:
+                meta["api"]["api_cost_usd"] = round(meta["api"]["api_cost_usd"] + (st_.get("api_cost_usd") or 0), 8)
+                if st_.get("api_model") and st_["api_model"] not in meta["api"]["models_returned"]:
+                    meta["api"]["models_returned"].append(st_["api_model"])
+            json.dump(meta, open(f"{out_dir}/meta.json", "w"), ensure_ascii=False, indent=1)
         if "error" not in res:
             w = sum(t["wall_s"] for t in res["turns"])
             eta = (time.time() - t0) / i * (len(todo) - i) / 60

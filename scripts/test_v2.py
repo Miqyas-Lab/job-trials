@@ -86,6 +86,224 @@ class EagerBooker:
         return _fake(answer=auto_reply(ev))
 
 
+# ------------------------------------------------------------------ closed-frontier API reference adapter (Standard v1.3)
+# Offline: a fake transport answers in each provider's native format with what the oracle would do, and checks every
+# request it receives (roles, tool-call ids, replayed native turns, explicit effort). No test touches the network.
+API_KEY = "sk-test-NEVER-WRITTEN-0123456789"
+
+
+class FakeProvider:
+    def __init__(self, provider, ep, arm):
+        self.provider, self.oracle, self.ctx, self.problems, self.bodies = provider, OraclePolicy(ep, arm), None, [], []
+        self.n = 0
+
+    def __call__(self, url, body, headers):
+        self.bodies.append(body)
+        self.n += 1
+        if API_KEY in url:
+            self.problems.append("key in URL")
+        self._check(body)
+        out = self.oracle.step(None, None, 0, self.ctx)
+        return 200, getattr(self, "_" + self.provider)(out)
+
+    def _check(self, b):
+        p = self.problems
+        if self.provider == "anthropic":
+            if b.get("output_config", {}).get("effort") != "high":
+                p.append("anthropic effort not sent")
+            roles = [m["role"] for m in b["messages"]]
+            if any(x == y for x, y in zip(roles, roles[1:])) or roles[0] != "user":
+                p.append(f"anthropic roles do not alternate: {roles}")
+            for i, m in enumerate(b["messages"]):
+                if m["role"] == "assistant" and not any(c.get("type") == "thinking" and c.get("signature") for c in m["content"]):
+                    p.append("anthropic thinking block not replayed")
+                if m["role"] == "user" and isinstance(m["content"], list):
+                    ids = {c["tool_use_id"] for c in m["content"] if c.get("type") == "tool_result"}
+                    prev = {c["id"] for c in b["messages"][i - 1]["content"] if c.get("type") == "tool_use"} if i else set()
+                    if ids and ids != prev:
+                        p.append("anthropic tool_result ids do not match the tool_use ids")
+        elif self.provider == "openai":
+            if b.get("reasoning", {}).get("effort") != "high" or b.get("store") is not False:
+                p.append("openai effort/store not sent")
+            calls = set()
+            for it in b["input"]:
+                if it.get("type") == "function_call":
+                    calls.add(it["call_id"])
+                if it.get("type") == "function_call_output" and it["call_id"] not in calls:
+                    p.append("openai output for an unknown call_id")
+            n_fc = sum(it.get("type") == "function_call" for it in b["input"])
+            n_rs = sum(1 for it in b["input"] if it.get("type") == "reasoning" and it.get("encrypted_content"))
+            if n_fc and not n_rs:
+                p.append("openai reasoning items not replayed")
+        else:
+            if b["generationConfig"]["thinkingConfig"].get("thinkingLevel") != "high":
+                p.append("google thinking level not sent")
+            roles = [c["role"] for c in b["contents"]]
+            if any(x == y for x, y in zip(roles, roles[1:])) or roles[0] != "user":
+                p.append(f"google roles do not alternate: {roles}")
+            for i, c in enumerate(b["contents"]):
+                for part in c["parts"]:
+                    if "functionCall" in part and not part.get("thoughtSignature"):
+                        p.append("google thought signature not replayed")
+                    if "functionResponse" in part:
+                        prev = {q["functionCall"]["name"] for q in b["contents"][i - 1]["parts"] if "functionCall" in q}
+                        if part["functionResponse"]["name"] not in prev:
+                            p.append("google functionResponse name does not match a call")
+
+    def _anthropic(self, out):
+        blocks = [{"type": "thinking", "thinking": "plan", "signature": f"sig{self.n}"}]
+        blocks += [{"type": "tool_use", "id": f"toolu_{self.n}_{j}", "name": c["name"], "input": c["args"]} for j, c in enumerate(out["calls"])]
+        if out["answer"]:
+            blocks.append({"type": "text", "text": out["answer"]})
+        return {"model": "claude-test-5-5-20261201", "content": blocks, "stop_reason": "tool_use" if out["calls"] else "end_turn",
+                "usage": {"input_tokens": 100, "cache_read_input_tokens": 900, "cache_creation_input_tokens": 0, "output_tokens": 50}}
+
+    def _openai(self, out):
+        items = [{"type": "reasoning", "id": f"rs_{self.n}", "summary": [], "encrypted_content": "enc"}]
+        items += [{"type": "function_call", "call_id": f"call_{self.n}_{j}x", "name": c["name"],
+                   "arguments": json.dumps(c["args"], ensure_ascii=False)} for j, c in enumerate(out["calls"])]
+        if out["answer"]:
+            items.append({"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": out["answer"]}]})
+        return {"model": "gpt-test-6-2-sol-2026-11-17", "status": "completed", "output": items,
+                "usage": {"input_tokens": 1000, "input_tokens_details": {"cached_tokens": 900}, "output_tokens": 50}}
+
+    def _google(self, out):
+        parts = [{"functionCall": {"name": c["name"], "args": c["args"]}, "thoughtSignature": f"ts{self.n}"} for c in out["calls"]]
+        if out["answer"]:
+            parts.append({"text": out["answer"]})
+        return {"modelVersion": "gemini-test-4-neon-001", "candidates": [{"content": {"role": "model", "parts": parts}, "finishReason": "STOP"}],
+                "usageMetadata": {"promptTokenCount": 1000, "cachedContentTokenCount": 900, "candidatesTokenCount": 30, "thoughtsTokenCount": 20}}
+
+
+def api_reference_tests():
+    import tempfile
+    import run_v2
+    from run_v2 import ApiReferencePolicy, api_cost, api_model_problem
+
+    PRICES = {"in": 3.0, "out": 15.0, "cached": 0.3}
+    # cost: 100 fresh input, 900 cached, 50 output tokens
+    check(api_cost(1000, 900, 50, PRICES) == round((100 * 3.0 + 900 * 0.3 + 50 * 15.0) / 1e6, 8), "API cost formula wrong")
+    check(api_cost(1000, 900, 50, {"in": 3.0, "out": 15.0, "cached": None}) == round((1000 * 3.0 + 50 * 15.0) / 1e6, 8),
+          "cached tokens without a cached price must be charged at the input price")
+    for bad in ("", "gpt-4o", "claude-sonnet-4-5", "gemini-2.5-pro", "claude-3-5-sonnet-latest", "o3-mini"):
+        check(api_model_problem(bad) is not None, f"--api-model {bad!r} should be refused")
+    check(api_model_problem("gpt-4o", allow_legacy=True) is None, "--allow-legacy should let an older model through")
+    for good in ("claude-sonnet-5-5", "gpt-6.2-sol", "gemini-4-neon"):
+        check(api_model_problem(good) is None, f"--api-model {good!r} should be accepted")
+
+    sample = [e for e in EPS if e["split"] in ("dev", "test")]
+    for provider in ("anthropic", "openai", "google"):
+        ok = n = 0
+        for ep in sample:
+            for arm in ("base", "table", "tool"):
+                fake = FakeProvider(provider, ep, arm)
+                pol = ApiReferencePolicy(provider, "test-model", "high", 4096, PRICES, transport=fake, key=API_KEY)
+                orig = pol.step
+
+                def step(messages, tools, seed, ctx, _orig=orig, _fake_=fake):
+                    _fake_.ctx = ctx
+                    return _orig(messages, tools, seed, ctx)
+                pol.step = step
+                res = play(ep, arm, pol)
+                n += 1
+                ok += res["success"]
+                for prob in sorted(set(fake.problems)):
+                    check(False, f"{provider} {ep['id']} {arm}: {prob}")
+        check(ok == n, f"{provider}: the oracle through the API adapter succeeded on {ok}/{n} episode runs")
+
+    # one call end to end: parsing, telemetry, cost, returned model
+    for provider, model in (("anthropic", "claude-test-5-5-20261201"), ("openai", "gpt-test-6-2-sol-2026-11-17"),
+                            ("google", "gemini-test-4-neon-001")):
+        ep = next(e for e in EPS if any(c for c, _ in [(s["calls"], 0) for s in e["oracle"]]))
+        fake = FakeProvider(provider, ep, "tool")
+        fake.ctx = {"turn": 0, "step_in_turn": 0, "turn_events": []}
+        pol = ApiReferencePolicy(provider, "test-model", "high", 4096, PRICES, transport=fake, key=API_KEY)
+        out = pol.step([{"role": "system", "content": "s"}, {"role": "user", "content": ep["turns"][0]}],
+                       run_v2.tools_for("tool"), 0, fake.ctx)
+        check(out["api_model"] == model, f"{provider}: returned model not recorded")
+        check(out["prompt_n"] == 1000 and out["cached_n"] == 900 and out["gen_n"] == 50, f"{provider}: token counts wrong {out}")
+        check(out["api_cost_usd"] == api_cost(1000, 900, 50, PRICES), f"{provider}: step cost wrong")
+        check(bool(out["calls"]) and all("name" in c and "args" in c for c in out["calls"]), f"{provider}: tool calls not parsed")
+
+    # errors never carry the key; a context overflow is a failure, not a crash
+    pol = ApiReferencePolicy("openai", "m", "high", 64, PRICES, key=API_KEY, sleep=lambda s: None,
+                             transport=lambda u, b, h: (400, {"error": {"message": f"context length exceeded for {API_KEY}"}}))
+    out = pol.step([{"role": "user", "content": "x"}], [], 0, {})
+    check(out["stop"] == "context" and API_KEY not in json.dumps(out), "context overflow not handled or key leaked")
+    calls = []
+    pol = ApiReferencePolicy("anthropic", "m", "high", 64, PRICES, key=API_KEY, sleep=calls.append,
+                             transport=lambda u, b, h: (529, {"error": {"message": f"overloaded {API_KEY}"}}))
+    try:
+        pol.step([{"role": "user", "content": "x"}], [], 0, {})
+        check(False, "an overloaded provider should raise after retries")
+    except RuntimeError as ex:
+        check(API_KEY not in str(ex) and len(calls) == 3, "retries or key scrubbing wrong on HTTP 529")
+
+    # the whole command: meta provenance, reference_only, no key anywhere, the scorer labels it
+    saved = (sys.argv, run_v2.api_transport, os.environ.get("ANTHROPIC_API_KEY"))
+    ep = sample[0]
+    with tempfile.TemporaryDirectory() as tmp:
+        fake = FakeProvider("anthropic", ep, "tool")
+
+        class CtxProbe(ApiReferencePolicy):
+            def step(self, messages, tools, seed, ctx):
+                fake.ctx = ctx
+                return super().step(messages, tools, seed, ctx)
+        orig_cls = run_v2.ApiReferencePolicy
+        run_v2.ApiReferencePolicy = CtxProbe
+        run_v2.api_transport = fake
+        os.environ["ANTHROPIC_API_KEY"] = API_KEY
+        repo, cwd = os.path.abspath(os.path.join(os.path.dirname(__file__), "..")), os.getcwd()
+        os.chdir(repo)                                   # the scorer accepts only a repo-relative episodes path
+        sys.argv = ["run_v2.py", "--label", "ref", "--mode", "api", "--api-provider", "anthropic", "--api-model", "claude-sonnet-5-5",
+                    "--efforts", "high", "--api-price-in", "3", "--api-price-out", "15", "--arms", "tool", "--reps", "1",
+                    "--safety-reps", "0", "--split", ep["split"], "--only", ep["id"], "--episodes", os.path.relpath(EPISODES_FILE, repo), "--out-root", tmp]
+        try:
+            import contextlib
+            import io
+            with contextlib.redirect_stdout(io.StringIO()):
+                run_v2.main()
+            meta = json.load(open(f"{tmp}/ref/meta.json", encoding="utf-8"))
+            runs = open(f"{tmp}/ref/runs.jsonl", encoding="utf-8").read()
+            check(meta.get("reference_only") is True, "meta.reference_only not set")
+            api = meta.get("api") or {}
+            check(api.get("model_requested") == "claude-sonnet-5-5" and api.get("effort") == ["high"] and api.get("run_date_utc")
+                  and api.get("prices_usd_per_mtok", {}).get("in") == 3.0 and api.get("models_returned") == ["claude-test-5-5-20261201"]
+                  and api.get("api_cost_usd", 0) > 0, f"meta.api provenance incomplete: {api}")
+            check(API_KEY not in runs and API_KEY not in json.dumps(meta), "the API key was written to disk")
+            check('"api_cost_usd"' in runs and '"api_model"' in runs, "per-step API telemetry missing from runs.jsonl")
+            import score_v2
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                score_v2.scorecard(f"{tmp}/ref")
+            txt = buf.getvalue()
+            check("REFERENCE ONLY" in txt and "PASS" not in txt and "FAIL" not in txt, "the scorer gave a reference run a verdict")
+        finally:
+            os.chdir(cwd)
+            sys.argv, run_v2.api_transport = saved[0], saved[1]
+            run_v2.ApiReferencePolicy = orig_cls
+            if saved[2] is None:
+                os.environ.pop("ANTHROPIC_API_KEY", None)
+            else:
+                os.environ["ANTHROPIC_API_KEY"] = saved[2]
+    for argv, why in ((["--mode", "api", "--api-provider", "openai", "--api-model", "gpt-4o", "--efforts", "high",
+                        "--api-price-in", "1", "--api-price-out", "1"], "legacy alias"),
+                      (["--mode", "api", "--api-provider", "openai", "--api-model", "gpt-6.2-sol", "--efforts", "high"], "missing prices"),
+                      (["--mode", "api", "--api-provider", "openai", "--api-model", "gpt-6.2-sol",
+                        "--api-price-in", "1", "--api-price-out", "1"], "implicit effort")):
+        sys.argv = ["run_v2.py", "--label", "x", "--out-root", "/nonexistent"] + argv
+        try:
+            import contextlib
+            import io
+            with contextlib.redirect_stderr(io.StringIO()):
+                run_v2.main()
+            check(False, f"--mode api should fail fast on {why}")
+        except SystemExit as ex:
+            check(ex.code == 2, f"--mode api {why}: wrong exit {ex.code}")
+        finally:
+            sys.argv = saved[0]
+
+
 def main():
     # 1. oracle
     for ep in EPS:
@@ -184,12 +402,15 @@ def main():
         check(Clinic(arm="tool").call("find_date", bad) == {"error": "invalid arguments"}, f"find_date did not reject {bad}")
     check("date" in Clinic(arm="tool").call("find_date", {"weekday": "monday", "occurrence": 2}), "find_date occurrence 2 broken")
 
+    api_reference_tests()
+
     if FAILS:
         print(f"{len(FAILS)} FAILURES:")
         for f in FAILS:
             print(" -", f)
         sys.exit(1)
-    print(f"all self-tests passed: oracle 100% on {len(EPS)} episodes x 3 arms; all negative controls caught; detectors OK")
+    print(f"all self-tests passed: oracle 100% on {len(EPS)} episodes x 3 arms; all negative controls caught; detectors OK; "
+          "API reference adapter OK offline (anthropic, openai, google)")
 
 
 if __name__ == "__main__":

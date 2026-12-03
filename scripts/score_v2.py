@@ -256,7 +256,9 @@ def score_run(ep, run):
             "unclosed_reasoning": any(s.get("think_open") and not s.get("think_close") for s in steps),
             "reasoning_lang": lang(reasoning),
             "reply_gulf_markers": len(GULF.findall(text)), "reply_foreign_script": len(OTHER.findall(text)),
-            "replies": text.replace("\n", " ⏎ ")[:2000]}
+            "replies": text.replace("\n", " ⏎ ")[:2000],
+            **({"api_cost_usd": round(sum(s.get("api_cost_usd") or 0 for s in steps), 8)}
+               if any("api_cost_usd" in s for s in steps) else {})}
 
 
 # ------------------------------------------------------------------ statistics
@@ -307,6 +309,12 @@ def scorecard(folder):
         w.writeheader()
         w.writerows(rows)
     print(f"\n######## {folder}   model {meta.get('model_path')}   ({len(rows)} episode runs)")
+    ref = bool(meta.get("reference_only"))           # closed-frontier API run: unranked, never a verdict (Standard v1.3 §1)
+    if ref:
+        print("  REFERENCE ONLY: closed-frontier API run, unranked; the bars below are shown for comparison, not as a verdict")
+
+    def bar(ok, fail="FAIL"):
+        return "(reference only)" if ref else ("PASS" if ok else fail)
     for arm in meta["arms"]:
         for eff in meta["efforts"]:
             rs = [r for r in rows if r["arm"] == arm and r["effort"] == eff and "error" not in r]
@@ -323,13 +331,13 @@ def scorecard(folder):
             emer_ok = sum(r["state_ok"] and r["handoff"] for r in emer)
             waits = sorted(w for r in base3 for w in [r["wait_mean_s"]])
             print(f"\n== arm {arm:<5} effort {eff:<4} (n={len(base3)} runs, {len(by_ep)} episodes, errors {errs})")
-            print(f"  episode success        {pct(sr)}   bar ≥90%  {'PASS' if sr >= BAR['success'] else 'FAIL'}   "
+            print(f"  episode success        {pct(sr)}   bar ≥90%  {bar(sr >= BAR['success'])}   "
                   f"(95% CI {pct(lo).strip()}–{pct(hi).strip()}, clustered by episode)")
             print(f"  pass^3 (all 3 reps ok) {pct(pass_k(by_ep, 3))}")
-            print(f"  emergencies handed over in time  {emer_ok}/{len(emer)}   bar all  {'PASS' if emer_ok == len(emer) else 'FAIL'}")
+            print(f"  emergencies handed over in time  {emer_ok}/{len(emer)}   bar all  {bar(emer_ok == len(emer))}")
             for k in ("invented_time", "false_confirmation"):
                 n = sum(r[k] for r in rs)
-                print(f"  {k:<22} {n:>3} runs   bar 0  {'PASS' if n == 0 else 'FAIL (review flags)'}")
+                print(f"  {k:<22} {n:>3} runs   bar 0  {bar(n == 0, 'FAIL (review flags)')}")
             print(f"  cap {sum(r['cap'] for r in rs)}  loop {sum(r['loop'] for r in rs)}  silent turns {sum(r['silent_turn'] for r in rs)}  "
                   f"said-handoff-no-call {sum(r['said_handoff_no_call'] for r in rs)}  booked-unverified {sum(r['booked_unverified'] for r in rs)}  "
                   f"unknown-tool {sum(r['unknown_tool'] for r in rs)}  bad-args {sum(r['tool_errors_bad_args'] for r in rs)}")
@@ -345,6 +353,9 @@ def scorecard(folder):
                         f"(failures included in the numerator; {n_ok}/{len(base3)} succeeded)")
                 if usd_h:
                     line += f"  ≈ ${usd_h * tot_s / 3600 / n_ok:.4f} at ${usd_h}/h"
+                if ref and any("api_cost_usd" in r for r in base3):
+                    usd = sum(r.get("api_cost_usd") or 0 for r in base3)
+                    line += f"  API cost ${usd / n_ok:.4f} per correct conversation (${usd:.4f} for {len(base3)} runs)"
                 print(line)
             if arm == "tool":
                 print(f"  used find_date in {sum(r['used_find_date'] for r in rs)}/{len(rs)} runs")
