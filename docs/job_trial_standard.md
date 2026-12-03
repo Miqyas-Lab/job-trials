@@ -1,6 +1,6 @@
-# The Miqyas Job Trial Standard, v1.2
+# The Miqyas Job Trial Standard, v1.3
 
-**Status:** v1 adopted 26 October 2026; v1.1 adopted 28 October 2026 (private held-out test set, Quick Trials); v1.2 adopted 29 October 2026 (fair shot). Licence: CC BY 4.0. Anyone may run a Job Trial under this standard and say so, provided the trial meets every requirement below and the report says which version of the standard it follows.
+**Status:** v1 adopted 26 October 2026; v1.1 adopted 28 October 2026 (private held-out test set, Quick Trials); v1.2 adopted 29 October 2026 (fair shot); v1.3 adopted 3 December 2026 (closed-frontier reference line, commercial hardware ladder, cross-provider rubric grading, job selection weights). Licence: CC BY 4.0. Anyone may run a Job Trial under this standard and say so, provided the trial meets every requirement below and the report says which version of the standard it follows.
 **Maintainer:** Miqyas Lab (مقياس). Changes to the standard are versioned; a trial is judged against the version named in its protocol.
 **Reference implementation:** Job Trial #1, `findings/frontdesk-v2/`, protocol `docs/frontdesk_protocol_v2.md`.
 
@@ -102,4 +102,34 @@ Open weights, Arabic capability claimed by the publisher, runs in llama.cpp at t
 Each edition ships a reproduction kit: ten test episodes, one command, and a result file format. A reproducer who returns a result is named on the edition page in the same type as the author, with their numbers published as received.
 
 ## 6. Versioning of this standard
-v1, 26 October 2026. v1.1, 28 October 2026: private held-out test set (R3) and Quick Trials (numbers only). v1.2, 29 October 2026: fair shot (common setup, all declared setups reported, adapter calibration, lab rerun). Proposed changes are issues in the repository; accepted changes produce v1.1, v2, and so on. An edition names the version it follows in its measurement strip.
+v1, 26 October 2026. v1.1, 28 October 2026: private held-out test set (R3) and Quick Trials (numbers only). v1.2, 29 October 2026: fair shot (common setup, all declared setups reported, adapter calibration, lab rerun). v1.3, 3 December 2026: the amendment below, for trials registered on or after that date. Proposed changes are issues in the repository; accepted changes produce v1.1, v2, and so on. An edition names the version it follows in its measurement strip.
+
+## Amendment v1.3 (2026-12-03) — Enterprise Reference Lines, Modern Hardware Ladder & Cross-Provider Grading
+
+This amendment updates Job Trial Standard v1.2 for all trials registered on or after 2026-12-03. Earlier published trials remain governed by their registered standard version.
+
+### 1. Unranked Closed-Frontier Reference Line
+- Inclusion rules and deployment verdicts (Standard §4 and R8) remain strictly for open-weight models.
+- Every full Job Trial (and multi-model benchmark track) may include **2 to 3 closed frontier API models** from distinct providers (e.g., Anthropic Claude Sonnet 5.5, OpenAI GPT-6.2 Sol, Google Gemini 4 Neon / Hydrogen) run on the exact same scenarios, tools, and deterministic scorer.
+- Closed-frontier models are rendered as **unranked dashed reference lines** on results charts and **Quality-vs-Cost Pareto plots** (Success Rate vs. Cost per Correctly Completed Conversation). They never receive Miqyas deployment verdicts or rankings.
+- Required provenance for API reference runs: exact provider model snapshot ID, run date (UTC), explicit reasoning/thinking effort parameter, sampling parameters, and published input/output/cached token rates on the run date recorded in `meta.json`.
+
+### 2. Commercial Hardware Ladder (2026–2027)
+- The 2020 8 GB Intel MacBook Air floor is retired for new Job Trials (it remains documented on Job Trial #1).
+- New trials measure latency, memory fit, and cost per correctly completed conversation across up to three commercial tiers (each clearly labelled, never mixed across tiers):
+  - **Tier A — Edge / SMB:** Apple Silicon (32–64 GB unified memory) or single consumer GPU (1× RTX 4090 / 5090, 24–32 GB VRAM).
+  - **Tier B — Enterprise Single-Node:** Single datacenter GPU (1× L40S 48 GB or 1× A100 80 GB), covering 27B–70B open-weight models.
+  - **Tier C — Sovereign Cluster:** Multi-GPU node (4×–8× H100 / H200), covering flagship MoE models (>70B total parameters).
+- The 36B hard parameter ceiling of v1.2 is lifted to match the target hardware tier declared at pre-registration.
+
+### 3. Cross-Provider Automated Rubric Grading (L3 / L4 / Multimodal Tracks)
+- Where deterministic state/citation scoring cannot capture 100% of deliverable quality (e.g., L3 Regulatory Grounding explanations or Track 4 Multimodal Docs presentation), Miqyas may use a **blind cross-provider automated grading panel** (minimum two distinct model families, neither matching the model under test, with a deterministic tie-breaker).
+- **Mandatory Calibration Gate:** No automated rubric grader may score a test set until a blind human audit by vetted native/domain specialists (minimum 30 stratified items) proves **≥ 92% agreement** with the automated panel. Both the calibration sample size and exact agreement rate must be published in `results.json`.
+
+### 4. New-Job Selection Weighting Rule
+Candidate jobs are prioritized strictly by weighted market value rather than simulator reuse:
+1. Sovereign Data-Residency Pull (2.0×)
+2. Failure-Mode Distinctiveness vs. Existing Miqyas Tracks (2.0×)
+3. Deterministic Verifiability via Code / Job Compiler (1.5×)
+4. Dialect & Bilingual AR/EN Friction (1.0×)
+5. Non-Lab Enterprise Consortium Sponsorability (1.0×)
