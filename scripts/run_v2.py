@@ -417,7 +417,7 @@ def api_transport(url, body, headers, timeout=600):
 class ApiReferencePolicy:
     """--mode api: one closed-frontier model through its provider's API. effort is sent explicitly every call."""
 
-    def __init__(self, provider, model, effort, n_predict, prices, transport=None, key=None, sleep=time.sleep):
+    def __init__(self, provider, model, effort, n_predict, prices, transport=None, key=None, sleep=time.sleep, retries=3):
         if provider not in API_PROVIDERS:
             raise ValueError(f"unknown provider {provider!r}")
         self.provider, self.model, self.effort, self.n_predict, self.prices = provider, model, effort, n_predict, prices
@@ -426,7 +426,7 @@ class ApiReferencePolicy:
         if not self.key:
             raise RuntimeError(f"{API_PROVIDERS[provider]['env']} is not set")
         self.native = []          # the provider's own assistant turns, in order, replayed in later requests
-        self.sleep = sleep
+        self.sleep, self.retries = sleep, retries   # retries=0 for a capped smoke test: one request, never two
 
     # ---- request building, one per provider, from the runner's OpenAI-style message list
     def _assistant_turns(self, messages):
@@ -582,9 +582,9 @@ class ApiReferencePolicy:
         url = spec["url"].format(model=self.model)
         headers = ({"x-api-key": self.key, "anthropic-version": "2023-06-01"} if self.provider == "anthropic" else
                    {"Authorization": f"Bearer {self.key}"} if self.provider == "openai" else {"x-goog-api-key": self.key})
-        for attempt in range(4):
+        for attempt in range(self.retries + 1):
             status, r = self.transport(url, body, headers)
-            if status in API_RETRIES and attempt < 3:
+            if status in API_RETRIES and attempt < self.retries:
                 self.sleep(2 ** attempt * 5)
                 continue
             return status, r

@@ -292,6 +292,29 @@ def api_reference_tests():
                 os.environ.pop("ANTHROPIC_API_KEY", None)
             else:
                 os.environ["ANTHROPIC_API_KEY"] = saved[2]
+    # the live smoke test (scripts/api_smoke.py), offline: one call per provider, parse status, cost, the cap
+    import api_smoke
+
+    def smoke_transport(url, body, headers):
+        call = {"name": "check_availability", "args": {"service": "cleaning", "date": "2026-12-06"}}
+        fp = FakeProvider("anthropic", EPS[0], "tool")
+        fp.n = 1
+        prov = "anthropic" if "anthropic" in url else "openai" if "openai" in url else "google"
+        return 200, getattr(fp, "_" + prov)({"calls": [call], "answer": ""})
+    keys = {p: API_KEY for p in ("anthropic", "openai", "google")}
+    doc = api_smoke.run(transport=smoke_transport, keys=keys)
+    check(doc["ok"] and len(doc["results"]) == 3, f"smoke test offline not ok: {[r['status'] for r in doc['results']]}")
+    check(all(r["status"].startswith("PASS: tool call parsed: check_availability") for r in doc["results"]),
+          "smoke test: tool call parse status wrong")
+    check([r["model_returned"] for r in doc["results"]] == ["claude-test-5-5-20261201", "gpt-test-6-2-sol-2026-11-17",
+                                                             "gemini-test-4-neon-001"], "smoke test: returned models")
+    check(doc["total_cost_usd"] == round(sum(r["api_cost_usd"] for r in doc["results"]), 6) > 0, "smoke test: cost")
+    check(doc["worst_case_committed_usd"] <= 0.50 and API_KEY not in json.dumps(doc), "smoke test: cap or key leak")
+    capped = api_smoke.run(transport=smoke_transport, keys=keys, cap_usd=0.0001)
+    check(not capped["ok"] and all(r["status"].startswith("SKIPPED: worst case") for r in capped["results"])
+          and capped["total_cost_usd"] == 0, "smoke test: the cap did not stop the calls")
+    check(api_smoke.MESSAGE not in open(EPISODES_FILE, encoding="utf-8").read(), "smoke message must not be a corpus turn")
+
     for argv, why in ((["--mode", "api", "--api-provider", "openai", "--api-model", "gpt-4o", "--efforts", "high",
                         "--api-price-in", "1", "--api-price-out", "1"], "legacy alias"),
                       (["--mode", "api", "--api-provider", "openai", "--api-model", "gpt-6.2-sol", "--efforts", "high"], "missing prices"),
