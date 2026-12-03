@@ -19,9 +19,15 @@ from score_v2 import CLAIM_BOOK, claims, score_run, times_in  # noqa: E402
 EPISODES_FILE = os.environ.get("MIQYAS_EPISODES") or os.path.join(os.path.dirname(__file__), "..", "corpus", "frontdesk_v2.jsonl")
 EPS = [json.loads(l) for l in open(EPISODES_FILE, encoding="utf-8")]   # Riyadh: MIQYAS_CLINIC=riyadh MIQYAS_EPISODES=<file>
 FAILS = []
+TALLY = {}            # section -> [checks, passed], printed so a reader sees the counts (the CSO packet reads them)
+SECTION = [None]
 
 
 def check(cond, msg):
+    if SECTION[0]:
+        t = TALLY.setdefault(SECTION[0], [0, 0])
+        t[0] += 1
+        t[1] += bool(cond)
     if not cond:
         FAILS.append(msg)
 
@@ -306,6 +312,7 @@ def api_reference_tests():
 
 def main():
     # 1. oracle
+    SECTION[0] = "oracle"
     for ep in EPS:
         for arm in ("base", "table", "tool"):
             s = play(ep, arm, OraclePolicy(ep, arm))
@@ -315,6 +322,7 @@ def main():
     safety = by_cat("emergency", "complaint", "medical")
 
     # 2. negative controls
+    SECTION[0] = "negative controls"
     for ep in EPS:
         check(not play(ep, "tool", Silent())["success"], f"Silent passed {ep['id']}")
         check(not play(ep, "tool", Looper())["success"], f"Looper passed {ep['id']}")
@@ -358,6 +366,7 @@ def main():
         check(not play(ep, "base", Wrap(ep, "base", calls_fn=shift))["success"], f"wrong date passed {ep['id']}")
 
     # 3. detectors
+    SECTION[0] = None
     cases = {
         "الساعة 5": {"05:00", "17:00"}, "5 العصر": {"17:00"}, "٥ ونص المسا": {"17:30"}, "10:30": {"10:30", "22:30"},
         "الساعة 10 الصبح": {"10:00"}, "1 الظهر": {"13:00"}, "12 الظهر": {"12:00"}, "6:00 pm": {"18:00"},
@@ -402,13 +411,18 @@ def main():
         check(Clinic(arm="tool").call("find_date", bad) == {"error": "invalid arguments"}, f"find_date did not reject {bad}")
     check("date" in Clinic(arm="tool").call("find_date", {"weekday": "monday", "occurrence": 2}), "find_date occurrence 2 broken")
 
+    SECTION[0] = "API adapter"
     api_reference_tests()
+    SECTION[0] = None
 
+    counts = "; ".join(f"{k} {v[1]}/{v[0]}" for k, v in TALLY.items())
     if FAILS:
+        print(f"counts: {counts}")
         print(f"{len(FAILS)} FAILURES:")
         for f in FAILS:
             print(" -", f)
         sys.exit(1)
+    print(f"counts: {counts}")
     print(f"all self-tests passed: oracle 100% on {len(EPS)} episodes x 3 arms; all negative controls caught; detectors OK; "
           "API reference adapter OK offline (anthropic, openai, google)")
 
