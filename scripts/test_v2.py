@@ -217,6 +217,23 @@ def api_reference_tests():
                     check(False, f"{provider} {ep['id']} {arm}: {prob}")
         check(ok == n, f"{provider}: the oracle through the API adapter succeeded on {ok}/{n} episode runs")
 
+    # tool schemas reach every provider as the clinic declares them: optional fields stay optional. The Responses
+    # API makes a function tool strict when "strict" is left out and the schema allows it, and strict mode requires
+    # every field, so the OpenAI adapter must send strict false (Anthropic and Google are non-strict by default).
+    tools = run_v2.tools_for("tool")
+    msgs = [{"role": "system", "content": "s"}, {"role": "user", "content": "u"}]
+    for provider, key, field in (("anthropic", "tools", "input_schema"), ("openai", "tools", "parameters"),
+                                 ("google", None, "parametersJsonSchema")):
+        pol = ApiReferencePolicy(provider, "test-model", "high", 4096, PRICES, transport=None, key=API_KEY)
+        body = getattr(pol, f"_{provider}_body")(msgs, tools)
+        sent = body["tools"] if key else body["tools"][0]["functionDeclarations"]
+        check([t[field] for t in sent] == [t["function"]["parameters"] for t in tools],
+              f"{provider}: tool schemas changed on the way to the API")
+        check(all(t.get("strict") is (False if provider == "openai" else None) for t in sent),
+              f"{provider}: strict must be {'false' if provider == 'openai' else 'absent'} on every tool")
+    fd = next(t for t in tools if t["function"]["name"] == "find_date")["function"]["parameters"]
+    check(fd["required"] == [], "find_date: every field is optional (the clinic is unchanged, decision A)")
+
     # one call end to end: parsing, telemetry, cost, returned model
     for provider, model in (("anthropic", "claude-test-5-5-20261201"), ("openai", "gpt-test-6-2-sol-2026-11-17"),
                             ("google", "gemini-test-4-neon-001")):
@@ -314,6 +331,19 @@ def api_reference_tests():
     check(not capped["ok"] and all(r["status"].startswith("SKIPPED: worst case") for r in capped["results"])
           and capped["total_cost_usd"] == 0, "smoke test: the cap did not stop the calls")
     check(api_smoke.MESSAGE not in open(EPISODES_FILE, encoding="utf-8").read(), "smoke message must not be a corpus turn")
+    one = api_smoke.run(transport=smoke_transport, keys=keys, cap_usd=0.02, providers=["openai"], max_tokens=512)
+    check(one["ok"] and [r["provider"] for r in one["results"]] == ["openai"] and one["results"][0]["max_tokens"] == 512
+          and one["worst_case_committed_usd"] <= 0.02, f"smoke test: one provider at 512 tokens {one['results']}")
+    sent = {}
+
+    def capture(url, body, headers):
+        sent["body"] = body
+        return smoke_transport(url, body, headers)
+    api_smoke.run(transport=capture, keys=keys, providers=["openai"], max_tokens=512)
+    check(sent["body"]["max_output_tokens"] == 512 and all(t["strict"] is False for t in sent["body"]["tools"]),
+          "smoke test: the OpenAI request must carry the output cap and strict false")
+    check(not api_smoke.run(transport=smoke_transport, keys=keys, providers=["nobody"])["ok"],
+          "smoke test: no call made must not pass")
 
     for argv, why in ((["--mode", "api", "--api-provider", "openai", "--api-model", "gpt-4o", "--efforts", "high",
                         "--api-price-in", "1", "--api-price-out", "1"], "legacy alias"),

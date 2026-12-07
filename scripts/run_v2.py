@@ -493,8 +493,11 @@ class ApiReferencePolicy:
             else:
                 items.append({"role": "user", "content": m["content"]})
         return {"model": self.model, "instructions": instructions, "input": items, "max_output_tokens": self.n_predict,
+                # strict false: left out, the Responses API makes the tool strict when it can, and strict mode
+                # requires every field, so optional fields (find_date's) would be filled. Anthropic and Google
+                # receive the same schemas non-strict.
                 "tools": [{"type": "function", "name": t["function"]["name"], "description": t["function"]["description"],
-                           "parameters": t["function"]["parameters"]} for t in tools],
+                           "parameters": t["function"]["parameters"], "strict": False} for t in tools],
                 "reasoning": {"effort": self.effort}, "store": False, "include": ["reasoning.encrypted_content"]}
 
     def _google_body(self, messages, tools):

@@ -8,11 +8,13 @@ priced in advance at its worst case (every request byte counted as an input toke
 tokens); a call that would take the total above --cap-usd is not made. No retries: one request per provider.
 
     python3 scripts/api_smoke.py --key-dir /run/secrets [--cap-usd 0.50] [--json]
+    python3 scripts/api_smoke.py --key-dir /run/secrets --provider openai --max-tokens 512 --cap-usd 0.02 --json
+        (one call to one provider; the actual cost is about USD 0.003, the worst-case bound about USD 0.016)
 
 Keys: the provider's environment variable (ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY), or a file in
 --key-dir (anthropic, openai, gemini) holding the key or a VAR=key line. Keys are never printed or written.
 Prices: the providers' published standard rates on 3 Dec 2026 (USD per 1M tokens), recorded with each result.
-Exit 0 when all three calls returned a response and the reply parsed; 1 otherwise.
+Exit 0 when every call made returned a response and the reply parsed; 1 otherwise.
 """
 import argparse
 import json
@@ -54,10 +56,10 @@ def read_key(provider, key_dir):
     return ""
 
 
-def worst_case(policy, messages, tools, prices):
+def worst_case(policy, messages, tools, prices, max_tokens=MAX_TOKENS):
     body = getattr(policy, f"_{policy.provider}_body")(messages, tools)
     in_bytes = len(json.dumps(body, ensure_ascii=False).encode("utf-8"))
-    return round((in_bytes * prices["in"] + MAX_TOKENS * prices["out"]) / 1e6, 6), in_bytes
+    return round((in_bytes * prices["in"] + max_tokens * prices["out"]) / 1e6, 6), in_bytes
 
 
 def parse_status(out, tool_names):
@@ -74,20 +76,22 @@ def parse_status(out, tool_names):
     return f"FAIL: empty reply (stop {out.get('stop')})"
 
 
-def run(key_dir=None, cap_usd=0.50, transport=None, keys=None):
+def run(key_dir=None, cap_usd=0.50, transport=None, keys=None, providers=None, max_tokens=MAX_TOKENS):
     tools = tools_for("tool")
     names = {t["function"]["name"] for t in tools}
     messages = [{"role": "system", "content": system_prompt("tool")}, {"role": "user", "content": MESSAGE}]
     results, committed = [], 0.0
     for provider, model, prices, source in TARGETS:
-        rec = {"provider": provider, "model_requested": model, "effort": EFFORT, "max_tokens": MAX_TOKENS,
+        if providers and provider not in providers:
+            continue
+        rec = {"provider": provider, "model_requested": model, "effort": EFFORT, "max_tokens": max_tokens,
                "prices_usd_per_mtok": prices, "price_source": source}
         key = (keys or {}).get(provider) if keys is not None else read_key(provider, key_dir)
         if not key:
             results.append({**rec, "status": "SKIPPED: no key"})
             continue
-        pol = ApiReferencePolicy(provider, model, EFFORT, MAX_TOKENS, prices, transport=transport, key=key, retries=0)
-        worst, in_bytes = worst_case(pol, messages, tools, prices)
+        pol = ApiReferencePolicy(provider, model, EFFORT, max_tokens, prices, transport=transport, key=key, retries=0)
+        worst, in_bytes = worst_case(pol, messages, tools, prices, max_tokens)
         rec.update(worst_case_usd=worst, request_bytes=in_bytes)
         if committed + worst > cap_usd + 1e-9:
             results.append({**rec, "status": f"SKIPPED: worst case would pass the USD {cap_usd:.2f} cap"})
@@ -104,7 +108,7 @@ def run(key_dir=None, cap_usd=0.50, transport=None, keys=None):
     total = round(sum(r.get("api_cost_usd") or 0 for r in results), 6)
     return {"cap_usd": cap_usd, "worst_case_committed_usd": round(committed, 6), "total_cost_usd": total,
             "total_cost_cents_up": math.ceil(total * 100) / 100, "message": "synthetic (scripts/api_smoke.py MESSAGE)",
-            "results": results, "ok": all(r["status"].startswith("PASS") for r in results)}
+            "results": results, "ok": bool(results) and all(r["status"].startswith("PASS") for r in results)}
 
 
 def main(argv=None):
@@ -112,10 +116,15 @@ def main(argv=None):
     ap.add_argument("--key-dir")
     ap.add_argument("--cap-usd", type=float, default=0.50)
     ap.add_argument("--json", action="store_true", help="print the result as one JSON line at the end")
+    ap.add_argument("--provider", action="append", choices=[t[0] for t in TARGETS],
+                    help="call only this provider (repeatable); default: all three")
+    ap.add_argument("--max-tokens", type=int, default=MAX_TOKENS, help=f"output cap per call (64 to {MAX_TOKENS})")
     a = ap.parse_args(argv)
     if not 0 < a.cap_usd <= 0.50:
         ap.error("--cap-usd must be above 0 and at most 0.50 (the approved ceiling)")
-    doc = run(a.key_dir, a.cap_usd)
+    if not 64 <= a.max_tokens <= MAX_TOKENS:
+        ap.error(f"--max-tokens must be between 64 and {MAX_TOKENS}")
+    doc = run(a.key_dir, a.cap_usd, providers=a.provider, max_tokens=a.max_tokens)
     for r in doc["results"]:
         cost = r.get("api_cost_usd")
         print(f"{r['provider']:<9} requested {r['model_requested']:<18} returned {r.get('model_returned') or '-':<28} "
