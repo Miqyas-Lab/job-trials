@@ -1,7 +1,7 @@
 id: qt-03-fanar-2-27b-clinic
 type: quick-trial            # numbers only, no verdict (standard v1.2)
 status: run-complete         # results in, publication pending (numbers only)
-approved_by: Mahmoud Deghaim
+approved_by: Miqyas Lab
 approved_on: 2026-11-05
 standard: Job Trial Standard v1.2   # fair shot
 job: clinic-frontdesk
