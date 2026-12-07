@@ -364,7 +364,9 @@ class TemplateCallPolicy(ChatPolicy):
 
 # ------------------------------------------------------------------ closed-frontier API reference line (Standard v1.3 §1)
 # Unranked reference runs: the same episodes, clinic, tools and scorer, called through each provider's own API with
-# the standard library only. Keys come from the environment and are never written anywhere. Each step keeps the
+# the standard library only. Keys come from the environment or a key file (--api-key-file) and are never written
+# anywhere. --api-max-usd stops the run before a call whose worst case would pass the cap; a returned model id
+# different from the requested one stops the run; --api-log keeps every request and response (never the key). Each step keeps the
 # provider's native assistant turn (thinking blocks, reasoning items, thought signatures) so the next request
 # replays it unchanged, as the providers require for tool use.
 API_PROVIDERS = {
@@ -397,6 +399,19 @@ def api_cost(prompt_n, cached_n, gen_n, prices):
     return round((fresh * p_in + (cached_n or 0) * p_cached + (gen_n or 0) * p_out) / 1e6, 8)
 
 
+class ApiStop(Exception):
+    """Ends the whole run (not one episode): the spending cap would be passed, or the provider returned another model."""
+
+
+def read_key_file(path, var):
+    """The key from a file holding the key alone or a VAR=key line; never printed."""
+    text = open(path, encoding="utf-8").read()
+    for line in text.splitlines():
+        if line.strip().startswith(var + "="):
+            return line.split("=", 1)[1].strip()
+    return text.strip() if "=" not in text else ""
+
+
 def _scrub(text, key):
     return text.replace(key, "<key>") if key else text
 
@@ -417,7 +432,8 @@ def api_transport(url, body, headers, timeout=600):
 class ApiReferencePolicy:
     """--mode api: one closed-frontier model through its provider's API. effort is sent explicitly every call."""
 
-    def __init__(self, provider, model, effort, n_predict, prices, transport=None, key=None, sleep=time.sleep, retries=3):
+    def __init__(self, provider, model, effort, n_predict, prices, transport=None, key=None, sleep=time.sleep, retries=3,
+                 budget=None, log=None):
         if provider not in API_PROVIDERS:
             raise ValueError(f"unknown provider {provider!r}")
         self.provider, self.model, self.effort, self.n_predict, self.prices = provider, model, effort, n_predict, prices
@@ -427,6 +443,8 @@ class ApiReferencePolicy:
             raise RuntimeError(f"{API_PROVIDERS[provider]['env']} is not set")
         self.native = []          # the provider's own assistant turns, in order, replayed in later requests
         self.sleep, self.retries = sleep, retries   # retries=0 for a capped smoke test: one request, never two
+        self.budget = budget      # {"cap": USD, "spent": USD}, shared by every episode of a run; None = no cap
+        self.log = log            # callable(record) for --api-log; None = nothing kept
 
     # ---- request building, one per provider, from the runner's OpenAI-style message list
     def _assistant_turns(self, messages):
@@ -593,11 +611,22 @@ class ApiReferencePolicy:
             return status, r
         return status, r
 
+    def worst_case(self, body):
+        """USD if every request byte were an input token and the whole output cap were used."""
+        return (len(json.dumps(body, ensure_ascii=False).encode("utf-8")) * self.prices["in"]
+                + self.n_predict * self.prices["out"]) / 1e6
+
     def step(self, messages, tools, seed, ctx):
         body = getattr(self, f"_{self.provider}_body")(messages, tools)
+        if self.budget is not None and self.budget["spent"] + self.worst_case(body) > self.budget["cap"] + 1e-9:
+            raise ApiStop(f"spending cap: USD {self.budget['spent']:.4f} spent; the next call's worst case "
+                          f"{self.worst_case(body):.4f} would pass USD {self.budget['cap']:.2f}")
         t0 = time.time()
         status, r = self._request(body)
         wall = round(time.time() - t0, 3)
+        if self.log:
+            self.log({"turn": ctx.get("turn"), "step": ctx.get("step_in_turn"), "status": status, "request": body,
+                      "response": r})
         if status != 200:
             msg = _scrub(json.dumps(r, ensure_ascii=False)[:300], self.key)
             if any(w in msg.lower() for w in ("context", "too long", "too many tokens", "exceeds the maximum")):
@@ -609,6 +638,10 @@ class ApiReferencePolicy:
         self.native.append(native)
         out.update(think_open=None, think_close=None, raw=None, wall_s=wall, timings={},
                    api_cost_usd=api_cost(out["prompt_n"], out["cached_n"], out["gen_n"], self.prices))
+        if self.budget is not None:
+            self.budget["spent"] = round(self.budget["spent"] + out["api_cost_usd"], 8)
+        if out.get("api_model") != self.model:
+            raise ApiStop(f"the provider returned model {out.get('api_model')!r}, not the requested {self.model!r}")
         return out
 
 
@@ -741,6 +774,9 @@ def main():
     ap.add_argument("--api-price-out", type=float, help="USD per 1M output tokens on the run date")
     ap.add_argument("--api-price-cached", type=float, help="USD per 1M cached input tokens (default: the input price)")
     ap.add_argument("--allow-legacy", action="store_true", help="allow an older-generation model id")
+    ap.add_argument("--api-key-file", help="read the key from this file (the key alone or a VAR=key line)")
+    ap.add_argument("--api-max-usd", type=float, help="stop before a call whose worst case would take the run past this")
+    ap.add_argument("--api-log", help="append every request and response to this JSONL file (the key is never in it)")
     a = ap.parse_args()
     if a.mode == "api":
         problem = api_model_problem(a.api_model, a.allow_legacy)
@@ -750,8 +786,13 @@ def main():
             problem = "--api-price-in and --api-price-out are required with --mode api (cost per correct conversation)"
         if problem is None and a.efforts == ["high"] and "--efforts" not in sys.argv:
             problem = "--efforts is required with --mode api: the reasoning/thinking effort must be explicit"
-        if problem is None and not os.environ.get(API_PROVIDERS[a.api_provider]["env"]):
+        if problem is None and a.api_key_file:
+            if not os.path.isfile(a.api_key_file) or not read_key_file(a.api_key_file, API_PROVIDERS[a.api_provider]["env"]):
+                problem = f"--api-key-file {a.api_key_file}: no key for {API_PROVIDERS[a.api_provider]['env']} in it"
+        elif problem is None and not os.environ.get(API_PROVIDERS[a.api_provider]["env"]):
             problem = f"{API_PROVIDERS[a.api_provider]['env']} is not set"
+        if problem is None and a.api_max_usd is not None and a.api_max_usd <= 0:
+            problem = "--api-max-usd must be above 0"
         if problem:
             ap.error(problem)
     global SAMPLING_OVERRIDE
@@ -797,7 +838,7 @@ def main():
             "effort": a.efforts, "sampling": "provider defaults; no sampling parameters sent",
             "prices_usd_per_mtok": prices, "cached_price_defaulted_to_input": a.api_price_cached is None,
             "run_date_utc": time.strftime("%Y-%m-%d", time.gmtime()), "allow_legacy": a.allow_legacy,
-            "models_returned": [], "api_cost_usd": 0.0})
+            "max_usd": a.api_max_usd, "models_returned": [], "api_cost_usd": 0.0})
         if os.path.exists(out):                       # a resumed run keeps the totals of what is already logged
             for l in open(out, encoding="utf-8"):
                 d = json.loads(l)
@@ -806,6 +847,21 @@ def main():
                     if st_.get("api_model") and st_["api_model"] not in meta["api"]["models_returned"]:
                         meta["api"]["models_returned"].append(st_["api_model"])
     json.dump(meta, open(f"{out_dir}/meta.json", "w"), ensure_ascii=False, indent=1)
+
+    api_key = (read_key_file(a.api_key_file, API_PROVIDERS[a.api_provider]["env"]) if a.mode == "api" and a.api_key_file
+               else None)
+    budget = ({"cap": a.api_max_usd, "spent": meta["api"]["api_cost_usd"]} if a.mode == "api" and a.api_max_usd
+              else None)
+
+    def api_logger(e, arm, eff, r):
+        if not (a.mode == "api" and a.api_log):
+            return None
+
+        def log(rec):
+            with open(a.api_log, "a", encoding="utf-8") as f:
+                f.write(json.dumps({"provider": a.api_provider, "episode": e["id"], "arm": arm, "effort": eff, "rep": r,
+                                    **rec}, ensure_ascii=False) + "\n")
+        return log
 
     # rep -> episode -> arm -> effort: every condition sees the same thermal / load history
     todo = [(e, arm, eff, r) for r in range(a.reps + a.safety_reps) for e in eps for arm in a.arms for eff in a.efforts
@@ -816,13 +872,20 @@ def main():
         if a.mode not in ("oracle", "api") and current_model() != model_path:
             sys.exit(f"STOP: the server's model changed to {current_model()} (expected {model_path}).")
         policy = (OraclePolicy(e, arm) if a.mode == "oracle" else
-                  ApiReferencePolicy(a.api_provider, a.api_model, eff, a.n_predict, prices) if a.mode == "api" else
+                  ApiReferencePolicy(a.api_provider, a.api_model, eff, a.n_predict, prices, key=api_key, budget=budget,
+                                     log=api_logger(e, arm, eff, r)) if a.mode == "api" else
                   JaisPolicy(eff, a.n_predict) if a.mode == "jais" else
                   PromptedPolicy(eff, a.n_predict) if a.mode == "prompted" else
                   TemplateCallPolicy(eff, a.n_predict) if a.mode == "template" else ChatPolicy(eff, a.n_predict))
         try:
             res = run_episode(e, arm, policy, r)
             fails = 0
+        except ApiStop as ex:          # nothing is written for the unfinished episode; the run ends here
+            if budget is not None:
+                meta["api"]["api_cost_usd"] = budget["spent"]
+                json.dump(meta, open(f"{out_dir}/meta.json", "w"), ensure_ascii=False, indent=1)
+            print(f"STOP: {ex}")
+            sys.exit(3)
         except Exception as ex:
             res = {"error": f"{type(ex).__name__}: {ex}"}
             fails += 1
