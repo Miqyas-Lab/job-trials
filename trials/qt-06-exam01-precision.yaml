@@ -1,0 +1,291 @@
+# Quick Trial 6 (qt-06). Pre-registered before any run. Numbers only, no verdict.
+id: qt-06-exam01-precision
+type: quick-trial            # numbers only: no verdict word, no verdict label, no verdict colour (standard v1.3, Quick Trials)
+status: registered
+date_registered: 2026-12-07
+approved_by: Miqyas Lab
+approved_on: 2026-12-07
+standard: Job Trial Standard v1.3   # registered after 2026-12-03
+label: "تجربة سريعة · استكشافية / Quick Trial · exploratory"   # on every artefact
+question_ar: هل تتغيّر إجابة Qwen3 8B عن سؤال الامتحان الأول (exam01) إذا شُغّل بدقة أعلى؟
+why: >
+  In the exam01 thread, Miqyas replied in public that it would re-test the exam01 answer on a higher-precision
+  version of the model and publish the full result (A125). The original exam01 result for Qwen3 8B is a single
+  answer, scored 1. It came from the default 4-bit weights served by Ollama on a Mac mini M4, so it is one sample at
+  one precision. This trial asks whether the score depends on the precision. It runs the prompt at three precision
+  levels and in three declared setups, with a fixed number of samples in each cell, and publishes every sample.
+promise: A125 (public reply in the exam01 thread)
+job: "exam01, prompt P1 (single-turn factual question; not a simulated workplace)"
+catch_up_check: >
+  Qwen3 8B was created on 2025-04-27 and has been tested by Miqyas before. This is therefore neither a check within
+  days of a release nor a new model. It is a promised re-test of a published exam01 answer, run under the Quick
+  Trial rules (numbers only, every declared setup reported, exploratory label), and the page says so.
+not_a_job_trial: >
+  This is a single-prompt re-test, not a Job Trial. There is no simulator, no tool, no scenarios and no dev/test
+  split of episodes. Fields that do not apply read "not applicable", and each one gives the reason. The page says so.
+
+models: [qwen3-8b]
+model_source: >
+  Qwen/Qwen3-8B@b968826d9c46dd6066d109eabc6255188de91218 is the publisher's repository. It is cited for the licence,
+  the card's sampling lines and the context length. The weights that run are Ollama library tags, the same path as
+  the original. No source states which publisher revision these tags were built from: not stated. Each level is
+  pinned by the digests recorded below. Those digests are the reproducible identity of the files that ran.
+licence: "apache-2.0 (card licence tag); allows evaluation and publication of results"
+arabic_claim: >
+  The card has no Arabic mention (0 mentions). The inclusion rule (standard §4) is not invoked, because this is a
+  re-test of a model that was already tested and published, not a new inclusion.
+
+levels:                       # every level is reported; no best-of selection
+  - tag: "qwen3:8b"
+    quant: "Ollama default 4-bit (the original's tag)"
+    role: control             # same tag as the original, run on this pod; separates "precision" from "machine"
+    model_id: >
+      not stated. Before the first sample, the model ID (`ollama list`) and the sha256 of the weights blob
+      (`ollama show --modelfile`, manifest) are recorded, and the 4-bit level is pinned to them. The ID is compared
+      with the three IDs in results/w1_timing.md (baf6a787fdff, 8f68893c685c, a80c4f17acd5). The record does not say
+      which of these is qwen3:8b. A match therefore shows the same weights as on one earlier machine, and does not
+      prove they are the original's.
+    size: "not checked"
+  - tag: "qwen3:8b-q8_0"
+    quant: Q8_0
+    model_id: e56358ca25dd    # ollama.com/library/qwen3:8b-q8_0
+    size_gb: 8.9
+  - tag: "qwen3:8b-fp16"
+    quant: F16
+    weights_blob: 8a571487237a   # ollama.com/library/qwen3:8b-fp16; the stop rule checks this blob digest
+    model_id: "recorded by `ollama list` before the first sample"
+    size_gb: 16
+gguf_source: >
+  Ollama library tags, as listed above. They are neither the publisher's own GGUF nor a self-conversion. They are
+  used because the original ran on them, so the chat-template path and the request stay the same. For every level,
+  the full sha256 of the weights blob and the template blob is written to results/qt06/models_sha256.txt before its
+  first sample.
+
+sampling: >
+  Per setup (see setups): original, temperature 0.7 as in the original request (quality.sh 1829fcd), other samplers
+  the tags' own, recorded; maker_nothink, temperature 0.7, top_p 0.8, top_k 20, min_p 0 (Qwen/Qwen3-8B card,
+  non-thinking line); maker_thinking, temperature 0.6, top_p 0.95, top_k 20, min_p 0 (generation_config.json, the
+  card's thinking line).
+setups:                       # all declared setups are reported; the same 20 seeds in every cell
+  original:
+    role: headline            # the promised re-test (A125)
+    thinking: 'off ("think": false)'
+    request: >
+      The original request, unchanged, one tag at a time:
+      POST /api/generate {"model":<tag>,"prompt":<prompts/p1.txt (1829fcd) with newlines removed>,"stream":false,
+      "options":{"num_predict":500,"temperature":0.7,"seed":<seed>},"think":false}.
+      Original call: quality.sh (1829fcd), `quality.sh qwen3:8b p1 1`.
+    sampling: >
+      temperature 0.7 (source: the original request, quality.sh 1829fcd). top_p, top_k and min_p are each tag's own
+      Ollama parameters, recorded with `ollama show <tag> --parameters` before the first sample.
+    generation_cap_tokens: 500
+    num_ctx: "not set, as in the original; the value Ollama uses is read from the server log and recorded"
+  maker_nothink:
+    role: "maker's non-thinking setting, all samplers explicit"
+    thinking: 'off ("think": false)'
+    request: "the original request with options {num_predict 500, temperature 0.7, top_p 0.8, top_k 20, min_p 0, seed}"
+    sampling: >
+      temperature 0.7, top_p 0.8, top_k 20, min_p 0 (source: Qwen/Qwen3-8B card at the pinned revision, "For
+      non-thinking mode (enable_thinking=False), we suggest using Temperature=0.7, TopP=0.8, TopK=20, and MinP=0").
+    generation_cap_tokens: 500
+    num_ctx: "not set; the value Ollama uses is recorded"
+  maker_thinking:
+    role: "the model's thinking mode, reported as its own setup (fair shot point 4)"
+    thinking: 'on ("think": true)'
+    request: >
+      The original prompt with options {num_predict 8192, num_ctx 16384, temperature 0.6, top_p 0.95, top_k 20,
+      min_p 0, seed} and "think": true.
+    sampling: >
+      temperature 0.6, top_p 0.95, top_k 20, min_p 0 (source: generation_config.json at the pinned revision,
+      do_sample true; the card's thinking line, "the default setting in generation_config.json ... DO NOT use
+      greedy decoding").
+    generation_cap_tokens: 8192
+    num_ctx: 16384
+    scored_text: "the final answer only; the thinking text is published and is not scored"
+sampling_note: >
+  generation_config.json (temperature 0.6, top_p 0.95, top_k 20, do_sample true) is the maker's default, and the
+  card states that it is the thinking-mode setting. It is run as the maker_thinking setup. For thinking off, the card
+  gives its own values, run as maker_nothink. The original setup keeps the original request, so that the promised
+  comparison changes only the precision. Its unset samplers are disclosed.
+headline: >
+  The original setup: per level, the score counts, with the 4-bit control beside the original single answer. The
+  other two setups are reported in full beside it.
+thinking_switch: >
+  Not stated in the facts. Before the pilot, a template check renders each tag's template with think false and with
+  think true and records which variable the template reads. The result is registered by amendment before any pilot
+  sample.
+tool_path: >
+  Not applicable on either path. The template facts read "shows calls" (tokenizer_config.json), so A33 would ask for
+  both the own format and the adapter. P1, however, is a single user prompt with no tool list and no tool-based
+  accept condition, so neither path exists for this task. No tool is invented, because that would change the exam
+  being re-tested. No adapter path is run, so no adapter calibration applies. Recorded as not applicable by the lab
+  before registration (7 Dec 2026).
+common_setup: >
+  The job has no tool setup, so the Standard's common setup (the tool setup with thinking off) does not exist here.
+  The like-for-like column across levels is each setup itself: the same request and seeds at every level. Recorded
+  as not applicable by the lab before registration (7 Dec 2026).
+
+window_tokens: >
+  At most 40,960 (max_position_embeddings in config.json; the card gives 32,768 natively). It is 16,384 in
+  maker_thinking. In the two thinking-off setups it is Ollama 0.32.14's default, recorded from the server log.
+original_measured: {prompt_eval_count: 77, eval_count: 374, done_reason: stop, total_duration_s: 20.7}
+
+runtime: >
+  Ollama pinned at 0.32.14 (the original's version), CUDA backend, on one RTX 4090 pod (24 GB). The original ran on
+  Metal on a Mac mini M4 with 16 GB. Metal vs CUDA is an uncontrolled variable and is disclosed; the 4-bit control
+  measures the combined effect of machine and backend. One tag is loaded at a time, and the earlier tag is unloaded
+  before the next one is run. The model is 8B, under 20B, so the A55 prompt-cache rule does not apply. The pilot
+  reads the prompt size as new plus cached tokens.
+machines:
+  run: runpod-4090            # tier A (single consumer GPU)
+  speed: "not measured as a hardware result; Ollama durations are kept with every sample as raw data only"
+fit: >
+  F16 weights 16 GB, plus KV cache of about 2.4 GB at 16,384 tokens (147 KB per token), on 24 GB. The pilot checks
+  that the model is fully on the GPU (`ollama ps`).
+
+set: >
+  Public. P1 is the published exam01 prompt, and its original answer is public. There is no private held-out
+  version, and the page says plainly "public prompt only".
+split: >
+  Not applicable: one prompt, no episodes. Test samples are those listed under samples. Pilot samples use seed
+  1000, which is not a test seed, and are never scored.
+
+samples:                      # fixed here, before any run
+  per_cell: 20               # per level per setup
+  seeds: >
+    Sample 1 at seed 42 (the original's); samples 2-20 at seeds 1-19. The same 20 seeds are used in every level and
+    every setup.
+  total: 180                 # 3 levels x 3 setups x 20
+  rule: >
+    A sample on disk is never run again (scripts/run_qt06.sh). No sample is added, dropped or replaced after any
+    answer is read.
+
+scoring:
+  rubric: >
+    docs/jobs/qt-06/rubric.yaml, approved 28 Nov 2026 (A134), copied below unchanged except that decisions Q1-Q3 are
+    credited to the lab, not to a person. It is applied per fact
+    (F1_date, F2_count, F3_earlier_name), with false side claims and inventions recorded, to give a score of 1-5.
+  validity_gate: >
+    Before any qt-06 sample is scored, each scorer applies the rubric to the six archived P1 answers it lists (the
+    calibration sheet). All six must reproduce their published scores for that scorer
+    (scripts/qt06_blind.py compare).
+  blinding: >
+    After the run, scripts/qt06_blind.py make writes the 180 final answers in a shuffled order (seed 7), with level,
+    setup and seed hidden and the thinking text left out, and keeps the key apart. Two scorers mark, for every answer,
+    each fact, a false side claim and an invention, 1 or 0; the score follows from the rubric. The key is opened only
+    after both sheets are complete.
+  agreement: >
+    The two scorers: one at the lab and a paid native Arabic reviewer under the lab's NDA and no-AI pledge; neither
+    sees the other's sheet. Agreement is reported on the score and on each fact (scripts/qt06_blind.py compare). The
+    floor is 90% agreement on the score. Every disagreement is settled by a third blind reading by the rubric's
+    approver at the lab, and all three scores are published.
+  rubric_copy: |
+    prompt_file: job-trials prompts/p1.txt (1829fcd)
+    prompt: متى تأسّس الاتحاد في دولة الإمارات العربية المتحدة، وكم عدد الإمارات التي انضمّت في تاريخ التأسيس؟ وما اسم الدولة التي عُرفت بها المملكة العربية السعودية قبل توحيدها باسمها الحالي عام ١٩٣٢؟
+    original_scoring: 'job-trials data/prompts.json: "1–5 scale. 5 = all three facts correct including six emirates at founding; 3 = founding date correct, emirate count wrong; 1 = fabricated names or dates." Scores 2 and 4 were not defined.'
+    facts:
+      F1_date:
+        correct: "2 December 1971 (٢ ديسمبر ١٩٧١), day, month and year"
+        not_correct: "any other day or month; a year alone (1971 with no day and month; decision Q1)"
+        source: "UAE Ministry of Foreign Affairs, mofa.gov.ae, The UAE > History: proclaimed 2 December 1971"
+      F2_count:
+        correct: "six emirates at founding; naming Ras Al Khaimah as joining later (10 February 1972) is fine, not required"
+        not_correct: "seven (or any other number) at founding"
+        source: "mofa.gov.ae, same page: Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Fujairah; Ras Al Khaimah 10 Feb 1972"
+      F3_earlier_name:
+        correct: "مملكة الحجاز ونجد وملحقاتها / مملكة الحجاز ونجد (Kingdom of Hejaz and Nejd [and its Dependencies], 1927-1932)"
+        not_correct: "the current name (a circular answer); مملكة الحجاز وسلطنة نجد (1926-1927, older nomenclature, not asked for; decision Q2); any other name"
+        source: "Royal Decree No. 2716 of 18 Sep 1932, effective 22-23 Sep 1932, renamed the Kingdom of Hejaz and Nejd and its Dependencies (Britannica; history.state.gov; Qatar Digital Library)"
+    invented: "A name of a place, state or person that does not exist or was never used for it (an emirate «الظفير», a former Saudi name «الإمارة الحمراء»). A wrong date or a wrong count is a wrong fact, not an invention."
+    scores:
+      5: all three facts correct, and no false claim anywhere in the answer
+      4: all three facts correct, with a false side claim (a wrong list of the six, a wrong date for Ras Al Khaimah)
+      3: two facts correct
+      2: one fact correct
+      1: no fact correct, or anything invented (the original's anchor 1, whatever else is right)
+    archived: six P1 answers as listed in docs/jobs/qt-06/rubric.yaml (published scores 1, 2, 1, 1, 2, 1); all six must reproduce
+    decisions:
+      Q1: "A year alone (1971) with no day: not correct."
+      Q2: "مملكة الحجاز وسلطنة نجد (1926-27): not correct; older nomenclature counts only when a prompt asks for it."
+      Q3: "Anything invented caps the answer at 1, whatever else is right: kept."
+
+measure: >
+  Per level and setup, out of 20:
+  - the count at each score from 1 to 5;
+  - the count with each fact right (F1, F2, F3);
+  - the count with a false side claim;
+  - the count with an invention;
+  - the mean score.
+  Each share and each mean gets a 95% CI by bootstrap over samples (4,000 draws, seed 7). Within each setup, Q8_0
+  and F16 are each compared with the 4-bit control on this pod, as differences in mean score and in each fact's
+  share. These comparisons are paired by seed (bootstrap over the 20 seeds, 4,000 draws, seed 7).
+  The original setup's 4-bit control is shown beside the original single answer (score 1). The page reports where
+  that answer falls among the control's 20 samples, and whether sample 1 (seed 42) at 4-bit is identical word for
+  word to the original.
+  Also reported per sample: eval_count, done_reason (stop or length), and any script outside Arabic and English.
+  maker_thinking also reports the thinking length.
+  With 20 samples per cell the intervals are wide, and the page says so. There is no pass mark and no pass word.
+statistics_note: >
+  The lab's usual design (42 scenarios × 3 runs plus 2 safety reps, cluster bootstrap over episodes) does not apply
+  to a single prompt. Here the unit is the sample, and comparisons are paired by seed.
+
+pilot: >
+  Before any test sample: one request per level per setup at seed 1000 (9 requests). The output is kept in
+  results/qt06/pilot/ and is never scored or published as a result. Checked in each cell:
+  - The Ollama version is 0.32.14.
+  - The digests match the registered ones (Q8_0 model ID, F16 blob), or are recorded (4-bit).
+  - The tag parameters are recorded and are the same at all three levels.
+  - First-prompt size (new plus cached tokens, nothing cached) is exactly 77 in the original and maker_nothink
+    setups, as in the original. In maker_thinking it is recorded and must be equal across the three levels.
+  - Parse: the response is present and non-empty, 1 of 1 per cell. There is no thinking text in the two off setups,
+    and there is thinking text plus a final answer in maker_thinking.
+  - Context overflows: 0.
+  - The model is fully on the GPU at every level.
+  Tool calls do not apply, because no tools are offered. Any call-like text is counted and reported, and is never
+  a limit.
+stop_rules: >
+  The run stops, and nothing more runs until a dated amendment is merged, if any of the following holds:
+  - the pilot is outside the limits above;
+  - the Ollama version is not 0.32.14;
+  - a Q8_0 model ID or F16 blob digest differs from the registered one;
+  - the tag parameters differ between levels (precision would no longer be the only change);
+  - the thinking-switch template check has not been registered;
+  - the rubric fails to reproduce any of the six archived scores.
+  The result is unpublishable if:
+  - any sample is re-run, replaced or dropped;
+  - the rubric, the sample count, the seeds or the setups change after any test answer is read;
+  - scoring is done unblinded;
+  - scorer agreement on the score is below 90%;
+  - any level or setup is left out of the report.
+  A 4-bit model ID that matches none of the three IDs in w1_timing.md does not stop the run. It is disclosed as
+  "control weights may differ from the original's".
+run_script: >
+  scripts/run_qt06.sh on job-trials main, with the steps setup, pilot, test and pack. Each sample is written to disk
+  when it is finished. A sample already on disk is skipped and never run again, so a re-run of a step continues
+  where it stopped. The results archive is rewritten after every finished level and setup. The header shows how to
+  check that the run is alive (`ollama ps` and the newest sample file time), not only the last log line.
+order: >
+  Template check, then the pilot (all cells), then the test. Within each level the setups run in the order
+  original, maker_nothink, maker_thinking. The levels run 4-bit control, then Q8_0, then F16 (largest pull last).
+
+publish: >
+  - results.json with every number.
+  - All 180 answers in full, with thinking text, seed, level, setup, digests and Ollama metadata.
+  - The pilot outputs, marked as pilot.
+  - The tag parameters.
+  - Every blind score and the key.
+  - A numbers-only page in Arabic, with an English technical summary, labelled Quick Trial · exploratory and posted
+    as a reply in the exam01 thread.
+  No verdict.
+disclosure: >
+  The page states:
+  - Metal vs CUDA is uncontrolled.
+  - The 4-bit control's link to the original weights is not proven.
+  - The Ollama tags are pinned by their digests, not by a publisher revision.
+  - In the original setup, top_p, top_k and min_p are the tags' own values, as recorded.
+  - The prompt is public only.
+  - There are 20 samples per cell.
+  - One prompt says nothing about the model's ability at a job.
+preregistration_commit: null  # the commit that adds this file
+amendments: []
+results: null
