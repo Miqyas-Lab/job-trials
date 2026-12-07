@@ -173,4 +173,53 @@ amendments:
       amendment 2). Stage 1 is not affected: its builds finished before this happened. The page is not used: the harness
       only calls the server's API, which is the same with or without it. No change to scenarios, models, files,
       sampling, setups, limits, scoring or the stage-2 selection rule.
+  - date: 2026-12-07
+    before_any_run: true    # before any Stage 2 run of any kind; Stage 1 and its numbers are unchanged
+    change: >
+      Stage 2 design, fixed before any Stage 2 or reference run. Unchanged: the 42 + 42 scenarios, scripts/clinic.py,
+      the scorer, the Stage 1 numbers and the Stage 2 selection (Jais 3 7B adapter and Fanar 2 27B adapter). Everything
+      below is reported apart from the 42-scenario results.
+      (1) Standard: Stage 2 adds Standard v1.3 §1 (closed-frontier reference line) and moves the hardware ladder to v1.3
+      §2, Tier A only: an Apple-silicon Mac and the RTX 4090. The 2020 Intel 8 GB floor is retired for this trial (Job
+      Trial #1 keeps it). The Mac's model and exact unified memory are recorded; a model whose weights and context cache
+      exceed the Mac's GPU working-set limit is reported "does not fit" without being run, and a run during which swap
+      use rises is stopped and reported "does not fit", never as a slowed time.
+      (2) Reference line: claude-sonnet-5-5, gpt-6.2-sol and gemini-4-neon through their APIs, unranked, never a verdict.
+      Effort medium sent explicitly in every request (output_config.effort, reasoning.effort,
+      thinkingConfig.thinkingLevel), recorded in meta.json and shown as "effort=medium" on every chart and table that
+      shows these models. Output cap 8192 tokens per call with thinking counted inside it; no sampling parameters; tools
+      as registered (sent to OpenAI with strict false); reasoning items replayed between turns. Public test set only:
+      the private set is never sent to an external API. Setups base, table and tool; 3 reps plus 2 safety reps as in
+      Stage 1 (432 conversations per model). Prices read on the run date and recorded in meta.json. A returned model id
+      different from the one requested stops that model. A model stopped early by the lab's spending limit is reported
+      as incomplete and not plotted. Before the full runs: one dev episode per model, passing only if every call after
+      the first succeeds, every reasoning item is replayed unchanged, and the returned id is the requested one.
+      Shown as dashed reference lines and on a quality-vs-cost Pareto plot of the common (tool) setup: public-set
+      success against cost per correctly completed conversation.
+      (3) Open-model cost on that plot: the RunPod Secure Cloud on-demand price per hour for an RTX 4090 on the run date
+      (logged verbatim in meta.json; never community or spot prices) times active inference-loop wall time (the sum of
+      model-call times; container start and weight download excluded), divided by correct conversations; parts run on
+      an RTX 4090 only. The plot carries the note: open-weight cost = active single-stream GPU time (batch 1, no idle or
+      operations overhead) at that rate; API cost = published token rates; real self-hosted cost varies with
+      utilisation and batching.
+      (4) Prayer-relative slice: six public Najdi scenarios on the same clinic, clock, tools and scorer, with
+      «بعد العصر» (Asr to Maghrib), «بعد المغرب» (Maghrib to Isha) and «بعد العشاء» (Isha to closing), including a
+      Saturday request after Isha when the clinic has closed. That week's official Riyadh Umm al-Qura prayer times go in
+      one line of the slice's system prompt, added by a runner option; scripts/clinic.py is unchanged. Both Stage 2
+      models at their Stage 2 paths and the three reference models; three setups, 3 reps (54 conversations per model).
+      The prompt line, the corpus file and its sha256 are registered by a further amendment before any slice run, after
+      the two Najdi reviewers confirm the windows and the messages (at least 90% agreement), the oracle replays at 100%
+      in every setup and every negative control is caught. Reported only as its own slice, with a 95% CI (cluster
+      bootstrap, 4,000 draws, seed 7).
+      (5) Blind audit (stage_2.adds): 30 public test conversations per model (scripts/audit_v2.py make, seed 7), graded
+      by both Najdi reviewers without model, setup or scorer verdict. The order of the two models is reversed between
+      the reviewers, and each returns the first packet before receiving the second. A model passes when each reviewer
+      agrees with score_v2.py on success in at least 27 of its 30 conversations. Agreement between the reviewers and
+      every disagreement are published. Reported as a deterministic-scorer human audit, distinct from Standard v1.3
+      §3's calibration gate for model graders.
+      (6) Reproduction run: items 1-10 of each model's audit sample (public set), same files, builds, sampling and
+      seeds, on a fresh server, reported as the share of identical outcomes (the reference protocol re-runs 10
+      conversations). It runs in the same GPU session as the slice. Every automatic critical flag of both models, public
+      and private, is reviewed by hand (confirmed and cleared counts); private flags are listed on the founder's machine
+      from the encrypted results. No registered Stage 2 check is dropped.
 results: null
