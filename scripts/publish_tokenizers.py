@@ -36,8 +36,10 @@ DISPLAY = {
 
 # Hugging Face commit the browser loads, for browser repos that are not the measured source (mirrors).
 # Where the browser repo is the measured source, hf_revision is the commit we measured ("revision").
-MIRROR_REVISIONS = {
-    # "Xenova/gpt-4o": "<40-char commit>",
+MIRROR_REVISIONS = {   # read from the Hugging Face API on 7 Dec 2026 (each repository's main at that time)
+    "Xenova/gpt-4o": "7956d98f2a83b2751a98ea7136fdf7fe6cf54e69",
+    "Xenova/llama-3-tokenizer": "72bff9ee09897a16b3b4b2b9995fecb0bfa7dbe6",
+    "derek-thomas/jais-13b-chat-hf": "efbddb379c4234b7d1e329b31077951fac82d0a4",
 }
 SHA = re.compile(r"[0-9a-f]{40}")
 
