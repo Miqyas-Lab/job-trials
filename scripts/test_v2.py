@@ -392,6 +392,38 @@ def api_reference_tests():
     pol = ApiReferencePolicy("openai", "gpt-6.2-sol", "high", 4096, PRICES, transport=fake, key=API_KEY, budget=budget)
     o = pol.step([{"role": "user", "content": ep["turns"][0]}], run_v2.tools_for("tool"), 0, fake.ctx)
     check(budget["spent"] == o["api_cost_usd"] > 0, "the budget must count what each call cost")
+    # a request that would drop an earlier reasoning item stops the run before it is sent (every provider)
+    for provider in ("anthropic", "openai", "google"):
+        ep3 = next(e for e in sample if sum(len(o["calls"]) for o in e["oracle"]) >= 2)
+        fake = FakeProvider(provider, ep3, "tool")
+        fake.ctx = {"turn": 0, "step_in_turn": 0, "turn_events": []}
+        model = {"anthropic": "claude-sonnet-5-5", "openai": "gpt-6.2-sol", "google": "gemini-4-neon"}[provider]
+
+        class Dropping(ApiReferencePolicy):
+            def _anthropic_body(self, messages, tools):
+                b = super()._anthropic_body(messages, tools)
+                for m in b["messages"]:
+                    if m["role"] == "assistant":
+                        m["content"] = [c for c in m["content"] if c.get("type") != "thinking"]
+                return b
+
+            def _openai_body(self, messages, tools):
+                b = super()._openai_body(messages, tools)
+                b["input"] = [it for it in b["input"] if it.get("type") != "reasoning"]
+                return b
+
+            def _google_body(self, messages, tools):
+                b = super()._google_body(messages, tools)
+                for c in b["contents"]:
+                    for p_ in c["parts"]:
+                        p_.pop("thoughtSignature", None)
+                return b
+        try:
+            play(ep3, "tool", Dropping(provider, model, "high", 4096, PRICES, transport=fake, key=API_KEY))
+            check(False, f"{provider}: a dropped reasoning item must stop the run")
+        except ApiStop as ex:
+            check("not be sent back" in str(ex) and fake.n >= 1, f"{provider}: replay stop message or timing")
+
     with tempfile.TemporaryDirectory() as tmp:
         kf = os.path.join(tmp, "anthropic")
         open(kf, "w").write("ANTHROPIC_API_KEY=" + API_KEY + "\n")

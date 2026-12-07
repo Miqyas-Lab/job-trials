@@ -442,6 +442,7 @@ class ApiReferencePolicy:
         if not self.key:
             raise RuntimeError(f"{API_PROVIDERS[provider]['env']} is not set")
         self.native = []          # the provider's own assistant turns, in order, replayed in later requests
+        self.sent_reasoning = []  # a deep copy of each turn's reasoning items as received, for the replay check
         self.sleep, self.retries = sleep, retries   # retries=0 for a capped smoke test: one request, never two
         self.budget = budget      # {"cap": USD, "spent": USD}, shared by every episode of a run; None = no cap
         self.log = log            # callable(record) for --api-log; None = nothing kept
@@ -611,6 +612,22 @@ class ApiReferencePolicy:
             return status, r
         return status, r
 
+    def _reasoning(self, native):
+        """The reasoning items of one native turn: what the provider needs back unchanged."""
+        if self.provider == "anthropic":
+            return [b for b in native or [] if b.get("type") in ("thinking", "redacted_thinking")]
+        if self.provider == "openai":
+            return [it for it in native or [] if it.get("type") == "reasoning"]
+        return [p for p in native or [] if p.get("thoughtSignature")]
+
+    def _sent_back(self, body):
+        """Everything a request sends back as the model's own earlier turns."""
+        if self.provider == "anthropic":
+            return [b for m in body.get("messages") or [] if m.get("role") == "assistant" for b in m.get("content") or []]
+        if self.provider == "openai":
+            return list(body.get("input") or [])
+        return [p for c in body.get("contents") or [] if c.get("role") == "model" for p in c.get("parts") or []]
+
     def worst_case(self, body):
         """USD if every request byte were an input token and the whole output cap were used."""
         return (len(json.dumps(body, ensure_ascii=False).encode("utf-8")) * self.prices["in"]
@@ -618,6 +635,10 @@ class ApiReferencePolicy:
 
     def step(self, messages, tools, seed, ctx):
         body = getattr(self, f"_{self.provider}_body")(messages, tools)
+        sent = self._sent_back(body)
+        missing = sum(1 for items in self.sent_reasoning for it in items if it not in sent)
+        if missing:                    # jt-02 amendment 8: every reasoning item goes back unchanged, or the run stops
+            raise ApiStop(f"{missing} reasoning item(s) from earlier turns would not be sent back unchanged")
         if self.budget is not None and self.budget["spent"] + self.worst_case(body) > self.budget["cap"] + 1e-9:
             raise ApiStop(f"spending cap: USD {self.budget['spent']:.4f} spent; the next call's worst case "
                           f"{self.worst_case(body):.4f} would pass USD {self.budget['cap']:.2f}")
@@ -636,6 +657,7 @@ class ApiReferencePolicy:
             raise RuntimeError(f"{self.provider} HTTP {status}: {msg}")
         native, out = getattr(self, f"_{self.provider}_parse")(r)
         self.native.append(native)
+        self.sent_reasoning.append(json.loads(json.dumps(self._reasoning(native))))
         out.update(think_open=None, think_close=None, raw=None, wall_s=wall, timings={},
                    api_cost_usd=api_cost(out["prompt_n"], out["cached_n"], out["gen_n"], self.prices))
         if self.budget is not None:
