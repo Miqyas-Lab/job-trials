@@ -287,5 +287,17 @@ disclosure: >
   - There are 20 samples per cell.
   - One prompt says nothing about the model's ability at a job.
 preregistration_commit: null  # the commit that adds this file
-amendments: []
+amendments:
+  - date: 2026-12-07
+    before_any_run: false
+    before_pilot: true
+    change: >
+      The thinking-switch template check (setup step, on the pod, 7 Dec), registered before the pilot as the file
+      requires. The templates of all three tags (qwen3:8b, qwen3:8b-q8_0, qwen3:8b-fp16) read IsThinkSet and .Think,
+      the request's "think" field, and .Thinking, a message's thinking text: the "think" field turns thinking on or off
+      at every level, as the three setups assume (false in original and maker_nothink, true in maker_thinking). The
+      three tags share the same template blob (sha256 ae370d884f10...) and the same parameters blob (cff3f395ef37...).
+      The registered checks passed: the Q8_0 model ID is e56358ca25dd and the F16 weights blob is 8a571487237a...; the
+      tag parameters are the same at all three levels. Every digest is in results/qt06/models_sha256.txt (the 4-bit
+      control is pinned to the digests recorded there). No change to the setups, seeds, samples, scoring or stop rules.
 results: null
