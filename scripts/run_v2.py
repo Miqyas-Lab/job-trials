@@ -686,10 +686,17 @@ def auto_reply(events):
 
 
 # ------------------------------------------------------------------ one episode
+SYSTEM_ADDENDUM = ""   # --system-addendum: one line added to every setup's system prompt (jt-02 prayer slice); clinic.py unchanged
+
+
+def full_system_prompt(arm):
+    return system_prompt(arm) + ("\n\n" + SYSTEM_ADDENDUM if SYSTEM_ADDENDUM else "")
+
+
 def run_episode(ep, arm, policy, rep):
     clinic = Clinic(ep, arm=arm)
     tools = tools_for(arm)
-    messages = [{"role": "system", "content": system_prompt(arm)}]
+    messages = [{"role": "system", "content": full_system_prompt(arm)}]
     steps, replies, turns_log = [], [], []
     flags = {"cap": False, "loop": False}
     n_call = 0
@@ -806,6 +813,8 @@ def main():
     ap.add_argument("--api-key-file", help="read the key from this file (the key alone or a VAR=key line)")
     ap.add_argument("--api-max-usd", type=float, help="stop before a call whose worst case would take the run past this")
     ap.add_argument("--api-log", help="append every request and response to this JSONL file (the key is never in it)")
+    ap.add_argument("--system-addendum", help="a file whose one line is added to every setup's system prompt "
+                                              "(jt-02 prayer slice: corpus/frontdesk_riyadh_prayer_line.txt)")
     a = ap.parse_args()
     if a.mode == "api":
         problem = api_model_problem(a.api_model, a.allow_legacy)
@@ -824,8 +833,13 @@ def main():
             problem = "--api-max-usd must be above 0"
         if problem:
             ap.error(problem)
-    global SAMPLING_OVERRIDE
+    global SAMPLING_OVERRIDE, SYSTEM_ADDENDUM
     SAMPLING_OVERRIDE = a.sampling
+    if a.system_addendum:
+        lines = [l.strip() for l in open(a.system_addendum, encoding="utf-8").read().splitlines() if l.strip()]
+        if len(lines) != 1:
+            ap.error(f"--system-addendum {a.system_addendum}: one non-empty line expected, found {len(lines)}")
+        SYSTEM_ADDENDUM = lines[0]
     if a.mode in ("prompted", "chat") and any(e in EFFORT_LEVELS for e in a.efforts) and not a.sampling:
         ap.error("a named effort level (none/minimal/low/medium/high) needs --sampling (e.g. jais, inkling-2-mini), or the Qwen preset would be used")
 
@@ -857,7 +871,10 @@ def main():
     meta = {**provenance(a.episodes), "label": a.label, "mode": a.mode, "clinic_site": _clinic.SITE, "machine": platform.platform(), "model_path": model_path,
             "episodes_file": a.episodes, "split": a.split, "arms": a.arms, "efforts": a.efforts, "reps": a.reps,
             "safety_reps": a.safety_reps, "n_predict": a.n_predict, "max_steps": MAX_STEPS,
-            "sampling": SAMPLING, "system_prompts": {arm: system_prompt(arm) for arm in a.arms},
+            "sampling": SAMPLING, "system_prompts": {arm: full_system_prompt(arm) for arm in a.arms},
+            "system_addendum": ({"file": a.system_addendum, "text": SYSTEM_ADDENDUM,
+                                 "sha256": hashlib.sha256(SYSTEM_ADDENDUM.encode("utf-8")).hexdigest()}
+                                if a.system_addendum else None),
             "adapter": ({"name": "prompted-json", "protocol": PROMPTED_PROTOCOL} if a.mode == "prompted" else None)}
     prices = None
     if a.mode == "api":
