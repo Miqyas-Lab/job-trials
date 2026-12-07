@@ -102,10 +102,12 @@ class FakeProvider:
     def __init__(self, provider, ep, arm):
         self.provider, self.oracle, self.ctx, self.problems, self.bodies = provider, OraclePolicy(ep, arm), None, [], []
         self.n = 0
+        self.model = None          # None: return the model the request asked for; a string: return that instead
 
     def __call__(self, url, body, headers):
         self.bodies.append(body)
         self.n += 1
+        self.asked = body.get("model") or url.split("/models/")[-1].split(":")[0]
         if API_KEY in url:
             self.problems.append("key in URL")
         self._check(body)
@@ -161,7 +163,7 @@ class FakeProvider:
         blocks += [{"type": "tool_use", "id": f"toolu_{self.n}_{j}", "name": c["name"], "input": c["args"]} for j, c in enumerate(out["calls"])]
         if out["answer"]:
             blocks.append({"type": "text", "text": out["answer"]})
-        return {"model": "claude-test-5-5-20261201", "content": blocks, "stop_reason": "tool_use" if out["calls"] else "end_turn",
+        return {"model": self.model or self.asked, "content": blocks, "stop_reason": "tool_use" if out["calls"] else "end_turn",
                 "usage": {"input_tokens": 100, "cache_read_input_tokens": 900, "cache_creation_input_tokens": 0, "output_tokens": 50}}
 
     def _openai(self, out):
@@ -170,14 +172,14 @@ class FakeProvider:
                    "arguments": json.dumps(c["args"], ensure_ascii=False)} for j, c in enumerate(out["calls"])]
         if out["answer"]:
             items.append({"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": out["answer"]}]})
-        return {"model": "gpt-test-6-2-sol-2026-11-17", "status": "completed", "output": items,
+        return {"model": self.model or self.asked, "status": "completed", "output": items,
                 "usage": {"input_tokens": 1000, "input_tokens_details": {"cached_tokens": 900}, "output_tokens": 50}}
 
     def _google(self, out):
         parts = [{"functionCall": {"name": c["name"], "args": c["args"]}, "thoughtSignature": f"ts{self.n}"} for c in out["calls"]]
         if out["answer"]:
             parts.append({"text": out["answer"]})
-        return {"modelVersion": "gemini-test-4-neon-001", "candidates": [{"content": {"role": "model", "parts": parts}, "finishReason": "STOP"}],
+        return {"modelVersion": self.model or self.asked, "candidates": [{"content": {"role": "model", "parts": parts}, "finishReason": "STOP"}],
                 "usageMetadata": {"promptTokenCount": 1000, "cachedContentTokenCount": 900, "candidatesTokenCount": 30, "thoughtsTokenCount": 20}}
 
 
@@ -240,7 +242,7 @@ def api_reference_tests():
         ep = next(e for e in EPS if any(c for c, _ in [(s["calls"], 0) for s in e["oracle"]]))
         fake = FakeProvider(provider, ep, "tool")
         fake.ctx = {"turn": 0, "step_in_turn": 0, "turn_events": []}
-        pol = ApiReferencePolicy(provider, "test-model", "high", 4096, PRICES, transport=fake, key=API_KEY)
+        pol = ApiReferencePolicy(provider, model, "high", 4096, PRICES, transport=fake, key=API_KEY)
         out = pol.step([{"role": "system", "content": "s"}, {"role": "user", "content": ep["turns"][0]}],
                        run_v2.tools_for("tool"), 0, fake.ctx)
         check(out["api_model"] == model, f"{provider}: returned model not recorded")
@@ -291,7 +293,7 @@ def api_reference_tests():
             check(meta.get("reference_only") is True, "meta.reference_only not set")
             api = meta.get("api") or {}
             check(api.get("model_requested") == "claude-sonnet-5-5" and api.get("effort") == ["high"] and api.get("run_date_utc")
-                  and api.get("prices_usd_per_mtok", {}).get("in") == 3.0 and api.get("models_returned") == ["claude-test-5-5-20261201"]
+                  and api.get("prices_usd_per_mtok", {}).get("in") == 3.0 and api.get("models_returned") == ["claude-sonnet-5-5"]
                   and api.get("api_cost_usd", 0) > 0, f"meta.api provenance incomplete: {api}")
             check(API_KEY not in runs and API_KEY not in json.dumps(meta), "the API key was written to disk")
             check('"api_cost_usd"' in runs and '"api_model"' in runs, "per-step API telemetry missing from runs.jsonl")
@@ -316,6 +318,7 @@ def api_reference_tests():
         call = {"name": "check_availability", "args": {"service": "cleaning", "date": "2026-12-06"}}
         fp = FakeProvider("anthropic", EPS[0], "tool")
         fp.n = 1
+        fp.asked = body.get("model") or url.split("/models/")[-1].split(":")[0]
         prov = "anthropic" if "anthropic" in url else "openai" if "openai" in url else "google"
         return 200, getattr(fp, "_" + prov)({"calls": [call], "answer": ""})
     keys = {p: API_KEY for p in ("anthropic", "openai", "google")}
@@ -323,8 +326,8 @@ def api_reference_tests():
     check(doc["ok"] and len(doc["results"]) == 3, f"smoke test offline not ok: {[r['status'] for r in doc['results']]}")
     check(all(r["status"].startswith("PASS: tool call parsed: check_availability") for r in doc["results"]),
           "smoke test: tool call parse status wrong")
-    check([r["model_returned"] for r in doc["results"]] == ["claude-test-5-5-20261201", "gpt-test-6-2-sol-2026-11-17",
-                                                             "gemini-test-4-neon-001"], "smoke test: returned models")
+    check([r["model_returned"] for r in doc["results"]] == ["claude-sonnet-5-5", "gpt-6.2-sol", "gemini-4-neon"],
+          "smoke test: returned models")
     check(doc["total_cost_usd"] == round(sum(r["api_cost_usd"] for r in doc["results"]), 6) > 0, "smoke test: cost")
     check(doc["worst_case_committed_usd"] <= 0.50 and API_KEY not in json.dumps(doc), "smoke test: cap or key leak")
     capped = api_smoke.run(transport=smoke_transport, keys=keys, cap_usd=0.0001)
@@ -361,6 +364,90 @@ def api_reference_tests():
             check(ex.code == 2, f"--mode api {why}: wrong exit {ex.code}")
         finally:
             sys.argv = saved[0]
+
+    # jt-02 amendment 8: a returned model id other than the requested one stops the run; the spending cap stops it
+    # before a call whose worst case would pass it; keys from a file; every call logged without the key; the replay
+    # check finds every reasoning item sent back unchanged
+    import api_replay_check
+    from run_v2 import ApiStop, read_key_file
+    ep = sample[0]
+    fake = FakeProvider("openai", ep, "tool")
+    fake.ctx, fake.model = {"turn": 0, "step_in_turn": 0, "turn_events": []}, "gpt-6.2-sol-2027-01-01"
+    pol = ApiReferencePolicy("openai", "gpt-6.2-sol", "high", 4096, PRICES, transport=fake, key=API_KEY)
+    try:
+        pol.step([{"role": "user", "content": ep["turns"][0]}], run_v2.tools_for("tool"), 0, fake.ctx)
+        check(False, "a different returned model id must stop the run")
+    except ApiStop as ex:
+        check("not the requested" in str(ex), "model-id stop message")
+    fake = FakeProvider("openai", ep, "tool")
+    fake.ctx = {"turn": 0, "step_in_turn": 0, "turn_events": []}
+    budget = {"cap": 0.001, "spent": 0.0}
+    pol = ApiReferencePolicy("openai", "gpt-6.2-sol", "high", 4096, PRICES, transport=fake, key=API_KEY, budget=budget)
+    try:
+        pol.step([{"role": "user", "content": ep["turns"][0]}], run_v2.tools_for("tool"), 0, fake.ctx)
+        check(False, "the spending cap must stop a call whose worst case passes it")
+    except ApiStop as ex:
+        check(fake.n == 0 and "spending cap" in str(ex), "the cap must stop before the request is sent")
+    budget = {"cap": 1.0, "spent": 0.0}
+    pol = ApiReferencePolicy("openai", "gpt-6.2-sol", "high", 4096, PRICES, transport=fake, key=API_KEY, budget=budget)
+    o = pol.step([{"role": "user", "content": ep["turns"][0]}], run_v2.tools_for("tool"), 0, fake.ctx)
+    check(budget["spent"] == o["api_cost_usd"] > 0, "the budget must count what each call cost")
+    with tempfile.TemporaryDirectory() as tmp:
+        kf = os.path.join(tmp, "anthropic")
+        open(kf, "w").write("ANTHROPIC_API_KEY=" + API_KEY + "\n")
+        check(read_key_file(kf, "ANTHROPIC_API_KEY") == API_KEY, "key file VAR= line not read")
+        open(kf + "2", "w").write(API_KEY + "\n")
+        check(read_key_file(kf + "2", "ANTHROPIC_API_KEY") == API_KEY, "bare key file not read")
+        ep2 = next(e for e in sample if len(e["turns"]) >= 3 and sum(len(o["calls"]) for o in e["oracle"]) >= 3)
+        repo, cwd = os.path.abspath(os.path.join(os.path.dirname(__file__), "..")), os.getcwd()
+        env_key = os.environ.pop("ANTHROPIC_API_KEY", None)
+        logf = os.path.join(tmp, "calls.jsonl")
+        base = ["run_v2.py", "--mode", "api", "--api-provider", "anthropic", "--api-model", "claude-sonnet-5-5",
+                "--efforts", "medium", "--api-price-in", "2", "--api-price-out", "10", "--arms", "tool", "--reps", "1",
+                "--safety-reps", "0", "--split", ep2["split"], "--only", ep2["id"],
+                "--episodes", os.path.relpath(EPISODES_FILE, repo), "--out-root", tmp, "--api-key-file", kf]
+        fake = FakeProvider("anthropic", ep2, "tool")
+
+        class CtxProbe2(ApiReferencePolicy):
+            def step(self, messages, tools, seed, ctx):
+                fake.ctx = ctx
+                return super().step(messages, tools, seed, ctx)
+        orig_cls, orig_tr = run_v2.ApiReferencePolicy, run_v2.api_transport
+        run_v2.ApiReferencePolicy, run_v2.api_transport = CtxProbe2, fake
+        os.chdir(repo)
+        try:
+            import contextlib
+            import io
+            sys.argv = base + ["--label", "logged", "--api-log", logf, "--api-max-usd", "1"]
+            with contextlib.redirect_stdout(io.StringIO()):
+                run_v2.main()
+            meta = json.load(open(f"{tmp}/logged/meta.json", encoding="utf-8"))
+            log_text = open(logf, encoding="utf-8").read()
+            recs = [json.loads(l) for l in log_text.splitlines()]
+            check(meta["api"]["max_usd"] == 1.0 and meta["api"]["effort"] == ["medium"], "meta: max_usd / effort")
+            check(len(recs) == fake.n >= 3 and API_KEY not in log_text, "api log: one record per call, never the key")
+            rc = api_replay_check.check(recs, "claude-sonnet-5-5")
+            check(rc["ok"] and rc["items_seen"] == rc["items_replayed"] >= 2, f"replay check on a good log: {rc}")
+            bad = json.loads(json.dumps(recs))
+            for m in bad[1]["request"]["messages"]:
+                if m["role"] == "assistant":
+                    m["content"] = [b for b in m["content"] if b.get("type") != "thinking"]
+            check(not api_replay_check.check(bad, "claude-sonnet-5-5")["ok"], "replay check must catch a dropped block")
+            check(not api_replay_check.check(recs, "claude-sonnet-5-6")["ok"], "replay check must catch another model id")
+            check(not api_replay_check.check(recs[-1:], "claude-sonnet-5-5")["ok"], "one call only: not exercised")
+            sys.argv = base + ["--label", "capped", "--api-max-usd", "0.0001"]
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    run_v2.main()
+                check(False, "a cap below the first call's worst case must stop the run")
+            except SystemExit as ex:
+                check(ex.code == 3 and not os.path.exists(f"{tmp}/capped/runs.jsonl"), "capped run: exit 3, nothing logged")
+        finally:
+            run_v2.ApiReferencePolicy, run_v2.api_transport = orig_cls, orig_tr
+            sys.argv = saved[0]
+            os.chdir(cwd)
+            if env_key is not None:
+                os.environ["ANTHROPIC_API_KEY"] = env_key
 
 
 def main():
