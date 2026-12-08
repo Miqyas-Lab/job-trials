@@ -19,6 +19,7 @@
 #        -> share the SETUP lines
 #   setsid nohup bash scripts/run_jt02_stage2.sh repro > s2_repro.log 2>&1 < /dev/null &   (~30 min, 56 runs)
 #   setsid nohup bash scripts/run_jt02_stage2.sh slice > s2_slice.log 2>&1 < /dev/null &   (~40 min, 108 runs)
+#   bash scripts/run_jt02_stage2.sh handoff   (prints how to copy the checked Fanar 2 file to the Mac for the Tier A check)
 #   bash scripts/run_jt02_stage2.sh pack
 # Watch progress:  tail -2 s2_repro.log   or   ls results/jt02_stage2/
 # Is it alive?  ps aux | grep -c "[r]un_v2.py"   (1 = a part is running);  ls -t results/jt02_stage2/*/runs.jsonl | head -1
@@ -177,9 +178,17 @@ slice)
   done
   echo "SLICE DONE — next: pack"
   ;;
+handoff)   # the Fanar 2 file for the Tier A Mac check (scripts/run_jt02_mac.sh; CSO, 8 Dec): copied, never re-made
+  f=models/gpu/Fanar-2-27B-Instruct-Q4_K_M.gguf
+  echo "$SHAS" | grep " $f\$" | sha256sum -c --status - || { echo "STOP: $f is missing or differs from the registered file"; exit 1; }
+  echo "HANDOFF $f matches its registered sha256 ($(du -h "$f" | cut -f1))"
+  echo "HANDOFF on this pod (Connect -> JupyterLab -> Terminal, in job-trials):  runpodctl send $f"
+  echo "HANDOFF on the Mac (in the job-trials folder, models/gpu/):  runpodctl receive <the code it prints>"
+  echo "HANDOFF the Mac's setup step checks the sha256 again"
+  ;;
 pack)
   snapshot
   echo "PACKED jt02_stage2_results.tar.gz ($(ls -d "$OUT"/*/ 2>/dev/null | grep -vc _check) parts)"
   ;;
-*) echo "usage: bash scripts/run_jt02_stage2.sh {setup|repro|slice|pack}"; exit 2 ;;
+*) echo "usage: bash scripts/run_jt02_stage2.sh {setup|repro|slice|handoff|pack}"; exit 2 ;;
 esac
