@@ -16,10 +16,12 @@ Usage (llama-server on :8080, from the repo root):
 Output: results/frontdesk_v2/<label>/runs.jsonl  (one line per episode x arm x effort x rep), resumable.
 """
 import argparse
+import hashlib
 import json
 import os
 import platform
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -753,6 +755,33 @@ def current_model():
         return None
 
 
+def _sha256_file(path):
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def provenance(episodes):
+    """Stamped into every meta.json (CSO, 8 Dec 2026): the corpus file's sha256 and the harness that ran it, so a
+    result can be tied to its exact inputs without reading the server afterwards. commit is None where git is absent."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+    def git(*args):
+        try:
+            r = subprocess.run(["git", "-c", f"safe.directory={root}", "-C", root, *args],
+                               capture_output=True, text=True, timeout=10)
+            return r.stdout.strip() if r.returncode == 0 else None
+        except (OSError, subprocess.SubprocessError):
+            return None
+    commit = git("rev-parse", "HEAD")
+    commit = commit if commit and re.fullmatch(r"[0-9a-f]{40}", commit) else None
+    status = git("status", "--porcelain", "--untracked-files=no") if commit else None
+    here = os.path.dirname(os.path.abspath(__file__))
+    return {"episodes_sha256": _sha256_file(episodes),
+            "harness": {"commit": commit, "tracked_changes": (bool(status) if status is not None else None),
+                        "run_v2_sha256": _sha256_file(os.path.join(here, "run_v2.py")),
+                        "clinic_sha256": _sha256_file(os.path.join(here, "clinic.py"))}}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--label", required=True)
@@ -825,7 +854,7 @@ def main():
         props = json.load(urllib.request.urlopen(BASE + "/props", timeout=10))
         model_path = props.get("model_path")
     import clinic as _clinic
-    meta = {"label": a.label, "mode": a.mode, "clinic_site": _clinic.SITE, "machine": platform.platform(), "model_path": model_path,
+    meta = {**provenance(a.episodes), "label": a.label, "mode": a.mode, "clinic_site": _clinic.SITE, "machine": platform.platform(), "model_path": model_path,
             "episodes_file": a.episodes, "split": a.split, "arms": a.arms, "efforts": a.efforts, "reps": a.reps,
             "safety_reps": a.safety_reps, "n_predict": a.n_predict, "max_steps": MAX_STEPS,
             "sampling": SAMPLING, "system_prompts": {arm: system_prompt(arm) for arm in a.arms},

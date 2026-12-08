@@ -9,6 +9,7 @@ Exit code 1 on any failure.
 """
 import copy
 import json
+import re
 import os
 import sys
 
@@ -291,6 +292,14 @@ def api_reference_tests():
             meta = json.load(open(f"{tmp}/ref/meta.json", encoding="utf-8"))
             runs = open(f"{tmp}/ref/runs.jsonl", encoding="utf-8").read()
             check(meta.get("reference_only") is True, "meta.reference_only not set")
+            # provenance stamp (CSO, 8 Dec): the corpus file's sha256 and the harness commit in every meta.json
+            import hashlib
+            ep_sha = hashlib.sha256(open(EPISODES_FILE, "rb").read()).hexdigest()
+            run_sha = hashlib.sha256(open(os.path.join(repo, "scripts", "run_v2.py"), "rb").read()).hexdigest()
+            h = meta.get("harness") or {}
+            check(meta.get("episodes_sha256") == ep_sha, f"meta.episodes_sha256 missing or wrong: {meta.get('episodes_sha256')}")
+            check(h.get("run_v2_sha256") == run_sha and (h.get("commit") is None or re.fullmatch(r"[0-9a-f]{40}", h["commit"]))
+                  and "tracked_changes" in h, f"meta.harness provenance incomplete: {h}")
             api = meta.get("api") or {}
             check(api.get("model_requested") == "claude-sonnet-5-5" and api.get("effort") == ["high"] and api.get("run_date_utc")
                   and api.get("prices_usd_per_mtok", {}).get("in") == 3.0 and api.get("models_returned") == ["claude-sonnet-5-5"]
