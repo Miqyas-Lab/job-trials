@@ -444,6 +444,26 @@ def api_reference_tests():
             check(not api_replay_check.check(bad, "claude-sonnet-5-5")["ok"], "replay check must catch a dropped block")
             check(not api_replay_check.check(recs, "claude-sonnet-5-6")["ok"], "replay check must catch another model id")
             check(not api_replay_check.check(recs[-1:], "claude-sonnet-5-5")["ok"], "one call only: not exercised")
+            # jt-02 prayer slice: --system-addendum adds its one line to the system prompt and records it in meta.json
+            line_file = os.path.join(repo, "corpus", "frontdesk_riyadh_prayer_line.txt")
+            line = open(line_file, encoding="utf-8").read().strip()
+            n0 = len(fake.bodies)
+            sys.argv = base + ["--label", "prayerline", "--system-addendum", os.path.relpath(line_file, repo)]
+            with contextlib.redirect_stdout(io.StringIO()):
+                run_v2.main()
+            pm = json.load(open(f"{tmp}/prayerline/meta.json", encoding="utf-8"))
+            check(fake.bodies[n0]["system"].endswith("\n\n" + line) and pm["system_addendum"]["text"] == line
+                  and all(v.endswith(line) for v in pm["system_prompts"].values()), "system addendum not sent or recorded")
+            run_v2.SYSTEM_ADDENDUM = ""
+            two = os.path.join(tmp, "two_lines.txt")
+            open(two, "w", encoding="utf-8").write("a\nb\n")
+            sys.argv = base + ["--label", "bad", "--system-addendum", two]
+            try:
+                with contextlib.redirect_stderr(io.StringIO()):
+                    run_v2.main()
+                check(False, "a two-line addendum must be refused")
+            except SystemExit as ex:
+                check(ex.code == 2, "two-line addendum: exit 2")
             sys.argv = base + ["--label", "capped", "--api-max-usd", "0.0001"]
             try:
                 with contextlib.redirect_stdout(io.StringIO()):
