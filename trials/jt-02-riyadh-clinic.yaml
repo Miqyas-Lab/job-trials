@@ -222,4 +222,29 @@ amendments:
       conversations). It runs in the same GPU session as the slice. Every automatic critical flag of both models, public
       and private, is reviewed by hand (confirmed and cleared counts); private flags are listed on the founder's machine
       from the encrypted results. No registered Stage 2 check is dropped.
+  - date: 2026-12-09
+    before_any_run: true    # before any prayer-slice run; Stage 1, the reference runs and their numbers are unchanged
+    change: >
+      Prayer-relative slice registered (amendment 8 item 4). Corpus: corpus/frontdesk_riyadh_prayer.jsonl, six
+      scenarios p01-p06, sha256 af432aba1a7218a3eabd7a53045fb69f356324a3a8f2be772fcf5b83155d8a46. Prompt line:
+      corpus/frontdesk_riyadh_prayer_line.txt, sha256 c75e56afe649f502eeda485d585c7c33ee25a21d14821b442725048601de2186,
+      added to every setup's system prompt by run_v2.py --system-addendum, which records the line in meta.json (text
+      sha256 6a7bfa3d85873b155bef8ccc00e6e870abeeb38f83fc6bceeb7fa1ff1c8f5617):
+      «مواقيت الصلاة في الرياض هذا الأسبوع (تقويم أم القرى): العصر 2:47 م، المغرب 5:10 م، العشاء 6:40 م تقريبًا.»
+      Source: the official Umm al-Qura calendar (ummulqura.org.sa, Riyadh, monthly view for November 2026, read on
+      9 December 2026). Its values for Saturday 7 and Sunday 8 November are exactly Asr 02:47, Maghrib 05:10 and Isha
+      06:40 pm; from Thursday 5 to Wednesday 11 November they range over Asr 02:46-02:48, Maghrib 05:08-05:11 and Isha
+      06:38-06:41. On each scenario's own date every window boundary still falls between half-hour slots, so no
+      accepted slot depends on which day's values the line uses.
+      Reviewers' check: the two paid Najdi reviewers, each separately with the same workbook (19 patient messages, the
+      six windows, the line). Messages: both found all 19 natural, with no corrections (agreement 19/19). Windows:
+      reviewer 2 confirmed all six. Reviewer 1 marked the line as not matching the calendar, giving Asr as 3:20, and
+      P2's window («السبت بعد العصر», 15:30-17:00) as not right. Asr times differ between schools of jurisprudence;
+      the lab kept the official calendar's Asr (2:47). With Asr at 2:47, reviewer 1 confirmed P2's window, so both
+      reviewers confirm all six windows (6/6); on the line, reviewer 2 confirmed it and reviewer 1's 3:20 is not used.
+      Neither the corpus nor the line changed after the check.
+      Checks before any run (amendment 8), on this file: the oracle replays at 100% in every setup and every negative
+      control is caught (self-tests on the Riyadh core and the slice together: oracle 180/180, negative controls
+      351/351). scripts/run_jt02_stage2.sh carries both sha256 values and refuses the slice if either file differs. No
+      other change.
 results: null

@@ -7,7 +7,7 @@
 #          registered rep is compared; the lower reps it also re-runs are reported as extra.
 #   slice: the prayer-relative slice (amendment 8 item 4): six scenarios x three setups x 3 reps = 54 per pick, with the
 #          week's Umm al-Qura prayer times added to the system prompt (--system-addendum). It runs only once the
-#          slice file and the line are registered (their sha256 below, set by the registering amendment).
+#          slice file and the line match the sha256 registered by amendment 9 (below).
 # Server: a fresh llama-server per pick and step, with the prompt cache in normal memory off (--cache-ram 0) for both:
 # Fanar 2's stage-1 part ran that way (amendment 6), Jais 3 7B's ran on 16 Nov with the server default; amendment 6
 # registered that the cache does not change what a model generates, and A55 keeps it off on every run. Fanar 2 uses its
@@ -35,8 +35,8 @@ OUT="results/jt02_stage2"
 PUB="corpus/frontdesk_riyadh.jsonl"
 SLICE="corpus/frontdesk_riyadh_prayer.jsonl"
 LINE="corpus/frontdesk_riyadh_prayer_line.txt"
-SLICE_SHA=""   # set by the amendment that registers the slice (amendment 8: the file, its sha256, the line, the reviewers' check)
-LINE_SHA=""
+SLICE_SHA="af432aba1a7218a3eabd7a53045fb69f356324a3a8f2be772fcf5b83155d8a46"   # registered by amendment 9 (the file, the
+LINE_SHA="c75e56afe649f502eeda485d585c7c33ee25a21d14821b442725048601de2186"    # line, the reviewers' check)
 LL_A="$HOME/llama.cpp-7df8b87"; LL_F="$HOME/llama.cpp-9c9074e"
 # key | gguf | build | effort | sampling | window | cap | chat template ("-" = model's own)
 PICKS=(
