@@ -247,4 +247,18 @@ amendments:
       control is caught (self-tests on the Riyadh core and the slice together: oracle 180/180, negative controls
       351/351). scripts/run_jt02_stage2.sh carries both sha256 values and refuses the slice if either file differs. No
       other change.
+  - date: 2026-12-11
+    before_any_run: true    # before any Tier A Mac run; nothing else changes
+    change: >
+      Run script only (scripts/run_jt02_mac.sh), Tier A Mac (amendment 8 (1)). The fit step reads llama.cpp's own
+      memory report, but builds 7df8b87 and 9c9074e print it only from log level 4 (at the default level 3 the server
+      log has no buffer sizes and no GPU limit; found on the Mac on 11 December before any timed run). The fit step now
+      starts the server with -lv 4 and reads the report with scripts/mac_fit_report.py: the GPU working-set limit from
+      llama.cpp's device line ("MTL0 : <chip> (<n> MiB, ... MiB free)") or, where printed, recommendedMaxWorkingSetSize;
+      the weights and context cache from the Metal buffer lines. The rule is unchanged (weights plus context cache above
+      the limit: "does not fit", not run), and the timed run starts the server exactly as before.
+      scripts/test_mac_fit.py checks the reader on the real log lines of that Mac. The Tier A Mac is a rented Mac mini
+      M4 (Mac16,10) with 32 GB of unified memory, macOS 27.2.1. The Fanar 2 file is made again by the same setup step
+      on a second RTX 4090 session at the same commit and copied to the Mac with runpodctl; the Mac's setup step checks
+      its sha256 against the registered one before any run.
 results: null
