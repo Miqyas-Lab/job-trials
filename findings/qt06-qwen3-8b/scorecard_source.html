@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>هل تتحسّن إجابة Qwen3 8B بدقة أعلى؟</title>
+<style>
+@font-face { font-family:"PlexAr"; src:url("../../assets/fonts/sans-arabic-400.woff2"); font-weight:400; }
+@font-face { font-family:"PlexAr"; src:url("../../assets/fonts/sans-arabic-500.woff2"); font-weight:500; }
+@font-face { font-family:"PlexAr"; src:url("../../assets/fonts/sans-arabic-600.woff2"); font-weight:600; }
+@font-face { font-family:"PlexMono"; src:url("../../assets/fonts/mono-400.woff2"); font-weight:400; }
+@font-face { font-family:"PlexMono"; src:url("../../assets/fonts/mono-500.woff2"); font-weight:500; }
+@font-face { font-family:"Naskh"; src:url("../../assets/fonts/naskh-arabic-500.woff2"); font-weight:500; }
+@font-face { font-family:"Naskh"; src:url("../../assets/fonts/naskh-arabic-700.woff2"); font-weight:700; }
+@font-face { font-family:"Naskh"; src:url("../../assets/fonts/naskh-latin-700.woff2"); font-weight:700; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { width:1200px; height:675px; background:#FFFFFF; color:#12161C; font-family:"PlexAr", sans-serif; position:relative; overflow:hidden; }
+</style>
+</head>
+<body>
+<div style="position:absolute; left:56px; right:56px; top:30px; display:flex; justify-content:space-between; align-items:center">
+<div style="font-size:15px; font-weight:500; color:#5B6270">تجربة سريعة · استكشافية · <span style="font-family: 'PlexMono', monospace; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate">20</span> إجابة لكل دقة وإعداد، مصحّحان دون معرفة المصدر</div>
+<img src="../../assets/brand/miqyas-lockup-on-light.svg" alt="مقياس" style="width:150px; display:block"></div>
+<h1 style="position:absolute; right:56px; left:56px; top:96px; font-family:'Naskh', serif; font-size:50px; line-height:1.3; font-weight:700">هل تتحسّن إجابة Qwen3 8B بدقة أعلى؟</h1>
+<div style="position:absolute; right:56px; top:178px; width:64px; height:3px; background:#1F4E8C"></div>
+<div style="position:absolute; left:0; right:0; top:214px; display:flex; justify-content:center; gap:36px; font-size:17px; font-weight:500"><span style="display:flex; align-items:center; gap:10px"><span style="display:inline-block; width:14px; height:14px; border-radius:3px; background:#1F4E8C"></span>الطلب الأصلي، إجابات فوق الدرجة الأدنى</span><span style="display:flex; align-items:center; gap:10px"><span style="display:inline-block; width:14px; height:14px; border-radius:3px; background:#EB3B2C"></span>مع التفكير، إجابات فوق الدرجة الأدنى</span></div>
+<div style="position:absolute; left:100px; right:56px; top:560px; border-top:1px solid #D5DBE5"></div>
+<div style="position:absolute; left:56px; top:551px; width:36px; text-align:right; font-size:12px; color:#5B6270; font-family: 'PlexMono', monospace; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate">0</div>
+<div style="position:absolute; left:100px; right:56px; top:495px; border-top:1px dashed #EEF1F5"></div>
+<div style="position:absolute; left:56px; top:486px; width:36px; text-align:right; font-size:12px; color:#5B6270; font-family: 'PlexMono', monospace; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate">25</div>
+<div style="position:absolute; left:100px; right:56px; top:430px; border-top:1px dashed #EEF1F5"></div>
+<div style="position:absolute; left:56px; top:421px; width:36px; text-align:right; font-size:12px; color:#5B6270; font-family: 'PlexMono', monospace; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate">50</div>
+<div style="position:absolute; left:100px; right:56px; top:365px; border-top:1px dashed #EEF1F5"></div>
+<div style="position:absolute; left:56px; top:356px; width:36px; text-align:right; font-size:12px; color:#5B6270; font-family: 'PlexMono', monospace; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate">75</div>
+<div style="position:absolute; left:100px; right:56px; top:300px; border-top:1px dashed #EEF1F5"></div>
+<div style="position:absolute; left:56px; top:291px; width:36px; text-align:right; font-size:12px; color:#5B6270; font-family: 'PlexMono', monospace; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate">100</div>
+<div style="position:absolute; left:204px; top:482px; width:66px; height:78px; background:#1F4E8C; border-radius:8px 8px 0 0"></div>
+<div style="position:absolute; left:236.2px; top:430px; width:1.5px; height:104px; background:#12161C; box-shadow:0 0 0 2px #FFFFFF"></div>
+<div style="position:absolute; left:230px; top:430px; width:14px; height:1.5px; background:#12161C; box-shadow:0 0 0 2px #FFFFFF"></div>
+<div style="position:absolute; left:184px; top:402px; width:106px; text-align:center; font-size:18px; font-weight:400; color:#1F4E8C; font-family: 'PlexMono', monospace; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate">30.0</div>
+<div style="position:absolute; left:278px; top:417px; width:66px; height:143px; background:#EB3B2C; border-radius:8px 8px 0 0"></div>
+<div style="position:absolute; left:310.2px; top:365px; width:1.5px; height:104px; background:#12161C; box-shadow:0 0 0 2px #FFFFFF"></div>
+<div style="position:absolute; left:304px; top:365px; width:14px; height:1.5px; background:#12161C; box-shadow:0 0 0 2px #FFFFFF"></div>
+<div style="position:absolute; left:258px; top:337px; width:106px; text-align:center; font-size:18px; font-weight:500; color:#C42B1F; font-family: 'PlexMono', monospace; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate">55.0</div>
+<div style="position:absolute; left:174px; width:200px; text-align:center; top:572px; font-size:15px; font-weight:500; color:#12161C; font-family: 'PlexMono', monospace; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate">4-bit</div>
+<div style="position:absolute; left:552px; top:495px; width:66px; height:65px; background:#1F4E8C; border-radius:8px 8px 0 0"></div>
+<div style="position:absolute; left:584.2px; top:443px; width:1.5px; height:91px; background:#12161C; box-shadow:0 0 0 2px #FFFFFF"></div>
+<div style="position:absolute; left:578px; top:443px; width:14px; height:1.5px; background:#12161C; box-shadow:0 0 0 2px #FFFFFF"></div>
+<div style="position:absolute; left:532px; top:415px; width:106px; text-align:center; font-size:18px; font-weight:400; color:#1F4E8C; font-family: 'PlexMono', monospace; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate">25.0</div>
+<div style="position:absolute; left:626px; top:326px; width:66px; height:234px; background:#EB3B2C; border-radius:8px 8px 0 0"></div>
+<div style="position:absolute; left:658.2px; top:300px; width:1.5px; height:65px; background:#12161C; box-shadow:0 0 0 2px #FFFFFF"></div>
+<div style="position:absolute; left:652px; top:300px; width:14px; height:1.5px; background:#12161C; box-shadow:0 0 0 2px #FFFFFF"></div>
+<div style="position:absolute; left:606px; top:272px; width:106px; text-align:center; font-size:18px; font-weight:500; color:#C42B1F; font-family: 'PlexMono', monospace; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate">90.0</div>
+<div style="position:absolute; left:522px; width:200px; text-align:center; top:572px; font-size:15px; font-weight:500; color:#12161C; font-family: 'PlexMono', monospace; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate">Q8_0</div>
+<div style="position:absolute; left:900px; top:521px; width:66px; height:39px; background:#1F4E8C; border-radius:8px 8px 0 0"></div>
+<div style="position:absolute; left:932.2px; top:469px; width:1.5px; height:91px; background:#12161C; box-shadow:0 0 0 2px #FFFFFF"></div>
+<div style="position:absolute; left:926px; top:469px; width:14px; height:1.5px; background:#12161C; box-shadow:0 0 0 2px #FFFFFF"></div>
+<div style="position:absolute; left:880px; top:441px; width:106px; text-align:center; font-size:18px; font-weight:400; color:#1F4E8C; font-family: 'PlexMono', monospace; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate">15.0</div>
+<div style="position:absolute; left:974px; top:326px; width:66px; height:234px; background:#EB3B2C; border-radius:8px 8px 0 0"></div>
+<div style="position:absolute; left:1006.2px; top:300px; width:1.5px; height:65px; background:#12161C; box-shadow:0 0 0 2px #FFFFFF"></div>
+<div style="position:absolute; left:1000px; top:300px; width:14px; height:1.5px; background:#12161C; box-shadow:0 0 0 2px #FFFFFF"></div>
+<div style="position:absolute; left:954px; top:272px; width:106px; text-align:center; font-size:18px; font-weight:500; color:#C42B1F; font-family: 'PlexMono', monospace; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate">90.0</div>
+<div style="position:absolute; left:870px; width:200px; text-align:center; top:572px; font-size:15px; font-weight:500; color:#12161C; font-family: 'PlexMono', monospace; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate">F16</div>
+<div style="position:absolute; left:56px; right:56px; bottom:20px; display:flex; justify-content:space-between; align-items:center">
+<span style="display:inline-flex; align-items:center; gap:10px; color:#C42B1F; font-size:15px; font-weight:500"><span style="font-size:12px">&#9650;</span>اتفق المصحّحان على درجة <span style="font-family: 'PlexMono', monospace; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate">122</span> من <span style="font-family: 'PlexMono', monospace; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate">180</span> إجابة، دون الحد المسجّل مسبقًا</span>
+<span style="display:flex; gap:18px; align-items:baseline; font-family: 'PlexMono', monospace; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; font-size:14px"><span>miqyaslab.com</span><span><span style="font-family:'DejaVu Sans', system-ui, sans-serif; font-weight:700">&#x1D54F;</span> @miqyaslab</span></span></div>
+</body>
+</html>
