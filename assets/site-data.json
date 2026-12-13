@@ -398,6 +398,34 @@
  ],
  "trials": [
   {
+   "slug": "qt06-qwen3-8b",
+   "type": "quick",
+   "type_label": "تجربة سريعة",
+   "date": "2026-12-13",
+   "title": "هل تتغيّر إجابة Qwen3 8B عن سؤال الامتحان الأول بدقة أعلى؟",
+   "metric": "إجابات فوق الدرجة الأدنى، بالطلب الأصلي ومع التفكير",
+   "model": "Qwen3 8B",
+   "bars": [
+    {
+     "label": "أصلي 4-bit",
+     "v": 30.0
+    },
+    {
+     "label": "أصلي F16",
+     "v": 15.0
+    },
+    {
+     "label": "تفكير 4-bit",
+     "v": 55.0
+    },
+    {
+     "label": "تفكير F16",
+     "v": 90.0
+    }
+   ],
+   "url": "/findings/qt06-qwen3-8b/"
+  },
+  {
    "slug": "qt05-inkling-2-mini",
    "type": "quick",
    "type_label": "تجربة سريعة",
