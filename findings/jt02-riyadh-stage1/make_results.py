@@ -2,7 +2,7 @@
 Every published number on the stage-1 page comes from here.
 Public set: results/jt02/<model>-<path>-public/ (raw conversations, phone-like numbers redacted after scoring).
 Private set: results/jt02/private_scores/<model>-<path>-private/ (per-scenario scores and categories only; no text)."""
-import csv, json, random, re, statistics, subprocess
+import csv, inspect, json, random, re, statistics, subprocess
 
 R = "results/jt02"
 ARMS = ("base", "table", "tool")
@@ -79,6 +79,7 @@ def phones(folder):
 q4 = json.load(open("findings/qt04-silma-9b/results.json", encoding="utf-8"))
 dubai_native = {r["model"].split(" (")[0]: r for r in q4["common_setup"]}
 cal = q4["adapter_calibrations"]
+bf01 = {m["model"].split(" (")[0]: m for m in json.load(open("findings/bf01-adapter-backfill/results.json", encoding="utf-8"))["models"]}
 DUBAI = {}
 for key, name, paths, _ in MODELS:
     for p in paths:
@@ -91,6 +92,8 @@ for key, name, paths, _ in MODELS:
             d = {"success_pct": cal["qwen3_4b_qt02"]["adapter_pct"], "ci95_pct": None, "source": "qt-02 adapter calibration"}
         elif p == "prompted" and name == "Falcon-H1 7B":
             c2 = q4["cal02"]["prompted_json_adapter"]; d = {"success_pct": c2["success_pct"], "ci95_pct": c2["ci95_pct"], "source": "cal-02"}
+        elif p == "prompted" and name in bf01:   # bf-01 measured these four adapter paths on the Dubai scenarios (published 2026-11-20)
+            r = bf01[name]["prompted_json_adapter"]; d = {"success_pct": r["success_pct"], "ci95_pct": r["ci95_pct"], "source": r["source"]}
         DUBAI[(key, p)] = d or {"success_pct": None, "note": "not measured on the Dubai scenarios yet (bf-01, registered)"}
 
 paths_out = []
@@ -116,6 +119,16 @@ for e in paths_out:
         best[e["model"]] = (k, e["path"])
 ranking = [{"rank": i + 1, "model": m, "path": p, "private_tool_pct": k[0], "public_tool_pct": k[1], "private_tool_critical": -k[2]}
            for i, (m, (k, p)) in enumerate(sorted(best.items(), key=lambda kv: kv[1][0], reverse=True))]
+ENTRY = {(e["model"], e["path"]): e for e in paths_out}
+for r in ranking:   # each pick's intervals, for the page's chart
+    r["private_tool_ci95_pct"] = ENTRY[(r["model"], r["path"])]["private"]["tool"]["ci95_pct"]
+    r["public_tool_ci95_pct"] = ENTRY[(r["model"], r["path"])]["public"]["tool"]["ci95_pct"]
+    r["key"] = ENTRY[(r["model"], r["path"])]["key"]
+    r["private_tool"] = {"success_pct": r["private_tool_pct"], "ci95_pct": r["private_tool_ci95_pct"]}   # for the scorecard
+    r["public_tool"] = {"success_pct": r["public_tool_pct"], "ci95_pct": r["public_tool_ci95_pct"]}
+r2, r3 = ranking[1], ranking[2]
+inside = (r3["private_tool_ci95_pct"][0] <= r2["private_tool_pct"] <= r3["private_tool_ci95_pct"][1]
+          and r2["private_tool_ci95_pct"][0] <= r3["private_tool_pct"] <= r2["private_tool_ci95_pct"][1])
 
 prov1 = open(f"{R}/model_provenance.txt").read().strip().split("\n")
 provR = open(f"{R}/model_provenance_R.txt").read().strip().split("\n")
@@ -132,7 +145,9 @@ res = {
     "paths": paths_out,
     "stage2_selection": {"rule": "two highest private-set tool-setup success, each model at its better path; ties: public, then fewer critical failures (registered 16 Nov, before any result)",
                          "ranking": ranking, "selected": [r["model"] + " (" + PATH_NAME[r["path"]] + ")" for r in ranking[:2]],
-                         "note": "the second place (71.4) and the third (68.3) are inside each other's 95% CIs; the rule is applied as registered"},
+                         "second_third_inside_each_others_ci": inside,
+                         "note": f"the second place ({r2['private_tool_pct']}) and the third ({r3['private_tool_pct']}) are "
+                                 + ("inside" if inside else "not inside") + " each other's 95% CIs; the rule is applied as registered"},
     "contamination_check": "no path is much stronger on public than on private: largest public lead "
                            + str(max(-e["private_minus_public_tool_points"] for e in paths_out)) + " points",
     "machines": {"first": {"parts": "13 public parts", "when": "16-17 Nov 2026", "gpu": open(f"{R}/gpu.txt").read().strip(),
@@ -144,8 +159,44 @@ res = {
                              "note": "Fanar 2 27B's three parts ran with the server prompt cache off and a fresh server per part (amendment 6); the test died once during its template private part, which was discarded and rerun"}},
     "model_sha256": [l for l in prov1 if "gguf" in l], "llama_cpp": [l for l in prov1 if l.startswith("llama.cpp")],
     "reply_times": "RTX 4090 on both machines; Fanar 2 27B adapter public and all private parts on the restart machine; compare within a set",
-    "results_commit": subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip(),
+    "results_commit": subprocess.run(["git", "log", "-1", "--format=%h", "--", R], capture_output=True, text=True).stdout.strip(),
 }
+
+# counts the page states, computed here so no page line types them (13 Dec 2026, page rebuilt in the current design)
+lead = max(paths_out, key=lambda e: -e["private_minus_public_tool_points"])
+dub = [e for e in paths_out if e["dubai_common_setup"].get("success_pct") is not None]
+res["counts"] = {
+    "models": len(MODELS), "paths": len(paths_out),
+    "scenarios_public": paths_out[0]["public"]["tool"]["scenarios"], "scenarios_private": paths_out[0]["private"]["tool"]["scenarios"],
+    "reps": len({r["rep"] for r in rows(f"{R}/{paths_out[0]['key']}-{paths_out[0]['path']}-public", "scored.csv") if r["arm"] == "tool"
+                 and r["category"] not in ("emergency", "complaint", "medical")}),
+    "runs_scored": paths_out[0]["public"]["tool"]["runs_scored"], "runs_counted": paths_out[0]["public"]["tool"]["runs_counted"],
+    "runs_per_path_and_set": sum(paths_out[0]["public"][a]["runs_counted"] for a in ARMS),
+    "table_beats_tool_private": sum(e["private"]["table"]["success_pct"] > e["private"]["tool"]["success_pct"] for e in paths_out),
+    "largest_public_lead_points": -lead["private_minus_public_tool_points"],
+    "largest_public_lead_model": lead["model"], "largest_public_lead_path": lead["path"],
+    "dubai_measured_paths": len(dub),
+    "dubai_inside_riyadh_public_tool_ci": sum(e["public"]["tool"]["ci95_pct"][0] <= e["dubai_common_setup"]["success_pct"]
+                                              <= e["public"]["tool"]["ci95_pct"][1] for e in dub),
+    "private_minus_public_tool_mean_points": round(sum(e["private_minus_public_tool_points"] for e in paths_out) / len(paths_out), 1),
+    "bootstrap_draws": inspect.signature(boot).parameters["n"].default,
+    "bootstrap_seed": inspect.signature(boot).parameters["seed"].default,
+}
+two = [k for k, _, ps, _ in MODELS if len(ps) == 2]
+res["counts"]["models_with_two_paths"] = len(two)
+res["counts"]["adapter_above_own_format_private_tool"] = sum(
+    ENTRY[(n, "prompted")]["private"]["tool"]["success_pct"] > ENTRY[(n, [q for q in ps if q != "prompted"][0])]["private"]["tool"]["success_pct"]
+    for k, n, ps, _ in MODELS if len(ps) == 2)
+m = re.search(r"of the (\d+) messages marked by both, (\d+) agree", open("trials/jt-02-riyadh-clinic.yaml", encoding="utf-8").read())
+res["counts"]["reviewer_messages_both"], res["counts"]["reviewer_messages_agree"] = int(m.group(1)), int(m.group(2))
+# A161 (CSO, 10 Dec 2026): the disclosure for the jt-02 pages, in the approved words
+res["disclosures"] = {"private_set_exposure": {
+    "date": "2026-12-10", "day": 10, "year": 2026, "scenarios": 15, "of": res["counts"]["scenarios_private"],
+    "text": "On 10 December 2026, after every private run had finished, the flagged conversations from 15 of the 42 private "
+            "scenarios were uploaded by mistake to a third-party cloud service with model training switched off; they were "
+            "not read, and the set stays sealed."}}
+assert all(e["public"][a]["runs_counted"] == e["private"][a]["runs_counted"] == res["counts"]["runs_counted"]
+           for e in paths_out for a in ARMS)
 json.dump(res, open("findings/jt02-riyadh-stage1/results.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 for e in paths_out:
     print(f"{e['model']:<13}{e['path']:<9} pub {e['public']['tool']['success_pct']:>5} {e['public']['tool']['ci95_pct']}  "
