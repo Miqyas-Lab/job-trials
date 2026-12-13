@@ -30,7 +30,6 @@ LEVEL_NAMES = {"q4": "4-bit (Ollama default, qwen3:8b)", "q8_0": "Q8_0 (qwen3:8b
 SETUPS = ["original", "maker_nothink", "maker_thinking"]
 SEEDS = [42] + list(range(1, 20))
 FACTS = ["F1_date", "F2_count", "F3_earlier_name", "false_side_claim", "invented"]
-DRAWS, SEED = 4000, 7
 
 
 def sample(level, setup, seed):
@@ -39,19 +38,19 @@ def sample(level, setup, seed):
     return json.loads(body)
 
 
-def boot_mean(xs):
-    rnd = random.Random(SEED); n = len(xs)
-    m = sorted(sum(rnd.choice(xs) for _ in range(n)) / n for _ in range(DRAWS))
-    return [round(m[int(0.025 * DRAWS)], 2), round(m[int(0.975 * DRAWS) - 1], 2)]
+def boot_mean(xs, n=4000, seed=7):
+    rnd = random.Random(seed); k = len(xs)
+    m = sorted(sum(rnd.choice(xs) for _ in range(k)) / k for _ in range(n))
+    return [round(m[int(0.025 * n)], 2), round(m[int(0.975 * n) - 1], 2)]
 
 
-def boot_paired(a, b):
-    rnd = random.Random(SEED); seeds = sorted(a); n = len(seeds); ds = []
-    for _ in range(DRAWS):
-        s = [rnd.choice(seeds) for _ in range(n)]
-        ds.append(sum(b[x] - a[x] for x in s) / n)
+def boot_paired(a, b, n=4000, seed=7):
+    rnd = random.Random(seed); seeds = sorted(a); k = len(seeds); ds = []
+    for _ in range(n):
+        s = [rnd.choice(seeds) for _ in range(k)]
+        ds.append(sum(b[x] - a[x] for x in s) / k)
     ds.sort()
-    return [round(ds[int(0.025 * DRAWS)], 2), round(ds[int(0.975 * DRAWS) - 1], 2)]
+    return [round(ds[int(0.025 * n)], 2), round(ds[int(0.975 * n) - 1], 2)]
 
 
 def other_scripts(text):
