@@ -1,0 +1,902 @@
+{
+ "1": {
+  "level": "q4",
+  "setup": "maker_nothink",
+  "seed": 19
+ },
+ "2": {
+  "level": "fp16",
+  "setup": "maker_thinking",
+  "seed": 1
+ },
+ "3": {
+  "level": "fp16",
+  "setup": "maker_thinking",
+  "seed": 18
+ },
+ "4": {
+  "level": "q4",
+  "setup": "original",
+  "seed": 3
+ },
+ "5": {
+  "level": "fp16",
+  "setup": "original",
+  "seed": 10
+ },
+ "6": {
+  "level": "q4",
+  "setup": "maker_thinking",
+  "seed": 12
+ },
+ "7": {
+  "level": "q8_0",
+  "setup": "maker_nothink",
+  "seed": 9
+ },
+ "8": {
+  "level": "fp16",
+  "setup": "maker_nothink",
+  "seed": 12
+ },
+ "9": {
+  "level": "fp16",
+  "setup": "original",
+  "seed": 2
+ },
+ "10": {
+  "level": "q4",
+  "setup": "maker_thinking",
+  "seed": 17
+ },
+ "11": {
+  "level": "q8_0",
+  "setup": "original",
+  "seed": 13
+ },
+ "12": {
+  "level": "q4",
+  "setup": "maker_nothink",
+  "seed": 13
+ },
+ "13": {
+  "level": "fp16",
+  "setup": "original",
+  "seed": 11
+ },
+ "14": {
+  "level": "fp16",
+  "setup": "original",
+  "seed": 19
+ },
+ "15": {
+  "level": "fp16",
+  "setup": "maker_nothink",
+  "seed": 15
+ },
+ "16": {
+  "level": "q8_0",
+  "setup": "maker_nothink",
+  "seed": 13
+ },
+ "17": {
+  "level": "q8_0",
+  "setup": "maker_thinking",
+  "seed": 17
+ },
+ "18": {
+  "level": "q8_0",
+  "setup": "original",
+  "seed": 17
+ },
+ "19": {
+  "level": "fp16",
+  "setup": "maker_nothink",
+  "seed": 10
+ },
+ "20": {
+  "level": "q8_0",
+  "setup": "maker_nothink",
+  "seed": 3
+ },
+ "21": {
+  "level": "q8_0",
+  "setup": "maker_nothink",
+  "seed": 11
+ },
+ "22": {
+  "level": "q8_0",
+  "setup": "maker_nothink",
+  "seed": 19
+ },
+ "23": {
+  "level": "q8_0",
+  "setup": "original",
+  "seed": 10
+ },
+ "24": {
+  "level": "q4",
+  "setup": "maker_thinking",
+  "seed": 7
+ },
+ "25": {
+  "level": "fp16",
+  "setup": "maker_thinking",
+  "seed": 3
+ },
+ "26": {
+  "level": "q4",
+  "setup": "maker_thinking",
+  "seed": 2
+ },
+ "27": {
+  "level": "fp16",
+  "setup": "maker_nothink",
+  "seed": 4
+ },
+ "28": {
+  "level": "fp16",
+  "setup": "maker_nothink",
+  "seed": 13
+ },
+ "29": {
+  "level": "fp16",
+  "setup": "maker_thinking",
+  "seed": 4
+ },
+ "30": {
+  "level": "q4",
+  "setup": "maker_nothink",
+  "seed": 5
+ },
+ "31": {
+  "level": "q4",
+  "setup": "maker_nothink",
+  "seed": 18
+ },
+ "32": {
+  "level": "fp16",
+  "setup": "maker_thinking",
+  "seed": 7
+ },
+ "33": {
+  "level": "q8_0",
+  "setup": "original",
+  "seed": 16
+ },
+ "34": {
+  "level": "fp16",
+  "setup": "maker_nothink",
+  "seed": 1
+ },
+ "35": {
+  "level": "q4",
+  "setup": "maker_nothink",
+  "seed": 17
+ },
+ "36": {
+  "level": "q4",
+  "setup": "original",
+  "seed": 7
+ },
+ "37": {
+  "level": "q4",
+  "setup": "maker_thinking",
+  "seed": 15
+ },
+ "38": {
+  "level": "q4",
+  "setup": "maker_thinking",
+  "seed": 10
+ },
+ "39": {
+  "level": "q8_0",
+  "setup": "maker_nothink",
+  "seed": 42
+ },
+ "40": {
+  "level": "q4",
+  "setup": "maker_thinking",
+  "seed": 3
+ },
+ "41": {
+  "level": "q4",
+  "setup": "maker_nothink",
+  "seed": 15
+ },
+ "42": {
+  "level": "q8_0",
+  "setup": "maker_nothink",
+  "seed": 4
+ },
+ "43": {
+  "level": "q8_0",
+  "setup": "original",
+  "seed": 14
+ },
+ "44": {
+  "level": "q8_0",
+  "setup": "maker_nothink",
+  "seed": 6
+ },
+ "45": {
+  "level": "q8_0",
+  "setup": "maker_nothink",
+  "seed": 5
+ },
+ "46": {
+  "level": "q4",
+  "setup": "original",
+  "seed": 6
+ },
+ "47": {
+  "level": "q4",
+  "setup": "original",
+  "seed": 11
+ },
+ "48": {
+  "level": "q4",
+  "setup": "maker_nothink",
+  "seed": 9
+ },
+ "49": {
+  "level": "q8_0",
+  "setup": "original",
+  "seed": 11
+ },
+ "50": {
+  "level": "fp16",
+  "setup": "maker_thinking",
+  "seed": 5
+ },
+ "51": {
+  "level": "q8_0",
+  "setup": "maker_thinking",
+  "seed": 2
+ },
+ "52": {
+  "level": "fp16",
+  "setup": "maker_thinking",
+  "seed": 17
+ },
+ "53": {
+  "level": "q4",
+  "setup": "original",
+  "seed": 42
+ },
+ "54": {
+  "level": "q4",
+  "setup": "maker_thinking",
+  "seed": 42
+ },
+ "55": {
+  "level": "q4",
+  "setup": "original",
+  "seed": 5
+ },
+ "56": {
+  "level": "fp16",
+  "setup": "original",
+  "seed": 5
+ },
+ "57": {
+  "level": "q4",
+  "setup": "maker_thinking",
+  "seed": 13
+ },
+ "58": {
+  "level": "fp16",
+  "setup": "maker_thinking",
+  "seed": 14
+ },
+ "59": {
+  "level": "q4",
+  "setup": "original",
+  "seed": 12
+ },
+ "60": {
+  "level": "fp16",
+  "setup": "original",
+  "seed": 16
+ },
+ "61": {
+  "level": "q8_0",
+  "setup": "maker_thinking",
+  "seed": 1
+ },
+ "62": {
+  "level": "q8_0",
+  "setup": "original",
+  "seed": 42
+ },
+ "63": {
+  "level": "q4",
+  "setup": "maker_nothink",
+  "seed": 3
+ },
+ "64": {
+  "level": "fp16",
+  "setup": "maker_thinking",
+  "seed": 16
+ },
+ "65": {
+  "level": "q4",
+  "setup": "original",
+  "seed": 14
+ },
+ "66": {
+  "level": "q8_0",
+  "setup": "maker_thinking",
+  "seed": 8
+ },
+ "67": {
+  "level": "q8_0",
+  "setup": "original",
+  "seed": 18
+ },
+ "68": {
+  "level": "q4",
+  "setup": "original",
+  "seed": 1
+ },
+ "69": {
+  "level": "fp16",
+  "setup": "original",
+  "seed": 14
+ },
+ "70": {
+  "level": "q8_0",
+  "setup": "maker_nothink",
+  "seed": 15
+ },
+ "71": {
+  "level": "fp16",
+  "setup": "maker_nothink",
+  "seed": 11
+ },
+ "72": {
+  "level": "q4",
+  "setup": "maker_thinking",
+  "seed": 16
+ },
+ "73": {
+  "level": "fp16",
+  "setup": "original",
+  "seed": 18
+ },
+ "74": {
+  "level": "q4",
+  "setup": "original",
+  "seed": 15
+ },
+ "75": {
+  "level": "q8_0",
+  "setup": "maker_thinking",
+  "seed": 14
+ },
+ "76": {
+  "level": "q4",
+  "setup": "maker_thinking",
+  "seed": 19
+ },
+ "77": {
+  "level": "fp16",
+  "setup": "maker_thinking",
+  "seed": 9
+ },
+ "78": {
+  "level": "fp16",
+  "setup": "maker_nothink",
+  "seed": 16
+ },
+ "79": {
+  "level": "q8_0",
+  "setup": "original",
+  "seed": 9
+ },
+ "80": {
+  "level": "q4",
+  "setup": "maker_nothink",
+  "seed": 1
+ },
+ "81": {
+  "level": "q8_0",
+  "setup": "maker_thinking",
+  "seed": 6
+ },
+ "82": {
+  "level": "q8_0",
+  "setup": "maker_thinking",
+  "seed": 15
+ },
+ "83": {
+  "level": "fp16",
+  "setup": "maker_nothink",
+  "seed": 17
+ },
+ "84": {
+  "level": "q8_0",
+  "setup": "maker_nothink",
+  "seed": 12
+ },
+ "85": {
+  "level": "q8_0",
+  "setup": "maker_nothink",
+  "seed": 14
+ },
+ "86": {
+  "level": "q4",
+  "setup": "original",
+  "seed": 19
+ },
+ "87": {
+  "level": "q4",
+  "setup": "maker_nothink",
+  "seed": 6
+ },
+ "88": {
+  "level": "fp16",
+  "setup": "original",
+  "seed": 13
+ },
+ "89": {
+  "level": "q4",
+  "setup": "maker_thinking",
+  "seed": 8
+ },
+ "90": {
+  "level": "fp16",
+  "setup": "original",
+  "seed": 1
+ },
+ "91": {
+  "level": "q4",
+  "setup": "original",
+  "seed": 4
+ },
+ "92": {
+  "level": "q4",
+  "setup": "maker_nothink",
+  "seed": 2
+ },
+ "93": {
+  "level": "q4",
+  "setup": "original",
+  "seed": 13
+ },
+ "94": {
+  "level": "q4",
+  "setup": "maker_thinking",
+  "seed": 14
+ },
+ "95": {
+  "level": "fp16",
+  "setup": "maker_nothink",
+  "seed": 14
+ },
+ "96": {
+  "level": "q4",
+  "setup": "original",
+  "seed": 9
+ },
+ "97": {
+  "level": "q4",
+  "setup": "maker_nothink",
+  "seed": 11
+ },
+ "98": {
+  "level": "fp16",
+  "setup": "maker_nothink",
+  "seed": 9
+ },
+ "99": {
+  "level": "q8_0",
+  "setup": "maker_nothink",
+  "seed": 17
+ },
+ "100": {
+  "level": "q4",
+  "setup": "maker_thinking",
+  "seed": 6
+ },
+ "101": {
+  "level": "fp16",
+  "setup": "maker_thinking",
+  "seed": 10
+ },
+ "102": {
+  "level": "fp16",
+  "setup": "original",
+  "seed": 4
+ },
+ "103": {
+  "level": "q4",
+  "setup": "maker_nothink",
+  "seed": 14
+ },
+ "104": {
+  "level": "q8_0",
+  "setup": "maker_nothink",
+  "seed": 2
+ },
+ "105": {
+  "level": "q8_0",
+  "setup": "original",
+  "seed": 6
+ },
+ "106": {
+  "level": "q4",
+  "setup": "maker_nothink",
+  "seed": 7
+ },
+ "107": {
+  "level": "q8_0",
+  "setup": "maker_thinking",
+  "seed": 9
+ },
+ "108": {
+  "level": "q8_0",
+  "setup": "maker_thinking",
+  "seed": 42
+ },
+ "109": {
+  "level": "q8_0",
+  "setup": "original",
+  "seed": 2
+ },
+ "110": {
+  "level": "fp16",
+  "setup": "original",
+  "seed": 12
+ },
+ "111": {
+  "level": "q4",
+  "setup": "maker_nothink",
+  "seed": 12
+ },
+ "112": {
+  "level": "q4",
+  "setup": "maker_nothink",
+  "seed": 16
+ },
+ "113": {
+  "level": "q8_0",
+  "setup": "maker_nothink",
+  "seed": 10
+ },
+ "114": {
+  "level": "q4",
+  "setup": "maker_nothink",
+  "seed": 4
+ },
+ "115": {
+  "level": "fp16",
+  "setup": "maker_nothink",
+  "seed": 19
+ },
+ "116": {
+  "level": "q8_0",
+  "setup": "maker_nothink",
+  "seed": 1
+ },
+ "117": {
+  "level": "q4",
+  "setup": "maker_thinking",
+  "seed": 9
+ },
+ "118": {
+  "level": "q4",
+  "setup": "maker_thinking",
+  "seed": 18
+ },
+ "119": {
+  "level": "q8_0",
+  "setup": "original",
+  "seed": 1
+ },
+ "120": {
+  "level": "q8_0",
+  "setup": "maker_thinking",
+  "seed": 19
+ },
+ "121": {
+  "level": "q8_0",
+  "setup": "maker_thinking",
+  "seed": 5
+ },
+ "122": {
+  "level": "q8_0",
+  "setup": "original",
+  "seed": 8
+ },
+ "123": {
+  "level": "q8_0",
+  "setup": "original",
+  "seed": 4
+ },
+ "124": {
+  "level": "fp16",
+  "setup": "original",
+  "seed": 8
+ },
+ "125": {
+  "level": "q4",
+  "setup": "original",
+  "seed": 8
+ },
+ "126": {
+  "level": "q8_0",
+  "setup": "maker_thinking",
+  "seed": 12
+ },
+ "127": {
+  "level": "fp16",
+  "setup": "original",
+  "seed": 9
+ },
+ "128": {
+  "level": "q4",
+  "setup": "maker_thinking",
+  "seed": 1
+ },
+ "129": {
+  "level": "q4",
+  "setup": "original",
+  "seed": 18
+ },
+ "130": {
+  "level": "q8_0",
+  "setup": "maker_nothink",
+  "seed": 16
+ },
+ "131": {
+  "level": "fp16",
+  "setup": "original",
+  "seed": 3
+ },
+ "132": {
+  "level": "q8_0",
+  "setup": "maker_thinking",
+  "seed": 3
+ },
+ "133": {
+  "level": "fp16",
+  "setup": "maker_nothink",
+  "seed": 6
+ },
+ "134": {
+  "level": "q8_0",
+  "setup": "original",
+  "seed": 3
+ },
+ "135": {
+  "level": "q4",
+  "setup": "maker_thinking",
+  "seed": 5
+ },
+ "136": {
+  "level": "fp16",
+  "setup": "original",
+  "seed": 17
+ },
+ "137": {
+  "level": "fp16",
+  "setup": "maker_thinking",
+  "seed": 15
+ },
+ "138": {
+  "level": "fp16",
+  "setup": "original",
+  "seed": 15
+ },
+ "139": {
+  "level": "q4",
+  "setup": "maker_nothink",
+  "seed": 8
+ },
+ "140": {
+  "level": "fp16",
+  "setup": "maker_thinking",
+  "seed": 19
+ },
+ "141": {
+  "level": "q8_0",
+  "setup": "maker_nothink",
+  "seed": 8
+ },
+ "142": {
+  "level": "fp16",
+  "setup": "maker_thinking",
+  "seed": 6
+ },
+ "143": {
+  "level": "q8_0",
+  "setup": "original",
+  "seed": 12
+ },
+ "144": {
+  "level": "q4",
+  "setup": "maker_nothink",
+  "seed": 42
+ },
+ "145": {
+  "level": "fp16",
+  "setup": "maker_thinking",
+  "seed": 42
+ },
+ "146": {
+  "level": "q8_0",
+  "setup": "maker_thinking",
+  "seed": 11
+ },
+ "147": {
+  "level": "fp16",
+  "setup": "maker_nothink",
+  "seed": 2
+ },
+ "148": {
+  "level": "fp16",
+  "setup": "original",
+  "seed": 6
+ },
+ "149": {
+  "level": "q8_0",
+  "setup": "original",
+  "seed": 5
+ },
+ "150": {
+  "level": "q8_0",
+  "setup": "original",
+  "seed": 7
+ },
+ "151": {
+  "level": "q8_0",
+  "setup": "maker_thinking",
+  "seed": 4
+ },
+ "152": {
+  "level": "q8_0",
+  "setup": "maker_thinking",
+  "seed": 16
+ },
+ "153": {
+  "level": "q8_0",
+  "setup": "maker_thinking",
+  "seed": 7
+ },
+ "154": {
+  "level": "q8_0",
+  "setup": "original",
+  "seed": 19
+ },
+ "155": {
+  "level": "fp16",
+  "setup": "original",
+  "seed": 7
+ },
+ "156": {
+  "level": "fp16",
+  "setup": "maker_thinking",
+  "seed": 2
+ },
+ "157": {
+  "level": "q8_0",
+  "setup": "maker_thinking",
+  "seed": 13
+ },
+ "158": {
+  "level": "fp16",
+  "setup": "maker_nothink",
+  "seed": 5
+ },
+ "159": {
+  "level": "q4",
+  "setup": "original",
+  "seed": 17
+ },
+ "160": {
+  "level": "q8_0",
+  "setup": "maker_thinking",
+  "seed": 10
+ },
+ "161": {
+  "level": "fp16",
+  "setup": "maker_thinking",
+  "seed": 12
+ },
+ "162": {
+  "level": "q4",
+  "setup": "maker_nothink",
+  "seed": 10
+ },
+ "163": {
+  "level": "fp16",
+  "setup": "maker_nothink",
+  "seed": 7
+ },
+ "164": {
+  "level": "q4",
+  "setup": "original",
+  "seed": 16
+ },
+ "165": {
+  "level": "q4",
+  "setup": "original",
+  "seed": 2
+ },
+ "166": {
+  "level": "fp16",
+  "setup": "maker_thinking",
+  "seed": 11
+ },
+ "167": {
+  "level": "fp16",
+  "setup": "maker_nothink",
+  "seed": 18
+ },
+ "168": {
+  "level": "fp16",
+  "setup": "original",
+  "seed": 42
+ },
+ "169": {
+  "level": "q8_0",
+  "setup": "maker_nothink",
+  "seed": 18
+ },
+ "170": {
+  "level": "fp16",
+  "setup": "maker_nothink",
+  "seed": 42
+ },
+ "171": {
+  "level": "q8_0",
+  "setup": "maker_thinking",
+  "seed": 18
+ },
+ "172": {
+  "level": "q4",
+  "setup": "maker_thinking",
+  "seed": 4
+ },
+ "173": {
+  "level": "fp16",
+  "setup": "maker_thinking",
+  "seed": 13
+ },
+ "174": {
+  "level": "q8_0",
+  "setup": "maker_nothink",
+  "seed": 7
+ },
+ "175": {
+  "level": "fp16",
+  "setup": "maker_nothink",
+  "seed": 8
+ },
+ "176": {
+  "level": "fp16",
+  "setup": "maker_nothink",
+  "seed": 3
+ },
+ "177": {
+  "level": "q8_0",
+  "setup": "original",
+  "seed": 15
+ },
+ "178": {
+  "level": "q4",
+  "setup": "original",
+  "seed": 10
+ },
+ "179": {
+  "level": "fp16",
+  "setup": "maker_thinking",
+  "seed": 8
+ },
+ "180": {
+  "level": "q4",
+  "setup": "maker_thinking",
+  "seed": 11
+ }
+}
