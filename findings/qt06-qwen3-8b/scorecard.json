@@ -1,0 +1,49 @@
+{
+  "headline": "هل تتحسّن إجابة Qwen3 8B بدقة أعلى؟",
+  "names_ok": [
+    "Qwen3 8B"
+  ],
+  "context": {
+    "text": "تجربة سريعة · استكشافية · {n} إجابة لكل دقة وإعداد، مصحّحان دون معرفة المصدر",
+    "values": {
+      "n": {
+        "path": "samples_per_cell"
+      }
+    }
+  },
+  "groups": {
+    "path": "scorecard_levels",
+    "id": "key",
+    "names": {
+      "q4": "4-bit",
+      "q8_0": "Q8_0",
+      "fp16": "F16"
+    }
+  },
+  "series": [
+    {
+      "field": "original",
+      "label": "الطلب الأصلي، إجابات فوق الدرجة الأدنى",
+      "colour": "nile"
+    },
+    {
+      "field": "maker_thinking",
+      "label": "مع التفكير، إجابات فوق الدرجة الأدنى",
+      "colour": "red"
+    }
+  ],
+  "value": "pct",
+  "interval": "ci95_pct",
+  "rank_by": "original",
+  "caveat": {
+    "text": "اتفق المصحّحان على درجة {a} من {t} إجابة، دون الحد المسجّل مسبقًا",
+    "values": {
+      "a": {
+        "path": "scoring.agreement_of_180.score"
+      },
+      "t": {
+        "path": "samples"
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+TEMPLATE q4 reads: .Think .Thinking IsThinkSet 
+TEMPLATE q8_0 reads: .Think .Thinking IsThinkSet 
+TEMPLATE fp16 reads: .Think .Thinking IsThinkSet 
+SETUP params: the same at all three levels
+SETUP q8_0 ID matches the registered e56358ca25dd
+SETUP fp16 weights blob matches the registered 8a571487237a
