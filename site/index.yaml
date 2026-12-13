@@ -71,13 +71,13 @@ trials:            # newest first
     type: quick
     date: '2026-12-13'
     title: 'هل تتغيّر إجابة Qwen3 8B عن سؤال الامتحان الأول بدقة أعلى؟'
-    metric: 'إجابات فوق الدرجة الأدنى، بالطلب الأصلي ومع التفكير'
+    metric: 'إجابات فوق الدرجة الأدنى'
     model: Qwen3 8B
     bars:
-      أصلي 4-bit: 'qt06-qwen3-8b:scorecard_levels[key=q4].original.pct'
-      أصلي F16: 'qt06-qwen3-8b:scorecard_levels[key=fp16].original.pct'
-      تفكير 4-bit: 'qt06-qwen3-8b:scorecard_levels[key=q4].maker_thinking.pct'
-      تفكير F16: 'qt06-qwen3-8b:scorecard_levels[key=fp16].maker_thinking.pct'
+      4-bit أصلي: 'qt06-qwen3-8b:scorecard_levels[key=q4].original.pct'
+      F16 أصلي: 'qt06-qwen3-8b:scorecard_levels[key=fp16].original.pct'
+      4-bit تفكير: 'qt06-qwen3-8b:scorecard_levels[key=q4].maker_thinking.pct'
+      F16 تفكير: 'qt06-qwen3-8b:scorecard_levels[key=fp16].maker_thinking.pct'
   - slug: qt05-inkling-2-mini
     type: quick
     date: "2026-11-24"
