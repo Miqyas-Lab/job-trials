@@ -1,0 +1,55 @@
+{
+  "headline": "هل يدير نموذج عربي مفتوح استقبال عيادة في الرياض؟",
+  "names_ok": [
+    "Jais 3 7B",
+    "Fanar 2 27B",
+    "Qwen3 8B",
+    "Falcon-H1 7B",
+    "Qwen3 4B",
+    "Jais 3 3.7B",
+    "ALLaM 7B",
+    "SILMA 9B"
+  ],
+  "context": {
+    "text": "تجربة سريعة · استكشافية · {a} حالة خاصة و{b} عامة × {r} محاولات، أداة التاريخ",
+    "values": {
+      "a": {
+        "path": "counts.scenarios_private"
+      },
+      "b": {
+        "path": "counts.scenarios_public"
+      },
+      "r": {
+        "path": "counts.reps"
+      }
+    }
+  },
+  "groups": {
+    "path": "stage2_selection.ranking",
+    "id": "key",
+    "names": {
+      "jais3-7b": "Jais 3 7B",
+      "fanar-2-27b": "Fanar 2 27B",
+      "qwen3-8b": "Qwen3 8B",
+      "falcon-h1-7b": "Falcon-H1 7B",
+      "qwen3-4b": "Qwen3 4B",
+      "jais3-3.7b": "Jais 3 3.7B",
+      "allam-7b": "ALLaM 7B",
+      "silma-9b": "SILMA 9B"
+    }
+  },
+  "series": [
+    {
+      "field": "private_tool",
+      "label": "محادثات صحيحة كاملة على الحالات الخاصة، مع فترة الثقة",
+      "colour": "nile"
+    }
+  ],
+  "value": "success_pct",
+  "interval": "ci95_pct",
+  "rank_by": "private_tool",
+  "caveat": {
+    "text": "كل نموذج بطريقته الأفضل؛ الفرق بين الثاني والثالث داخل فترتي الثقة",
+    "values": {}
+  }
+}

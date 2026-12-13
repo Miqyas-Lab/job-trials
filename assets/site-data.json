@@ -398,6 +398,34 @@
  ],
  "trials": [
   {
+   "slug": "jt02-riyadh-stage1",
+   "type": "quick",
+   "type_label": "تجربة سريعة",
+   "date": "2026-12-13",
+   "title": "هل يدير نموذج عربي مفتوح استقبال عيادة في الرياض؟",
+   "metric": "صحيحة كاملة، الحالات الخاصة",
+   "model": null,
+   "bars": [
+    {
+     "label": "Jais 3 7B",
+     "v": 77.0
+    },
+    {
+     "label": "Fanar 2 27B",
+     "v": 71.4
+    },
+    {
+     "label": "Qwen3 8B",
+     "v": 68.3
+    },
+    {
+     "label": "Falcon-H1 7B",
+     "v": 66.7
+    }
+   ],
+   "url": "/findings/jt02-riyadh-stage1/"
+  },
+  {
    "slug": "qt06-qwen3-8b",
    "type": "quick",
    "type_label": "تجربة سريعة",

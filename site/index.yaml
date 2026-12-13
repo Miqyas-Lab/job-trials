@@ -67,6 +67,16 @@ explorer:
       Qwen3 4B: "frontdesk-v2:models[key=qwen3-4b-q4-v2]"
 
 trials:            # newest first
+  - slug: jt02-riyadh-stage1
+    type: quick
+    date: '2026-12-13'
+    title: 'هل يدير نموذج عربي مفتوح استقبال عيادة في الرياض؟'
+    metric: 'صحيحة كاملة، الحالات الخاصة'
+    bars:
+      Jais 3 7B: 'jt02-riyadh-stage1:stage2_selection.ranking[key=jais3-7b].private_tool_pct'
+      Fanar 2 27B: 'jt02-riyadh-stage1:stage2_selection.ranking[key=fanar-2-27b].private_tool_pct'
+      Qwen3 8B: 'jt02-riyadh-stage1:stage2_selection.ranking[key=qwen3-8b].private_tool_pct'
+      Falcon-H1 7B: 'jt02-riyadh-stage1:stage2_selection.ranking[key=falcon-h1-7b].private_tool_pct'
   - slug: qt06-qwen3-8b
     type: quick
     date: '2026-12-13'
