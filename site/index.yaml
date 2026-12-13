@@ -67,6 +67,17 @@ explorer:
       Qwen3 4B: "frontdesk-v2:models[key=qwen3-4b-q4-v2]"
 
 trials:            # newest first
+  - slug: qt06-qwen3-8b
+    type: quick
+    date: '2026-12-13'
+    title: 'هل تتغيّر إجابة Qwen3 8B عن سؤال الامتحان الأول بدقة أعلى؟'
+    metric: 'إجابات فوق الدرجة الأدنى'
+    model: Qwen3 8B
+    bars:
+      4-bit أصلي: 'qt06-qwen3-8b:scorecard_levels[key=q4].original.pct'
+      F16 أصلي: 'qt06-qwen3-8b:scorecard_levels[key=fp16].original.pct'
+      4-bit تفكير: 'qt06-qwen3-8b:scorecard_levels[key=q4].maker_thinking.pct'
+      F16 تفكير: 'qt06-qwen3-8b:scorecard_levels[key=fp16].maker_thinking.pct'
   - slug: qt05-inkling-2-mini
     type: quick
     date: "2026-11-24"
