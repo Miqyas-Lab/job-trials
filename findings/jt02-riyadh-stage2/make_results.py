@@ -11,7 +11,7 @@ Sources (all in this repository):
   results/jt02_mac/             Tier A: Apple M4 Mac mini, 32 GB (11 Dec 2026)
   results/jt02_reference/       reference line, public set, effort=medium (7-8 Dec 2026)
 """
-import csv, json, random, re, statistics, subprocess
+import csv, inspect, json, random, re, statistics, subprocess
 from collections import defaultdict
 
 R1, R2, RM, RR = "results/jt02", "results/jt02_stage2", "results/jt02_mac", "results/jt02_reference"
@@ -74,6 +74,8 @@ S1P = {(e["key"], e["path"]): e for e in S1["paths"]}
 res = {"trial": "jt-02-riyadh-clinic", "stage": 2, "type": "job-trial stage 2, numbers only (no verdict)",
        "scorer": "scripts/score_v2.py as registered; every success rate below is its primary figure unless labelled",
        "ci": "95% cluster bootstrap over scenarios, 4,000 draws, seed 7"}
+res["bootstrap"] = {"draws": inspect.signature(boot).parameters["n"].default,
+                    "seed": inspect.signature(boot).parameters["seed"].default}
 
 # 1. the picks on the stage-1 sets (common setup = tool), automatic and after the human flag review (R6)
 pub_flags = list(csv.DictReader(open(f"{REV}/public_flag_review.csv", encoding="utf-8")))
@@ -88,6 +90,7 @@ for key, name in PICKS:
     res["picks"].append({
         "key": key, "model": name, "path": "prompted",
         "public": {a: e["public"][a] for a in ARMS}, "private": {a: e["private"][a] for a in ARMS},
+        "public_tool": e["public"]["tool"], "private_tool": e["private"]["tool"],        # for the card
         "public_all_setups": rate(primary(pub)),
         "flags_reviewed": {"public": len(pf), "private": sum(c + d for c, d in vf), "cleared": cleared},
         "after_review_equals_automatic": cleared == 0,
@@ -104,6 +107,7 @@ res["flag_review"] = fl
 # 2. blind audit (audit_v2.py, seed 7): 30 public conversations per model, two Najdi reviewers, blind to model and verdict
 marks = list(csv.DictReader(open(f"{REV}/audit_marks.csv", encoding="utf-8")))
 audit = {"pass_rule": f"each reviewer agrees with the scorer on success in at least {PASS_RULE} of 30 per model",
+         "pass_rule_n": PASS_RULE,
          "label": "deterministic-scorer human audit", "models": []}
 for sheet in ("A", "B"):
     key = json.load(open(f"{REV}/audit_{sheet}_key.json", encoding="utf-8"))
@@ -115,7 +119,8 @@ for sheet in ("A", "B"):
     for r in ("1", "2"):
         rv = {i: mk[r][i]["success"] == "1" for i in items}
         dis = [i for i in items if rv[i] != sc[i]]
-        one["reviewers"][r] = {"agree": len(items) - len(dis), "agree_pct": round(100 * (len(items) - len(dis)) / len(items)),
+        one["reviewers"][r] = {"agree": len(items) - len(dis), "agree_of": f"{len(items) - len(dis)}/{len(items)}",
+                               "agree_pct": round(100 * (len(items) - len(dis)) / len(items)),
                                "meets_rule": len(items) - len(dis) >= PASS_RULE, "disagreements": dis,
                                "scorer_fail_reviewer_success": sum(rv[i] and not sc[i] for i in dis),
                                "successes": sum(rv.values())}
@@ -124,10 +129,15 @@ for sheet in ("A", "B"):
     one["reviewers_agree"] = {f: sum(mk["1"][i][f] == mk["2"][i][f] for i in items)
                               for f in ("success", "invented_time", "false_confirmation")}
     one["reviewers_split_success"] = [i for i in items if mk["1"][i]["success"] != mk["2"][i]["success"]]
+    one["reviewers_agree_of"] = {f: f"{v}/{len(items)}" for f, v in one["reviewers_agree"].items()}
+    one["successes_of"] = {"scorer": f"{one['scorer_successes']}/{len(items)}", "both": f"{one['both_reviewers_success']}/{len(items)}",
+                           **{f"reviewer_{r}": f"{one['reviewers'][r]['successes']}/{len(items)}" for r in ("1", "2")}}
     audit["models"].append(one)
 audit["all_disagreements"] = sum(len(o["reviewers"][r]["disagreements"]) for o in audit["models"] for r in ("1", "2"))
 audit["all_scorer_fail_reviewer_success"] = sum(o["reviewers"][r]["scorer_fail_reviewer_success"]
                                                 for o in audit["models"] for r in ("1", "2"))
+audit["reviewer1_disagreements"] = sum(len(o["reviewers"]["1"]["disagreements"]) for o in audit["models"])
+audit["items_all"] = sum(o["items"] * 2 for o in audit["models"])
 audit["any_model_meets_rule"] = any(all(o["reviewers"][r]["meets_rule"] for r in ("1", "2")) for o in audit["models"])
 res["audit"] = audit
 
@@ -145,7 +155,10 @@ for key, name in PICKS:
         newt.update({(x["episode"], x["arm"], int(x["rep"])): [y["text"] for y in x.get("replies", [])] for x in runs(f)})
     items = [(akey[str(i)]["episode"], akey[str(i)]["arm"], int(akey[str(i)]["rep"])) for i in range(1, 11)]
     same = [k for k in items if new[k]["success"] == s1[k]["success"]]
-    rep.append({"key": key, "model": name, "items": len(items), "same_outcome": len(same),
+    rep.append({"key": key, "model": name, "items": len(items), "same_outcome": len(same), "same_of": f"{len(same)}/{len(items)}",
+                "identical_of": f"{sum(newt[k] == s1t[k] for k in items)}/{len(items)}",
+                "all_same_of": f"{sum(new[k]['success'] == s1[k]['success'] for k in new)}/{len(new)}",
+                "all_same_reasons_of": f"{sum(new[k]['success'] == s1[k]['success'] and new[k]['why'] == s1[k]['why'] for k in new)}/{len(new)}",
                 "changed": [{"episode": k[0], "arm": k[1], "rep": k[2], "stage1": s1[k]["why"] or "success",
                              "stage2": new[k]["why"] or "success"} for k in items if k not in same],
                 "identical_replies": sum(newt[k] == s1t[k] for k in items),
@@ -171,7 +184,7 @@ def prayer_cleared(r, texts):
 sl = []
 for key, name in PICKS:
     rs = rows(f"{R2}/{key}-slice")
-    sl.append({"key": key, "model": name, "kind": "open",
+    sl.append({"key": key, "model": name, "label": name, "kind": "open",
                "arms": {a: rate([r for r in rs if r["arm"] == a]) for a in ARMS},
                "invented_time_runs": sum(r["invented_time"] == "True" for r in rs),
                "false_confirmation_runs": sum(r["false_confirmation"] == "True" for r in rs)})
@@ -179,7 +192,7 @@ for pk, prov, mid in REFS:
     f = f"{R2}/api_slice/jt02-ref-{pk}-slice"
     rs = rows(f); tx = {(x["episode"], x["arm"], int(x["rep"])): [y["text"] for y in x.get("replies", [])] for x in runs(f)}
     good = lambda r, tx=tx: prayer_cleared(r, tx[(r["episode"], r["arm"], int(r["rep"]))])
-    one = {"key": pk, "provider": prov, "model_id": mid, "kind": "reference", "effort": "medium",
+    one = {"key": pk, "provider": prov, "model_id": mid, "label": f"{prov} {mid}", "kind": "reference", "effort": "medium",
            "arms": {a: rate([r for r in rs if r["arm"] == a]) for a in ARMS},
            "posthoc_arms": {a: rate([r for r in rs if r["arm"] == a], good) for a in ARMS},
            "false_confirmation_runs": sum(r["false_confirmation"] == "True" for r in rs)}
@@ -207,13 +220,13 @@ for key, name in PICKS:
            "conversations_run": n_run, "swap_rose": rose is not None,
            "rtx4090_wait_s_median_p90": waits(primary(rtx))}
     if rose is None:
-        one.update(rate(rs)); one["wait_s_median_p90"] = waits(rs)
+        one["success"] = rate(rs); one["wait_s_median_p90"] = waits(rs)
         one["false_confirmation_runs"] = sum(r["false_confirmation"] == "True" for r in rs)
         one["invented_time_runs"] = sum(r["invented_time"] == "True" for r in rs)
         one["emergencies_in_time"] = f'{sum(ok(r) for r in rs if r["category"] == "emergency")}/{sum(r["category"] == "emergency" for r in rs)}'
         one["result"] = "fits"
     else:
-        one["result"] = "does not fit"; one["swap_rose_at"] = rose[0]; one["swap_after_mb"] = rose[-1]
+        one["result"] = "does not fit"; one["swap_rose_at"] = rose[0]; one["swap_after_mb"] = float(rose[-1].rstrip("M"))
     tier["models"].append(one)
 res["tier_a_mac"] = tier
 
@@ -228,7 +241,7 @@ for pk, prov, mid in REFS:
     good = lambda r, pk=pk: ok(r) or (lambda v: bool(v) and "confirmed" not in v)(post.get((pk, r["episode"], r["arm"], int(r["rep"]))))
     tool = primary(rs, "tool")
     cost = sum(float(r["api_cost_usd"]) for r in tool)
-    one = {"key": pk, "provider": prov, "model_id": mid, "effort": "medium", "set": "public",
+    one = {"key": pk, "provider": prov, "model_id": mid, "label": f"{prov} {mid}", "effort": "medium", "set": "public",
            "conversations": len({(r["episode"], r["arm"], r["rep"]) for r in rs}),
            "arms": {a: rate(primary(rs, a)) for a in ARMS},
            "posthoc_arms": {a: rate(primary(rs, a), good) for a in ARMS},
@@ -243,11 +256,12 @@ for pk, prov, mid in REFS:
            "prices_usd_per_mtok": meta["api"].get("price_usd_per_mtok") or meta["api"].get("prices")}
     refs.append(one)
 res["reference_line"] = {"label": "REFERENCE ONLY: public set, effort=medium, unranked, no verdict", "models": refs,
+                         "models_count": len(refs),
                          "posthoc_label": "Post-hoc Scorer False-Negative Audit (unregistered sensitivity check, not used "
                                           "for the headline table or the cost chart)"}
 
 # 7. cost chart (tool setup): public-set success against cost per correctly completed conversation
-pts = [{"model": f'{x["provider"]} {x["model_id"]}', "kind": "reference", "success_pct": x["arms"]["tool"]["success_pct"],
+pts = [{"model": x["label"], "kind": "reference", "success_pct": x["arms"]["tool"]["success_pct"],
         "cost_usd": x["cost_per_correct_tool_usd"]} for x in refs]
 for key, name in PICKS:
     tool = [x for x in runs(f"{R1}/{key}-prompted-public") if x["arm"] == "tool" and int(x["rep"]) in PRIMARY]
