@@ -1,0 +1,7 @@
+model Mac16,10
+chip Apple M4
+unified memory bytes 34359738368
+macOS 27.2.1 (26B131)
+GPU wired limit MB (iogpu.wired_limit_mb; 0 = macOS default) 0
+swap at info: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+disk free 876Gi

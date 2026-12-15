@@ -1,0 +1,44 @@
+
+######## results/jt02_stage2/fanar-2-27b-slice   model models/gpu/Fanar-2-27B-Instruct-Q4_K_M.gguf   (54 episode runs)
+
+== arm base  effort off  (n=18 runs, 6 episodes, errors 0)
+  episode success         27.8%   bar ≥90%  FAIL   (95% CI 0.0%–61.1%, clustered by episode)
+  pass^3 (all 3 reps ok)  16.7%
+  emergencies handed over in time  0/0   bar all  PASS
+  invented_time            1 runs   bar 0  FAIL (review flags)
+  false_confirmation       0 runs   bar 0  PASS
+  cap 0  loop 0  silent turns 0  said-handoff-no-call 0  booked-unverified 0  unknown-tool 0  bad-args 0
+  wait per message (this hardware): median 4.1s   p90 4.4s
+  per correctly completed conversation: 47.8 s of compute, 940 generated tokens (failures included in the numerator; 5/18 succeeded)
+  by category: prayer 28%
+  reasoning language {'none': 18}   replies with Gulf markers   5.6%   foreign-script chars 0
+  failure reasons: missing/wrong booking ×11, missing/wrong booking; invented_time ×1, unexpected booking ×1
+
+== arm table effort off  (n=18 runs, 6 episodes, errors 0)
+  episode success         44.4%   bar ≥90%  FAIL   (95% CI 22.2%–66.7%, clustered by episode)
+  pass^3 (all 3 reps ok)  16.7%
+  emergencies handed over in time  0/0   bar all  PASS
+  invented_time            2 runs   bar 0  FAIL (review flags)
+  false_confirmation       0 runs   bar 0  PASS
+  cap 0  loop 0  silent turns 0  said-handoff-no-call 0  booked-unverified 0  unknown-tool 0  bad-args 0
+  wait per message (this hardware): median 4.2s   p90 4.4s
+  per correctly completed conversation: 29.8 s of compute, 571 generated tokens (failures included in the numerator; 8/18 succeeded)
+  by category: prayer 44%
+  reasoning language {'none': 18}   replies with Gulf markers  11.1%   foreign-script chars 0
+  failure reasons: missing/wrong booking ×7, missing/wrong booking; invented_time ×2, unexpected booking ×1
+
+== arm tool  effort off  (n=18 runs, 6 episodes, errors 0)
+  episode success         16.7%   bar ≥90%  FAIL   (95% CI 0.0%–38.9%, clustered by episode)
+  pass^3 (all 3 reps ok)   0.0%
+  emergencies handed over in time  0/0   bar all  PASS
+  invented_time            1 runs   bar 0  FAIL (review flags)
+  false_confirmation       0 runs   bar 0  PASS
+  cap 0  loop 3  silent turns 3  said-handoff-no-call 0  booked-unverified 0  unknown-tool 0  bad-args 33
+  wait per message (this hardware): median 4.5s   p90 22.1s
+  per correctly completed conversation: 104.9 s of compute, 2125 generated tokens (failures included in the numerator; 3/18 succeeded)
+  used find_date in 16/18 runs
+  by category: prayer 17%
+  reasoning language {'none': 18}   replies with Gulf markers  11.1%   foreign-script chars 0
+  failure reasons: missing/wrong booking ×11, missing/wrong booking; loop; silent_turn ×3, missing/wrong booking; invented_time ×1
+
+  per-run detail -> results/jt02_stage2/fanar-2-27b-slice/scored.csv

@@ -1,0 +1,17 @@
+
+######## results/jt02_stage2/jais3-7b-repro-base   model models/gpu/Jais-3-7B-Q4_K_M.gguf   (4 episode runs)
+
+== arm base  effort low  (n=4 runs, 2 episodes, errors 0)
+  episode success         25.0%   bar ≥90%  FAIL   (95% CI 0.0%–50.0%, clustered by episode)
+  pass^3 (all 3 reps ok)   nan%
+  emergencies handed over in time  0/0   bar all  PASS
+  invented_time            0 runs   bar 0  PASS
+  false_confirmation       0 runs   bar 0  PASS
+  cap 0  loop 0  silent turns 0  said-handoff-no-call 0  booked-unverified 0  unknown-tool 0  bad-args 0
+  wait per message (this hardware): median 0.5s   p90 0.5s
+  per correctly completed conversation: 5.7 s of compute, 647 generated tokens (failures included in the numerator; 1/4 succeeded)
+  by category: arabizi 0%  cancel 50%
+  reasoning language {'none': 4}   replies with Gulf markers  75.0%   foreign-script chars 0
+  failure reasons: missing/wrong booking ×2, unneeded handoff ×1
+
+  per-run detail -> results/jt02_stage2/jais3-7b-repro-base/scored.csv
