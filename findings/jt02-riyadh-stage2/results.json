@@ -1305,5 +1305,5 @@
    "text": "On 10 December 2026, after every private run had finished, the flagged conversations from 15 of the 42 private scenarios were uploaded by mistake to a third-party cloud service with model training switched off; they were not read, and the set stays sealed."
   }
  },
- "results_commit": "5f5cee5"
+ "results_commit": "564a571"
 }
