@@ -54,10 +54,8 @@
   "cached_price_defaulted_to_input": false,
   "run_date_utc": "2026-12-12",
   "allow_legacy": false,
-  "max_usd": 5.0,
   "models_returned": [
    "gpt-6.2-sol"
-  ],
-  "api_cost_usd": 0.796772
+  ]
  }
 }

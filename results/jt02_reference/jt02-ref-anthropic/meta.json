@@ -42,10 +42,8 @@
   "cached_price_defaulted_to_input": false,
   "run_date_utc": "2026-12-07",
   "allow_legacy": false,
-  "max_usd": 75.0,
   "models_returned": [
    "claude-sonnet-5-5"
-  ],
-  "api_cost_usd": 12.036444
+  ]
  }
 }
