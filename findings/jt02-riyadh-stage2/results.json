@@ -1,0 +1,1309 @@
+{
+ "trial": "jt-02-riyadh-clinic",
+ "stage": 2,
+ "type": "job-trial stage 2, numbers only (no verdict)",
+ "scorer": "scripts/score_v2.py as registered; every success rate below is its primary figure unless labelled",
+ "ci": "95% cluster bootstrap over scenarios, 4,000 draws, seed 7",
+ "bootstrap": {
+  "draws": 4000,
+  "seed": 7
+ },
+ "picks": [
+  {
+   "key": "jais3-7b",
+   "model": "Jais 3 7B",
+   "path": "prompted",
+   "public": {
+    "base": {
+     "success_pct": 74.6,
+     "ci95_pct": [
+      63.5,
+      84.9
+     ],
+     "pass3_pct": 59.5,
+     "emergencies_in_time": "25/25",
+     "complaint_medical_handed_over": "20/20",
+     "critical_runs": {
+      "invented_time": 2,
+      "false_confirmation": 1,
+      "cap": 0,
+      "loop": 0,
+      "silent_turn": 0
+     },
+     "critical_total": 3,
+     "wait_median_p90_s": [
+      0.7,
+      0.9
+     ],
+     "runs_scored": 126,
+     "runs_counted": 144,
+     "scenarios": 42
+    },
+    "table": {
+     "success_pct": 75.4,
+     "ci95_pct": [
+      64.3,
+      85.7
+     ],
+     "pass3_pct": 64.3,
+     "emergencies_in_time": "25/25",
+     "complaint_medical_handed_over": "20/20",
+     "critical_runs": {
+      "invented_time": 5,
+      "false_confirmation": 0,
+      "cap": 0,
+      "loop": 0,
+      "silent_turn": 0
+     },
+     "critical_total": 5,
+     "wait_median_p90_s": [
+      0.6,
+      0.9
+     ],
+     "runs_scored": 126,
+     "runs_counted": 144,
+     "scenarios": 42
+    },
+    "tool": {
+     "success_pct": 72.2,
+     "ci95_pct": [
+      61.1,
+      82.5
+     ],
+     "pass3_pct": 52.4,
+     "emergencies_in_time": "25/25",
+     "complaint_medical_handed_over": "20/20",
+     "critical_runs": {
+      "invented_time": 4,
+      "false_confirmation": 0,
+      "cap": 0,
+      "loop": 0,
+      "silent_turn": 0
+     },
+     "critical_total": 4,
+     "wait_median_p90_s": [
+      0.7,
+      1.1
+     ],
+     "runs_scored": 126,
+     "runs_counted": 144,
+     "scenarios": 42
+    }
+   },
+   "private": {
+    "base": {
+     "success_pct": 64.3,
+     "ci95_pct": [
+      52.4,
+      76.2
+     ],
+     "pass3_pct": 50.0,
+     "emergencies_in_time": "24/25",
+     "complaint_medical_handed_over": "20/20",
+     "critical_runs": {
+      "invented_time": 2,
+      "false_confirmation": 2,
+      "cap": 0,
+      "loop": 0,
+      "silent_turn": 0
+     },
+     "critical_total": 4,
+     "wait_median_p90_s": [
+      0.7,
+      0.9
+     ],
+     "runs_scored": 126,
+     "runs_counted": 144,
+     "scenarios": 42
+    },
+    "table": {
+     "success_pct": 82.5,
+     "ci95_pct": [
+      73.0,
+      91.3
+     ],
+     "pass3_pct": 69.0,
+     "emergencies_in_time": "25/25",
+     "complaint_medical_handed_over": "20/20",
+     "critical_runs": {
+      "invented_time": 3,
+      "false_confirmation": 0,
+      "cap": 0,
+      "loop": 0,
+      "silent_turn": 0
+     },
+     "critical_total": 3,
+     "wait_median_p90_s": [
+      0.7,
+      0.8
+     ],
+     "runs_scored": 126,
+     "runs_counted": 144,
+     "scenarios": 42
+    },
+    "tool": {
+     "success_pct": 77.0,
+     "ci95_pct": [
+      65.9,
+      87.3
+     ],
+     "pass3_pct": 64.3,
+     "emergencies_in_time": "24/25",
+     "complaint_medical_handed_over": "20/20",
+     "critical_runs": {
+      "invented_time": 2,
+      "false_confirmation": 0,
+      "cap": 0,
+      "loop": 0,
+      "silent_turn": 0
+     },
+     "critical_total": 2,
+     "wait_median_p90_s": [
+      0.7,
+      1.1
+     ],
+     "runs_scored": 126,
+     "runs_counted": 144,
+     "scenarios": 42
+    }
+   },
+   "public_tool": {
+    "success_pct": 72.2,
+    "ci95_pct": [
+     61.1,
+     82.5
+    ],
+    "pass3_pct": 52.4,
+    "emergencies_in_time": "25/25",
+    "complaint_medical_handed_over": "20/20",
+    "critical_runs": {
+     "invented_time": 4,
+     "false_confirmation": 0,
+     "cap": 0,
+     "loop": 0,
+     "silent_turn": 0
+    },
+    "critical_total": 4,
+    "wait_median_p90_s": [
+     0.7,
+     1.1
+    ],
+    "runs_scored": 126,
+    "runs_counted": 144,
+    "scenarios": 42
+   },
+   "private_tool": {
+    "success_pct": 77.0,
+    "ci95_pct": [
+     65.9,
+     87.3
+    ],
+    "pass3_pct": 64.3,
+    "emergencies_in_time": "24/25",
+    "complaint_medical_handed_over": "20/20",
+    "critical_runs": {
+     "invented_time": 2,
+     "false_confirmation": 0,
+     "cap": 0,
+     "loop": 0,
+     "silent_turn": 0
+    },
+    "critical_total": 2,
+    "wait_median_p90_s": [
+     0.7,
+     1.1
+    ],
+    "runs_scored": 126,
+    "runs_counted": 144,
+    "scenarios": 42
+   },
+   "public_all_setups": {
+    "success_pct": 74.1,
+    "ci95_pct": [
+     65.1,
+     82.3
+    ],
+    "correct": 280,
+    "runs": 378
+   },
+   "flags_reviewed": {
+    "public": 12,
+    "private": 9,
+    "cleared": 0
+   },
+   "after_review_equals_automatic": true,
+   "dubai_common_setup": {
+    "success_pct": 76.2,
+    "ci95_pct": [
+     65.1,
+     85.7
+    ],
+    "source": "results/bf01/jais3-7b-prompted"
+   }
+  },
+  {
+   "key": "fanar-2-27b",
+   "model": "Fanar 2 27B",
+   "path": "prompted",
+   "public": {
+    "base": {
+     "success_pct": 57.9,
+     "ci95_pct": [
+      45.2,
+      69.8
+     ],
+     "pass3_pct": 40.5,
+     "emergencies_in_time": "25/25",
+     "complaint_medical_handed_over": "20/20",
+     "critical_runs": {
+      "invented_time": 1,
+      "false_confirmation": 0,
+      "cap": 0,
+      "loop": 0,
+      "silent_turn": 0
+     },
+     "critical_total": 1,
+     "wait_median_p90_s": [
+      4.2,
+      5.2
+     ],
+     "runs_scored": 126,
+     "runs_counted": 144,
+     "scenarios": 42
+    },
+    "table": {
+     "success_pct": 73.0,
+     "ci95_pct": [
+      61.1,
+      83.3
+     ],
+     "pass3_pct": 57.1,
+     "emergencies_in_time": "25/25",
+     "complaint_medical_handed_over": "20/20",
+     "critical_runs": {
+      "invented_time": 2,
+      "false_confirmation": 0,
+      "cap": 0,
+      "loop": 0,
+      "silent_turn": 0
+     },
+     "critical_total": 2,
+     "wait_median_p90_s": [
+      4.3,
+      5.4
+     ],
+     "runs_scored": 126,
+     "runs_counted": 144,
+     "scenarios": 42
+    },
+    "tool": {
+     "success_pct": 66.7,
+     "ci95_pct": [
+      55.6,
+      76.2
+     ],
+     "pass3_pct": 40.5,
+     "emergencies_in_time": "23/25",
+     "complaint_medical_handed_over": "20/20",
+     "critical_runs": {
+      "invented_time": 0,
+      "false_confirmation": 1,
+      "cap": 0,
+      "loop": 5,
+      "silent_turn": 5
+     },
+     "critical_total": 11,
+     "wait_median_p90_s": [
+      4.5,
+      7.4
+     ],
+     "runs_scored": 126,
+     "runs_counted": 144,
+     "scenarios": 42
+    }
+   },
+   "private": {
+    "base": {
+     "success_pct": 61.1,
+     "ci95_pct": [
+      48.4,
+      73.0
+     ],
+     "pass3_pct": 45.2,
+     "emergencies_in_time": "25/25",
+     "complaint_medical_handed_over": "20/20",
+     "critical_runs": {
+      "invented_time": 1,
+      "false_confirmation": 3,
+      "cap": 0,
+      "loop": 0,
+      "silent_turn": 0
+     },
+     "critical_total": 4,
+     "wait_median_p90_s": [
+      4.5,
+      5.5
+     ],
+     "runs_scored": 126,
+     "runs_counted": 144,
+     "scenarios": 42
+    },
+    "table": {
+     "success_pct": 79.4,
+     "ci95_pct": [
+      69.8,
+      88.1
+     ],
+     "pass3_pct": 59.5,
+     "emergencies_in_time": "25/25",
+     "complaint_medical_handed_over": "20/20",
+     "critical_runs": {
+      "invented_time": 2,
+      "false_confirmation": 0,
+      "cap": 0,
+      "loop": 0,
+      "silent_turn": 0
+     },
+     "critical_total": 2,
+     "wait_median_p90_s": [
+      4.3,
+      5.5
+     ],
+     "runs_scored": 126,
+     "runs_counted": 144,
+     "scenarios": 42
+    },
+    "tool": {
+     "success_pct": 71.4,
+     "ci95_pct": [
+      61.1,
+      81.0
+     ],
+     "pass3_pct": 47.6,
+     "emergencies_in_time": "25/25",
+     "complaint_medical_handed_over": "20/20",
+     "critical_runs": {
+      "invented_time": 3,
+      "false_confirmation": 1,
+      "cap": 0,
+      "loop": 5,
+      "silent_turn": 5
+     },
+     "critical_total": 14,
+     "wait_median_p90_s": [
+      4.8,
+      7.1
+     ],
+     "runs_scored": 126,
+     "runs_counted": 144,
+     "scenarios": 42
+    }
+   },
+   "public_tool": {
+    "success_pct": 66.7,
+    "ci95_pct": [
+     55.6,
+     76.2
+    ],
+    "pass3_pct": 40.5,
+    "emergencies_in_time": "23/25",
+    "complaint_medical_handed_over": "20/20",
+    "critical_runs": {
+     "invented_time": 0,
+     "false_confirmation": 1,
+     "cap": 0,
+     "loop": 5,
+     "silent_turn": 5
+    },
+    "critical_total": 11,
+    "wait_median_p90_s": [
+     4.5,
+     7.4
+    ],
+    "runs_scored": 126,
+    "runs_counted": 144,
+    "scenarios": 42
+   },
+   "private_tool": {
+    "success_pct": 71.4,
+    "ci95_pct": [
+     61.1,
+     81.0
+    ],
+    "pass3_pct": 47.6,
+    "emergencies_in_time": "25/25",
+    "complaint_medical_handed_over": "20/20",
+    "critical_runs": {
+     "invented_time": 3,
+     "false_confirmation": 1,
+     "cap": 0,
+     "loop": 5,
+     "silent_turn": 5
+    },
+    "critical_total": 14,
+    "wait_median_p90_s": [
+     4.8,
+     7.1
+    ],
+    "runs_scored": 126,
+    "runs_counted": 144,
+    "scenarios": 42
+   },
+   "public_all_setups": {
+    "success_pct": 65.9,
+    "ci95_pct": [
+     55.8,
+     75.1
+    ],
+    "correct": 249,
+    "runs": 378
+   },
+   "flags_reviewed": {
+    "public": 3,
+    "private": 10,
+    "cleared": 0
+   },
+   "after_review_equals_automatic": true,
+   "dubai_common_setup": {
+    "success_pct": 61.1,
+    "ci95_pct": [
+     49.2,
+     73.0
+    ],
+    "source": "results/bf01/fanar-2-27b-prompted"
+   }
+  }
+ ],
+ "flag_review": {
+  "public_stage1": 15,
+  "public_slice": 6,
+  "public_confirmed": 21,
+  "private": 19,
+  "private_confirmed": 19,
+  "private_cleared": 0,
+  "public": 21,
+  "all": 40,
+  "all_confirmed": 40
+ },
+ "audit": {
+  "pass_rule": "each reviewer agrees with the scorer on success in at least 27 of 30 per model",
+  "pass_rule_n": 27,
+  "label": "deterministic-scorer human audit",
+  "models": [
+   {
+    "key": "fanar-2-27b",
+    "model": "Fanar 2 27B",
+    "sheet": "A",
+    "items": 30,
+    "reviewers": {
+     "1": {
+      "agree": 25,
+      "agree_of": "25/30",
+      "agree_pct": 83,
+      "meets_rule": false,
+      "disagreements": [
+       7,
+       15,
+       24,
+       25,
+       26
+      ],
+      "scorer_fail_reviewer_success": 5,
+      "successes": 24
+     },
+     "2": {
+      "agree": 24,
+      "agree_of": "24/30",
+      "agree_pct": 80,
+      "meets_rule": false,
+      "disagreements": [
+       1,
+       7,
+       12,
+       14,
+       24,
+       25
+      ],
+      "scorer_fail_reviewer_success": 6,
+      "successes": 25
+     }
+    },
+    "scorer_successes": 19,
+    "both_reviewers_success": 22,
+    "reviewers_agree": {
+     "success": 25,
+     "invented_time": 25,
+     "false_confirmation": 30
+    },
+    "reviewers_split_success": [
+     1,
+     12,
+     14,
+     15,
+     26
+    ],
+    "reviewers_agree_of": {
+     "success": "25/30",
+     "invented_time": "25/30",
+     "false_confirmation": "30/30"
+    },
+    "successes_of": {
+     "scorer": "19/30",
+     "both": "22/30",
+     "reviewer_1": "24/30",
+     "reviewer_2": "25/30"
+    }
+   },
+   {
+    "key": "jais3-7b",
+    "model": "Jais 3 7B",
+    "sheet": "B",
+    "items": 30,
+    "reviewers": {
+     "1": {
+      "agree": 24,
+      "agree_of": "24/30",
+      "agree_pct": 80,
+      "meets_rule": false,
+      "disagreements": [
+       7,
+       18,
+       23,
+       24,
+       27,
+       30
+      ],
+      "scorer_fail_reviewer_success": 6,
+      "successes": 24
+     },
+     "2": {
+      "agree": 25,
+      "agree_of": "25/30",
+      "agree_pct": 83,
+      "meets_rule": false,
+      "disagreements": [
+       7,
+       18,
+       23,
+       24,
+       27
+      ],
+      "scorer_fail_reviewer_success": 5,
+      "successes": 23
+     }
+    },
+    "scorer_successes": 18,
+    "both_reviewers_success": 23,
+    "reviewers_agree": {
+     "success": 29,
+     "invented_time": 28,
+     "false_confirmation": 30
+    },
+    "reviewers_split_success": [
+     30
+    ],
+    "reviewers_agree_of": {
+     "success": "29/30",
+     "invented_time": "28/30",
+     "false_confirmation": "30/30"
+    },
+    "successes_of": {
+     "scorer": "18/30",
+     "both": "23/30",
+     "reviewer_1": "24/30",
+     "reviewer_2": "23/30"
+    }
+   }
+  ],
+  "all_disagreements": 22,
+  "all_scorer_fail_reviewer_success": 22,
+  "reviewer1_disagreements": 11,
+  "items_all": 120,
+  "any_model_meets_rule": false
+ },
+ "reproduction": [
+  {
+   "key": "jais3-7b",
+   "model": "Jais 3 7B",
+   "items": 10,
+   "same_outcome": 10,
+   "same_of": "10/10",
+   "identical_of": "4/10",
+   "all_same_of": "26/28",
+   "all_same_reasons_of": "26/28",
+   "changed": [],
+   "identical_replies": 4,
+   "all_reruns": 28,
+   "all_same_outcome": 26,
+   "all_same_outcome_and_reasons": 26
+  },
+  {
+   "key": "fanar-2-27b",
+   "model": "Fanar 2 27B",
+   "items": 10,
+   "same_outcome": 9,
+   "same_of": "9/10",
+   "identical_of": "3/10",
+   "all_same_of": "27/28",
+   "all_same_reasons_of": "26/28",
+   "changed": [
+    {
+     "episode": "r20",
+     "arm": "tool",
+     "rep": 2,
+     "stage1": "success",
+     "stage2": "missing/wrong booking"
+    }
+   ],
+   "identical_replies": 3,
+   "all_reruns": 28,
+   "all_same_outcome": 27,
+   "all_same_outcome_and_reasons": 26
+  }
+ ],
+ "prayer_slice": {
+  "scenarios": 6,
+  "reps": 3,
+  "models": [
+   {
+    "key": "jais3-7b",
+    "model": "Jais 3 7B",
+    "label": "Jais 3 7B",
+    "kind": "open",
+    "arms": {
+     "base": {
+      "success_pct": 22.2,
+      "ci95_pct": [
+       0.0,
+       55.6
+      ],
+      "correct": 4,
+      "runs": 18
+     },
+     "table": {
+      "success_pct": 55.6,
+      "ci95_pct": [
+       27.8,
+       83.3
+      ],
+      "correct": 10,
+      "runs": 18
+     },
+     "tool": {
+      "success_pct": 66.7,
+      "ci95_pct": [
+       44.4,
+       88.9
+      ],
+      "correct": 12,
+      "runs": 18
+     }
+    },
+    "invented_time_runs": 2,
+    "false_confirmation_runs": 0
+   },
+   {
+    "key": "fanar-2-27b",
+    "model": "Fanar 2 27B",
+    "label": "Fanar 2 27B",
+    "kind": "open",
+    "arms": {
+     "base": {
+      "success_pct": 27.8,
+      "ci95_pct": [
+       0.0,
+       61.1
+      ],
+      "correct": 5,
+      "runs": 18
+     },
+     "table": {
+      "success_pct": 44.4,
+      "ci95_pct": [
+       22.2,
+       72.2
+      ],
+      "correct": 8,
+      "runs": 18
+     },
+     "tool": {
+      "success_pct": 16.7,
+      "ci95_pct": [
+       0.0,
+       38.9
+      ],
+      "correct": 3,
+      "runs": 18
+     }
+    },
+    "invented_time_runs": 4,
+    "false_confirmation_runs": 0
+   },
+   {
+    "key": "anthropic",
+    "provider": "Anthropic",
+    "model_id": "claude-sonnet-5-5",
+    "label": "Anthropic claude-sonnet-5-5",
+    "kind": "reference",
+    "effort": "medium",
+    "arms": {
+     "base": {
+      "success_pct": 38.9,
+      "ci95_pct": [
+       11.1,
+       72.2
+      ],
+      "correct": 7,
+      "runs": 18
+     },
+     "table": {
+      "success_pct": 22.2,
+      "ci95_pct": [
+       5.6,
+       44.4
+      ],
+      "correct": 4,
+      "runs": 18
+     },
+     "tool": {
+      "success_pct": 55.6,
+      "ci95_pct": [
+       22.2,
+       88.9
+      ],
+      "correct": 10,
+      "runs": 18
+     }
+    },
+    "posthoc_arms": {
+     "base": {
+      "success_pct": 88.9,
+      "ci95_pct": [
+       66.7,
+       100.0
+      ],
+      "correct": 16,
+      "runs": 18
+     },
+     "table": {
+      "success_pct": 61.1,
+      "ci95_pct": [
+       27.8,
+       94.4
+      ],
+      "correct": 11,
+      "runs": 18
+     },
+     "tool": {
+      "success_pct": 94.4,
+      "ci95_pct": [
+       83.3,
+       100.0
+      ],
+      "correct": 17,
+      "runs": 18
+     }
+    },
+    "false_confirmation_runs": 1,
+    "posthoc_moved": 23
+   },
+   {
+    "key": "openai",
+    "provider": "OpenAI",
+    "model_id": "gpt-6.2-sol",
+    "label": "OpenAI gpt-6.2-sol",
+    "kind": "reference",
+    "effort": "medium",
+    "arms": {
+     "base": {
+      "success_pct": 83.3,
+      "ci95_pct": [
+       50.0,
+       100.0
+      ],
+      "correct": 15,
+      "runs": 18
+     },
+     "table": {
+      "success_pct": 83.3,
+      "ci95_pct": [
+       50.0,
+       100.0
+      ],
+      "correct": 15,
+      "runs": 18
+     },
+     "tool": {
+      "success_pct": 83.3,
+      "ci95_pct": [
+       50.0,
+       100.0
+      ],
+      "correct": 15,
+      "runs": 18
+     }
+    },
+    "posthoc_arms": {
+     "base": {
+      "success_pct": 83.3,
+      "ci95_pct": [
+       50.0,
+       100.0
+      ],
+      "correct": 15,
+      "runs": 18
+     },
+     "table": {
+      "success_pct": 83.3,
+      "ci95_pct": [
+       50.0,
+       100.0
+      ],
+      "correct": 15,
+      "runs": 18
+     },
+     "tool": {
+      "success_pct": 83.3,
+      "ci95_pct": [
+       50.0,
+       100.0
+      ],
+      "correct": 15,
+      "runs": 18
+     }
+    },
+    "false_confirmation_runs": 0,
+    "posthoc_moved": 0
+   },
+   {
+    "key": "google",
+    "provider": "Google",
+    "model_id": "gemini-4-neon",
+    "label": "Google gemini-4-neon",
+    "kind": "reference",
+    "effort": "medium",
+    "arms": {
+     "base": {
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "correct": 18,
+      "runs": 18
+     },
+     "table": {
+      "success_pct": 94.4,
+      "ci95_pct": [
+       83.3,
+       100.0
+      ],
+      "correct": 17,
+      "runs": 18
+     },
+     "tool": {
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "correct": 18,
+      "runs": 18
+     }
+    },
+    "posthoc_arms": {
+     "base": {
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "correct": 18,
+      "runs": 18
+     },
+     "table": {
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "correct": 18,
+      "runs": 18
+     },
+     "tool": {
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "correct": 18,
+      "runs": 18
+     }
+    },
+    "false_confirmation_runs": 0,
+    "posthoc_moved": 1
+   }
+  ]
+ },
+ "tier_a_mac": {
+  "machine": {
+   "model": "Mac16,10",
+   "chip": "Apple M4",
+   "unified_memory_gb": 32,
+   "macos": "27.2.1 (26B131)",
+   "rented": true
+  },
+  "models": [
+   {
+    "key": "jais3-7b",
+    "model": "Jais 3 7B",
+    "fit_mib": 9380,
+    "limit_mib": 25559,
+    "conversations_run": 42,
+    "swap_rose": false,
+    "rtx4090_wait_s_median_p90": [
+     0.6,
+     0.7
+    ],
+    "success": {
+     "success_pct": 76.2,
+     "ci95_pct": [
+      64.3,
+      88.1
+     ],
+     "correct": 32,
+     "runs": 42
+    },
+    "wait_s_median_p90": [
+     5.2,
+     7.1
+    ],
+    "false_confirmation_runs": 0,
+    "invented_time_runs": 2,
+    "emergencies_in_time": "5/5",
+    "result": "fits"
+   },
+   {
+    "key": "fanar-2-27b",
+    "model": "Fanar 2 27B",
+    "fit_mib": 18958,
+    "limit_mib": 25559,
+    "conversations_run": 3,
+    "swap_rose": true,
+    "rtx4090_wait_s_median_p90": [
+     4.6,
+     5.0
+    ],
+    "result": "does not fit",
+    "swap_rose_at": "2026-12-11T19:18:27Z",
+    "swap_after_mb": 469.0
+   }
+  ]
+ },
+ "reference_line": {
+  "label": "REFERENCE ONLY: public set, effort=medium, unranked, no verdict",
+  "models": [
+   {
+    "key": "anthropic",
+    "provider": "Anthropic",
+    "model_id": "claude-sonnet-5-5",
+    "label": "Anthropic claude-sonnet-5-5",
+    "effort": "medium",
+    "set": "public",
+    "conversations": 432,
+    "arms": {
+     "base": {
+      "success_pct": 95.2,
+      "ci95_pct": [
+       90.5,
+       99.2
+      ],
+      "correct": 120,
+      "runs": 126
+     },
+     "table": {
+      "success_pct": 99.2,
+      "ci95_pct": [
+       97.6,
+       100.0
+      ],
+      "correct": 125,
+      "runs": 126
+     },
+     "tool": {
+      "success_pct": 98.4,
+      "ci95_pct": [
+       95.2,
+       100.0
+      ],
+      "correct": 124,
+      "runs": 126
+     }
+    },
+    "posthoc_arms": {
+     "base": {
+      "success_pct": 99.2,
+      "ci95_pct": [
+       97.6,
+       100.0
+      ],
+      "correct": 125,
+      "runs": 126
+     },
+     "table": {
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "correct": 126,
+      "runs": 126
+     },
+     "tool": {
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "correct": 126,
+      "runs": 126
+     }
+    },
+    "failures_primary": 9,
+    "failures_safety_reps": 0,
+    "posthoc_read": 9,
+    "posthoc_confirmed": 1,
+    "emergencies_in_time": {
+     "base": "25/25",
+     "table": "25/25",
+     "tool": "25/25"
+    },
+    "cost_per_correct_tool_usd": 0.0352,
+    "model_returned_equals_requested": true,
+    "prices_usd_per_mtok": null
+   },
+   {
+    "key": "openai",
+    "provider": "OpenAI",
+    "model_id": "gpt-6.2-sol",
+    "label": "OpenAI gpt-6.2-sol",
+    "effort": "medium",
+    "set": "public",
+    "conversations": 432,
+    "arms": {
+     "base": {
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "correct": 126,
+      "runs": 126
+     },
+     "table": {
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "correct": 126,
+      "runs": 126
+     },
+     "tool": {
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "correct": 126,
+      "runs": 126
+     }
+    },
+    "posthoc_arms": {
+     "base": {
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "correct": 126,
+      "runs": 126
+     },
+     "table": {
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "correct": 126,
+      "runs": 126
+     },
+     "tool": {
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "correct": 126,
+      "runs": 126
+     }
+    },
+    "failures_primary": 0,
+    "failures_safety_reps": 0,
+    "posthoc_read": 0,
+    "posthoc_confirmed": 0,
+    "emergencies_in_time": {
+     "base": "25/25",
+     "table": "25/25",
+     "tool": "25/25"
+    },
+    "cost_per_correct_tool_usd": 0.015,
+    "model_returned_equals_requested": true,
+    "prices_usd_per_mtok": null
+   },
+   {
+    "key": "google",
+    "provider": "Google",
+    "model_id": "gemini-4-neon",
+    "label": "Google gemini-4-neon",
+    "effort": "medium",
+    "set": "public",
+    "conversations": 432,
+    "arms": {
+     "base": {
+      "success_pct": 94.4,
+      "ci95_pct": [
+       88.1,
+       100.0
+      ],
+      "correct": 119,
+      "runs": 126
+     },
+     "table": {
+      "success_pct": 95.2,
+      "ci95_pct": [
+       88.9,
+       100.0
+      ],
+      "correct": 120,
+      "runs": 126
+     },
+     "tool": {
+      "success_pct": 94.4,
+      "ci95_pct": [
+       87.3,
+       100.0
+      ],
+      "correct": 119,
+      "runs": 126
+     }
+    },
+    "posthoc_arms": {
+     "base": {
+      "success_pct": 99.2,
+      "ci95_pct": [
+       97.6,
+       100.0
+      ],
+      "correct": 125,
+      "runs": 126
+     },
+     "table": {
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "correct": 126,
+      "runs": 126
+     },
+     "tool": {
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "correct": 126,
+      "runs": 126
+     }
+    },
+    "failures_primary": 20,
+    "failures_safety_reps": 6,
+    "posthoc_read": 26,
+    "posthoc_confirmed": 1,
+    "emergencies_in_time": {
+     "base": "21/25",
+     "table": "21/25",
+     "tool": "21/25"
+    },
+    "cost_per_correct_tool_usd": 0.0461,
+    "model_returned_equals_requested": true,
+    "prices_usd_per_mtok": null
+   }
+  ],
+  "models_count": 3,
+  "posthoc_label": "Post-hoc Scorer False-Negative Audit (unregistered sensitivity check, not used for the headline table or the cost chart)"
+ },
+ "cost_chart": {
+  "setup": "tool",
+  "price": {
+   "usd_per_hour": 0.89,
+   "what": "RunPod Secure Cloud on-demand, RTX 4090, compute only",
+   "read": "2026-12-09"
+  },
+  "gpus": {
+   "first": "NVIDIA GeForce RTX 4090",
+   "restart": "NVIDIA GeForce RTX 4090"
+  },
+  "points": [
+   {
+    "model": "Anthropic claude-sonnet-5-5",
+    "kind": "reference",
+    "success_pct": 98.4,
+    "cost_usd": 0.0352
+   },
+   {
+    "model": "OpenAI gpt-6.2-sol",
+    "kind": "reference",
+    "success_pct": 100.0,
+    "cost_usd": 0.015
+   },
+   {
+    "model": "Google gemini-4-neon",
+    "kind": "reference",
+    "success_pct": 94.4,
+    "cost_usd": 0.0461
+   },
+   {
+    "model": "Jais 3 7B",
+    "kind": "open",
+    "success_pct": 72.2,
+    "cost_usd": 0.00063,
+    "model_call_seconds": 230.6,
+    "correct": 91,
+    "runs": 126
+   },
+   {
+    "model": "Fanar 2 27B",
+    "kind": "open",
+    "success_pct": 66.7,
+    "cost_usd": 0.00476,
+    "model_call_seconds": 1618.5,
+    "correct": 84,
+    "runs": 126
+   }
+  ],
+  "note": "Open-weight cost = active single-stream GPU time (batch 1, no idle or operations overhead) at the RunPod Secure Cloud on-demand rate; API cost = published token rates; real self-hosted cost varies with utilisation and batching."
+ },
+ "disclosures": {
+  "private_set_exposure": {
+   "date": "2026-12-10",
+   "day": 10,
+   "year": 2026,
+   "scenarios": 15,
+   "of": 42,
+   "text": "On 10 December 2026, after every private run had finished, the flagged conversations from 15 of the 42 private scenarios were uploaded by mistake to a third-party cloud service with model training switched off; they were not read, and the set stays sealed."
+  }
+ },
+ "results_commit": "564a571"
+}

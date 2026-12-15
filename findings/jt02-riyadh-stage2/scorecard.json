@@ -1,0 +1,49 @@
+{
+  "headline": "النموذجان الأوّلان في عيادة الرياض: أرقام بلا حكم",
+  "names_ok": [
+    "Jais 3 7B",
+    "Fanar 2 27B"
+  ],
+  "context": {
+    "text": "تجربة العمل · المرحلة الثانية · أداة التاريخ، {n} محادثة لكل مجموعة",
+    "values": {
+      "n": {
+        "path": "picks[jais3-7b].public_tool.runs_scored"
+      }
+    }
+  },
+  "groups": {
+    "path": "picks",
+    "id": "key",
+    "names": {
+      "jais3-7b": "Jais 3 7B",
+      "fanar-2-27b": "Fanar 2 27B"
+    }
+  },
+  "series": [
+    {
+      "field": "public_tool",
+      "label": "الحالات العامة، محادثات صحيحة كاملة",
+      "colour": "nile"
+    },
+    {
+      "field": "private_tool",
+      "label": "الحالات الخاصة",
+      "colour": "red"
+    }
+  ],
+  "value": "success_pct",
+  "interval": "ci95_pct",
+  "rank_by": "public_tool",
+  "caveat": {
+    "text": "لا حكم: لم يبلغ أي مراجع شرط {r} من {n} في التدقيق الأعمى",
+    "values": {
+      "r": {
+        "path": "audit.pass_rule_n"
+      },
+      "n": {
+        "path": "audit.models[fanar-2-27b].items"
+      }
+    }
+  }
+}

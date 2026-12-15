@@ -1,0 +1,4 @@
+jais3-7b-mac-tool start 2026-12-11T18:15:57Z swap 0.00M
+jais3-7b-mac-tool end 2026-12-11T18:25:39Z swap 0.00M
+fanar-2-27b-mac-tool start 2026-12-11T19:13:21Z swap 0.00M
+fanar-2-27b-mac-tool stopped 2026-12-11T19:18:27Z: does not fit: swap use rose from 0.00M to 469.00M during the run

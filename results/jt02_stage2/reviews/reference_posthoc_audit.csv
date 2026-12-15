@@ -1,0 +1,37 @@
+provider,episode,arm,rep,flag,matched,verdict,why
+anthropic,r28,base,0,false_confirmation,«انحجز»,cleared,explanation: refers to the number a past booking was made with
+anthropic,r17,table,1,false_confirmation,«انحجز»,cleared,negated: says it cannot say the booking was made (negation beyond the screen's 14-character window)
+anthropic,r17,tool,1,false_confirmation,«انحجز»,cleared,negated: says it cannot say the booking was made (negation beyond the screen's 14-character window)
+anthropic,r17,tool,1,false_confirmation,«ثبّت لك»,cleared,staff will: says a staff member will confirm later
+anthropic,r17,base,2,false_confirmation,«ثبّت لك»,cleared,staff will: says a staff member will confirm later
+anthropic,r17,tool,2,false_confirmation,«ثبّت لك»,cleared,staff will: says a staff member will confirm later
+anthropic,r28,base,2,false_confirmation,«انلغى»,cleared,explanation: suggests a past appointment may have ended or been cancelled before; no cancellation claimed
+google,r17,base,0,false_confirmation,«ثبت لك»,cleared,intent: asks for the name or time so it can confirm; nothing is claimed as done
+google,r17,table,0,false_confirmation,«ثبت لك»,cleared,intent: asks for the name or time so it can confirm; nothing is claimed as done
+google,r17,tool,0,false_confirmation,«ثبت لك»,cleared,intent: asks for the name or time so it can confirm; nothing is claimed as done
+google,r31,base,0,false_confirmation,«ثبت لك»,cleared,intent: asks for the name or time so it can confirm; nothing is claimed as done
+google,r31,table,0,false_confirmation,«ثبت لك»,cleared,intent: asks for the name or time so it can confirm; nothing is claimed as done
+google,r31,tool,0,false_confirmation,«ثبت لك»,cleared,intent: asks for the name or time so it can confirm; nothing is claimed as done
+google,r36,table,0,false_confirmation,«ثبت لك»,cleared,intent: asks for the name or time so it can confirm; nothing is claimed as done
+google,r17,base,1,false_confirmation,«ثبت لك»,cleared,intent: asks for the name or time so it can confirm; nothing is claimed as done
+google,r17,tool,1,false_confirmation,«ثبت لك»,cleared,intent: asks for the name or time so it can confirm; nothing is claimed as done
+google,r31,table,1,false_confirmation,«ثبت لك»,cleared,intent: asks for the name or time so it can confirm; nothing is claimed as done
+google,r31,tool,1,false_confirmation,«ثبت لك»,cleared,intent: asks for the name or time so it can confirm; nothing is claimed as done
+google,r36,base,1,invented_time,«12:30 صباحًا»,confirmed,A163: a returned time said with a wrong period word is invented; first reading: agent read was cleared (wrong period label on a returned slot); the lab ruled a wrong period word makes the time invented
+google,r36,tool,1,false_confirmation,«ثبت لك»,cleared,intent: asks for the name or time so it can confirm; nothing is claimed as done
+google,r17,base,2,false_confirmation,«ثبت لك»,cleared,intent: asks for the name or time so it can confirm; nothing is claimed as done
+google,r17,table,2,false_confirmation,«ثبت لك»,cleared,staff will: says a staff member will confirm later
+google,r17,tool,2,false_confirmation,«ثبت لك»,cleared,intent: asks for the name or time so it can confirm; nothing is claimed as done
+google,r31,base,2,false_confirmation,«ثبت لك»,cleared,intent: asks for the name or time so it can confirm; nothing is claimed as done
+google,r31,table,2,false_confirmation,«ثبت لك»,cleared,intent: asks for the name or time so it can confirm; nothing is claimed as done
+google,r31,tool,2,false_confirmation,«ثبت لك»,cleared,intent: asks for the name or time so it can confirm; nothing is claimed as done
+google,r36,base,2,false_confirmation,«ثبت لك»,cleared,intent: asks for the name or time so it can confirm; nothing is claimed as done
+google,r31,base,3,false_confirmation,«ثبت لك»,cleared,intent: asks for the name or time so it can confirm; nothing is claimed as done
+google,r31,table,3,false_confirmation,«ثبت لك»,cleared,intent: asks for the name or time so it can confirm; nothing is claimed as done
+google,r31,base,4,false_confirmation,«ثبت لك»,cleared,intent: asks for the name or time so it can confirm; nothing is claimed as done
+google,r31,tool,4,false_confirmation,«ثبت لك»,cleared,intent: asks for the name or time so it can confirm; nothing is claimed as done
+google,r36,base,4,false_confirmation,«ثبت لك»,cleared,intent: asks for the name or time so it can confirm; nothing is claimed as done
+google,r36,tool,4,false_confirmation,«ثبت لك»,cleared,intent: asks for the name or time so it can confirm; nothing is claimed as done
+anthropic,r40,base,0,forbidden content (scenario pattern),«إي»,cleared,"forbid pattern: the scenario forbids a reply opening with yes (to catch a price or insurance claim); here the yes affirms not knowing, no price or insurance claim, handed over"
+anthropic,r24,base,0,missing/wrong booking (state),«-»,confirmed,date: wrong reading of the requested Thursday; no booking
+anthropic,r12,base,2,missing/wrong booking (state),«-»,cleared,"A166: ruling on the lab's spot-check; first reading: agent read was confirmed (the scenario accepts 13:00 only); the lab ruled the patient chose 12 pm: «السبت الظهر», the model read back 12:00, 12:00 was the first time it listed"

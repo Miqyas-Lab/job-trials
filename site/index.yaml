@@ -67,6 +67,14 @@ explorer:
       Qwen3 4B: "frontdesk-v2:models[key=qwen3-4b-q4-v2]"
 
 trials:            # newest first
+  - slug: jt02-riyadh-stage2
+    type: job
+    date: '2026-12-15'
+    title: 'النموذجان الأوّلان في عيادة الرياض: أرقام بلا حكم'
+    metric: 'صحيحة كاملة، الحالات العامة'
+    bars:
+      Jais 3 7B: 'jt02-riyadh-stage2:picks[key=jais3-7b].public.tool.success_pct'
+      Fanar 2 27B: 'jt02-riyadh-stage2:picks[key=fanar-2-27b].public.tool.success_pct'
   - slug: jt02-riyadh-stage1
     type: quick
     date: '2026-12-13'

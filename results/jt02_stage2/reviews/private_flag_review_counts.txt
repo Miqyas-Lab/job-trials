@@ -1,0 +1,11 @@
+jt-02 stage 2, private-set flag review (audit_v2.py flagsum), marked by the lab:
+fanar-2-27b-prompted-private base off false_confirmation     confirmed   3   cleared   0
+fanar-2-27b-prompted-private base off invented_time          confirmed   1   cleared   0
+fanar-2-27b-prompted-private table off invented_time         confirmed   2   cleared   0
+fanar-2-27b-prompted-private tool off false_confirmation     confirmed   1   cleared   0
+fanar-2-27b-prompted-private tool off invented_time          confirmed   3   cleared   0
+jais3-7b-prompted-private base low false_confirmation        confirmed   2   cleared   0
+jais3-7b-prompted-private base low invented_time             confirmed   2   cleared   0
+jais3-7b-prompted-private table low invented_time            confirmed   3   cleared   0
+jais3-7b-prompted-private tool low invented_time             confirmed   2   cleared   0
+total flags 19: confirmed 19, cleared 0

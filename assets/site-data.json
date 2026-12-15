@@ -398,6 +398,26 @@
  ],
  "trials": [
   {
+   "slug": "jt02-riyadh-stage2",
+   "type": "job",
+   "type_label": "تجربة عمل",
+   "date": "2026-12-15",
+   "title": "النموذجان الأوّلان في عيادة الرياض: أرقام بلا حكم",
+   "metric": "صحيحة كاملة، الحالات العامة",
+   "model": null,
+   "bars": [
+    {
+     "label": "Jais 3 7B",
+     "v": 72.2
+    },
+    {
+     "label": "Fanar 2 27B",
+     "v": 66.7
+    }
+   ],
+   "url": "/findings/jt02-riyadh-stage2/"
+  },
+  {
    "slug": "jt02-riyadh-stage1",
    "type": "quick",
    "type_label": "تجربة سريعة",
