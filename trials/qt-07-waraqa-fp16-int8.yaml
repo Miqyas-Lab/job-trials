@@ -1,0 +1,156 @@
+# Quick Trial 7 (qt-07). DRAFT: not yet registered. It is registered (status: registered, with the commit) only after
+# the developer's configuration check and before any page is run. Numbers only, no verdict.
+id: qt-07-waraqa-fp16-int8
+type: quick-trial            # numbers only: no verdict word, no verdict label, no verdict colour (standard v1.3, Quick Trials)
+status: draft
+date_registered: null
+approved_by: null
+approved_on: null
+standard: Job Trial Standard v1.3
+label: "تجربة سريعة · استكشافية / Quick Trial · exploratory"   # on every artefact
+question_ar: هل يغيّر تكميم «ورقة» إلى INT8 دقّة الحروف والتشكيل وسرعة القراءة مقارنةً بـ FP16، على صفحات لم يُدرَّب عليها؟
+question: >
+  Does quantising the Waraqa v1 line reader to INT8 change its accuracy on letters and on tashkeel, or its speed,
+  compared with FP16, on printed Arabic pages it was not trained on?
+why: >
+  Waraqa's developer publishes INT8 results on base letters only, scored with a measure that folds ي/ى, ة/ه and the
+  hamza forms, on three sets, and a speed ratio on unnamed hardware. No INT8 result with tashkeel is published. In the
+  release thread on X, Miqyas asked how much tashkeel accuracy INT8 loses, the developer welcomed an independent test
+  of both versions, and Miqyas committed to run it as worded below.
+promise:
+  text_ar: >
+    اتفقنا, سنختبر FP16 وINT8 على صفحات تراث وكتب حديثة من خارج بيانات التدريب، ونقيس الخطأ في الحروف والتشكيل،
+    والسرعة على معالج قديم وعلى Apple Silicon. وسننشر المنهجية والنتائج كاملةً، ونرسلها لك قبل النشر للاطلاع.
+  link: null                 # the post link and time are recorded before registration
+job: "Reading printed Arabic book pages into text (OCR). Not a simulated workplace."
+not_a_job_trial: >
+  This is a promised single-model test, not a Job Trial: no simulator, no episodes, no dev/test split. Fields of the
+  standard that do not apply are left out, and the page says so.
+inclusion: >
+  Standard §4 admits open-weight models that claim Arabic and run in llama.cpp. Waraqa is open (apache-2.0) and made
+  for Arabic, but it is an OCR model that runs in ONNX Runtime. It is tested under a dated exception, for this trial
+  only, because Miqyas promised to test it. §4 is unchanged. The older x86 machine is likewise outside the v1.3
+  hardware ladder and is used only because the promise names an old processor. Every artefact says: "tested because
+  we promised to".
+
+model:
+  name: Waraqa v1
+  package: "waraqa 0.1.2 from PyPI (wheel sha256 45cb03a2f4e02ad9d47ec803cf990d07f3a26861bd943957993d4c8408bae0f1)"
+  source: "github.com/ieasybooks/waraqa at 48142bd (2026-12-14), release 0.1.2"
+  licence: "apache-2.0; allows evaluation and publication of results"
+  arabic_claim: "printed Arabic books, modern and classical (README)"
+  checkpoints:               # the only thing that differs between the two arms
+    - version: v1
+      file: models/v1.onnx
+      described: "FP16 weights (README: 24.3 MB, the default)"
+    - version: v1-int8
+      file: models/v1-int8.onnx
+      described: "ONNX Runtime dynamic quantisation, per-tensor QInt8 weights (train/quantize.py; README: 14.4 MB)"
+  shared_models: >
+    The line finder, layout, table, couplet and Latin-fallback models are the same files in both arms.
+  pins: >
+    Before the first page: the Hugging Face revision of ieasybooks-org/waraqa and the sha256 of every model file
+    downloaded, the onnxruntime and Python versions, written to results/qt07/pins.txt on each machine. A file whose
+    sha256 differs between machines stops the run.
+  settings: >
+    As released. Page path: the command line with --workers 4, the developer's stated setting, and --version v1 or
+    v1-int8. Line path: the same line crops read by Waraqa.from_hub(version). Any other flag is listed here after the
+    developer's check.
+developer_check: >
+  Before registration this file, without any page, is sent to the developer for a 48-hour check of the configuration
+  only. Each change it causes is listed under amendments with its reason.
+
+pages:
+  sets:
+    turath: {pages: 15, works_min: 5, presses_or_eras_min: 3, note: "heavy tashkeel; some pages with commentary or footnotes"}
+    modern: {pages: 15, books_min: 5, note: "Modern Standard Arabic; ordinary book layout"}
+  source: >
+    Every page is a new scan or photograph made by Miqyas for this trial; the device and resolution are recorded. No
+    page comes from a public archive.
+  rights: >
+    Turath pages from editions printed before 1970 and in the public domain; modern pages openly licensed or cleared
+    with the publisher. Page images are published with the results.
+  out_of_training:
+    image: "new scans only, as above"
+    text: >
+      Waraqa's training corpus is rebuilt with its own data/build_corpus.py at 48142bd (defaults, seed 42). A page
+      with any direct 5-gram match against it, or against the labels of its real training lines, is replaced before
+      registration. Works whose titles appear in the Shamela or Hindawi shards it samples are not used.
+    font: >
+      The typeface of each modern page is recorded, and marked when it is in data/fetch_fonts.py's catalogue, so the
+      results can be split by seen and unseen fonts.
+  manifest: "trials/qt-07/pages.csv: page_id, book_id, set, title, edition, year, press, image sha256 (at registration)"
+  scored_text: >
+    Main text, commentary, footnotes, headings and verse. Running headers and page numbers are not scored, as in
+    Waraqa's own page scorer. The truth is written in the printed reading order, main text before footnotes.
+
+ground_truth:
+  draft: null                # open: how the first typing draft is made and named
+  proofreading: >
+    One paid proofreader checks every page against its scan, letters and tashkeel. A second, working independently,
+    checks 10 pages (5 turath, 5 modern); their agreement on letters and on diacritics is published, and their
+    differences on those pages are settled against the scan.
+  blind_audit: >
+    Every place where the FP16 and INT8 outputs differ, on every page and both paths, is shown to a reviewer with the
+    scan and the two readings in random order, unlabelled. The reviewer marks which reading matches the page: the
+    first, the second, neither, or both.
+  reviewers: "paid; IP assignment, NDA and a pledge not to use AI tools; never named"
+
+measures:
+  scorer: "scripts/qt07_score.py (written and tested before registration; its docstring defines every measure)"
+  list: [base_cer_theirs, letter_cer, strict_cer_theirs, der, der_marked]
+  output_difference: "letter and strict edit distance between the FP16 and INT8 texts; aligned letters whose diacritics differ"
+  comparison: "Waraqa's eval/benchmark.py at 48142bd is also run on the page path, base and strict, for comparison."
+  headline: >
+    The difference INT8 minus FP16, in percentage points with its interval, on der and letter_cer, page path, all
+    30 pages, on the Apple machine. Every other measure, path, set and machine is reported in the same table.
+paths:
+  line: "both checkpoints read byte-identical line crops; isolates the quantised reader"
+  page: "the full book pipeline, end to end, as a user runs it"
+statistics: >
+  95% bootstrap over books, 4,000 draws, seed 7, for each checkpoint and for the paired difference. A difference is
+  reported with its interval; "no loss" is never written when the interval is wide.
+
+machines:
+  apple:
+    what: "Mac mini M4, rented"
+    recorded: "chip, memory, macOS version, power mode"
+  older_x86:
+    what: >
+      A RunPod pod whose host CPU, read on the pod, is a 2017-era x86 server chip (AMD EPYC 7551, 7601, 7281 or
+      7351P class: AVX2, no AVX-512, no VNNI), limited to 4 threads. It is called "an older x86 server processor",
+      not a laptop. If no such pod can be had, this machine is dropped and the developer is told before any run.
+    recorded: "lscpu verbatim (model, cores, flags), memory, OS"
+  modern_x86:
+    what: "optional: the RunPod CPU pod used for the 5-gram check, when its CPU is a current one"
+speed:
+  line_latency: "1 thread; milliseconds per line, median and 90th percentile, after a 20-line warm-up"
+  page_throughput: "--workers 4, and all cores; seconds per page"
+  cold_start: "model load, timed separately; first-run downloads not timed"
+  memory: "peak resident memory"
+  repeats: "3, plugged in, other programs closed"
+cross_machine: "accuracy is computed on every machine; we report whether each checkpoint's text is identical across machines"
+
+validity:
+  - "model sha256 match pins.txt on every machine"
+  - "a second pass over 5 pages gives identical text"
+  - "line crops are byte-identical across the two checkpoints"
+  - "one page outside the set is run and scored first as a harness check; it is not reported as a result"
+pilot: >
+  Three pages are proofread first to fix the time per page. The full proofreading starts only after the pilot.
+
+publish: >
+  A findings page and scorecard in this repository, numbers only, with the Quick Trial label; raw outputs per page,
+  checkpoint, path and machine; the scans; both scorers' outputs; the proofreaders' agreement; the blind audit.
+  An X thread as a reply in the developer's release thread, and a short comment on the model's Hugging Face page.
+preview: >
+  The draft page, the numbers and the raw outputs go to the developer five working days before publication, to read.
+  Only demonstrable errors of fact or setup are corrected, each logged publicly with its reason; the preview gives no
+  right to approve or delay.
+disclosure: >
+  Tested because Miqyas promised to. Miqyas receives no money from the developer. The developer saw the configuration
+  before the runs and the results before publication, under the terms above.
+
+preregistration_commit: null
+amendments: []
+results: null
