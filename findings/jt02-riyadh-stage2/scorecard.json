@@ -8,7 +8,7 @@
     "text": "تجربة العمل · المرحلة الثانية · أداة التاريخ، {n} محادثة لكل مجموعة",
     "values": {
       "n": {
-        "path": "picks.0.public_tool.runs_scored"
+        "path": "picks[jais3-7b].public_tool.runs_scored"
       }
     }
   },
@@ -42,7 +42,7 @@
         "path": "audit.pass_rule_n"
       },
       "n": {
-        "path": "audit.models.0.items"
+        "path": "audit.models[fanar-2-27b].items"
       }
     }
   }
