@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/miqyas-lockup-mono-paper.svg">
-  <img src="assets/brand/miqyas-lockup-mono-ink.svg" alt="مختبر مقياس · Miqyas Lab" width="320">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/miqyas-lockup-on-dark.svg">
+  <img src="assets/brand/miqyas-lockup-on-light.svg" alt="مختبر مقياس · Miqyas Lab" width="320">
 </picture>
 
 # مختبر مقياس · Miqyas Lab

@@ -127,8 +127,8 @@
 }
 
 /* CSO-ADR-006 (16 Dec 2026): the five sections as plain links on wide screens (menu button on narrow ones), the
-   language link, English pages left to right, and the answer tables, metadata bar and citation box, in ink and grey
-   with tabular numbers. */
+   language link, English pages left to right, and the answer tables, metadata bar and citation box, in the site's
+   existing colours (links in Nile blue), with tabular numbers. */
 @media (min-width:900px){
   .mq-menu-btn{display:none}
   .mq-menu{display:flex;position:static;flex-direction:row;flex-wrap:wrap;gap:2px;min-width:0;padding:0;border:0;box-shadow:none;background:none}
@@ -137,11 +137,10 @@
 .mq-brand a.mq-lang{font-size:14px;font-weight:600;color:var(--mq-ink);text-decoration:underline;padding:12px 0}
 .mq-ltr .mq-header,.mq-ltr .mq-footer{direction:ltr}
 .mq-ltr .mq-menu{right:auto;left:0}
-.mq-crumb{font-size:14px;color:var(--mq-dim);margin:0 0 8px}
-.mq-crumb a{color:var(--mq-ink)}
+.mq-ltr .mq-crumb{font-size:14px;color:var(--mq-dim);margin:0 0 8px}
 .mq-trialbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:8px 0 18px;padding:8px 0;font-size:13px;
   color:var(--mq-body);border-top:1px solid var(--mq-rule);border-bottom:1px solid var(--mq-rule);line-height:1.6}
-.mq-trialbar a{color:var(--mq-ink)}
+.mq-trialbar a{color:var(--mq-nile)}
 .mq-badge{display:inline-block;border:1px solid var(--mq-ink);border-radius:4px;padding:0 8px;font-weight:600;color:var(--mq-ink);
   font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .mq-answer{margin:18px 0 8px;max-width:1100px}
@@ -152,14 +151,13 @@
 .mq-tbl th,.mq-tbl td{border-bottom:1px solid var(--mq-rule);padding:9px 12px;text-align:start;vertical-align:top}
 .mq-tbl th{font-size:13px;font-weight:600;color:var(--mq-body);border-bottom-color:var(--mq-ink)}
 .mq-tbl .mq-num{text-align:end;white-space:nowrap}
-.mq-tbl a{color:var(--mq-ink)}
+.mq-tbl a{color:var(--mq-nile)}
 .mq-sha{display:inline-block;max-width:30ch;font:11px/1.45 var(--mq-mono);word-break:break-all;color:var(--mq-body);
   direction:ltr;unicode-bidi:isolate;text-align:left}
 .mq-tnote{margin:8px 0 0;font-size:13px;line-height:1.6;color:var(--mq-dim)}
 .mq-dim{color:var(--mq-dim)}
-.mq-gov{margin:0 0 16px;padding-inline-start:20px;font-size:17px;line-height:1.8;max-width:900px}
-.mq-gov li{margin-bottom:6px}
-.mq-more a,.mq-prose a,.mq-dim a{color:var(--mq-ink)}
+.mq-gov{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;margin:0 0 24px}
+.mq-more a,.mq-prose a,.mq-dim a,.mq-ltr .mq-crumb a{color:var(--mq-nile)}
 .mq-prose{font-size:17px;line-height:1.8}
 .mq-prose p{margin:0 0 16px}
 .mq-prose h2{font-family:var(--mq-serif);font-size:26px;margin:32px 0 12px}
@@ -168,7 +166,7 @@
 .mq-cite{padding-top:32px;padding-bottom:16px;border-top:1px solid var(--mq-rule);margin-top:40px}
 .mq-cite h2{font-family:var(--mq-serif);font-size:24px;margin:0 0 12px}
 .mq-cite p{margin:0 0 10px;font-size:15px;line-height:1.7}
-.mq-cite a{color:var(--mq-ink)}
+.mq-cite a{color:var(--mq-nile)}
 .mq-cite pre,.mq-cite-box{margin:0 0 14px;white-space:pre-wrap;direction:ltr;text-align:left;font:12px/1.6 var(--mq-mono);
   background:var(--mq-tint);border:1px solid var(--mq-rule);border-radius:8px;padding:14px;overflow-x:auto}
 .mq-summary .mq-n,.mq-tbl .mq-n,.mq-trialbar .mq-n,.mq-gov .mq-n{white-space:nowrap}

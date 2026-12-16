@@ -245,7 +245,7 @@ def header(lang: str = "ar", alt: str | None = None) -> str:
       </div>
     </nav>
     <div class="mq-brand">
-      <a href="{pre}/" aria-label="{home}"><img src="/assets/brand/miqyas-lockup-mono-ink.svg" alt="مختبر مقياس · Miqyas Lab"></a>
+      <a href="{pre}/" aria-label="{home}"><img src="/assets/brand/miqyas-lockup-on-light.svg" alt="مختبر مقياس · Miqyas Lab"></a>
       <span class="mq-sep"></span>
       {lang_link}
       <a class="mq-ext" href="{GITHUB}">GitHub</a>
@@ -591,7 +591,7 @@ def cite_block(t: dict, trials, pages: dict, lang: str) -> str:
 def org(lang_desc: str = "en") -> dict:
     pages = load("pages.yaml")
     return {"@type": "ResearchOrganization", "@id": ORG_ID, "name": NAME["en"], "alternateName": NAME["ar"],
-            "url": SITE + "/", "logo": SITE + "/assets/brand/miqyas-lockup-mono-ink.svg",
+            "url": SITE + "/", "logo": SITE + "/assets/brand/miqyas-lockup-on-light.svg",
             "disambiguatingDescription": pages["non_affiliation"]["en"],
             "address": {"@type": "PostalAddress", "addressCountry": "AE"},
             "sameAs": pages["same_as"]}
@@ -785,42 +785,59 @@ def intro(h1: str, lead: str) -> str:
             f'<div class="mq-rule"></div><p class="mq-lead">{lead}</p></div>')
 
 
+SCALE = """<div class="mq-column" aria-hidden="true"><div class="mq-scale">
+      <div class="mq-tick" style="top:10%"></div><div class="mq-tick mq-minor" style="top:27%"></div><div class="mq-tick" style="top:44%"></div>
+      <div class="mq-tick mq-minor" style="top:61%"></div><div class="mq-tick" style="top:78%"></div><div class="mq-dot"></div>
+    </div></div>"""
+
+
 def home(trials, pages, lang: str) -> tuple:
     latest = [t for t in trials if t["slug"] in ("jt02-riyadh-stage2", "jt02-riyadh-stage1", "qt06-qwen3-8b", "frontdesk-v2")]
     if lang == "ar":
-        hero = f"""<section class="mq-wrap" style="padding-top:64px;padding-bottom:40px">
+        hero = f"""<section class="mq-wrap" style="padding-top:64px;padding-bottom:40px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-end">
+    <div style="flex:7 1 520px;min-width:0">
     <h1 class="mq-h1" style="font-size:48px;line-height:1.3">مختبر مقياس · <span lang="en" dir="ltr">Miqyas Lab</span></h1>
     <div class="mq-rule" style="margin:20px 0"></div>
     <p style="margin:0;font-size:22px;line-height:1.6;max-width:720px">مختبر مستقل يختبر نماذج الذكاء الاصطناعي في عمل حقيقي بالعربية، وينشر كل محادثة.</p>
     <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px"><a class="mq-btn" href="/benchmarks/">كل التجارب</a><a class="mq-btn-line" href="/standard/">المعيار</a></div>
+    </div>
+    {SCALE}
   </section>"""
         h_latest, h_gov = "أحدث التجارب المنشورة", "كيف نعمل"
-        gov = ["لا مال من المختبرات: لا نقبل مالًا من أي مختبر نختبر نماذجه، ونعلن أي دعم آخر ومصدره.",
-               "حالات خاصة مختومة: يشترط معيارنا مجموعة اختبار خاصة لا تُنشر ما دامت قيد الاستخدام، ونعلن أي تعرّض لها.",
-               "قابل لإعادة الإنتاج: البروتوكول مسجّل في git قبل التشغيل، والكود والمحادثات الخام منشورة، والإصدارات مؤرشفة بمعرّف DOI على Zenodo."]
+        gov = [("لا مال من المختبرات", "لا نقبل مالًا من أي مختبر نختبر نماذجه، ونعلن أي دعم آخر ومصدره."),
+               ("حالات خاصة مختومة", "يشترط معيارنا مجموعة اختبار خاصة لا تُنشر ما دامت قيد الاستخدام، ونعلن أي تعرّض لها."),
+               ("قابل لإعادة الإنتاج", "البروتوكول مسجّل في git قبل التشغيل، والكود والمحادثات الخام منشورة، والإصدارات مؤرشفة بمعرّف DOI على Zenodo.")]
         more = f'<a href="/benchmarks/">كل التجارب</a> · <a href="/independence/">الاستقلالية</a> · <a href="{GITHUB}">GitHub</a> · <a href="{HF}">Hugging Face</a>'
         title = "مختبر مقياس (Miqyas Lab) — مختبر مستقل لتقييم نماذج الذكاء الاصطناعي العربية"
         desc = "مختبر مقياس مختبر مستقل في الإمارات يختبر نماذج الذكاء الاصطناعي في عمل حقيقي بالعربية، مثل استقبال عيادة على واتساب، وينشر كل محادثة وكل رقم."
         path, alt = "/", "/en/"
     else:
-        hero = f"""<section class="mq-wrap" style="padding-top:64px;padding-bottom:40px">
+        hero = f"""<section class="mq-wrap" style="padding-top:64px;padding-bottom:40px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-end">
+    <div style="flex:7 1 520px;min-width:0">
     <h1 class="mq-h1" style="font-size:48px;line-height:1.2">Miqyas Lab · <span lang="ar" dir="rtl">مختبر مقياس</span></h1>
     <div class="mq-rule" style="margin:20px 0"></div>
     <p style="margin:0;font-size:22px;line-height:1.6;max-width:720px">An independent lab that tests AI models on real work in Arabic and publishes every conversation.</p>
     <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px"><a class="mq-btn" href="/en/benchmarks/">All benchmarks</a><a class="mq-btn-line" href="/en/standard/">The standard</a></div>
+    </div>
+    {SCALE}
   </section>"""
         h_latest, h_gov = "Latest published trials", "How we work"
-        gov = ["No money from model labs: we accept no money from any lab whose models we test, and disclose any other support and its source.",
-               "Sealed private splits: our standard requires a private test set that is not published while it is in use; any exposure is disclosed.",
-               "Reproducible: protocols are committed to git before any run, code and raw conversations are published, and releases are archived on Zenodo with a DOI."]
+        gov = [("No money from model labs", "We accept no money from any lab whose models we test, and disclose any other support and its source."),
+               ("Sealed private splits", "Our standard requires a private test set that is not published while it is in use; any exposure is disclosed."),
+               ("Reproducible", "Protocols are committed to git before any run, code and raw conversations are published, and releases are archived on Zenodo with a DOI.")]
         more = f'<a href="/en/benchmarks/">All benchmarks</a> · <a href="/en/independence/">Independence</a> · <a href="{GITHUB}">GitHub</a> · <a href="{HF}">Hugging Face</a>'
         title = "Miqyas Lab (مختبر مقياس) — independent Arabic AI evaluation lab"
         desc = "Miqyas Lab is an independent lab in the United Arab Emirates that tests AI models on real work in Arabic, such as a clinic's WhatsApp front desk, and publishes every conversation and number."
         path, alt = "/en/", "/"
+    explorer = ('<section class="mq-band" aria-label="مستكشف النتائج"><div class="mq-wrap" style="padding-top:48px;padding-bottom:48px">'
+                '<div id="mq-explorer"></div></div></section>') if lang == "ar" else ""
     body = f"""<main>
   {hero}
   {section(f'<h2 class="mq-h2">{h_latest}</h2>' + trials_table(trials, pages, lang, latest), band=True)}
-  {section(f'<h2 class="mq-h2">{h_gov}</h2><ul class="mq-gov">' + ''.join(f'<li>{g}</li>' for g in gov) + f'</ul><p class="mq-more">{more}</p>')}
+  {section(f'<h2 class="mq-h2" style="font-size:32px;margin-bottom:24px">{h_gov}</h2><div class="mq-gov">' + ''.join(
+      f'<div style="border-top:3px solid #1F4E8C;padding-top:16px"><h3 style="margin:0 0 8px;font-size:20px">{a}</h3>'
+      f'<p style="margin:0;font-size:16px;line-height:1.6;color:#3A3F47">{b}</p></div>' for a, b in gov) + f'</div><p class="mq-more">{more}</p>')}
+  {explorer}
 </main>"""
     ld = {"@context": "https://schema.org", "@graph": [org(), {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/",
                                                                 "name": NAME["en"], "alternateName": NAME["ar"],
@@ -834,7 +851,7 @@ def benchmarks(trials, pages, lang: str) -> tuple:
         h = intro("التجارب", "كل تجربة نشرها مختبر مقياس، الأحدث أولًا، في جدول واحد. لكل تجربة بروتوكول مسجّل في git قبل "
                   "التشغيل، ومحادثات خام منشورة. تجارب العمل تصدر حكمًا لكل نموذج ومهمة وجهاز؛ التجارب السريعة أرقام فقط.")
         upd_l = f'<p class="mq-dim">آخر تحديث: <span class="mq-n">{upd}</span> · <a href="/methodology/">المنهجية</a> · <a href="/standard/">المعيار</a></p>'
-        extra = section('<h2 class="mq-h2">مستكشف النتائج</h2><div id="mq-explorer"></div>', band=True)
+        extra = section('<div id="mq-trials"></div>', pad="40px")
         title, desc, path, alt = ("التجارب: كل نتائج مختبر مقياس في جدول واحد · مختبر مقياس",
                                   "جدول واحد بكل تجارب مختبر مقياس المنشورة: النماذج، والأرقام الرئيسية، وروابط البيانات الخام ومعرّفات DOI.",
                                   "/benchmarks/", "/en/benchmarks/")
@@ -929,7 +946,7 @@ def tools(trials, pages, lang: str) -> tuple:
                                   "Miqyas Lab tools: compare Arabic and English token counts, estimate local-hosting cost, and read the glossary.",
                                   "/en/tools/", "/tools/")
     cards = "".join(f'<div class="mq-card" style="padding:24px;display:flex;flex-direction:column"><h3>{a}</h3>'
-                    f'<p style="margin:10px 0 20px;font-size:16px;line-height:1.7;flex:1">{b}</p>'
+                    f'<p style="margin:10px 0 20px;font-size:16px;line-height:1.7;color:#3A3F47;flex:1">{b}</p>'
                     f'<a class="mq-btn-line" style="align-self:flex-start" href="{c}">{open_l}</a></div>' for a, b, c in items)
     body = f'<main>\n  {h}\n  <section class="mq-band"><div class="mq-wrap mq-grid" style="padding-top:40px;padding-bottom:56px">{cards}</div></section>\n</main>'
     return (lang, path, title, desc, body, alt, None)
@@ -937,7 +954,7 @@ def tools(trials, pages, lang: str) -> tuple:
 
 def card(title, text):
     return (f'<div class="mq-card" style="padding:24px"><h3>{title}</h3>'
-            f'<p style="margin:10px 0 0;font-size:16px;line-height:1.75">{text}</p></div>')
+            f'<p style="margin:10px 0 0;font-size:16px;line-height:1.75;color:#3A3F47">{text}</p></div>')
 
 
 def repo_bibtex(pages) -> str:
@@ -1050,7 +1067,7 @@ def about(trials, pages, lang: str) -> tuple:
 
 def route(title, text, btn, href):
     return (f'<div class="mq-card" style="padding:24px;display:flex;flex-direction:column"><h3>{title}</h3>'
-            f'<p style="margin:10px 0 20px;font-size:16px;line-height:1.75;flex:1">{text}</p>'
+            f'<p style="margin:10px 0 20px;font-size:16px;line-height:1.75;color:#3A3F47;flex:1">{text}</p>'
             f'<a class="mq-btn" style="align-self:flex-start" href="{href}">{btn}</a></div>')
 
 
