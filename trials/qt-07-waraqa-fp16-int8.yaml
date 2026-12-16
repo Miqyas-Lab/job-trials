@@ -21,7 +21,11 @@ promise:
   text_ar: >
     اتفقنا, سنختبر FP16 وINT8 على صفحات تراث وكتب حديثة من خارج بيانات التدريب، ونقيس الخطأ في الحروف والتشكيل،
     والسرعة على معالج قديم وعلى Apple Silicon. وسننشر المنهجية والنتائج كاملةً، ونرسلها لك قبل النشر للاطلاع.
-  link: null                 # the post link and time are recorded before registration
+  link: https://x.com/miqyaslab/status/2132837243287179274   # 2026-12-15 13:56 UTC
+  thread:                    # times read from the post IDs
+    - {who: Miqyas, post: question, at: "2026-12-15 13:33 UTC", link: "https://x.com/miqyaslab/status/2132831530129281422"}
+    - {who: developer, post: answer, at: "2026-12-15 13:40 UTC", link: "https://x.com/alihfadel/status/2132833231825461339"}
+    - {who: Miqyas, post: commitment, at: "2026-12-15 13:56 UTC", link: "https://x.com/miqyaslab/status/2132837243287179274"}
 job: "Reading printed Arabic book pages into text (OCR). Not a simulated workplace."
 not_a_job_trial: >
   This is a promised single-model test, not a Job Trial: no simulator, no episodes, no dev/test split. Fields of the
