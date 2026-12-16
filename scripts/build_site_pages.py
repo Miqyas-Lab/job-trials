@@ -189,7 +189,7 @@ def fmt(v, kind: str = "pct") -> str:
     elif kind == "pct1":
         s = f"{v:.1f}"
     elif kind == "usd":
-        s = f"${v:g}"
+        s = f"{v:g}"         # the unit is in the column header, as on the page itself ("دولار")
     elif kind == "x":
         s = f"{v:.2f}×"
     else:
@@ -1175,7 +1175,7 @@ desk of a dental clinic in Riyadh, with patients writing in Najdi Arabic. Number
 
 ## Stage 2 at a glance (date tool)
 
-| Model | Snapshot tested | Public (%) | Private (%) | Cost per correct |
+| Model | Snapshot tested | Public (%) | Private (%) | Cost per correct (US dollars) |
 | --- | --- | --- | --- | --- |
 {chr(10).join(rows)}
 

@@ -23,13 +23,13 @@ desk of a dental clinic in Riyadh, with patients writing in Najdi Arabic. Number
 
 ## Stage 2 at a glance (date tool)
 
-| Model | Snapshot tested | Public (%) | Private (%) | Cost per correct |
+| Model | Snapshot tested | Public (%) | Private (%) | Cost per correct (US dollars) |
 | --- | --- | --- | --- | --- |
-| Jais 3 7B | `a8caa7fecf38d064f216f66d3d59641c1fbefdca9756af0703f4a872ab852eeb` | 72.2 | 77.0 | $0.00063 |
-| Fanar 2 27B | `582453644729b1e1d69cdbc7b37722a06f6ed87b09b135c23468df0591520c00` | 66.7 | 71.4 | $0.00476 |
-| Anthropic | `claude-sonnet-5-5` | 98.4 | not run (public only) | $0.0352 |
-| OpenAI | `gpt-6.2-sol` | 100.0 | not run (public only) | $0.015 |
-| Google | `gemini-4-neon` | 94.4 | not run (public only) | $0.0461 |
+| Jais 3 7B | `a8caa7fecf38d064f216f66d3d59641c1fbefdca9756af0703f4a872ab852eeb` | 72.2 | 77.0 | 0.00063 |
+| Fanar 2 27B | `582453644729b1e1d69cdbc7b37722a06f6ed87b09b135c23468df0591520c00` | 66.7 | 71.4 | 0.00476 |
+| Anthropic | `claude-sonnet-5-5` | 98.4 | not run (public only) | 0.0352 |
+| OpenAI | `gpt-6.2-sol` | 100.0 | not run (public only) | 0.015 |
+| Google | `gemini-4-neon` | 94.4 | not run (public only) | 0.0461 |
 
 The closed models are a reference only: public scenarios, unranked, no verdict. Open-model cost is active RTX 4090
 time at the published hourly rental rate; closed-model cost is published token rates.

@@ -67,7 +67,7 @@ trials:
         - {ar: "الإصدار المختبَر", en: "Snapshot tested", field: snapshot, snap: true}
         - {ar: "عامة · أداة (%)", en: "Public · tool (%)", field: pub, fmt: pct1}
         - {ar: "خاصة · أداة (%)", en: "Private · tool (%)", field: priv, fmt: pct1}
-        - {ar: "تكلفة المحادثة الصحيحة", en: "Cost per correct", field: cost, fmt: usd}
+        - {ar: "تكلفة المحادثة الصحيحة (دولار)", en: "Cost per correct (US dollars)", field: cost, fmt: usd}
       rows:
         - {name: "Jais 3 7B", snapshot: "sha:jt02-riyadh-stage1:Jais 3 7B",
            pub: "jt02-riyadh-stage2:picks[key=jais3-7b].public.tool.success_pct",
