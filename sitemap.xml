@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://miqyaslab.com/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://miqyaslab.com/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://miqyaslab.com/findings/jt02-riyadh-stage2/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://miqyaslab.com/findings/jt02-riyadh-stage1/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://miqyaslab.com/findings/qt06-qwen3-8b/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://miqyaslab.com/findings/frontdesk-v2/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://miqyaslab.com/findings/bf01-adapter-backfill/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://miqyaslab.com/findings/qt01-allam-7b/</loc><lastmod>2026-11-13</lastmod></url>

@@ -12,12 +12,15 @@
 
 - [All trials](https://miqyaslab.com/%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A8/): every published trial, newest first
 - [Job Trial #1: clinic front desk](https://miqyaslab.com/findings/frontdesk-v2/): open Arabic models as a clinic receptionist, every conversation published
+- [Job Trial #2, stage 1: Riyadh clinic front desk](https://miqyaslab.com/findings/jt02-riyadh-stage1/): eight open Arabic models as the WhatsApp front desk of a dental clinic in Riyadh, in Najdi Arabic
+- [Job Trial #2, stage 2: the two finalists](https://miqyaslab.com/findings/jt02-riyadh-stage2/): Jais 3 7B and Fanar 2 27B under blind human review, reruns, a Mac and a closed-model reference line; numbers only, no verdict
 - [Tool-calling back-fill for four models](https://miqyaslab.com/findings/bf01-adapter-backfill/): the two ways of calling tools, compared on the same job
 - [Quick Trial: ALLaM 7B](https://miqyaslab.com/findings/qt01-allam-7b/)
 - [Quick Trial: Falcon-H1 7B](https://miqyaslab.com/findings/qt02-falcon-h1-7b/)
 - [Quick Trial: Fanar 2 27B](https://miqyaslab.com/findings/qt03-fanar-2-27b/)
 - [Quick Trial: SILMA 9B](https://miqyaslab.com/findings/qt04-silma-9b/)
 - [Quick Trial: Inkling 2 Mini](https://miqyaslab.com/findings/qt05-inkling-2-mini/): tested as promised; the publisher does not claim Arabic support
+- [Quick Trial: Qwen3 8B at three precisions](https://miqyaslab.com/findings/qt06-qwen3-8b/): the exam01 answer re-tested at 4-bit, Q8_0 and F16, as promised
 - [The Arabic token tax](https://miqyaslab.com/findings/token-tax/): how many more tokens the same sentence costs in Arabic, per tokenizer
 
 ## Standard and method
