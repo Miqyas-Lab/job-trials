@@ -1,8 +1,49 @@
-# Miqyas Lab: every crawler is welcome, search engines and AI assistants alike.
+# Miqyas Lab (miqyaslab.com): search engines and AI assistants are welcome.
+# The cost calculator is not launched yet, so it stays out of search.
+
+User-agent: Googlebot
+Allow: /
+Disallow: /calculator/
+Disallow: /calc/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /calculator/
+Disallow: /calc/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /calculator/
+Disallow: /calc/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /calculator/
+Disallow: /calc/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /calculator/
+Disallow: /calc/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /calculator/
+Disallow: /calc/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /calculator/
+Disallow: /calc/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /calculator/
+Disallow: /calc/
+
 User-agent: *
 Allow: /
-# the cost calculator is not launched yet
-Disallow: /%D8%A7%D9%84%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9/
+Disallow: /calculator/
 Disallow: /calc/
 
 Sitemap: https://miqyaslab.com/sitemap.xml

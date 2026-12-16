@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Miqyas Lab Job Trials: open-weight AI models tested on real work in Arabic"
+title: "Miqyas Lab — Miqyas Job Trials (jt-02)"
 message: "If you use these measurements, please cite them."
 type: dataset
 authors:
@@ -16,7 +16,7 @@ identifiers:
     value: "10.5281/zenodo.25299282"
     description: "Release jt-02-v1.0, Job Trial #2 (Riyadh clinic), archived on Zenodo"
 abstract: >-
-  Miqyas is an independent lab that tests open-weight AI models on real work
+  Miqyas Lab is an independent lab that tests open-weight AI models on real work
   in Arabic. This repository holds the protocols (registered before any run),
   raw conversations, scorers and results of its Job Trials and Quick Trials.
   Release jt-02-v1.0 archives Job Trial #2, a Riyadh dental clinic's WhatsApp

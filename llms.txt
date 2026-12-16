@@ -1,40 +1,29 @@
-# Miqyas (مقياس)
+# Miqyas Lab (مختبر مقياس)
 
-> Miqyas is an independent lab that tests open-weight AI models for Arabic: dialects, deployment reliability and local performance. A leaderboard tells you how a model scored; Miqyas tells you what happens when you try to use it. Site in Arabic, with English notes.
+> Miqyas Lab is an independent lab in the United Arab Emirates that tests AI models on real work in Arabic and publishes every conversation and number. It is not affiliated with Miqyas Al Dhad (miqyasaldhad.com) or with Miqyas, the Saudi clothing-sizing company.
 
-- Job Trials put a model through a real job (for example a clinic front desk over WhatsApp, in Gulf Arabic) and report whether it can do it, for which sub-task, on which hardware.
-- Protocols are committed to git before any run; raw outputs are published in full; numbers that were not measured are marked as not measured.
-- Quick Trials are exploratory and carry no verdict.
-- Independence: Miqyas never accepts cash from a lab whose models it tests; any other support (credits, hardware, services) is disclosed with its source. Policy: https://miqyaslab.com/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84%D9%8A%D8%A9/
-- Data and code: MIT licence. Repository: https://github.com/Miqyas-Lab/job-trials
+- Benchmarks, every trial in one table: https://miqyaslab.com/en/benchmarks/ (Arabic: https://miqyaslab.com/benchmarks/)
+- The Job Trial Standard: https://miqyaslab.com/en/standard/ (Markdown: https://github.com/Miqyas-Lab/job-trials/blob/main/docs/job_trial_standard.md)
+- Miqyas Failure Atlas: https://miqyaslab.com/en/failure-atlas/ (dataset: https://huggingface.co/Miqyas-Lab/miqyas-failure-atlas)
+- Independence, funding and how to cite: https://miqyaslab.com/en/independence/
+- Archive: Miqyas Lab — Miqyas Job Trials (jt-02), release jt-02-v1.0, DOI https://doi.org/10.5281/zenodo.25299282
+- Code and raw data (MIT): https://github.com/Miqyas-Lab/job-trials; datasets: https://huggingface.co/Miqyas-Lab
 
-## Studies
+## Trials (raw JSON: findings/<slug>/results.json in the repository)
 
-- [All trials](https://miqyaslab.com/%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A8/): every published trial, newest first
-- [Job Trial #1: clinic front desk](https://miqyaslab.com/findings/frontdesk-v2/): open Arabic models as a clinic receptionist, every conversation published
-- [Job Trial #2, stage 1: Riyadh clinic front desk](https://miqyaslab.com/findings/jt02-riyadh-stage1/): eight open Arabic models as the WhatsApp front desk of a dental clinic in Riyadh, in Najdi Arabic
-- [Job Trial #2, stage 2: the two finalists](https://miqyaslab.com/findings/jt02-riyadh-stage2/): Jais 3 7B and Fanar 2 27B under blind human review, reruns, a Mac and a closed-model reference line; numbers only, no verdict
-- [Tool-calling back-fill for four models](https://miqyaslab.com/findings/bf01-adapter-backfill/): the two ways of calling tools, compared on the same job
-- [Quick Trial: ALLaM 7B](https://miqyaslab.com/findings/qt01-allam-7b/)
-- [Quick Trial: Falcon-H1 7B](https://miqyaslab.com/findings/qt02-falcon-h1-7b/)
-- [Quick Trial: Fanar 2 27B](https://miqyaslab.com/findings/qt03-fanar-2-27b/)
-- [Quick Trial: SILMA 9B](https://miqyaslab.com/findings/qt04-silma-9b/)
-- [Quick Trial: Inkling 2 Mini](https://miqyaslab.com/findings/qt05-inkling-2-mini/): tested as promised; the publisher does not claim Arabic support
-- [Quick Trial: Qwen3 8B at three precisions](https://miqyaslab.com/findings/qt06-qwen3-8b/): the exam01 answer re-tested at 4-bit, Q8_0 and F16, as promised
-- [The Arabic token tax](https://miqyaslab.com/findings/token-tax/): how many more tokens the same sentence costs in Arabic, per tokenizer
+- [jt-02 · stage 2: Job Trial #2, stage 2: Jais 3 7B and Fanar 2 27B under blind human review](https://miqyaslab.com/findings/jt02-riyadh-stage2/); English: https://miqyaslab.com/en/findings/jt02-riyadh-stage2/
+- [jt-02 · stage 1: Job Trial #2, stage 1: eight open Arabic models (Jais 3, Fanar 2, Qwen3, Falcon-H1, ALLaM, SILMA) on a Riyadh clinic's front desk](https://miqyaslab.com/findings/jt02-riyadh-stage1/); English: https://miqyaslab.com/en/findings/jt02-riyadh-stage1/
+- [qt-06: Does Qwen3 8B's answer to exam01 change at higher precision? (4-bit, Q8_0, F16)](https://miqyaslab.com/findings/qt06-qwen3-8b/); English: https://miqyaslab.com/en/findings/qt06-qwen3-8b/
+- [qt-05: Can Inkling 2 Mini run a clinic front desk?](https://miqyaslab.com/findings/qt05-inkling-2-mini/)
+- [bf-01: Two tool-calling paths for four models: Jais 3 7B, Jais 3 3.7B, Qwen3 8B, Fanar 2 27B](https://miqyaslab.com/findings/bf01-adapter-backfill/)
+- [qt-04: Can SILMA 9B run a clinic front desk?](https://miqyaslab.com/findings/qt04-silma-9b/)
+- [qt-03: Can Fanar 2 27B run a clinic front desk?](https://miqyaslab.com/findings/qt03-fanar-2-27b/)
+- [qt-02: Can Falcon-H1 7B run a clinic front desk?](https://miqyaslab.com/findings/qt02-falcon-h1-7b/)
+- [jt-01: Job Trial #1: can Jais 3 or Qwen3 run a clinic's WhatsApp front desk, offline?](https://miqyaslab.com/findings/frontdesk-v2/)
+- [qt-01: Can ALLaM 7B run a clinic front desk?](https://miqyaslab.com/findings/qt01-allam-7b/)
+- [token tax: The token tax: how many tokens does an Arabic sentence need compared with the same English sentence?](https://miqyaslab.com/findings/token-tax/)
 
-## Standard and method
+## Markdown
 
-- [The Job Trial Standard](https://miqyaslab.com/%D8%A7%D9%84%D9%85%D8%B9%D9%8A%D8%A7%D8%B1/)
-- [Methodology](https://miqyaslab.com/%D8%A7%D9%84%D9%85%D9%86%D9%87%D8%AC%D9%8A%D8%A9/)
-
-## Contact
-
-- [Contact](https://miqyaslab.com/%D8%AA%D9%88%D8%A7%D8%B5%D9%84/): organisations deploying local AI, labs and developers asking for a test, press and researchers. Email: hello@miqyaslab.com
-
-## Tools and data
-
-- [Arabic tokenizer tool](https://miqyaslab.com/%D8%A7%D9%84%D8%A3%D8%AF%D8%A7%D8%A9/)
-- [Glossary of AI terms in Arabic](https://miqyaslab.com/%D8%A7%D9%84%D9%85%D8%B9%D8%AC%D9%85/)
-- [Job Trial #1 dataset on Hugging Face](https://huggingface.co/datasets/Miqyas-Lab/miqyas-frontdesk-v2)
-- [Failure Atlas: where open Arabic models fail on real jobs](https://huggingface.co/datasets/Miqyas-Lab/miqyas-failure-atlas)
+- Job Trial #2 technical summary: https://raw.githubusercontent.com/Miqyas-Lab/job-trials/main/docs/jt02_technical_summary.md
+- Job Trial Standard: https://raw.githubusercontent.com/Miqyas-Lab/job-trials/main/docs/job_trial_standard.md
