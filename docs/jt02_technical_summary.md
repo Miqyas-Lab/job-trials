@@ -159,4 +159,4 @@ Per-call token counts and costs are in the public files, so every point can be r
 ## 8. How to cite
 
 Miqyas Lab (2026). *Job Trial #2: a Riyadh dental clinic's WhatsApp front desk, in Najdi Arabic.* Release `jt-02-v1.0`,
-github.com/Miqyas-Lab/job-trials. The DOI is added here once the release is archived.
+github.com/Miqyas-Lab/job-trials. https://doi.org/10.5281/zenodo.25299282
