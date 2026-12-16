@@ -1,43 +1,38 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/miqyas-lockup-on-dark.svg">
-  <img src="assets/brand/miqyas-lockup-on-light.svg" alt="مقياس · Miqyas" width="320">
+  <img src="assets/brand/miqyas-lockup-on-light.svg" alt="مختبر مقياس · Miqyas Lab" width="320">
 </picture>
 
-# مقياس (miqyas)
+# مختبر مقياس · Miqyas Lab
 
-**اختبار مستقل للنماذج مفتوحة الأوزان بالعربية.** لوحة الصدارة تقول لك كم سجّل
-النموذج؛ مقياس يقول لك ماذا يحدث عندما تستخدمه: كلفة الرموز، اللهجات، استدعاء
-الأدوات في مهام حقيقية، والسرعة على أجهزة يملكها الناس فعلًا. البروتوكولات تُسجَّل
-في git قبل التشغيل، والمخرجات الخام تُنشر كاملة.
+**مختبر مستقل يختبر نماذج الذكاء الاصطناعي في عمل حقيقي بالعربية، وينشر كل محادثة.** هذا المستودع يحمل تجارب
+العمل (Miqyas Job Trials): البروتوكولات المسجّلة قبل التشغيل، والمحادثات الخام، والمصحّحات، والنتائج، والموقع نفسه.
 
-الموقع: https://miqyaslab.com · سياسة [الاستقلالية والتمويل](docs/independence.md).
+- الموقع: https://miqyaslab.com · بالإنجليزية: https://miqyaslab.com/en/
+- كل التجارب في جدول واحد: https://miqyaslab.com/benchmarks/ · https://miqyaslab.com/en/benchmarks/
+- تجربة العمل #2 (عيادة الرياض): [المرحلة الثانية](https://miqyaslab.com/findings/jt02-riyadh-stage2/) ·
+  [المرحلة الأولى](https://miqyaslab.com/findings/jt02-riyadh-stage1/) · [الملخص التقني بالإنجليزية](docs/jt02_technical_summary.md)
+- qt-06، دقة Qwen3 8B: https://miqyaslab.com/findings/qt06-qwen3-8b/
+- تجربة العمل #1: https://miqyaslab.com/findings/frontdesk-v2/
+- أطلس الإخفاقات (Miqyas Failure Atlas): https://miqyaslab.com/failure-atlas/
+- المعيار: https://miqyaslab.com/standard/ · [docs/job_trial_standard.md](docs/job_trial_standard.md)
+- الاستقلالية والتمويل والاستشهاد: https://miqyaslab.com/independence/
+- الأرشيف: الإصدار jt-02-v1.0 على Zenodo، DOI [10.5281/zenodo.25299282](https://doi.org/10.5281/zenodo.25299282)
+- البيانات على Hugging Face: https://huggingface.co/Miqyas-Lab
 
-## النتائج المنشورة
-
-| | التاريخ | الصفحة | البيانات |
-|---|---|---|---|
-| **ضريبة الرموز** — ٢٬٠٠٩ جملة، ١١ مقسّمًا، ٧ لهجات، مع فترات ثقة | 2026-10-17 | [findings/token-tax](findings/token-tax/) | [results/w4](results/w4/) |
-| **موظف الاستقبال v1** — الإجراء الأول على ٤٠ رسالة خليجية (استكشافي) | 2026-10-19 | [docs/frontdesk_protocol_v1.md](docs/frontdesk_protocol_v1.md) | [results/frontdesk](results/frontdesk/) |
-| **هل يقدر يشتغل؟ #1: موظف الاستقبال v2** — ٢٬٠١٦ محادثة كاملة مع عيادة محاكاة، ٤ نماذج (مسجَّل مسبقًا) | 2026-10-25 | [findings/frontdesk-v2](findings/frontdesk-v2/) | [results/frontdesk_v2](results/frontdesk_v2/) · [Hugging Face](https://huggingface.co/datasets/Miqyas-Lab/miqyas-frontdesk-v2) |
-
-الموقع يضم أيضًا معجم مصطلحات، وأداة لقياس الرموز في النصوص العربية، وحاسبة تكلفة.
-
-- **مجاني ومفتوح** — بلا تسجيل، بلا إعلانات، بلا تتبّع.
-- **لا نخترع القياسات** — أي قيمة لم تُقَس بعد تظهر كـ«لم يُقَس بعد»، لا رقم افتراضي.
-
-
+لا صلة لمختبر مقياس بـ«مقياس الضاد» ولا بشركة Miqyas السعودية لقياس مقاسات الملابس.
 
 ## البنية
 
 ```
-index.html                الصفحة الرئيسية
-المعجم/index.html          معجم المصطلحات
-المسرد/index.html          تحويل إلى المعجم (العنوان القديم)
-الأداة/index.html          أداة تقسيم الرموز (tokenizer playground)
-المعيار/index.html         نتائج القياسات ولوحة الصدارة
-الحاسبة/index.html         حاسبة تكلفة التشغيل المحلي
-findings/<slug>/index.html صفحة دائمة لكل نتيجة منشورة
-المنهجية/index.html         المنهجية وطريقة الاستشهاد
+index.html, en/index.html    الصفحة الرئيسية بالعربية والإنجليزية
+benchmarks/                  كل التجارب في جدول واحد (en/benchmarks/ بالإنجليزية)
+findings/<slug>/index.html   صفحة دائمة لكل نتيجة منشورة (en/findings/<slug>/ لبعضها)
+failure-atlas/, standard/, tools/, independence/, about/, contact/   الأقسام (ولكل منها نسخة في en/)
+glossary/, tokenizer/, calculator/, methodology/                   المعجم، أداة الرموز، الحاسبة، المنهجية
+site/index.yaml, site/pages.yaml   ما يظهر في الموقع، ومن أين يُقرأ كل رقم
+scripts/build_site_pages.py  يكتب الصفحات المولّدة والإطار وملفات الزحف (sitemap.xml, robots.txt, llms.txt)
+العناوين العربية القديمة (التجارب/، المعيار/، ...) تحويلات إلى العناوين اللاتينية
 data/*.json                مصدر كل رقم يظهر في الموقع
 assets/base.css            نظام التصميم المشترك
 assets/card.js             مولّد بطاقات المشاركة المشترك
@@ -51,6 +46,8 @@ scripts/inline.mjs         يزامن نسخ البيانات المضمّنة �
 ```
 python3 -m http.server 8000
 ```
+
+بعد بناء صفحة نتائج أو تعديل أي صفحة، شغّل `python3 scripts/build_site_pages.py` (و`--check` للتحقق).
 
 بعد تعديل أي ملف في `data/`، شغّل هذا الأمر ليعيد مزامنة النسخ المضمّنة في
 صفحات HTML (الاحتياط الذي يعمل حين يفشل `fetch` على `file://`):
@@ -66,51 +63,43 @@ npm run build
 
 ## الترخيص
 
-MIT. استخدم البيانات والكود كما تشاء.
+MIT. استخدم البيانات والكود كما تشاء (نصوص FLORES+ في ضريبة الرموز بترخيص CC BY-SA 4.0).
 
-للاستشهاد بالمشروع، انظر صفحة [المنهجية](./المنهجية/).
+للاستشهاد: [CITATION.cff](CITATION.cff)، أو نص BibTeX في أسفل صفحة كل تجربة، أو الإصدار المؤرشف
+DOI [10.5281/zenodo.25299282](https://doi.org/10.5281/zenodo.25299282).
 
 ---
 
-## miqyas (English)
+## Miqyas Lab (English)
 
-**Independent testing of open-weight AI for Arabic.** A leaderboard tells you
-how a model scored; Miqyas tells you what happens when you try to use it:
-tokenizer cost, dialect handling, tool use in real workflows, and speed on
-hardware people actually own. Protocols are committed to git before any run;
-raw outputs are published in full.
+**An independent lab that tests AI models on real work in Arabic and publishes every conversation.** This repository
+holds Miqyas Job Trials: protocols registered before any run, raw conversations, scorers, results and the site itself.
 
-Website: https://miqyaslab.com · [Independence and funding policy](docs/independence.md).
+- Site: https://miqyaslab.com/en/ · every trial in one table: https://miqyaslab.com/en/benchmarks/
+- Job Trial #2 (Riyadh clinic): [stage 2](https://miqyaslab.com/en/findings/jt02-riyadh-stage2/) ·
+  [stage 1](https://miqyaslab.com/en/findings/jt02-riyadh-stage1/) · [technical summary](docs/jt02_technical_summary.md)
+- qt-06, Qwen3 8B precision: https://miqyaslab.com/en/findings/qt06-qwen3-8b/
+- Miqyas Failure Atlas: https://miqyaslab.com/en/failure-atlas/ · the standard: https://miqyaslab.com/en/standard/
+- Independence, funding and how to cite: https://miqyaslab.com/en/independence/
+- Archive: release jt-02-v1.0 on Zenodo, DOI [10.5281/zenodo.25299282](https://doi.org/10.5281/zenodo.25299282) ·
+  datasets: https://huggingface.co/Miqyas-Lab
 
-### Published findings
+Miqyas Lab is not affiliated with Miqyas Al Dhad or with Miqyas, the Saudi clothing-sizing company.
 
-| | Date | Page | Data |
-|---|---|---|---|
-| **Arabic token tax** — 2,009 parallel sentences, 11 tokenizers, 7 varieties, bootstrap CIs | 2026-10-17 | [findings/token-tax](findings/token-tax/) | [results/w4](results/w4/) |
-| **Front desk v1** — first-action routing on 40 Gulf WhatsApp messages (exploratory) | 2026-10-19 | [protocol v1](docs/frontdesk_protocol_v1.md) | [results/frontdesk](results/frontdesk/) |
-| **Can it do the job? #1: front desk v2** — 2,016 full conversations against a simulated clinic, 4 models (pre-registered) | 2026-10-25 | [findings/frontdesk-v2](findings/frontdesk-v2/) | [results/frontdesk_v2](results/frontdesk_v2/) |
-
-The site also has a glossary, a tokenizer playground for Arabic text, and a
-TCO calculator. Every number on the site is sourced from a JSON data file
-anyone can inspect or reuse.
-
-- **Free and open** — no signup, no ads, no tracking.
-- **No invented measurements** — anything not yet measured shows as
-  "لم يُقَس بعد" (not measured yet), never a placeholder number.
-- **Works offline** after first load, and directly from `file://`.
-
-
+- **Free and open**: no signup, no ads, no tracking.
+- **No invented measurements**: anything not yet measured shows as "لم يُقَس بعد" (not measured yet), never a
+  placeholder number.
 
 ### Running locally
 
-No tooling required — open `index.html` directly, or serve it:
+No tooling required: serve the folder with
 
 ```
 python3 -m http.server 8000
 ```
 
-After editing anything in `data/`, resync the inlined `file://` fallback
-copies embedded in each HTML page:
+After building a findings page or editing any page, run `python3 scripts/build_site_pages.py` (`--check` to verify).
+After editing anything in `data/`, resync the inlined `file://` fallback copies embedded in each HTML page:
 
 ```
 npm run build
@@ -118,4 +107,5 @@ npm run build
 
 ### License
 
-MIT. Use the data and code freely.
+MIT. Use the data and code freely (the FLORES+ texts in the token tax are CC BY-SA 4.0). To cite: CITATION.cff, the
+BibTeX at the foot of each trial page, or DOI 10.5281/zenodo.25299282.

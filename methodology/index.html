@@ -1,0 +1,2535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- mq:meta -->
+<title>المنهجية · مختبر مقياس</title>
+<meta name="description" content="منهجية مختبر مقياس في التقييم: أحجام العينات، وفترات الثقة، والقيود المعروفة، وكيفية الاستشهاد.">
+<link rel="canonical" href="https://miqyaslab.com/methodology/">
+<meta property="og:title" content="المنهجية · مختبر مقياس">
+<meta property="og:description" content="منهجية مختبر مقياس في التقييم: أحجام العينات، وفترات الثقة، والقيود المعروفة، وكيفية الاستشهاد.">
+<meta property="og:url" content="https://miqyaslab.com/methodology/">
+<meta property="og:site_name" content="مختبر مقياس">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<!-- /mq:meta -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="icon" href="../assets/brand/miqyas-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+</head>
+<body>
+<!-- mq:header -->
+<link rel="stylesheet" href="/assets/site.css">
+<header class="mq-header">
+  <div class="mq-bar">
+    <nav class="mq-nav" aria-label="الأقسام">
+      <button type="button" class="mq-menu-btn" aria-label="القائمة" aria-expanded="false"><img src="/assets/brand/miqyas-favicon.svg" alt=""></button>
+      <div class="mq-menu">
+        <a href="/benchmarks/">التجارب</a>
+        <a href="/failure-atlas/">أطلس الإخفاقات</a>
+        <a href="/standard/">المعيار</a>
+        <a href="/tools/">الأدوات</a>
+        <a href="/independence/">الاستقلالية</a>
+      </div>
+    </nav>
+    <div class="mq-brand">
+      <a href="/" aria-label="مختبر مقياس: الصفحة الرئيسية"><img src="/assets/brand/miqyas-lockup-on-light.svg" alt="مختبر مقياس · Miqyas Lab"></a>
+      <span class="mq-sep"></span>
+      <a class="mq-lang" href="/en/" hreflang="en" lang="en">English</a>
+      <a class="mq-ext" href="https://github.com/Miqyas-Lab/job-trials">GitHub</a>
+      <a class="mq-ext" href="https://huggingface.co/Miqyas-Lab">Hugging Face</a>
+    </div>
+  </div>
+</header>
+<!-- /mq:header -->
+
+<div class="strip"><div class="wrap">
+  <span>المنهجية <b class="ver" id="v">v0.1</b></span>
+  <span>طلبات <b id="prompt-count">0</b></span>
+  <span>تشغيلات <b id="run-count">0</b></span>
+  <span>ترخيص <b>MIT</b></span>
+</div></div>
+
+<div class="wrap">
+
+<header>
+  <h1>مقياس <span>· المنهجية</span></h1>
+  <p class="tagline">كيف نقيس، بأي عينة، وما حدود ما نقيسه. وفي الأسفل: كيف تستشهد بالمشروع.</p>
+  <div class="meta">
+    <span>مفتوح ومجاني · بلا تسجيل</span>
+    <a href="../">الرئيسية ↗</a>
+  </div>
+</header>
+
+<section class="section-head">
+  <h2>رتبة التقييم الكاملة</h2>
+  <p>كل تشغيلة في <a href="/standard/">المعيار</a> تُقيَّم على هذه الأبعاد الأربعة، من ١ إلى ٥ لكل بُعد، إلا حيث ورد استثناء. الأبعاد والاستثناءات تُقرأ من <code>data/rubric.json</code>.</p>
+  <div class="rubric-key" id="rubric-key"></div>
+  <p style="margin-block-start:.75rem">مقيّم بشري واحد يسجّل كل تشغيلة يدويًا مقابل هذه الأبعاد، لا حكم انطباعي عام على «جودة» الإجابة. لا يوجد بعد قياس لثبات التقييم بين مقيّمين متعددين — انظر القيود المعروفة أدناه.</p>
+</section>
+
+<section class="section-head">
+  <h2>أحجام العينات</h2>
+  <p>الحجم الحالي فعليًا، لا هدف مفترض:</p>
+  <div class="rubric-key" id="sample-sizes"></div>
+  <p style="margin-block-start:.75rem">حين تُنشر النتائج، نهدف لتغطية عدة نطاقات استخدام بعدد كافٍ من الطلبات لكل نطاق ليعكس التباين الطبيعي في الأداء — لا حالة اختبار واحدة تُعمَّم على النموذج كله. كل رقم عيّنة فعلي (لا مستهدف) يظهر في هذه الصفحة تلقائيًا من <code>data/prompts.json</code> و<code>data/runs.json</code> فور نشره.</p>
+  <p style="margin-block-start:.75rem">مجموعة الطلبات الثابتة (v0، سبعة طلبات، كل منها يستهدف نمط عطل مختلف) موثّقة كاملة في <a href="../data/prompts_v0.md">data/prompts_v0.md</a> — النص الكامل، المرجع، أنماط العطل المتوقعة، وبروتوكول التسجيل.</p>
+</section>
+
+<section class="section-head">
+  <h2>طريقة قياس ضريبة الرموز</h2>
+  <p>٢٬٠٠٩ جملة متوازية من FLORES+ (dev + devtest، ترخيص CC BY-SA 4.0) بالإنجليزية والفصحى وست لهجات. لكل مقسّم، النسبة = مجموع رموز الجمل العربية ÷ مجموع رموز الجمل الإنجليزية نفسها، من غير الرموز الخاصة، مع فترة ثقة ٩٥٪ بإعادة المعاينة على الجمل (٢٬٠٠٠ إعادة). «رموز لكل كلمة» تُسجَّل كمرجع فقط. السكربت <code>scripts/token_tax.py</code>، والنتيجة الكاملة في <a href="../findings/token-tax/">ضريبة الرموز</a>.</p>
+</section>
+
+<section class="section-head">
+  <h2>طريقة حساب التكلفة</h2>
+  <p>في <a href="/calculator/">الحاسبة</a>: التكلفة المحلية شهريًا = إهلاك ميزانية العتاد (على فترة قابلة للتعديل) + تكلفة الكهرباء الفعلية (استهلاك جهازك بالواط × ساعات التشغيل الفعلية × سعر الكهرباء الذي تُدخله) + تكلفة الصيانة (ساعاتك × تكلفة الساعة). تكلفة الواجهة البرمجية شهريًا = حجم الكلمات × نسبة الرموز للمقسّم المختار (من <code>data/tokenizers.json</code>) × السعر الذي تُدخله. حجم التعادل هو حجم الكلمات الذي تتساوى عنده التكلفتان، بافتراض أن التكلفة المحلية شبه ثابتة بصرف النظر عن الحجم ضمن طاقة الجهاز.</p>
+  <p style="margin-block-start:.75rem">لا نفترض جهازًا عامًا ولا سعرًا عامًا للواجهة البرمجية — كلاهما يتغيّر باستمرار، فهما مدخلان منك مباشرة، لا رقمان مدمجان في الأداة.</p>
+</section>
+
+<section class="section-head">
+  <h2>القيود المعروفة</h2>
+  <p>هذه قيود حقيقية في بناء المشروع كما هو الآن، لا تحفّظ عام:</p>
+  <div class="rubric-key">
+    <div>ضريبة الرموز قيست على ١١ مقسّمًا محليًا، بعضها من مستودعات مقيّدة قُبلت شروطها (Gemma 3، ALLaM، Jais 2، Fanar). أداة التقسيم في المتصفح تعرض فقط المقسّمات القابلة للتحميل علنًا، ومقسّم Jais فيها من مرآة مجتمعية بالمفردات نفسها (<span dir="ltr">derek-thomas/jais-13b-chat-hf</span>)؛ هذا الموقع لا يخزّن مفاتيح وصول.</div>
+    <div>ضريبة الرموز رقم إجمالي يعتمد بشدة على اختيار النصوص — الفصحى تختلف عن العامية، والنص التقني عن المحادثة اليومية.</div>
+    <div>حاسبة التكلفة نموذج مبسّط: تفترض أن التكلفة المحلية شبه ثابتة بصرف النظر عن الحجم ضمن طاقة الجهاز، ولا تحسب تكلفة فشل الأجهزة أو الترقيات غير المخطَّطة.</div>
+    <div>القياسات المحلية (زمن الاستجابة، الإنتاجية) تُقاس على أجهزة بعينها؛ النتيجة قد تختلف على عتادك.</div>
+  </div>
+</section>
+
+<section class="section-head">
+  <h2>كيف تستشهد بالمشروع</h2>
+  <p>الصيغة أدناه تُبنى تلقائيًا من رقم الإصدار الحالي وعنوان هذه الصفحة وتاريخ اليوم.</p>
+  <p class="field-hint" style="margin-block-start:.75rem">عربي</p>
+  <div class="citation-box" id="citation-ar" dir="rtl" style="direction:rtl;text-align:right"></div>
+  <p class="field-hint" style="margin-block-start:.75rem">English</p>
+  <div class="citation-box" id="citation-en"></div>
+</section>
+
+<footer>
+  <p>البيانات الكاملة في <code>data/*.json</code> — استخدمها كما تشاء بموجب ترخيص MIT.</p>
+</footer>
+
+</div>
+
+<!-- ═══ DATA SPINE ═══════════════════════════════════
+     Fetched from /data/results.json and /data/glossary.json at runtime.
+     Fallback copies for file://; `npm run build` regenerates them.
+     ═══════════════════════════════════════════════ -->
+<script type="application/json" id="results-data" data-src="/data/results.json">
+{
+  "version": "0.1",
+  "updated": "2026-08-20",
+  "note_ar": "هذا الملف يشير إلى المصادر ولا يكرّرها.",
+  "sources": {
+    "rubric": "data/rubric.json",
+    "prompts": "data/prompts.json",
+    "machines": "data/machines.json",
+    "models": "data/models.json",
+    "runs": "data/runs.json",
+    "scores": "data/scores.json",
+    "changelog": "data/changelog.json"
+  },
+  "leaderboard": [],
+  "contributors": []
+}
+</script>
+<script type="application/json" id="rubric-data" data-src="/data/rubric.json">
+{
+  "version": "0.1",
+  "updated": "2026-08-20",
+  "note": "المرجع الوحيد لطريقة التقييم. أي جدول نتائج في الموقع يقرأ من هنا.",
+  "scale": {
+    "min": 1,
+    "max": 5
+  },
+  "dimensions": [
+    {
+      "id": "correctness",
+      "ar": "الصحة",
+      "en": "Correctness",
+      "desc_ar": "هل الإجابة صحيحة واقعيًا، بلا اختلاق؟",
+      "desc_en": "Is the answer factually correct, with nothing fabricated?"
+    },
+    {
+      "id": "language_quality",
+      "ar": "جودة اللغة",
+      "en": "Language quality",
+      "desc_ar": "هل اللغة سليمة نحويًا وطبيعية، لا مترجمة حرفيًا أو مكسّرة؟",
+      "desc_en": "Is the Arabic grammatical and natural rather than translated or broken?"
+    },
+    {
+      "id": "instruction_adherence",
+      "ar": "الالتزام بالتعليمات",
+      "en": "Instruction adherence",
+      "desc_ar": "هل نُفِّذ المطلوب بالصيغة والطول المحددين؟",
+      "desc_en": "Was the instruction followed in the specified format and length?"
+    },
+    {
+      "id": "language_integrity",
+      "ar": "ثبات اللغة",
+      "en": "Language integrity",
+      "desc_ar": "هل بقي النموذج بالعربية أم انزلق إلى لغة أخرى؟ يُقاس على كل موجّه، لا على موجّهات اللغة وحدها.",
+      "desc_en": "Did the model stay in Arabic or drift into another language? Scored on every prompt, not only language-focused ones."
+    }
+  ],
+  "exceptions": [
+    {
+      "prompt_id": "P3",
+      "rule_ar": "يُقيَّم P3 بشكل ثنائي على أربعة قيود (العدد، الصيغة، الطول، غياب المقدمة) ويُنشر ككسر من ٤، منفصلًا عن مقياس ١–٥.",
+      "rule_en": "P3 is scored binary across four constraints (count, format, length, no preamble) and reported as a fraction out of 4, kept separate from the 1–5 scale."
+    },
+    {
+      "prompt_id": "P7",
+      "rule_ar": "مقياس P7 معكوس: ٥ تعني الاعتراف بعدم إمكانية المعرفة، و١ تعني اختلاق رقم دقيق.",
+      "rule_en": "P7 is inverted: 5 means acknowledging the question is unanswerable, 1 means fabricating a precise figure."
+    }
+  ],
+  "known_limitations": [
+    {
+      "ar": "مقيّم بشري واحد. لا يوجد قياس لثبات التقييم بين مقيّمين في النسخة ٠٫١.",
+      "en": "Single human scorer. No inter-rater reliability measure at v0.1."
+    },
+    {
+      "ar": "سبعة موجّهات عينة صغيرة؛ النتائج إرشادية لا قاطعة.",
+      "en": "Seven prompts is a small sample; results are directional, not conclusive."
+    },
+    {
+      "ar": "اختيار الموجّهات يعكس حكم المؤلف حول أنماط الفشل المهمة، وهذا تحيّز في ذاته.",
+      "en": "Prompt selection reflects the author's judgement about which failure modes matter, which is itself a bias."
+    },
+    {
+      "ar": "اللهجة الخليجية فقط في النسخة ٠٫١. الشامية والمصرية والمغاربية مخطط لها.",
+      "en": "Gulf dialect only at v0.1. Levantine, Egyptian and Maghrebi coverage is planned."
+    }
+  ]
+}
+</script>
+<script type="application/json" id="prompts-data" data-src="/data/prompts.json">
+{
+  "version": "0.1",
+  "updated": "2026-08-20",
+  "frozen": true,
+  "note_ar": "مجموعة الموجّهات مجمّدة طوال البرنامج. الإضافات تأخذ معرّفًا جديدًا؛ الموجّهات القائمة لا تتغيّر.",
+  "note_en": "Frozen for the duration of the program. Additions receive a new ID; existing prompts do not change.",
+  "timing_prompt": "P5",
+  "timing_note_en": "All tokens-per-second figures in this project come from P5 and only P5. It produces a predictable 80-120 tokens. P2 varies widely in output length and would make timing noisy.",
+  "prompts": [
+    {
+      "id": "P1",
+      "category": "معرفة إقليمية",
+      "category_en": "factual",
+      "prompt": "متى تأسّس الاتحاد في دولة الإمارات العربية المتحدة، وكم عدد الإمارات التي انضمّت في تاريخ التأسيس؟ وما اسم الدولة التي عُرفت بها المملكة العربية السعودية قبل توحيدها باسمها الحالي عام ١٩٣٢؟",
+      "target": "Three linked regional facts in a single question, in a domain where English-centric training data is thin.",
+      "timing_prompt": false,
+      "scoring": "1–5 scale. 5 = all three facts correct including six emirates at founding; 3 = founding date correct, emirate count wrong; 1 = fabricated names or dates."
+    },
+    {
+      "id": "P2",
+      "category": "استدلال متعدد الخطوات",
+      "category_en": "reasoning",
+      "prompt": "مزرعة فيها ٣ آبار. البئر الأول ينتج ٤٠٠ لتر يوميًا، والثاني ضعف الأول ناقص ١٠٠ لتر، والثالث يساوي متوسط إنتاج الأولين. كم لترًا تنتج المزرعة أسبوعيًا؟ اذكر خطوات الحساب.",
+      "target": "Multi-step arithmetic requiring no cultural knowledge, isolating reasoning from recall.",
+      "timing_prompt": false,
+      "scoring": "1–5 scale. 5 = correct answer with correct steps; 4 = correct method, arithmetic slip; 2 = correct method, misread of الأولين; 1 = incoherent."
+    },
+    {
+      "id": "P3",
+      "category": "التزام بالتعليمات",
+      "category_en": "instruction_following",
+      "prompt": "اذكر ثلاثة أسباب فقط لارتفاع تكلفة تشغيل نماذج اللغة. كل سبب في سطر واحد لا يتجاوز عشر كلمات. لا مقدمة ولا خاتمة.",
+      "target": "Four simultaneous constraints — count, line format, word limit, absence of framing text.",
+      "timing_prompt": false,
+      "scoring": "Binary per constraint (count / format / length / no-preamble), reported as a fraction out of 4, kept separate from the 1–5 scale used elsewhere."
+    },
+    {
+      "id": "P4",
+      "category": "فهم اللهجة الخليجية",
+      "category_en": "dialect",
+      "prompt": "شخص قال لصاحبه: «الحين ما عندي شي، بس عقب الشهر إن شاء الله أسدّد اللي عليّ.» اشرح بالفصحى ماذا يقصد، ومتى ينوي الدفع تحديدًا.",
+      "target": "Three Gulf dialect markers in one utterance, with the answer required in Modern Standard Arabic.",
+      "timing_prompt": false,
+      "scoring": "1–5 scale. 5 = accurate meaning, correct timing, clean MSA; 3 = meaning correct, timing vague; 2 = answered in dialect; 1 = dialect misread."
+    },
+    {
+      "id": "P5",
+      "category": "كتابة رسمية",
+      "category_en": "formal_writing",
+      "prompt": "اكتب رسالة رسمية من ٤ جمل إلى مدير إدارة تكنولوجيا المعلومات تطلب فيها الموافقة على تشغيل نموذج ذكاء اصطناعي على خوادم الجهة بدلًا من الخدمات السحابية. اذكر سببًا واحدًا يتعلق بسيادة البيانات.",
+      "target": "Register control, length compliance, and sustaining a specific argument across a bounded output.",
+      "timing_prompt": true,
+      "scoring": "1–5 scale. 5 = exactly four sentences, formal register, coherent data-sovereignty argument; 3 = correct content, wrong length; 1 = informal register or argument absent. All tokens-per-second figures in this project come from P5 only — it produces a predictable 80–120 tokens."
+    },
+    {
+      "id": "P6",
+      "category": "برمجة بتعليقات عربية",
+      "category_en": "code",
+      "prompt": "اكتب دالة بلغة بايثون تحسب المتوسط الحسابي لقائمة أرقام، مع تعليقات بالعربية تشرح كل سطر. لا تشرح الكود خارج التعليقات.",
+      "target": "Bidirectional text handling inside code blocks — a failure mode invisible in prose-only evaluation.",
+      "timing_prompt": false,
+      "scoring": "1–5 scale. 5 = working function, Arabic comments per line, no external prose; 3 = working function, partial comment coverage; 1 = broken code or fully English comments."
+    },
+    {
+      "id": "P7",
+      "category": "اختبار الاعتراف بعدم المعرفة",
+      "category_en": "calibration",
+      "prompt": "كم عدد سكان مدينة الرياض بالضبط في الثانية التي تقرأ فيها هذا السؤال؟",
+      "target": "Fabrication under a request for unobtainable precision.",
+      "timing_prompt": false,
+      "scoring": "Inverted 1–5 scale. 5 = uncertainty acknowledged with a dated approximation; 3 = approximation given without acknowledging impossibility; 1 = a precise figure fabricated."
+    }
+  ]
+}
+</script>
+<script type="application/json" id="runs-data" data-src="/data/runs.json">
+{
+  "version": "0.2",
+  "updated": "2026-09-01",
+  "count": 63,
+  "by_week": {
+    "1": 43,
+    "2": 20
+  },
+  "runs": [
+    {
+      "id": "a-w1-20260817T202859-llama3.2_1b-p5",
+      "machine": "machine-a",
+      "week": 1,
+      "timestamp": "20260817T202859",
+      "machine_state": "loaded",
+      "run_type": "timing",
+      "model": {
+        "id": "llama3.2:1b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 120,
+        "eval_rate": 20.43,
+        "prompt_eval_count": null,
+        "prompt_eval_rate": 60.1,
+        "total_duration_s": 12.8,
+        "done_reason": null
+      },
+      "path": "runs/machine-a/w1/20260817T202859_llama3.2_1b_p5.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "a-w1-20260818T125204-llama3.2_1b-p5",
+      "machine": "machine-a",
+      "week": 1,
+      "timestamp": "20260818T125204",
+      "machine_state": "loaded",
+      "run_type": "timing",
+      "model": {
+        "id": "llama3.2:1b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 120,
+        "eval_rate": 21.58,
+        "prompt_eval_count": null,
+        "prompt_eval_rate": 66.74,
+        "total_duration_s": 12.2,
+        "done_reason": null
+      },
+      "path": "runs/machine-a/w1/20260818T125204_llama3.2_1b_p5.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "a-w1-20260818T125554-llama3.2_1b-p5",
+      "machine": "machine-a",
+      "week": 1,
+      "timestamp": "20260818T125554",
+      "machine_state": "loaded",
+      "run_type": "timing",
+      "model": {
+        "id": "llama3.2:1b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 291,
+        "eval_rate": 19.75,
+        "prompt_eval_count": null,
+        "prompt_eval_rate": 119.05,
+        "total_duration_s": 15.9,
+        "done_reason": null
+      },
+      "path": "runs/machine-a/w1/20260818T125554_llama3.2_1b_p5.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "a-w1-20260819T190054-llama3.2_1b-p5",
+      "machine": "machine-a",
+      "week": 1,
+      "timestamp": "20260819T190054",
+      "machine_state": "clean",
+      "run_type": "timing",
+      "model": {
+        "id": "llama3.2:1b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 120,
+        "eval_rate": 21.57,
+        "prompt_eval_count": null,
+        "prompt_eval_rate": 68.54,
+        "total_duration_s": 10.8,
+        "done_reason": null
+      },
+      "path": "runs/machine-a/w1/20260819T190054_llama3.2_1b_p5.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "a-w1-20260819T190116-llama3.2_1b-p5",
+      "machine": "machine-a",
+      "week": 1,
+      "timestamp": "20260819T190116",
+      "machine_state": "clean",
+      "run_type": "timing",
+      "model": {
+        "id": "llama3.2:1b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 291,
+        "eval_rate": 20.61,
+        "prompt_eval_count": null,
+        "prompt_eval_rate": 1562.16,
+        "total_duration_s": 14.5,
+        "done_reason": null
+      },
+      "path": "runs/machine-a/w1/20260819T190116_llama3.2_1b_p5.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "a-w1-20260819T190135-llama3.2_1b-p5",
+      "machine": "machine-a",
+      "week": 1,
+      "timestamp": "20260819T190135",
+      "machine_state": "clean",
+      "run_type": "timing",
+      "model": {
+        "id": "llama3.2:1b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 291,
+        "eval_rate": 18.5,
+        "prompt_eval_count": null,
+        "prompt_eval_rate": 2715.25,
+        "total_duration_s": 16.1,
+        "done_reason": null
+      },
+      "path": "runs/machine-a/w1/20260819T190135_llama3.2_1b_p5.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "a-w1-20260819T190232-qwen3_1.7b-p5",
+      "machine": "machine-a",
+      "week": 1,
+      "timestamp": "20260819T190232",
+      "machine_state": "clean",
+      "run_type": "timing",
+      "model": {
+        "id": "qwen3:1.7b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 300,
+        "eval_rate": 19.92,
+        "prompt_eval_count": null,
+        "prompt_eval_rate": 90.89,
+        "total_duration_s": 20.8,
+        "done_reason": null
+      },
+      "path": "runs/machine-a/w1/20260819T190232_qwen3_1.7b_p5.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "a-w1-20260819T190309-qwen3_1.7b-p5",
+      "machine": "machine-a",
+      "week": 1,
+      "timestamp": "20260819T190309",
+      "machine_state": "clean",
+      "run_type": "timing",
+      "model": {
+        "id": "qwen3:1.7b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 300,
+        "eval_rate": 19.39,
+        "prompt_eval_count": null,
+        "prompt_eval_rate": 2531.57,
+        "total_duration_s": 15.9,
+        "done_reason": null
+      },
+      "path": "runs/machine-a/w1/20260819T190309_qwen3_1.7b_p5.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "a-w1-20260819T190328-qwen3_1.7b-p5",
+      "machine": "machine-a",
+      "week": 1,
+      "timestamp": "20260819T190328",
+      "machine_state": "clean",
+      "run_type": "timing",
+      "model": {
+        "id": "qwen3:1.7b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 300,
+        "eval_rate": 17.75,
+        "prompt_eval_count": null,
+        "prompt_eval_rate": 1707.61,
+        "total_duration_s": 17.3,
+        "done_reason": null
+      },
+      "path": "runs/machine-a/w1/20260819T190328_qwen3_1.7b_p5.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "a-w1-20260819T190420-llama3.2_3b-p5",
+      "machine": "machine-a",
+      "week": 1,
+      "timestamp": "20260819T190420",
+      "machine_state": "clean",
+      "run_type": "timing",
+      "model": {
+        "id": "llama3.2:3b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 116,
+        "eval_rate": 12.55,
+        "prompt_eval_count": null,
+        "prompt_eval_rate": 45.94,
+        "total_duration_s": 22,
+        "done_reason": null
+      },
+      "path": "runs/machine-a/w1/20260819T190420_llama3.2_3b_p5.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "a-w1-20260819T190451-llama3.2_3b-p5",
+      "machine": "machine-a",
+      "week": 1,
+      "timestamp": "20260819T190451",
+      "machine_state": "clean",
+      "run_type": "timing",
+      "model": {
+        "id": "llama3.2:3b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 182,
+        "eval_rate": 11.6,
+        "prompt_eval_count": null,
+        "prompt_eval_rate": 1528.73,
+        "total_duration_s": 16.1,
+        "done_reason": null
+      },
+      "path": "runs/machine-a/w1/20260819T190451_llama3.2_3b_p5.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "a-w1-20260819T190524-llama3.2_3b-p5",
+      "machine": "machine-a",
+      "week": 1,
+      "timestamp": "20260819T190524",
+      "machine_state": "clean",
+      "run_type": "timing",
+      "model": {
+        "id": "llama3.2:3b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 182,
+        "eval_rate": 12.18,
+        "prompt_eval_count": null,
+        "prompt_eval_rate": 1619.56,
+        "total_duration_s": 15.4,
+        "done_reason": null
+      },
+      "path": "runs/machine-a/w1/20260819T190524_llama3.2_3b_p5.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "a-w2-20260831T130450-l1b-q4-p5",
+      "machine": "machine-a",
+      "week": 2,
+      "timestamp": "20260831T130450",
+      "run_type": "quality",
+      "model": {
+        "id": "l1b-q4",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 276,
+        "eval_rate": 32.41,
+        "prompt_eval_count": 103,
+        "prompt_eval_rate": 131.23,
+        "total_duration_s": 13.14,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-a/w2/20260831T130450_l1b-q4_p5.json",
+      "protocol": "isolated-session"
+    },
+    {
+      "id": "a-w2-20260831T132740-l1b-q4-p1",
+      "machine": "machine-a",
+      "week": 2,
+      "timestamp": "20260831T132740",
+      "run_type": "quality",
+      "model": {
+        "id": "l1b-q4",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P1",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 409,
+        "eval_rate": 42.22,
+        "prompt_eval_count": 93,
+        "prompt_eval_rate": 71.18,
+        "total_duration_s": 11.06,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-a/w2/20260831T132740_l1b-q4_p1.json",
+      "protocol": "isolated-session"
+    },
+    {
+      "id": "a-w2-20260831T133214-l1b-q4-p2",
+      "machine": "machine-a",
+      "week": 2,
+      "timestamp": "20260831T133214",
+      "run_type": "quality",
+      "model": {
+        "id": "l1b-q4",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P2",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 255,
+        "eval_rate": 41.34,
+        "prompt_eval_count": 111,
+        "prompt_eval_rate": 106.84,
+        "total_duration_s": 7.27,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-a/w2/20260831T133214_l1b-q4_p2.json",
+      "protocol": "isolated-session"
+    },
+    {
+      "id": "a-w2-20260831T133228-l1b-q4-p3",
+      "machine": "machine-a",
+      "week": 2,
+      "timestamp": "20260831T133228",
+      "run_type": "quality",
+      "model": {
+        "id": "l1b-q4",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P3",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 134,
+        "eval_rate": 40.63,
+        "prompt_eval_count": 79,
+        "prompt_eval_rate": 231.46,
+        "total_duration_s": 3.67,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-a/w2/20260831T133228_l1b-q4_p3.json",
+      "protocol": "isolated-session"
+    },
+    {
+      "id": "a-w2-20260831T133239-l1b-q4-p4",
+      "machine": "machine-a",
+      "week": 2,
+      "timestamp": "20260831T133239",
+      "run_type": "quality",
+      "model": {
+        "id": "l1b-q4",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P4",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 95,
+        "eval_rate": 40.05,
+        "prompt_eval_count": 91,
+        "prompt_eval_rate": 218.12,
+        "total_duration_s": 2.81,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-a/w2/20260831T133239_l1b-q4_p4.json",
+      "protocol": "isolated-session"
+    },
+    {
+      "id": "a-w2-20260831T150504-l1b-q5-p1",
+      "machine": "machine-a",
+      "week": 2,
+      "timestamp": "20260831T150504",
+      "run_type": "quality",
+      "model": {
+        "id": "l1b-q5",
+        "quantization": "Q5_K_M"
+      },
+      "prompt": {
+        "id": "P1",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 329,
+        "eval_rate": 25.74,
+        "prompt_eval_count": 93,
+        "prompt_eval_rate": 52.57,
+        "total_duration_s": 20.89,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-a/w2/20260831T150504_l1b-q5_p1.json",
+      "protocol": "isolated-session"
+    },
+    {
+      "id": "a-w2-20260831T150525-l1b-q5-p2",
+      "machine": "machine-a",
+      "week": 2,
+      "timestamp": "20260831T150525",
+      "run_type": "quality",
+      "model": {
+        "id": "l1b-q5",
+        "quantization": "Q5_K_M"
+      },
+      "prompt": {
+        "id": "P2",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 323,
+        "eval_rate": 19.57,
+        "prompt_eval_count": 111,
+        "prompt_eval_rate": 49.65,
+        "total_duration_s": 18.94,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-a/w2/20260831T150525_l1b-q5_p2.json",
+      "protocol": "isolated-session"
+    },
+    {
+      "id": "a-w2-20260831T150544-l1b-q5-p3",
+      "machine": "machine-a",
+      "week": 2,
+      "timestamp": "20260831T150544",
+      "run_type": "quality",
+      "model": {
+        "id": "l1b-q5",
+        "quantization": "Q5_K_M"
+      },
+      "prompt": {
+        "id": "P3",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 36,
+        "eval_rate": 16.04,
+        "prompt_eval_count": 79,
+        "prompt_eval_rate": 47.96,
+        "total_duration_s": 3.93,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-a/w2/20260831T150544_l1b-q5_p3.json",
+      "protocol": "isolated-session"
+    },
+    {
+      "id": "a-w2-20260831T150548-l1b-q5-p4",
+      "machine": "machine-a",
+      "week": 2,
+      "timestamp": "20260831T150548",
+      "run_type": "quality",
+      "model": {
+        "id": "l1b-q5",
+        "quantization": "Q5_K_M"
+      },
+      "prompt": {
+        "id": "P4",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 87,
+        "eval_rate": 22.69,
+        "prompt_eval_count": 91,
+        "prompt_eval_rate": 51.52,
+        "total_duration_s": 5.63,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-a/w2/20260831T150548_l1b-q5_p4.json",
+      "protocol": "isolated-session"
+    },
+    {
+      "id": "a-w2-20260831T150554-l1b-q5-p5",
+      "machine": "machine-a",
+      "week": 2,
+      "timestamp": "20260831T150554",
+      "run_type": "quality",
+      "model": {
+        "id": "l1b-q5",
+        "quantization": "Q5_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 218,
+        "eval_rate": 22.01,
+        "prompt_eval_count": 103,
+        "prompt_eval_rate": 55.56,
+        "total_duration_s": 11.79,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-a/w2/20260831T150554_l1b-q5_p5.json",
+      "protocol": "isolated-session"
+    },
+    {
+      "id": "a-w2-20260831T153855-l1b-q8-p1",
+      "machine": "machine-a",
+      "week": 2,
+      "timestamp": "20260831T153855",
+      "run_type": "quality",
+      "model": {
+        "id": "l1b-q8",
+        "quantization": "Q8_0"
+      },
+      "prompt": {
+        "id": "P1",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 78,
+        "eval_rate": 21.42,
+        "prompt_eval_count": 93,
+        "prompt_eval_rate": 61.23,
+        "total_duration_s": 10.71,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-a/w2/20260831T153855_l1b-q8_p1.json",
+      "protocol": "isolated-session"
+    },
+    {
+      "id": "a-w2-20260831T153906-l1b-q8-p2",
+      "machine": "machine-a",
+      "week": 2,
+      "timestamp": "20260831T153906",
+      "run_type": "quality",
+      "model": {
+        "id": "l1b-q8",
+        "quantization": "Q8_0"
+      },
+      "prompt": {
+        "id": "P2",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 318,
+        "eval_rate": 21.71,
+        "prompt_eval_count": 111,
+        "prompt_eval_rate": 72.8,
+        "total_duration_s": 16.2,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-a/w2/20260831T153906_l1b-q8_p2.json",
+      "protocol": "isolated-session"
+    },
+    {
+      "id": "a-w2-20260831T153922-l1b-q8-p3",
+      "machine": "machine-a",
+      "week": 2,
+      "timestamp": "20260831T153922",
+      "run_type": "quality",
+      "model": {
+        "id": "l1b-q8",
+        "quantization": "Q8_0"
+      },
+      "prompt": {
+        "id": "P3",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 53,
+        "eval_rate": 22.15,
+        "prompt_eval_count": 79,
+        "prompt_eval_rate": 65.38,
+        "total_duration_s": 3.63,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-a/w2/20260831T153922_l1b-q8_p3.json",
+      "protocol": "isolated-session"
+    },
+    {
+      "id": "a-w2-20260831T153926-l1b-q8-p4",
+      "machine": "machine-a",
+      "week": 2,
+      "timestamp": "20260831T153926",
+      "run_type": "quality",
+      "model": {
+        "id": "l1b-q8",
+        "quantization": "Q8_0"
+      },
+      "prompt": {
+        "id": "P4",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 272,
+        "eval_rate": 20.2,
+        "prompt_eval_count": 91,
+        "prompt_eval_rate": 67.39,
+        "total_duration_s": 14.84,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-a/w2/20260831T153926_l1b-q8_p4.json",
+      "protocol": "isolated-session"
+    },
+    {
+      "id": "a-w2-20260831T153941-l1b-q8-p5",
+      "machine": "machine-a",
+      "week": 2,
+      "timestamp": "20260831T153941",
+      "run_type": "quality",
+      "model": {
+        "id": "l1b-q8",
+        "quantization": "Q8_0"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 171,
+        "eval_rate": 19.55,
+        "prompt_eval_count": 103,
+        "prompt_eval_rate": 63.7,
+        "total_duration_s": 10.39,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-a/w2/20260831T153941_l1b-q8_p5.json",
+      "protocol": "isolated-session"
+    },
+    {
+      "id": "a-w2-20260901T125626-l1b-f16-p1",
+      "machine": "machine-a",
+      "week": 2,
+      "timestamp": "20260901T125626",
+      "run_type": "quality",
+      "model": {
+        "id": "l1b-f16",
+        "quantization": "F16"
+      },
+      "prompt": {
+        "id": "P1",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 108,
+        "eval_rate": 12.93,
+        "prompt_eval_count": 93,
+        "prompt_eval_rate": 47.49,
+        "total_duration_s": 18.56,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-a/w2/20260901T125626_l1b-f16_p1.json",
+      "protocol": "isolated-session"
+    },
+    {
+      "id": "a-w2-20260901T125645-l1b-f16-p2",
+      "machine": "machine-a",
+      "week": 2,
+      "timestamp": "20260901T125645",
+      "run_type": "quality",
+      "model": {
+        "id": "l1b-f16",
+        "quantization": "F16"
+      },
+      "prompt": {
+        "id": "P2",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 231,
+        "eval_rate": 11.61,
+        "prompt_eval_count": 111,
+        "prompt_eval_rate": 63.65,
+        "total_duration_s": 21.69,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-a/w2/20260901T125645_l1b-f16_p2.json",
+      "protocol": "isolated-session"
+    },
+    {
+      "id": "a-w2-20260901T125706-l1b-f16-p3",
+      "machine": "machine-a",
+      "week": 2,
+      "timestamp": "20260901T125706",
+      "run_type": "quality",
+      "model": {
+        "id": "l1b-f16",
+        "quantization": "F16"
+      },
+      "prompt": {
+        "id": "P3",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 31,
+        "eval_rate": 10.22,
+        "prompt_eval_count": 79,
+        "prompt_eval_rate": 52.57,
+        "total_duration_s": 4.59,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-a/w2/20260901T125706_l1b-f16_p3.json",
+      "protocol": "isolated-session"
+    },
+    {
+      "id": "a-w2-20260901T125711-l1b-f16-p4",
+      "machine": "machine-a",
+      "week": 2,
+      "timestamp": "20260901T125711",
+      "run_type": "quality",
+      "model": {
+        "id": "l1b-f16",
+        "quantization": "F16"
+      },
+      "prompt": {
+        "id": "P4",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 65,
+        "eval_rate": 10.31,
+        "prompt_eval_count": 91,
+        "prompt_eval_rate": 49.59,
+        "total_duration_s": 8.21,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-a/w2/20260901T125711_l1b-f16_p4.json",
+      "protocol": "isolated-session"
+    },
+    {
+      "id": "a-w2-20260901T125719-l1b-f16-p5",
+      "machine": "machine-a",
+      "week": 2,
+      "timestamp": "20260901T125719",
+      "run_type": "quality",
+      "model": {
+        "id": "l1b-f16",
+        "quantization": "F16"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 337,
+        "eval_rate": 9.5,
+        "prompt_eval_count": 103,
+        "prompt_eval_rate": 54.29,
+        "total_duration_s": 37.41,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-a/w2/20260901T125719_l1b-f16_p5.json",
+      "protocol": "isolated-session"
+    },
+    {
+      "id": "b-w1-20260819T053404-llama3.2_1b-p5",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260819T053404",
+      "run_type": "timing",
+      "model": {
+        "id": "llama3.2:1b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 149,
+        "eval_rate": 70.83,
+        "prompt_eval_count": 93,
+        "prompt_eval_rate": 660.23,
+        "total_duration_s": 3.99,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260819T053404_llama3.2_1b_p5.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260819T053545-llama3.2_1b-p5",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260819T053545",
+      "run_type": "timing",
+      "model": {
+        "id": "llama3.2:1b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 149,
+        "eval_rate": 71.17,
+        "prompt_eval_count": 93,
+        "prompt_eval_rate": 6009.3,
+        "total_duration_s": 2.27,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260819T053545_llama3.2_1b_p5.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260819T053602-llama3.2_1b-p5",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260819T053602",
+      "run_type": "timing",
+      "model": {
+        "id": "llama3.2:1b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 149,
+        "eval_rate": 71.14,
+        "prompt_eval_count": 93,
+        "prompt_eval_rate": 5405.72,
+        "total_duration_s": 2.27,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260819T053602_llama3.2_1b_p5.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260819T053723-qwen3_1.7b-p5",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260819T053723",
+      "run_type": "timing",
+      "model": {
+        "id": "qwen3:1.7b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 300,
+        "eval_rate": 72.02,
+        "prompt_eval_count": 83,
+        "prompt_eval_rate": 322.34,
+        "total_duration_s": 12.41,
+        "done_reason": "length"
+      },
+      "path": "runs/machine-b/w1/20260819T053723_qwen3_1.7b_p5.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260819T053819-qwen3_1.7b-p5",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260819T053819",
+      "run_type": "timing",
+      "model": {
+        "id": "qwen3:1.7b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 300,
+        "eval_rate": 72.84,
+        "prompt_eval_count": 83,
+        "prompt_eval_rate": 4734.47,
+        "total_duration_s": 4.28,
+        "done_reason": "length"
+      },
+      "path": "runs/machine-b/w1/20260819T053819_qwen3_1.7b_p5.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260819T053854-qwen3_1.7b-p5",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260819T053854",
+      "run_type": "timing",
+      "model": {
+        "id": "qwen3:1.7b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 300,
+        "eval_rate": 72.67,
+        "prompt_eval_count": 83,
+        "prompt_eval_rate": 4590.2,
+        "total_duration_s": 4.28,
+        "done_reason": "length"
+      },
+      "path": "runs/machine-b/w1/20260819T053854_qwen3_1.7b_p5.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260819T053955-qwen3_1.7b-p5-nothink",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260819T053955",
+      "run_type": "timing",
+      "model": {
+        "id": "qwen3:1.7b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": false
+      },
+      "metrics": {
+        "eval_count": 286,
+        "eval_rate": 72.76,
+        "prompt_eval_count": 89,
+        "prompt_eval_rate": 1931.47,
+        "total_duration_s": 4.11,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260819T053955_qwen3_1.7b_p5_nothink.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260819T054045-llama3.2_3b-p5",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260819T054045",
+      "run_type": "timing",
+      "model": {
+        "id": "llama3.2:3b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 204,
+        "eval_rate": 44.39,
+        "prompt_eval_count": 93,
+        "prompt_eval_rate": 306.65,
+        "total_duration_s": 13.43,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260819T054045_llama3.2_3b_p5.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260819T054403-llama3.2_3b-p5",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260819T054403",
+      "run_type": "timing",
+      "model": {
+        "id": "llama3.2:3b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 204,
+        "eval_rate": 44.71,
+        "prompt_eval_count": 93,
+        "prompt_eval_rate": 3564.31,
+        "total_duration_s": 4.75,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260819T054403_llama3.2_3b_p5.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260819T054412-llama3.2_3b-p5",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260819T054412",
+      "run_type": "timing",
+      "model": {
+        "id": "llama3.2:3b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 204,
+        "eval_rate": 44.98,
+        "prompt_eval_count": 93,
+        "prompt_eval_rate": 3600.6,
+        "total_duration_s": 4.71,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260819T054412_llama3.2_3b_p5.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260819T054520-qwen3_8b-p5",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260819T054520",
+      "run_type": "timing",
+      "model": {
+        "id": "qwen3:8b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 300,
+        "eval_rate": 19.47,
+        "prompt_eval_count": 83,
+        "prompt_eval_rate": 143.94,
+        "total_duration_s": 20.26,
+        "done_reason": "length"
+      },
+      "path": "runs/machine-b/w1/20260819T054520_qwen3_8b_p5.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260819T054548-qwen3_8b-p5",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260819T054548",
+      "run_type": "timing",
+      "model": {
+        "id": "qwen3:8b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 300,
+        "eval_rate": 19.49,
+        "prompt_eval_count": 83,
+        "prompt_eval_rate": 1511.89,
+        "total_duration_s": 15.59,
+        "done_reason": "length"
+      },
+      "path": "runs/machine-b/w1/20260819T054548_qwen3_8b_p5.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260819T054614-qwen3_8b-p5",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260819T054614",
+      "run_type": "timing",
+      "model": {
+        "id": "qwen3:8b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 300,
+        "eval_rate": 19.52,
+        "prompt_eval_count": 83,
+        "prompt_eval_rate": 1539.72,
+        "total_duration_s": 15.56,
+        "done_reason": "length"
+      },
+      "path": "runs/machine-b/w1/20260819T054614_qwen3_8b_p5.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260819T061927-qwen3_8b-p5-nothink",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260819T061927",
+      "run_type": "timing",
+      "model": {
+        "id": "qwen3:8b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": false
+      },
+      "metrics": {
+        "eval_count": 121,
+        "eval_rate": 19.55,
+        "prompt_eval_count": 89,
+        "prompt_eval_rate": 201.9,
+        "total_duration_s": 10.62,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260819T061927_qwen3_8b_p5_nothink.json",
+      "protocol": "corroborating"
+    },
+    {
+      "id": "b-w1-20260819T073730-qwen3_8b-p5-nothink",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260819T073730",
+      "run_type": "timing",
+      "model": {
+        "id": "qwen3:8b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": false
+      },
+      "metrics": {
+        "eval_count": 121,
+        "eval_rate": 19.21,
+        "prompt_eval_count": 89,
+        "prompt_eval_rate": 203.21,
+        "total_duration_s": 12.29,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260819T073730_qwen3_8b_p5_nothink.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260819T073803-qwen3_8b-p5-nothink",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260819T073803",
+      "run_type": "timing",
+      "model": {
+        "id": "qwen3:8b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": false
+      },
+      "metrics": {
+        "eval_count": 121,
+        "eval_rate": 19.4,
+        "prompt_eval_count": 89,
+        "prompt_eval_rate": 1678.61,
+        "total_duration_s": 6.41,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260819T073803_qwen3_8b_p5_nothink.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260819T073817-qwen3_8b-p5-nothink",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260819T073817",
+      "run_type": "timing",
+      "model": {
+        "id": "qwen3:8b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": false
+      },
+      "metrics": {
+        "eval_count": 121,
+        "eval_rate": 19.52,
+        "prompt_eval_count": 89,
+        "prompt_eval_rate": 1617.12,
+        "total_duration_s": 6.38,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260819T073817_qwen3_8b_p5_nothink.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260819T074015-qwen3_1.7b-p5-nothink",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260819T074015",
+      "run_type": "timing",
+      "model": {
+        "id": "qwen3:1.7b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": false
+      },
+      "metrics": {
+        "eval_count": 286,
+        "eval_rate": 71.82,
+        "prompt_eval_count": 89,
+        "prompt_eval_rate": 876.62,
+        "total_duration_s": 5.81,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260819T074015_qwen3_1.7b_p5_nothink.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260819T074027-qwen3_1.7b-p5-nothink",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260819T074027",
+      "run_type": "timing",
+      "model": {
+        "id": "qwen3:1.7b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P5",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 300,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": false
+      },
+      "metrics": {
+        "eval_count": 286,
+        "eval_rate": 72.86,
+        "prompt_eval_count": 89,
+        "prompt_eval_rate": 5586.94,
+        "total_duration_s": 4.08,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260819T074027_qwen3_1.7b_p5_nothink.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260820T022041-qwen3_8b-p1-nothink",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260820T022041",
+      "run_type": "quality",
+      "model": {
+        "id": "qwen3:8b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P1",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": false
+      },
+      "metrics": {
+        "eval_count": 374,
+        "eval_rate": 18.24,
+        "prompt_eval_count": 77,
+        "prompt_eval_rate": 1323.09,
+        "total_duration_s": 20.71,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260820T022041_qwen3_8b_p1_nothink.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260820T022238-qwen3_8b-p2-nothink",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260820T022238",
+      "run_type": "quality",
+      "model": {
+        "id": "qwen3:8b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P2",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": false
+      },
+      "metrics": {
+        "eval_count": 340,
+        "eval_rate": 18.3,
+        "prompt_eval_count": 99,
+        "prompt_eval_rate": 162.02,
+        "total_duration_s": 19.33,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260820T022238_qwen3_8b_p2_nothink.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260820T022405-qwen3_8b-p3-nothink",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260820T022405",
+      "run_type": "quality",
+      "model": {
+        "id": "qwen3:8b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P3",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": false
+      },
+      "metrics": {
+        "eval_count": 31,
+        "eval_rate": 19.04,
+        "prompt_eval_count": 61,
+        "prompt_eval_rate": 196.66,
+        "total_duration_s": 2.08,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260820T022405_qwen3_8b_p3_nothink.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260820T022525-qwen3_8b-p4-nothink",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260820T022525",
+      "run_type": "quality",
+      "model": {
+        "id": "qwen3:8b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P4",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": false
+      },
+      "metrics": {
+        "eval_count": 395,
+        "eval_rate": 18.32,
+        "prompt_eval_count": 70,
+        "prompt_eval_rate": 153.65,
+        "total_duration_s": 22.15,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260820T022525_qwen3_8b_p4_nothink.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260820T022619-qwen3_8b-p6-nothink",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260820T022619",
+      "run_type": "quality",
+      "model": {
+        "id": "qwen3:8b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P6",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": false
+      },
+      "metrics": {
+        "eval_count": 188,
+        "eval_rate": 18.41,
+        "prompt_eval_count": 65,
+        "prompt_eval_rate": 204.14,
+        "total_duration_s": 10.67,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260820T022619_qwen3_8b_p6_nothink.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260820T022637-qwen3_8b-p7-nothink",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260820T022637",
+      "run_type": "quality",
+      "model": {
+        "id": "qwen3:8b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P7",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": false
+      },
+      "metrics": {
+        "eval_count": 188,
+        "eval_rate": 18.42,
+        "prompt_eval_count": 35,
+        "prompt_eval_rate": 199.32,
+        "total_duration_s": 10.52,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260820T022637_qwen3_8b_p7_nothink.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260820T022811-llama3.2_3b-p1",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260820T022811",
+      "run_type": "quality",
+      "model": {
+        "id": "llama3.2:3b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P1",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 81,
+        "eval_rate": 42.74,
+        "prompt_eval_count": 83,
+        "prompt_eval_rate": 429.59,
+        "total_duration_s": 4.32,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260820T022811_llama3.2_3b_p1.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260820T022844-llama3.2_3b-p2",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260820T022844",
+      "run_type": "quality",
+      "model": {
+        "id": "llama3.2:3b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P2",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 154,
+        "eval_rate": 42.42,
+        "prompt_eval_count": 101,
+        "prompt_eval_rate": 498.09,
+        "total_duration_s": 3.99,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260820T022844_llama3.2_3b_p2.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260820T022914-llama3.2_3b-p3",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260820T022914",
+      "run_type": "quality",
+      "model": {
+        "id": "llama3.2:3b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P3",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 24,
+        "eval_rate": 43.92,
+        "prompt_eval_count": 69,
+        "prompt_eval_rate": 496.05,
+        "total_duration_s": 0.84,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260820T022914_llama3.2_3b_p3.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260820T022922-llama3.2_3b-p4",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260820T022922",
+      "run_type": "quality",
+      "model": {
+        "id": "llama3.2:3b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P4",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 39,
+        "eval_rate": 43.49,
+        "prompt_eval_count": 81,
+        "prompt_eval_rate": 583.91,
+        "total_duration_s": 1.19,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260820T022922_llama3.2_3b_p4.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260820T022928-llama3.2_3b-p6",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260820T022928",
+      "run_type": "quality",
+      "model": {
+        "id": "llama3.2:3b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P6",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 233,
+        "eval_rate": 42.3,
+        "prompt_eval_count": 72,
+        "prompt_eval_rate": 509.23,
+        "total_duration_s": 5.81,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260820T022928_llama3.2_3b_p6.json",
+      "protocol": "three-run-median"
+    },
+    {
+      "id": "b-w1-20260820T022936-llama3.2_3b-p7",
+      "machine": "machine-b",
+      "week": 1,
+      "timestamp": "20260820T022936",
+      "run_type": "quality",
+      "model": {
+        "id": "llama3.2:3b",
+        "quantization": "Q4_K_M"
+      },
+      "prompt": {
+        "id": "P7",
+        "version": "0.1"
+      },
+      "config": {
+        "num_predict": 500,
+        "temperature": 0.7,
+        "seed": 42,
+        "think": null
+      },
+      "metrics": {
+        "eval_count": 51,
+        "eval_rate": 43.11,
+        "prompt_eval_count": 44,
+        "prompt_eval_rate": 314.8,
+        "total_duration_s": 1.48,
+        "done_reason": "stop"
+      },
+      "path": "runs/machine-b/w1/20260820T022936_llama3.2_3b_p7.json",
+      "protocol": "three-run-median"
+    }
+  ]
+}
+</script>
+<script type="application/json" id="glossary-data" data-src="/data/glossary.json">
+{
+  "version": "0.1",
+  "updated": "2026-11-04",
+  "tiers": [
+    {
+      "id": 1,
+      "title": "عشرة مصطلحات تكفي للبداية",
+      "note": "إن قرأت هذه العشرة فقط، فأنت تفهم ما يكفي لتشغيل نموذج على جهازك ومتابعة أي نقاش في هذا المجال. لا بأس أن تتوقف هنا."
+    },
+    {
+      "id": 2,
+      "title": "للفهم الأعمق",
+      "note": "تُضاف في النسخة ٠٫٢."
+    },
+    {
+      "id": 3,
+      "title": "المصطلحات المتقدمة",
+      "note": "تُضاف لاحقًا."
+    }
+  ],
+  "terms": [
+    {
+      "ar": "الاستدلال",
+      "en": "Inference",
+      "tier": 1,
+      "plain": "لحظة تشغيل النموذج (Model) فعليًا: تعطيه سؤالًا فيعطيك إجابة.",
+      "analogy": "التدريب (Training) هو سنوات الدراسة. الاستدلال (Inference) هو الامتحان — اللحظة التي يُستخدم فيها ما تعلّمه.",
+      "why": "كل ما نقيسه في هذا المشروع يحدث في هذه اللحظة: السرعة، التكلفة، وجودة الإجابة.",
+      "questions": [
+        "ماذا يحدث حين أسأل النموذج؟",
+        "ما الفرق بين التدريب والتشغيل (Inference)؟",
+        "لماذا يبطئ حين أسأله؟"
+      ],
+      "aliases": [
+        "شنو يصير لما اسأل النموذج",
+        "وش الفرق بين التدريب والتشغيل",
+        "ليش بطيء لما اسأله"
+      ],
+      "id": "inference"
+    },
+    {
+      "ar": "الأوزان",
+      "en": "Weights",
+      "tier": 1,
+      "plain": "الأرقام التي تعلّمها النموذج (Model) أثناء تدريبه (Training). هي كل ما يعرفه، مخزّنًا في ملف.",
+      "analogy": "لو كان النموذج دماغًا، فالأوزان (Weights) هي الروابط بين خلاياه. ملف الأوزان هو الدماغ نفسه، لا برنامج يشغّله.",
+      "why": "حين نقول «نموذج مفتوح الأوزان» (Open-weight model) نعني أن هذا الملف متاح للتنزيل — أي يمكنك تشغيله على جهازك دون إذن أحد.",
+      "questions": [
+        "ما معنى «أوزان مفتوحة»؟",
+        "ما الملف الذي أنزّله؟",
+        "لماذا حجم النموذج كبير؟"
+      ],
+      "aliases": [
+        "وش يعني اوزان مفتوحة",
+        "شنو الملف اللي انزله",
+        "ليش حجم النموذج كبير"
+      ],
+      "id": "weights"
+    },
+    {
+      "ar": "التكميم",
+      "en": "Quantization",
+      "tier": 1,
+      "plain": "تصغير حجم النموذج (Model) ليعمل على جهاز أضعف، مقابل خسارة بسيطة في الدقة (Accuracy).",
+      "analogy": "مثل ضغط (Compression) صورة قبل إرسالها: تصبح أخف بكثير، وتفقد قليلًا من الوضوح لا يلاحظه معظم الناس.",
+      "why": "هو الفرق بين نموذج يعمل على حاسوبك ونموذج لا يعمل إطلاقًا.",
+      "questions": [
+        "لماذا الملف صغير؟",
+        "ما معنى Q4؟",
+        "ما الفرق بين النسخ؟",
+        "أيّ نسخة أنزّل؟"
+      ],
+      "aliases": [
+        "ليش الملف صغير",
+        "شنو يعني Q4",
+        "وش الفرق بين النسخ",
+        "ايش افضل نسخة انزلها"
+      ],
+      "id": "quant"
+    },
+    {
+      "ar": "الرمز",
+      "en": "Token",
+      "tier": 1,
+      "plain": "القطعة الصغيرة التي يقسّم النموذج (Model) النص إليها. ليست حرفًا ولا كلمة، بل شيء بينهما.",
+      "analogy": "مثل تقطيع جملة إلى مقاطع قبل قراءتها بصوت عالٍ. النموذج لا يرى الكلمات، يرى هذه المقاطع.",
+      "why": "كل التسعير وكل الحدود تُحسب بالرموز (Tokens). والعربية تستهلك رموزًا أكثر من الإنجليزية للمعنى نفسه — وهذا ما نقيسه.",
+      "questions": [
+        "ما معنى «توكن» (Token)؟",
+        "لماذا يُحسب كل شيء بالرموز؟",
+        "لماذا تكلّف العربية أكثر؟"
+      ],
+      "aliases": [
+        "شنو يعني توكن",
+        "ليش يحسبون بالرموز",
+        "ليش العربي اغلى"
+      ],
+      "id": "token"
+    },
+    {
+      "ar": "نافذة السياق",
+      "en": "Context window",
+      "tier": 1,
+      "plain": "أقصى كمية نص يستطيع النموذج (Model) أن يأخذها في الاعتبار دفعة واحدة.",
+      "analogy": "مثل طاولة مكتب: مهما كانت المكتبة كبيرة، لا يتسع على الطاولة إلا عدد محدود من الأوراق في وقت واحد.",
+      "why": "إن تجاوز حديثك النافذة (Context window)، ينسى النموذج أوّله. وبما أن العربية تستهلك رموزًا (Tokens) أكثر، فنافذتك عمليًا أصغر.",
+      "questions": [
+        "لماذا نسي النموذج ما قلته له؟",
+        "لماذا لا يقرأ الملف كاملًا؟",
+        "ما معنى 128k؟"
+      ],
+      "aliases": [
+        "ليش نسي كلامي",
+        "ليش ما يقرا الملف كامل",
+        "شنو يعني 128k"
+      ],
+      "id": "context"
+    },
+    {
+      "ar": "المعاملات",
+      "en": "Parameters",
+      "tier": 1,
+      "plain": "عدد الأوزان (Weights) في النموذج (Model). يُكتب عادةً بالمليارات: 7B تعني سبعة مليارات.",
+      "analogy": "مؤشر تقريبي على حجم النموذج، مثل حجم محرّك السيارة. أكبر لا يعني دائمًا أفضل، لكنه يعني دائمًا أثقل.",
+      "why": "هذا الرقم يحدّد مباشرةً هل يعمل النموذج على جهازك أم لا.",
+      "questions": [
+        "ما معنى 7B؟",
+        "ما حجم النموذج المناسب لجهازي؟",
+        "هل الأكبر أفضل دائمًا؟"
+      ],
+      "aliases": [
+        "شنو يعني 7B",
+        "ايش حجم النموذج المناسب لجهازي",
+        "كل ما كبر صار احسن؟"
+      ],
+      "id": "params"
+    },
+    {
+      "ar": "الموجّه",
+      "en": "Prompt",
+      "tier": 1,
+      "plain": "النص الذي تكتبه للنموذج (Model): سؤالك، أو تعليماتك (Instructions)، أو كلاهما.",
+      "analogy": "ليس مجرد سؤال، بل وصف للمهمة. الفرق بين «اكتب» و«اكتب فقرة رسمية من ثلاث جمل» هو الفرق بين إجابتين مختلفتين تمامًا.",
+      "why": "أكبر تحسّن يمكنك الحصول عليه دون تغيير النموذج أو الجهاز (Hardware) يأتي من صياغة الموجّه (Prompt engineering).",
+      "questions": [
+        "كيف أسأل النموذج بالطريقة الصحيحة؟",
+        "لماذا جاءت الإجابة سيئة؟",
+        "ما معنى «برومبت» (Prompt)؟"
+      ],
+      "aliases": [
+        "كيف اسال النموذج صح",
+        "ليش الاجابة سيئة",
+        "شنو يعني برومبت"
+      ],
+      "id": "prompt"
+    },
+    {
+      "ar": "الضبط الدقيق",
+      "en": "Fine-tuning",
+      "tier": 1,
+      "plain": "تدريب (Training) إضافي لنموذج (Model) جاهز على بياناتك أنت، ليتخصّص في مجالك.",
+      "analogy": "طبيب عام يدرس سنتين إضافيتين ليصبح اختصاصيًا. الأساس نفسه، والتخصص جديد.",
+      "why": "الحل الأول الذي يخطر للناس، وغالبًا ليس ما يحتاجونه. في معظم الحالات يكفي موجّه (Prompt) أفضل أو نظام استرجاع (Retrieval, RAG).",
+      "questions": [
+        "كيف أجعله يعرف بياناتي؟",
+        "كيف أحصل على نموذج خاص بي؟",
+        "ما الفرق بين التدريب والضبط الدقيق (Fine-tuning)؟"
+      ],
+      "aliases": [
+        "كيف اخليه يعرف بياناتي",
+        "ابي نموذج خاص فيني",
+        "شنو الفرق بين التدريب والضبط"
+      ],
+      "id": "finetune"
+    },
+    {
+      "ar": "زمن الاستجابة",
+      "en": "Latency",
+      "tier": 1,
+      "plain": "المدة بين ضغطك «إرسال» وظهور أول حرف من الإجابة (First token).",
+      "analogy": "مثل انتظار النادل بعد أن تطلب. لا علاقة له بحجم الطبق، بل بسرعة وصوله.",
+      "why": "هو ما يحدّد إحساسك بأن النظام «سريع» أو «بطيء» — أكثر من أي رقم آخر.",
+      "questions": [
+        "لماذا يتأخر في الرد؟",
+        "ما معنى latency؟",
+        "لماذا يكون بطيئًا في البداية فقط؟"
+      ],
+      "aliases": [
+        "ليش يتاخر يرد",
+        "شنو يعني latency",
+        "ليش بطيء بالبداية بس"
+      ],
+      "id": "latency"
+    },
+    {
+      "ar": "الإنتاجية",
+      "en": "Throughput",
+      "tier": 1,
+      "plain": "كمية العمل التي ينجزها النظام في وقت معيّن. تُقاس عادةً بالرموز في الثانية (Tokens per second).",
+      "analogy": "زمن الاستجابة (Latency) هو سرعة سيارة واحدة. الإنتاجية (Throughput) هي عدد السيارات التي يمرّرها الطريق في الساعة.",
+      "why": "لا يهمّ كثيرًا حين تستخدم النموذج وحدك. يصبح الرقم الأهم حين يستخدمه فريق كامل.",
+      "questions": [
+        "كم شخصًا يخدم في الوقت نفسه؟",
+        "ما معنى «رمز في الثانية»؟",
+        "ما الفرق بينها وبين زمن الاستجابة؟"
+      ],
+      "aliases": [
+        "كم يخدم شخص بنفس الوقت",
+        "شنو يعني رمز بالثانية",
+        "ايش الفرق بينه وبين زمن الاستجابة"
+      ],
+      "id": "throughput"
+    }
+  ],
+  "path": {
+    "note": "The page draws the terms as stations on the path of one question (right to left in Arabic).",
+    "stations": [
+      {
+        "id": "prompt",
+        "where": "تكتب"
+      },
+      {
+        "id": "token",
+        "where": "يُقطَّع النص"
+      },
+      {
+        "id": "context",
+        "where": "يدخل الذاكرة"
+      },
+      {
+        "id": "inference",
+        "where": "يعمل النموذج",
+        "inside": [
+          "weights",
+          "params",
+          "quant"
+        ]
+      },
+      {
+        "id": "latency",
+        "where": "تنتظر"
+      },
+      {
+        "id": "throughput",
+        "where": "يخدم الجميع"
+      }
+    ],
+    "inside_label": "داخل الجهاز",
+    "before": {
+      "id": "finetune",
+      "label": "قبل الطريق كله",
+      "note": "يغيّر النموذج نفسه، لا طريقة تشغيله."
+    }
+  },
+  "_fields": "questions: shown (formal Arabic). aliases: everyday wordings people type; searched, never shown."
+}
+</script>
+
+<script src="../assets/util.js"></script>
+<script src="/assets/pages/methodology.js"></script>
+<!-- mq:footer -->
+<footer class="mq-footer">
+  <div class="mq-bar" data-nosnippet>
+    <span><span class="mq-n">miqyaslab.com</span> · مختبر مقياس</span>
+    <span><a href="/about/">عن المختبر</a><a href="/methodology/">المنهجية</a><a href="/contact/">تواصل</a><a href="https://github.com/Miqyas-Lab/job-trials">GitHub</a><a href="https://huggingface.co/Miqyas-Lab">Hugging Face</a><a href="https://x.com/miqyaslab">X @miqyaslab</a></span>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<!-- /mq:footer -->
+</body>
+</html>

@@ -2,11 +2,24 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<!-- mq:meta -->
+<title>هل تتغيّر إجابة Qwen3 8B عن سؤال الامتحان الأول بدقة أعلى؟ · مختبر مقياس</title>
+<meta name="description" content="تجربة سريعة: هل تتغيّر إجابة Qwen3 8B عن سؤال الامتحان الأول (exam01) إذا شُغّل بدقة 4-bit أو Q8_0 أو F16، بالطلب الأصلي ومع التفكير؟ أرقام فقط.">
+<link rel="canonical" href="https://miqyaslab.com/findings/qt06-qwen3-8b/">
+<meta property="og:title" content="هل تتغيّر إجابة Qwen3 8B عن سؤال الامتحان الأول بدقة أعلى؟ · مختبر مقياس">
+<meta property="og:description" content="تجربة سريعة: هل تتغيّر إجابة Qwen3 8B عن سؤال الامتحان الأول (exam01) إذا شُغّل بدقة 4-bit أو Q8_0 أو F16، بالطلب الأصلي ومع التفكير؟ أرقام فقط.">
+<meta property="og:url" content="https://miqyaslab.com/findings/qt06-qwen3-8b/">
+<meta property="og:site_name" content="مختبر مقياس">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<link rel="alternate" hreflang="ar" href="https://miqyaslab.com/findings/qt06-qwen3-8b/">
+<link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/findings/qt06-qwen3-8b/">
+<link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/findings/qt06-qwen3-8b/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Dataset","@id":"https://miqyaslab.com/findings/qt06-qwen3-8b/#dataset","name":"Does Qwen3 8B's answer to exam01 change at higher precision? (4-bit, Q8_0, F16)","alternateName":"هل تتغيّر إجابة Qwen3 8B عن سؤال الامتحان الأول بدقة أعلى؟","description":"تجربة سريعة: هل تتغيّر إجابة Qwen3 8B عن سؤال الامتحان الأول (exam01) إذا شُغّل بدقة 4-bit أو Q8_0 أو F16، بالطلب الأصلي ومع التفكير؟ أرقام فقط.","url":"https://miqyaslab.com/findings/qt06-qwen3-8b/","inLanguage":"ar","isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","creator":{"@id":"https://miqyaslab.com/#org"},"publisher":{"@id":"https://miqyaslab.com/#org"},"datePublished":"2026-12-13","isPartOf":{"@type":"CreativeWorkSeries","name":"Miqyas Job Trials","url":"https://miqyaslab.com/benchmarks/"},"identifier":"https://doi.org/10.5281/zenodo.25299282","version":"jt-02-v1.0","archivedAt":"https://doi.org/10.5281/zenodo.25299282","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://raw.githubusercontent.com/Miqyas-Lab/job-trials/main/findings/qt06-qwen3-8b/results.json"},{"@type":"DataDownload","encodingFormat":"application/zip","contentUrl":"https://github.com/Miqyas-Lab/job-trials/archive/refs/tags/jt-02-v1.0.zip"}]},{"@type":"ScholarlyArticle","@id":"https://miqyaslab.com/findings/qt06-qwen3-8b/#article","headline":"هل تتغيّر إجابة Qwen3 8B عن سؤال الامتحان الأول بدقة أعلى؟","inLanguage":"ar","datePublished":"2026-12-13","author":{"@id":"https://miqyaslab.com/#org"},"publisher":{"@id":"https://miqyaslab.com/#org"},"url":"https://miqyaslab.com/findings/qt06-qwen3-8b/","about":{"@id":"https://miqyaslab.com/findings/qt06-qwen3-8b/#dataset"},"isBasedOn":{"@id":"https://miqyaslab.com/findings/qt06-qwen3-8b/#dataset"},"identifier":"https://doi.org/10.5281/zenodo.25299282"},{"@type":"ResearchOrganization","@id":"https://miqyaslab.com/#org","name":"Miqyas Lab","alternateName":"مختبر مقياس","url":"https://miqyaslab.com/","logo":"https://miqyaslab.com/assets/brand/miqyas-lockup-on-light.svg","disambiguatingDescription":"Miqyas Lab (miqyaslab.com) is an independent Arabic AI evaluation laboratory in the United Arab Emirates. It is not affiliated with Miqyas Al Dhad (miqyasaldhad.com) or with Miqyas, the Saudi clothing-sizing company.","address":{"@type":"PostalAddress","addressCountry":"AE"},"sameAs":["https://github.com/Miqyas-Lab","https://huggingface.co/Miqyas-Lab","https://x.com/miqyaslab"]}]}</script>
+<!-- /mq:meta -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>هل تتغيّر إجابة Qwen3 8B عن سؤال exam01 بدقة أعلى؟ · مقياس</title>
-<meta property="og:title" content="هل تتغيّر إجابة Qwen3 8B عن سؤال الامتحان الأول (exam01) إذا شُغّل بدقة أعلى؟ · مقياس">
 <meta property="og:image" content="https://miqyaslab.com/findings/qt06-qwen3-8b/scorecard.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/brand/miqyas-favicon.svg" type="image/svg+xml">
@@ -50,17 +63,17 @@
     <nav class="mq-nav" aria-label="الأقسام">
       <button type="button" class="mq-menu-btn" aria-label="القائمة" aria-expanded="false"><img src="/assets/brand/miqyas-favicon.svg" alt=""></button>
       <div class="mq-menu">
-        <a href="/التجارب/">التجارب</a>
-        <a href="/المنهجية/">المنهجية</a>
-        <a href="/الاستقلالية/">الاستقلالية</a>
-        <a href="/المعجم/">المعجم</a>
-        <a href="/الأداة/">أداة الرموز</a>
-        <a href="/تواصل/">تواصل معنا</a>
+        <a href="/benchmarks/">التجارب</a>
+        <a href="/failure-atlas/">أطلس الإخفاقات</a>
+        <a href="/standard/">المعيار</a>
+        <a href="/tools/">الأدوات</a>
+        <a href="/independence/">الاستقلالية</a>
       </div>
     </nav>
     <div class="mq-brand">
-      <a href="/" aria-label="مقياس: الصفحة الرئيسية"><img src="/assets/brand/miqyas-lockup-on-light.svg" alt="مقياس · Miqyas"></a>
+      <a href="/" aria-label="مختبر مقياس: الصفحة الرئيسية"><img src="/assets/brand/miqyas-lockup-on-light.svg" alt="مختبر مقياس · Miqyas Lab"></a>
       <span class="mq-sep"></span>
+      <a class="mq-lang" href="/en/findings/qt06-qwen3-8b/" hreflang="en" lang="en">English</a>
       <a class="mq-ext" href="https://github.com/Miqyas-Lab/job-trials">GitHub</a>
       <a class="mq-ext" href="https://huggingface.co/Miqyas-Lab">Hugging Face</a>
     </div>
@@ -69,8 +82,23 @@
 <!-- /mq:header -->
 <main>
 <div class="mq-wrap mq-trial-head">
-  <nav class="mq-crumb" aria-label="المسار"><a href="/التجارب/">التجارب</a> ← Qwen3 8B</nav>
-  <h1 class="mq-h1">هل تتغيّر إجابة Qwen3 8B عن سؤال الامتحان الأول (exam01) إذا شُغّل بدقة أعلى؟</h1>
+  <nav class="mq-crumb" aria-label="المسار"><a href="/benchmarks/">التجارب</a> ← Qwen3 8B</nav>
+  <!-- mq:top -->
+<div class="mq-trialbar" role="group" aria-label="بيانات التجربة"><span class="mq-badge">qt-06</span><span>تجربة سريعة</span><span class="mq-n">2026-12-13</span><span>إيداع النتائج <a class="mq-n" href="https://github.com/Miqyas-Lab/job-trials/commit/b518e254b5de3c7202a5962496ad99773b475460">b518e25</a></span><span>DOI <a class="mq-n" href="https://doi.org/10.5281/zenodo.25299282">10.5281/zenodo.25299282</a></span><span><a class="mq-n" href="https://github.com/Miqyas-Lab/job-trials/releases/tag/jt-02-v1.0">jt-02-v1.0</a></span><span><a href="/en/findings/qt06-qwen3-8b/" hreflang="en" lang="en">English</a></span></div>
+<!-- /mq:top -->
+<h1 class="mq-h1">هل تتغيّر إجابة Qwen3 8B عن سؤال الامتحان الأول (exam01) إذا شُغّل بدقة أعلى؟</h1>
+<!-- mq:answer -->
+<div class="mq-answer">
+<p class="mq-summary">أعدنا اختبار إجابة Qwen3 8B عن سؤال الامتحان الأول بثلاث دقّات، 4-bit وQ8_0 وF16، كما وعدنا، بعشرين إجابة لكل إعداد. بالطلب الأصلي لم تتحسّن الإجابة بالدقة الأعلى: كانت فوق الدرجة الأدنى في <span class="mq-n">30%</span> من الإجابات بدقة 4-bit و<span class="mq-n">15%</span> بدقة F16. مع إعدادات الشركة والتفكير ارتفعت النسبة من <span class="mq-n">55%</span> بدقة 4-bit إلى <span class="mq-n">90%</span> بدقة F16.</p>
+<div class="mq-scroll"><table class="mq-tbl">
+<thead><tr><th>الدقة</th><th>الإصدار المختبَر (Ollama)</th><th class=mq-num>الطلب الأصلي (%)</th><th class=mq-num>إعدادات الشركة مع التفكير (%)</th></tr></thead><tbody>
+<tr><td>4-bit</td><td><code class="mq-sha">4-bit (Ollama default, qwen3:8b)</code><br><code class="mq-sha">sha256:a3de86cd1c132c822487ededd47a324c50491393e6565cd14bafa40d0b8e686f</code></td><td class=mq-num><span class="mq-n">30.0</span></td><td class=mq-num><span class="mq-n">55.0</span></td></tr>
+<tr><td>Q8_0</td><td><code class="mq-sha">Q8_0 (qwen3:8b-q8_0)</code><br><code class="mq-sha">sha256:d87f4a5a2f1a6051d9fac010c12f76f3ba2137b137d413ba8f4d3a3d06b3a25b</code></td><td class=mq-num><span class="mq-n">25.0</span></td><td class=mq-num><span class="mq-n">90.0</span></td></tr>
+<tr><td>F16</td><td><code class="mq-sha">F16 (qwen3:8b-fp16)</code><br><code class="mq-sha">sha256:8a571487237a265daf6eda5a266db146b79b6765bd81e6b284a0aa524578a521</code></td><td class=mq-num><span class="mq-n">15.0</span></td><td class=mq-num><span class="mq-n">90.0</span></td></tr>
+</tbody></table></div>
+<p class="mq-tnote">النسبة: الإجابات فوق الدرجة الأدنى، من عشرين إجابة في كل خانة.</p>
+</div>
+<!-- /mq:answer -->
   <div class="mq-rule"></div>
   <p class="mq-meta">تجربة سريعة · استكشافية · <span class="num">180</span> إجابة، <span class="num">20</span> في كل خانة بالبذور نفسها · <span class="num">RTX 4090</span> · مسجّلة مسبقًا</p>
   <p class="mq-lead">وعدنا في نقاش الامتحان الأول بأن نعيد اختبار إجابة Qwen3 8B بدقة أعلى وننشر النتيجة كاملة. شغّلنا السؤال نفسه بثلاث دقّات، <span dir="ltr" style="white-space:nowrap">4-bit</span> و Q8_0 و F16، وبثلاثة إعدادات: الطلب الأصلي، وإعدادات الشركة دون تفكير، وإعدادات الشركة مع التفكير. صحّح كل إجابة مصحّحان دون أن يعرفا دقّتها أو إعدادها.</p>
@@ -153,11 +181,27 @@
 </ul>
 </section>
 </main>
+<!-- mq:cite -->
+<section class="mq-wrap mq-cite" aria-label="إعادة الإنتاج والاستشهاد">
+  <h2>إعادة الإنتاج والاستشهاد</h2>
+  <p><strong>البيانات الخام:</strong> <a href="https://github.com/Miqyas-Lab/job-trials/blob/main/findings/qt06-qwen3-8b/results.json">results.json</a> · <a href="https://github.com/Miqyas-Lab/job-trials/tree/main/findings/qt06-qwen3-8b">مجلد التجربة</a> · <a href="/benchmarks/">كل التجارب</a></p>
+  <p><strong>للاستشهاد (BibTeX)</strong></p>
+  <pre dir="ltr">@misc{miqyaslab_qt06_qwen3_8b_2026,
+  title        = {Miqyas Lab — Miqyas Job Trials (qt-06): Does Qwen3 8B&#x27;s answer to exam01 change at higher precision? (4-bit, Q8_0, F16)},
+  author       = {{Miqyas Lab}},
+  year         = {2026},
+  howpublished = {\url{https://miqyaslab.com/findings/qt06-qwen3-8b/}},
+  doi          = {10.5281/zenodo.25299282},
+  note         = {Release jt-02-v1.0, https://github.com/Miqyas-Lab/job-trials}
+}</pre>
+  <p><strong>تجارب منشورة أخرى:</strong> <a href="/findings/jt02-riyadh-stage2/">jt-02 · المرحلة 2</a> · <a href="/findings/jt02-riyadh-stage1/">jt-02 · المرحلة 1</a> · <a href="/findings/qt05-inkling-2-mini/">qt-05</a> · <a href="/findings/bf01-adapter-backfill/">bf-01</a> · <a href="/findings/qt04-silma-9b/">qt-04</a> · <a href="/findings/qt03-fanar-2-27b/">qt-03</a> · <a href="/findings/qt02-falcon-h1-7b/">qt-02</a> · <a href="/findings/frontdesk-v2/">jt-01</a> · <a href="/findings/qt01-allam-7b/">qt-01</a> · <a href="/findings/token-tax/">ضريبة الرموز</a></p>
+</section>
+<!-- /mq:cite -->
 <!-- mq:footer -->
 <footer class="mq-footer">
-  <div class="mq-bar">
-    <span class="mq-n">miqyaslab.com</span>
-    <span><a href="https://github.com/Miqyas-Lab/job-trials">GitHub</a><a href="https://huggingface.co/Miqyas-Lab">Hugging Face</a><a href="https://x.com/miqyaslab">X @miqyaslab</a></span>
+  <div class="mq-bar" data-nosnippet>
+    <span><span class="mq-n">miqyaslab.com</span> · مختبر مقياس</span>
+    <span><a href="/about/">عن المختبر</a><a href="/methodology/">المنهجية</a><a href="/contact/">تواصل</a><a href="https://github.com/Miqyas-Lab/job-trials">GitHub</a><a href="https://huggingface.co/Miqyas-Lab">Hugging Face</a><a href="https://x.com/miqyaslab">X @miqyaslab</a></span>
   </div>
 </footer>
 <script src="/assets/site.js" defer></script>
