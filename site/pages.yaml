@@ -12,6 +12,8 @@ same_as:                     # the lab's own accounts; a Wikidata item goes here
   - https://github.com/Miqyas-Lab
   - https://huggingface.co/Miqyas-Lab
   - https://x.com/miqyaslab
+  - https://doi.org/10.5281/zenodo.25299281   # the Zenodo archive, all versions (concept DOI)
+  - https://www.linkedin.com/company/miqyas-lab   # the lab's company page (Founder, 17 Dec)
 non_affiliation:             # only names verified on 16 Dec 2026 (A182: each name verified before it is published)
   ar: "مختبر مقياس (miqyaslab.com) مختبر مستقل لتقييم نماذج الذكاء الاصطناعي العربية في الإمارات العربية المتحدة، ولا صلة له بـ«مقياس الضاد» (miqyasaldhad.com)، ولا بشركة Miqyas السعودية لقياس مقاسات الملابس."
   en: "Miqyas Lab (miqyaslab.com) is an independent Arabic AI evaluation laboratory in the United Arab Emirates. It is not affiliated with Miqyas Al Dhad (miqyasaldhad.com) or with Miqyas, the Saudi clothing-sizing company."
@@ -34,14 +36,15 @@ labels_en:                   # English for the setup labels of site/index.yaml's
 
 trials:
   jt02-riyadh-stage2:
+    head_title: {ar: "تجربة العمل #2، المرحلة 2: Jais 3 7B وFanar 2 27B", en: "Job Trial #2, stage 2: Jais 3 7B and Fanar 2 27B"}
     id: {ar: "jt-02 · المرحلة 2", en: "jt-02 · stage 2"}
     h1: {ar: "تجربة العمل #2، المرحلة الثانية: Jais 3 7B وFanar 2 27B تحت مراجعة بشرية عمياء"}
     en: {title: "Job Trial #2, stage 2: Jais 3 7B and Fanar 2 27B under blind human review"}
     en_page: true
     doi: true
     description:
-      ar: "تجربة العمل #2، المرحلة الثانية: Jais 3 7B وFanar 2 27B في استقبال واتساب لعيادة أسنان في الرياض، بمراجعة بشرية عمياء وإعادة تشغيل وعلى جهاز Mac، مع خط مرجعي من ثلاثة نماذج مغلقة. أرقام فقط، بلا حكم."
-      en: "Job Trial #2, stage 2: Jais 3 7B and Fanar 2 27B on a Riyadh dental clinic's WhatsApp front desk, with blind human review, reruns, a Mac and a reference line of three closed models. Numbers only, no verdict."
+      ar: "تجربة العمل #2، المرحلة الثانية: Jais 3 7B وFanar 2 27B في استقبال واتساب لعيادة أسنان بالرياض، بمراجعة بشرية عمياء وخط مرجعي من نماذج مغلقة. أرقام بلا حكم."
+      en: "Job Trial #2, stage 2, numbers only: Jais 3 7B and Fanar 2 27B on a Riyadh clinic's WhatsApp front desk, with blind human review and closed reference models."
     checks:
       - {ref: "len(jt02-riyadh-stage2:reference_line.models)", equals: 3}
       - {count_true: "jt02-riyadh-stage2:audit.models[*].reviewers.*.meets_rule", equals: 0}
@@ -95,6 +98,7 @@ trials:
     details_en: {source: "docs/jt02_technical_summary.md", sections: ["4. Stage 2: the two finalists", "5. What the numbers say", "6. Limits and disclosures"]}
 
   jt02-riyadh-stage1:
+    head_title: {ar: "تجربة العمل #2، المرحلة 1: ثمانية نماذج مفتوحة", en: "Job Trial #2, stage 1: eight open Arabic models"}
     id: {ar: "jt-02 · المرحلة 1", en: "jt-02 · stage 1"}
     h1: {ar: "ثمانية نماذج عربية مفتوحة في استقبال عيادة بالرياض: Jais 3 وFanar 2 وQwen3 وFalcon-H1 وALLaM وSILMA"}
     en: {title: "Job Trial #2, stage 1: eight open Arabic models (Jais 3, Fanar 2, Qwen3, Falcon-H1, ALLaM, SILMA) on a Riyadh clinic's front desk"}
@@ -102,7 +106,7 @@ trials:
     doi: true
     description:
       ar: "تجربة العمل #2، المرحلة الأولى: ثمانية نماذج عربية مفتوحة في استقبال واتساب لعيادة أسنان في الرياض، والمرضى يكتبون باللهجة النجدية. حالات عامة وخاصة، أرقام فقط."
-      en: "Job Trial #2, stage 1: eight open Arabic models as the WhatsApp front desk of a Riyadh dental clinic, with patients writing in Najdi Arabic. Public and private scenarios, numbers only."
+      en: "Job Trial #2, stage 1: eight open Arabic models as a Riyadh dental clinic's WhatsApp front desk, with patients writing in Najdi Arabic. Numbers only."
     checks:
       - {unique: "jt02-riyadh-stage1:paths[*].model", equals: 8}
     summary:
@@ -136,6 +140,7 @@ trials:
     details_en: {source: "docs/jt02_technical_summary.md", sections: ["1. Question", "2. Design", "3. Stage 1: eight models, fourteen paths", "6. Limits and disclosures"]}
 
   qt06-qwen3-8b:
+    head_title: {ar: "هل تتغيّر إجابة Qwen3 8B بدقة أعلى؟", en: "Does Qwen3 8B's answer change at higher precision?"}
     id: {ar: "qt-06", en: "qt-06"}
     en: {title: "Does Qwen3 8B's answer to exam01 change at higher precision? (4-bit, Q8_0, F16)"}
     en_page: true

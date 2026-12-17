@@ -165,3 +165,102 @@ def test_the_mac_cannot_run_a_model_that_did_not_fit():
     fanar = by_key(DATA["local"]["models"], "fanar-2-27b")
     assert fanar["machines"]["mac_m4_32gb"]["status"] == "does_not_fit"
     assert "لا يتّسع في ذاكرة 32 غيغابايت" in page("/calculator/") and "Does not fit in 32 GB" in page("/en/calculator/")
+
+
+# ---------------------------------------------------------------- CSO-ADR-006 hotfix (17 Dec): discoverability
+
+def indexable():
+    """Every page a search engine may index: index.html files that are neither redirects nor noindex."""
+    out = {}
+    for f in ROOT.rglob("index.html"):
+        rel = f.relative_to(ROOT)
+        if rel.parts[0] in (".git", "node_modules", "assets"):
+            continue
+        s = f.read_text(encoding="utf-8")
+        if 'http-equiv="refresh"' in s or 'name="robots" content="noindex"' in s:
+            continue
+        out["/" if rel.parent == Path(".") else f"/{rel.parent.as_posix()}/"] = s
+    return out
+
+
+def test_every_page_has_a_preview_image_that_exists():
+    import struct
+    pages = indexable()
+    assert len(pages) >= 39
+    for path, s in pages.items():
+        m = re.search(r'<meta property="og:image" content="https://miqyaslab\.com(/[^"]+)"', s)
+        assert m, f"{path}: no og:image"
+        img = ROOT / m.group(1).lstrip("/")
+        assert img.is_file(), f"{path}: {m.group(1)} missing"
+        w, h = struct.unpack(">II", img.read_bytes()[16:24])
+        assert f'og:image:width" content="{w}"' in s and f'og:image:height" content="{h}"' in s, path
+        assert s.count('name="twitter:card" content="summary_large_image"') == 1, path
+    w, h = struct.unpack(">II", (ROOT / "assets/og/miqyas-lab-1200x630.png").read_bytes()[16:24])
+    assert (w, h) == (1200, 630)
+
+
+def test_every_hreflang_points_at_a_page_that_points_back():
+    pages = indexable()
+    for path, s in pages.items():
+        alts = dict(re.findall(r'<link rel="alternate" hreflang="(ar|en|x-default)" href="https://miqyaslab\.com([^"]+)"', s))
+        if not alts:
+            continue
+        assert set(alts) == {"ar", "en", "x-default"} and alts["x-default"] == alts["ar"], path
+        assert path in (alts["ar"], alts["en"]), path
+        other = alts["en"] if path == alts["ar"] else alts["ar"]
+        assert other in pages, f"{path}: hreflang points at {other}, which is not a page"
+        assert f'hreflang="{"ar" if other == alts["ar"] else "en"}" href="{SITE}{other}"' in pages[other], other
+        assert f'href="{SITE}{path}"' in pages[other], f"{other} does not point back at {path}"
+
+
+def test_the_arabic_standard_page_is_the_standard_and_the_first_measurements_are_at_bench():
+    s, b = page("/standard/"), page("/bench/")
+    h1 = re.sub(r"<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S).group(1))
+    assert "مختبر مقياس" in h1 and "معيار تجارب العمل" in h1
+    assert "المتطلبات العشرة" in s and 'hreflang="en" href="https://miqyaslab.com/en/standard/"' in s
+    assert "سلّم التكميم" not in s and "سلّم التكميم" in b
+    assert "مختبر مقياس" in re.search(r"<h1[^>]*>(.*?)</h1>", b, re.S).group(1)
+    assert 'url=/bench/' in (ROOT / "المعيار" / "index.html").read_text(encoding="utf-8")
+
+
+def test_the_404_page_leads_back_and_stays_out_of_search():
+    s = (ROOT / "404.html").read_text(encoding="utf-8")
+    assert 'name="robots" content="noindex"' in s and 'rel="canonical"' not in s
+    assert 'href="/benchmarks/"' in s and 'href="/en/benchmarks/"' in s
+    assert 'class="mq-wrap mq-prose"' in s   # links in the site's Nile blue (A186), not the browser's default
+    assert "404" not in (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+
+
+def test_every_sitemap_entry_has_the_date_its_page_last_changed():
+    from datetime import date, datetime
+    from zoneinfo import ZoneInfo
+    today = datetime.now(ZoneInfo("Asia/Dubai")).date()
+    sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    store = json.loads((ROOT / "site/lastmod.json").read_text(encoding="utf-8"))
+    urls = re.findall(r"<url><loc>https://miqyaslab\.com([^<]+)</loc>(?:<lastmod>([^<]+)</lastmod>)?", sm)
+    assert urls and set(p for p, _ in urls) == set(store) == set(indexable())
+    for p, d in urls:
+        assert d and d == store[p]["date"] and date.fromisoformat(d) <= today, p
+
+
+CORE = ["/", "/en/", "/benchmarks/", "/en/benchmarks/", "/calculator/", "/en/calculator/",
+        "/findings/jt02-riyadh-stage1/", "/en/findings/jt02-riyadh-stage1/", "/findings/jt02-riyadh-stage2/",
+        "/en/findings/jt02-riyadh-stage2/", "/findings/qt06-qwen3-8b/", "/en/findings/qt06-qwen3-8b/",
+        "/standard/", "/en/standard/", "/independence/", "/en/independence/"]
+
+
+@pytest.mark.parametrize("path", CORE)
+def test_core_titles_and_descriptions_fit_in_search_results(path):
+    s = page(path)
+    title = html.unescape(re.search(r"<title>(.*?)</title>", s, re.S).group(1))
+    desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', s).group(1))
+    assert len(title) <= 65, (len(title), title)
+    assert len(desc) <= 160, (len(desc), desc)
+
+
+def test_the_organisation_names_its_own_profiles():
+    ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page("/"), re.S).group(1))
+    org = next(x for x in ld.get("@graph", [ld]) if x.get("@type") == "ResearchOrganization")
+    assert "https://doi.org/10.5281/zenodo.25299281" in org["sameAs"]
+    assert "https://www.linkedin.com/company/miqyas-lab" in org["sameAs"]
+    assert not any("linkedin.com/in/" in u for u in org["sameAs"])   # a person's profile would name the founder

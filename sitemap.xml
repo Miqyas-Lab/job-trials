@@ -1,143 +1,144 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://miqyaslab.com/</loc>
+  <url><loc>https://miqyaslab.com/</loc><lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/"/>
   </url>
-  <url><loc>https://miqyaslab.com/about/</loc>
+  <url><loc>https://miqyaslab.com/about/</loc><lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/about/"/>
   </url>
-  <url><loc>https://miqyaslab.com/benchmarks/</loc>
+  <url><loc>https://miqyaslab.com/bench/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://miqyaslab.com/benchmarks/</loc><lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/benchmarks/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/benchmarks/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/benchmarks/"/>
   </url>
-  <url><loc>https://miqyaslab.com/calculator/</loc>
+  <url><loc>https://miqyaslab.com/calculator/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/calculator/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/calculator/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/calculator/"/>
   </url>
-  <url><loc>https://miqyaslab.com/contact/</loc>
+  <url><loc>https://miqyaslab.com/contact/</loc><lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/contact/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/contact/"/>
   </url>
-  <url><loc>https://miqyaslab.com/errata/</loc>
+  <url><loc>https://miqyaslab.com/errata/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/errata/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/errata/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/errata/"/>
   </url>
-  <url><loc>https://miqyaslab.com/failure-atlas/</loc>
+  <url><loc>https://miqyaslab.com/failure-atlas/</loc><lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/failure-atlas/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/failure-atlas/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/failure-atlas/"/>
   </url>
-  <url><loc>https://miqyaslab.com/findings/bf01-adapter-backfill/</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://miqyaslab.com/findings/frontdesk-v2/</loc><lastmod>2026-10-22</lastmod></url>
-  <url><loc>https://miqyaslab.com/findings/jt02-riyadh-stage1/</loc><lastmod>2026-12-13</lastmod>
+  <url><loc>https://miqyaslab.com/findings/bf01-adapter-backfill/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://miqyaslab.com/findings/frontdesk-v2/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://miqyaslab.com/findings/jt02-riyadh-stage1/</loc><lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/findings/jt02-riyadh-stage1/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/findings/jt02-riyadh-stage1/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/findings/jt02-riyadh-stage1/"/>
   </url>
-  <url><loc>https://miqyaslab.com/findings/jt02-riyadh-stage2/</loc><lastmod>2026-12-15</lastmod>
+  <url><loc>https://miqyaslab.com/findings/jt02-riyadh-stage2/</loc><lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/findings/jt02-riyadh-stage2/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/findings/jt02-riyadh-stage2/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/findings/jt02-riyadh-stage2/"/>
   </url>
-  <url><loc>https://miqyaslab.com/findings/qt01-allam-7b/</loc><lastmod>2026-10-22</lastmod></url>
-  <url><loc>https://miqyaslab.com/findings/qt02-falcon-h1-7b/</loc><lastmod>2026-11-05</lastmod></url>
-  <url><loc>https://miqyaslab.com/findings/qt03-fanar-2-27b/</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://miqyaslab.com/findings/qt04-silma-9b/</loc><lastmod>2026-11-13</lastmod></url>
-  <url><loc>https://miqyaslab.com/findings/qt05-inkling-2-mini/</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://miqyaslab.com/findings/qt06-qwen3-8b/</loc><lastmod>2026-12-13</lastmod>
+  <url><loc>https://miqyaslab.com/findings/qt01-allam-7b/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://miqyaslab.com/findings/qt02-falcon-h1-7b/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://miqyaslab.com/findings/qt03-fanar-2-27b/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://miqyaslab.com/findings/qt04-silma-9b/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://miqyaslab.com/findings/qt05-inkling-2-mini/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://miqyaslab.com/findings/qt06-qwen3-8b/</loc><lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/findings/qt06-qwen3-8b/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/findings/qt06-qwen3-8b/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/findings/qt06-qwen3-8b/"/>
   </url>
-  <url><loc>https://miqyaslab.com/findings/token-tax/</loc><lastmod>2026-08-17</lastmod></url>
-  <url><loc>https://miqyaslab.com/glossary/</loc></url>
-  <url><loc>https://miqyaslab.com/independence/</loc>
+  <url><loc>https://miqyaslab.com/findings/token-tax/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://miqyaslab.com/glossary/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://miqyaslab.com/independence/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/independence/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/independence/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/independence/"/>
   </url>
-  <url><loc>https://miqyaslab.com/methodology/</loc></url>
-  <url><loc>https://miqyaslab.com/standard/</loc>
+  <url><loc>https://miqyaslab.com/methodology/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://miqyaslab.com/standard/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/standard/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/standard/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/standard/"/>
   </url>
-  <url><loc>https://miqyaslab.com/standard/contributors/</loc></url>
-  <url><loc>https://miqyaslab.com/tokenizer/</loc></url>
-  <url><loc>https://miqyaslab.com/tools/</loc>
+  <url><loc>https://miqyaslab.com/standard/contributors/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://miqyaslab.com/tokenizer/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://miqyaslab.com/tools/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/tools/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/tools/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/tools/"/>
   </url>
-  <url><loc>https://miqyaslab.com/en/</loc>
+  <url><loc>https://miqyaslab.com/en/</loc><lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/"/>
   </url>
-  <url><loc>https://miqyaslab.com/en/about/</loc>
+  <url><loc>https://miqyaslab.com/en/about/</loc><lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/about/"/>
   </url>
-  <url><loc>https://miqyaslab.com/en/benchmarks/</loc>
+  <url><loc>https://miqyaslab.com/en/benchmarks/</loc><lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/benchmarks/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/benchmarks/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/benchmarks/"/>
   </url>
-  <url><loc>https://miqyaslab.com/en/calculator/</loc>
+  <url><loc>https://miqyaslab.com/en/calculator/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/calculator/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/calculator/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/calculator/"/>
   </url>
-  <url><loc>https://miqyaslab.com/en/contact/</loc>
+  <url><loc>https://miqyaslab.com/en/contact/</loc><lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/contact/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/contact/"/>
   </url>
-  <url><loc>https://miqyaslab.com/en/errata/</loc>
+  <url><loc>https://miqyaslab.com/en/errata/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/errata/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/errata/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/errata/"/>
   </url>
-  <url><loc>https://miqyaslab.com/en/failure-atlas/</loc>
+  <url><loc>https://miqyaslab.com/en/failure-atlas/</loc><lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/failure-atlas/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/failure-atlas/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/failure-atlas/"/>
   </url>
-  <url><loc>https://miqyaslab.com/en/findings/jt02-riyadh-stage1/</loc>
+  <url><loc>https://miqyaslab.com/en/findings/jt02-riyadh-stage1/</loc><lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/findings/jt02-riyadh-stage1/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/findings/jt02-riyadh-stage1/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/findings/jt02-riyadh-stage1/"/>
   </url>
-  <url><loc>https://miqyaslab.com/en/findings/jt02-riyadh-stage2/</loc>
+  <url><loc>https://miqyaslab.com/en/findings/jt02-riyadh-stage2/</loc><lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/findings/jt02-riyadh-stage2/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/findings/jt02-riyadh-stage2/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/findings/jt02-riyadh-stage2/"/>
   </url>
-  <url><loc>https://miqyaslab.com/en/findings/qt06-qwen3-8b/</loc>
+  <url><loc>https://miqyaslab.com/en/findings/qt06-qwen3-8b/</loc><lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/findings/qt06-qwen3-8b/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/findings/qt06-qwen3-8b/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/findings/qt06-qwen3-8b/"/>
   </url>
-  <url><loc>https://miqyaslab.com/en/independence/</loc>
+  <url><loc>https://miqyaslab.com/en/independence/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/independence/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/independence/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/independence/"/>
   </url>
-  <url><loc>https://miqyaslab.com/en/standard/</loc>
+  <url><loc>https://miqyaslab.com/en/standard/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/standard/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/standard/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/standard/"/>
   </url>
-  <url><loc>https://miqyaslab.com/en/tools/</loc>
+  <url><loc>https://miqyaslab.com/en/tools/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/tools/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/tools/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/tools/"/>
