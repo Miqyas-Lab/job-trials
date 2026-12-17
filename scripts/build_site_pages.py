@@ -80,8 +80,8 @@ FRAMED = {
     "tokenizer": ("أداة الرموز · مختبر مقياس",
                   "قسّم نصًا عربيًا عبر عدة مقسّمات رموز، وقارن استهلاك الرموز بالعربية مقابل الإنجليزية.", None),
 }
-NOT_LAUNCHED = ["/calculator/", "/en/calculator/"]   # out of the sitemap, disallowed in robots.txt and noindex until
-                                                      # the Founder approves both texts (CSO-ADR-007)
+NOT_LAUNCHED: list[str] = []   # a page listed here is out of the sitemap, disallowed in robots.txt and noindex until
+                               # the Founder approves it; the calculator was launched 17 Dec 2026 (CSO-ADR-007)
 CRAWLERS = ["Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "GPTBot", "ClaudeBot", "PerplexityBot",
             "Google-Extended"]
 
@@ -1294,11 +1294,11 @@ def sitemap(entries: list) -> str:
 
 
 def robots() -> str:
-    dis = "".join(f"Disallow: {p}\n" for p in NOT_LAUNCHED + ["/calc/"])
+    dis = "".join(f"Disallow: {p}\n" for p in NOT_LAUNCHED)
+    note = "# Pages not launched yet stay out of search.\n" if NOT_LAUNCHED else ""
     groups = "".join(f"User-agent: {b}\nAllow: /\n{dis}\n" for b in CRAWLERS)
     return ("# Miqyas Lab (miqyaslab.com): search engines and AI assistants are welcome.\n"
-            "# The cost calculator is not launched yet, so it stays out of search.\n\n"
-            f"{groups}User-agent: *\nAllow: /\n{dis}\nSitemap: {SITE}/sitemap.xml\n")
+            f"{note}\n{groups}User-agent: *\nAllow: /\n{dis}\nSitemap: {SITE}/sitemap.xml\n")
 
 
 def llms(trials, pages) -> str:
@@ -1310,6 +1310,7 @@ def llms(trials, pages) -> str:
              f"- The Job Trial Standard: {SITE}/en/standard/ (Markdown: {GITHUB}/blob/main/docs/job_trial_standard.md)",
              f"- Miqyas Failure Atlas: {SITE}/en/failure-atlas/ (dataset: {HF}/miqyas-failure-atlas)",
              f"- Independence, funding and how to cite: {SITE}/en/independence/",
+             f"- Cost calculator (API, rented GPU or own machine, from jt-02 measurements): {SITE}/en/calculator/ (data: {GITHUB}/blob/main/data/calculator.json)",
              f"- Archive: Miqyas Lab — Miqyas Job Trials (jt-02), release {r['tag']}, DOI https://doi.org/{r['doi']}",
              f"- Code and raw data (MIT): {GITHUB}; datasets: {HF}", "", "## Trials (raw JSON: findings/<slug>/results.json in the repository)", ""]
     for t in trials:
