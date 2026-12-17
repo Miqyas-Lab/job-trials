@@ -46,7 +46,7 @@
 .mq-footer{border-top:1px solid var(--mq-rule);font-family:var(--mq-sans);direction:rtl;background:var(--mq-paper);margin-top:48px}
 .mq-footer .mq-bar{max-width:1200px;margin:0 auto;padding:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
   font-size:14px;color:var(--mq-dim)}
-.mq-footer a{color:var(--mq-nile);text-decoration:none;margin-inline-start:20px}
+.mq-footer a{color:var(--mq-nile);text-decoration:none;margin-inline-start:20px;display:inline-block;white-space:nowrap}
 .mq-footer a:hover{text-decoration:underline}
 
 /* page parts */
