@@ -981,6 +981,7 @@ def independence(trials, pages, lang: str) -> tuple:
     <h2 class="mq-h2">الاطلاع المسبق قبل النشر</h2>
     <p>قبل نشر تجربة عمل، أو دراسة معمّقة لنموذج واحد وعدنا بها، نرسل المسودة إلى المختبر قبل خمسة أيام عمل إن كانت لدينا جهة اتصال فيه، لتصحيح أخطاء الوقائع أو الإعداد فقط. لا يحق له منع النشر ولا تأخيره، وكل تصحيح يُسجَّل علنًا.</p>
     <p>التجارب السريعة التي تُنشر يوم صدور النموذج لا تمر باطلاع مسبق؛ أي خطأ فيها يُصحَّح بعد النشر علنًا، وقد نعيد تشغيلها.</p>
+    <p>كيف نصحّح الأخطاء في التجارب المنشورة: <a href="/errata/">سياسة التصحيح</a>.</p>
     <h2 class="mq-h2" style="margin-top:36px">ما لا يستطيع الداعم فعله</h2>
     <p>لا يحق لأي داعم اختيار النتائج، أو منع نشر نتيجة سلبية، أو شراء ترتيب في أي مقارنة. البروتوكول يُسجَّل في git قبل التشغيل، والمخرجات الخام تُنشر كاملة، فالدعم لا يغيّر ما يُقاس ولا كيف يُقاس.</p>
     <h2 class="mq-h2" style="margin-top:36px">العتاد</h2>
@@ -1013,6 +1014,7 @@ def independence(trials, pages, lang: str) -> tuple:
     <h2 class="mq-h2">Preview before publication</h2>
     <p>Before we publish a Job Trial, or a single-model deep dive we promised, we send the draft to the lab five working days ahead when we have a contact there, for factual or setup errors only. The lab cannot veto or delay publication, and every correction is logged publicly.</p>
     <p>Quick Trials published on a model's release day get no preview; any error in them is corrected publicly after publication, and we may re-run them.</p>
+    <p>How we correct errors in published trials: <a href="/en/errata/">the errata policy</a>.</p>
     <h2 class="mq-h2" style="margin-top:36px">What a supporter cannot do</h2>
     <p>No supporter can choose results, stop a negative result from being published or buy a place in any comparison. The protocol is committed to git before the run and the raw outputs are published in full, so support changes neither what is measured nor how.</p>
     <h2 class="mq-h2" style="margin-top:36px">Compute</h2>
@@ -1103,7 +1105,7 @@ def en_standard(trials, pages) -> tuple:
     h1 = first.lstrip("# ").strip()
     body = f"""<main>
   <div class="mq-wrap mq-en" style="padding-top:40px;padding-bottom:16px"><h1 class="mq-h1">{esc(h1)}</h1><div class="mq-rule"></div>
-  <p class="mq-dim">The English text of the standard, from <a href="{GITHUB}/blob/main/docs/job_trial_standard.md">docs/job_trial_standard.md</a>. The Arabic page is at <a href="/standard/" hreflang="ar">{SITE}/standard/</a>.</p></div>
+  <p class="mq-dim">The English text of the standard, from <a href="{GITHUB}/blob/main/docs/job_trial_standard.md">docs/job_trial_standard.md</a>. The Arabic page is at <a href="/standard/" hreflang="ar">{SITE}/standard/</a>. Errors in published trials are corrected under the <a href="/en/errata/">errata policy</a>.</p></div>
   <section class="mq-wrap mq-en mq-prose" style="padding-bottom:56px">
 {md(rest)}
   </section>
@@ -1111,6 +1113,41 @@ def en_standard(trials, pages) -> tuple:
     title = "The Job Trial Standard (Miqyas Job Trials) · Miqyas Lab"
     desc = "The Miqyas Lab Job Trial Standard: what every trial must do before and after it runs, from pre-registration and private test sets to full publication."
     return ("en", "/en/standard/", title, desc, body, "/standard/", None)
+
+
+def errata(trials, pages, lang: str) -> tuple:
+    """CSO-ADR-005 (4): the errata policy from docs/errata_policy.md; the English page in full, the Arabic page its
+    Arabic summary, both read from the one file."""
+    src = (ROOT / "docs/errata_policy.md").read_text(encoding="utf-8")
+    en, ar = src.split("\n---\n", 1)
+    first, rest = en.split("\n", 1)
+    srcl = f'<a href="{GITHUB}/blob/main/docs/errata_policy.md">docs/errata_policy.md</a>'
+    hist = f'{GITHUB}/commits/main/docs/errata_policy.md'
+    if lang == "ar":
+        summary = " ".join(re.sub(r"^\*\*ملخص بالعربية\.\*\*", "", ar.strip()).split())
+        lead, more = summary.split(". ", 1)
+        body = f"""<main>
+  {intro("سياسة التصحيح", esc(lead) + ".")}
+  <section class="mq-prose" style="max-width:820px;margin:0 auto;padding:8px 24px 56px">
+    <p>{esc(more)}</p>
+    <p>النص الكامل للسياسة بالإنجليزية: <a href="/en/errata/" hreflang="en" dir="ltr">Errata policy</a>، ومصدرها في المستودع <a href="{GITHUB}/blob/main/docs/errata_policy.md" dir="ltr">docs/errata_policy.md</a>.</p>
+    <p class="mq-dim" style="margin-top:24px">كل تعديل على هذه السياسة مؤرخ ومحفوظ في <a href="{hist}">سجل git العام</a>.</p>
+  </section>
+</main>"""
+        return ("ar", "/errata/", "سياسة التصحيح · مختبر مقياس",
+                "كيف يصحّح مختبر مقياس الأخطاء في تجاربه المنشورة: ما يُصحَّح، وكيف يُرسَل البلاغ، وكيف يُنشر التصحيح.",
+                body, "/en/errata/", None)
+    h1 = first.lstrip("# ").split(" · ")[0].strip()
+    body = f"""<main>
+  <div class="mq-wrap mq-en" style="padding-top:40px;padding-bottom:16px"><h1 class="mq-h1">{esc(h1)}</h1><div class="mq-rule"></div>
+  <p class="mq-dim">From {srcl}. The Arabic summary is at <a href="/errata/" hreflang="ar">{SITE}/errata/</a>.</p></div>
+  <section class="mq-wrap mq-en mq-prose" style="padding-bottom:56px">
+{md(rest)}
+  </section>
+</main>"""
+    return ("en", "/en/errata/", "Errata policy · Miqyas Lab",
+            "How Miqyas Lab corrects errors in its published trials: what we correct, how to report an error, and how a correction is published.",
+            body, "/errata/", None)
 
 
 def calculator(trials, pages, lang: str) -> tuple:
@@ -1310,6 +1347,7 @@ def llms(trials, pages) -> str:
              f"- The Job Trial Standard: {SITE}/en/standard/ (Markdown: {GITHUB}/blob/main/docs/job_trial_standard.md)",
              f"- Miqyas Failure Atlas: {SITE}/en/failure-atlas/ (dataset: {HF}/miqyas-failure-atlas)",
              f"- Independence, funding and how to cite: {SITE}/en/independence/",
+             f"- Errata policy, how we correct published trials: {SITE}/en/errata/ (Markdown: {GITHUB}/blob/main/docs/errata_policy.md)",
              f"- Cost calculator (API, rented GPU or own machine, from jt-02 measurements): {SITE}/en/calculator/ (data: {GITHUB}/blob/main/data/calculator.json)",
              f"- Archive: Miqyas Lab — Miqyas Job Trials (jt-02), release {r['tag']}, DOI https://doi.org/{r['doi']}",
              f"- Code and raw data (MIT): {GITHUB}; datasets: {HF}", "", "## Trials (raw JSON: findings/<slug>/results.json in the repository)", ""]
@@ -1318,7 +1356,8 @@ def llms(trials, pages) -> str:
         lines.append(f"- [{t['id']['en']}: {t['en']['title']}]({SITE}{link_ar(t)}){en}")
     lines += ["", "## Markdown", "",
               f"- Job Trial #2 technical summary: https://raw.githubusercontent.com/Miqyas-Lab/job-trials/main/docs/jt02_technical_summary.md",
-              f"- Job Trial Standard: https://raw.githubusercontent.com/Miqyas-Lab/job-trials/main/docs/job_trial_standard.md"]
+              f"- Job Trial Standard: https://raw.githubusercontent.com/Miqyas-Lab/job-trials/main/docs/job_trial_standard.md",
+              f"- Errata policy: https://raw.githubusercontent.com/Miqyas-Lab/job-trials/main/docs/errata_policy.md"]
     return "\n".join(lines) + "\n"
 
 
@@ -1410,7 +1449,7 @@ def targets() -> dict[Path, str]:
     out: dict[Path, str] = {}
     entries = []          # (path, alt, lang, lastmod) for the sitemap
     gen = []
-    for fn in (home, benchmarks, atlas, tools, independence, about, contact, calculator):
+    for fn in (home, benchmarks, atlas, tools, independence, about, contact, calculator, errata):
         for lang in ("ar", "en"):
             gen.append(fn(trials, pages, lang))
     gen.append(en_standard(trials, pages))
