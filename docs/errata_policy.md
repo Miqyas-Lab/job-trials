@@ -1,7 +1,8 @@
 # Errata policy · سياسة التصحيح
 
-Miqyas Lab, miqyaslab.com and github.com/Miqyas-Lab/job-trials. Draft for the Founder's read-through (CSO-ADR-005,
-item 4); not yet published.
+Miqyas Lab, version 1, 17 December 2026 (CSO-ADR-005, item 4). It applies to every trial published at
+miqyaslab.com and in github.com/Miqyas-Lab/job-trials. Every change to this policy is dated and kept in the public git
+history.
 
 ## What we correct
 

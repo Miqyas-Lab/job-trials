@@ -17,6 +17,7 @@
 - أطلس الإخفاقات (Miqyas Failure Atlas): https://miqyaslab.com/failure-atlas/
 - المعيار: https://miqyaslab.com/standard/ · [docs/job_trial_standard.md](docs/job_trial_standard.md)
 - الاستقلالية والتمويل والاستشهاد: https://miqyaslab.com/independence/
+- سياسة التصحيح: https://miqyaslab.com/errata/ · [docs/errata_policy.md](docs/errata_policy.md)
 - الأرشيف: الإصدار jt-02-v1.0 على Zenodo، DOI [10.5281/zenodo.25299282](https://doi.org/10.5281/zenodo.25299282)
 - البيانات على Hugging Face: https://huggingface.co/Miqyas-Lab
 
@@ -29,7 +30,7 @@ index.html, en/index.html    الصفحة الرئيسية بالعربية وا
 benchmarks/                  كل التجارب في جدول واحد (en/benchmarks/ بالإنجليزية)
 findings/<slug>/index.html   صفحة دائمة لكل نتيجة منشورة (en/findings/<slug>/ لبعضها)
 failure-atlas/, standard/, tools/, independence/, about/, contact/   الأقسام (ولكل منها نسخة في en/)
-glossary/, tokenizer/, calculator/, methodology/                   المعجم، أداة الرموز، الحاسبة، المنهجية
+glossary/, tokenizer/, calculator/, methodology/, errata/          المعجم، أداة الرموز، الحاسبة، المنهجية، سياسة التصحيح
 site/index.yaml, site/pages.yaml   ما يظهر في الموقع، ومن أين يُقرأ كل رقم
 scripts/build_site_pages.py  يكتب الصفحات المولّدة والإطار وملفات الزحف (sitemap.xml, robots.txt, llms.txt)
 العناوين العربية القديمة (التجارب/، المعيار/، ...) تحويلات إلى العناوين اللاتينية
@@ -81,6 +82,7 @@ holds Miqyas Job Trials: protocols registered before any run, raw conversations,
 - qt-06, Qwen3 8B precision: https://miqyaslab.com/en/findings/qt06-qwen3-8b/
 - Miqyas Failure Atlas: https://miqyaslab.com/en/failure-atlas/ · the standard: https://miqyaslab.com/en/standard/
 - Independence, funding and how to cite: https://miqyaslab.com/en/independence/
+- Errata policy: https://miqyaslab.com/en/errata/ · [docs/errata_policy.md](docs/errata_policy.md)
 - Archive: release jt-02-v1.0 on Zenodo, DOI [10.5281/zenodo.25299282](https://doi.org/10.5281/zenodo.25299282) ·
   datasets: https://huggingface.co/Miqyas-Lab
 
