@@ -24,14 +24,17 @@ Every number on a generated page is read from a results.json (site/pages.yaml ho
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import math
 import posixpath
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import unquote
+from zoneinfo import ZoneInfo
 
 import yaml
 
@@ -51,7 +54,7 @@ esc = html.escape
 MOVES = {
     "/المعيار/مساهمون/": "/standard/contributors/",
     "/standard/مساهمون/": "/standard/contributors/",
-    "/المعيار/": "/standard/",
+    "/المعيار/": "/bench/",        # the old Arabic address held the first measurements, now at /bench/
     "/المنهجية/": "/methodology/",
     "/المعجم/": "/glossary/",
     "/المسرد/": "/glossary/",
@@ -60,17 +63,16 @@ MOVES = {
     "/التجارب/": "/benchmarks/",
     "/الاستقلالية/": "/independence/",
     "/تواصل/": "/contact/",
-    "/bench/": "/standard/",
     "/calc/": "/calculator/",
     "/tool/": "/tokenizer/",
 }
 REDIRECTS = ["المعيار", "المعيار/مساهمون", "المنهجية", "المعجم", "المسرد", "الأداة", "الحاسبة", "التجارب",
-             "الاستقلالية", "تواصل", "bench", "calc", "tool"]
+             "الاستقلالية", "تواصل", "calc", "tool"]
 # Pages that keep their own content, at their Latin address (Arabic only), with a title and description each.
 FRAMED = {
-    "standard": ("معيار تجارب العمل · مختبر مقياس",
-                 "معيار تجارب العمل في مختبر مقياس: ما يجب أن تفي به كل تجربة قبل التشغيل وبعده، من التسجيل المسبق إلى النشر الكامل.",
-                 "/en/standard/"),
+    "bench": ("القياسات الأولى: التكميم وجودة العربية والسرعة · مختبر مقياس",
+              "أولى قياسات مختبر مقياس (أغسطس وسبتمبر 2026): أثر التكميم ودرجة الحرارة على جودة العربية، والسرعة عبر الأجهزة، ورتبة التقييم.",
+              None),
     "standard/contributors": ("المساهمون في المعيار · مختبر مقياس",
                               "كل من ساهم بطلب تقييم أو تشغيلة قياس منشورة في مختبر مقياس.", None),
     "methodology": ("المنهجية · مختبر مقياس",
@@ -82,6 +84,7 @@ FRAMED = {
 }
 NOT_LAUNCHED: list[str] = []   # a page listed here is out of the sitemap, disallowed in robots.txt and noindex until
                                # the Founder approves it; the calculator was launched 17 Dec 2026 (CSO-ADR-007)
+OG_DEFAULT = ("/assets/og/miqyas-lab-1200x630.png", 1200, 630)   # drawn by scripts/build_og_image.py
 CRAWLERS = ["Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "GPTBot", "ClaudeBot", "PerplexityBot",
             "Google-Extended"]
 
@@ -295,6 +298,34 @@ def framed(text: str, skin: bool = False, lang: str = "ar") -> str:
     return text[:i] + footer(lang) + "\n" + text[i:]
 
 
+def png_size(p: Path) -> tuple[int, int]:
+    b = p.read_bytes()[:24]
+    return int.from_bytes(b[16:20], "big"), int.from_bytes(b[20:24], "big")
+
+
+def og_image(path: str) -> tuple[str, int, int]:
+    """The picture shown when a page is shared: a findings page's own scorecard (Arabic and English page alike) when
+    it has one, otherwise the default card in the site's colours (CSO-ADR-006 hotfix)."""
+    m = re.match(r"^(?:/en)?/findings/([a-z0-9-]+)/$", path)
+    if m and (ROOT / "findings" / m.group(1) / "scorecard.png").is_file():
+        src = f"/findings/{m.group(1)}/scorecard.png"
+        return (src, *png_size(ROOT / src.lstrip("/")))
+    return OG_DEFAULT
+
+
+def content_sha(text: str) -> str:
+    """What a reader sees of a page, without the head and the shared frame; when it changes, the page's sitemap
+    lastmod becomes the build day (site/lastmod.json keeps the dates)."""
+    m = re.search(r"<main\b.*?</main>", text, flags=re.S)
+    if m:
+        body = m.group(0)
+    else:
+        i, j = text.find("<body"), text.rfind("</body>")
+        body = text[i:j] if i >= 0 else text
+        body = re.sub(r"<!-- mq:(header|footer|skin) -->.*?<!-- /mq:\1 -->", "", body, flags=re.S)
+    return hashlib.sha256(" ".join(body.split()).encode()).hexdigest()[:16]
+
+
 def jsonld(data) -> str:
     return ('<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, separators=(",", ":"))
             .replace("</", "<\\/") + "</script>")
@@ -312,6 +343,14 @@ def head_block(lang: str, path: str, title: str, desc: str, alt: str | None, ld=
              f'<meta property="og:site_name" content="{NAME[lang]}">',
              '<meta property="og:type" content="website">',
              f'<meta property="og:locale" content="{"ar_AR" if lang == "ar" else "en_US"}">']
+    img, w, h = og_image(path)
+    lines += [f'<meta property="og:image" content="{SITE + img}">',
+              f'<meta property="og:image:width" content="{w}">',
+              f'<meta property="og:image:height" content="{h}">',
+              f'<meta property="og:image:alt" content="{esc(title)}">',
+              '<meta name="twitter:card" content="summary_large_image">',
+              '<meta name="twitter:site" content="@miqyaslab">',
+              f'<meta name="twitter:image" content="{SITE + img}">']
     if alt:
         ar, en = (path, alt) if lang == "ar" else (alt, path)
         lines += [f'<link rel="alternate" hreflang="ar" href="{SITE + ar}">',
@@ -352,7 +391,8 @@ def set_head(text: str, block: str) -> str:
     head = text[i:j]
     head = re.sub(r"\n?<!-- mq:meta -->.*?<!-- /mq:meta -->", "", head, flags=re.S)
     for pat in (r"<title>.*?</title>", r'<meta name="description"[^>]*>', r'<link rel="canonical"[^>]*>',
-                r'<meta property="og:(?:title|description|url|site_name|locale|type)"[^>]*>',
+                r'<meta property="og:(?:title|description|url|site_name|locale|type|image(?::\w+)?)"[^>]*>',
+                r'<meta name="twitter:[\w:]+"[^>]*>',
                 r'<link rel="alternate" hreflang[^>]*>'):
         head = re.sub(r"\n?[ \t]*" + pat, "", head, flags=re.S)
     m = re.search(r"<meta charset[^>]*>", head)
@@ -388,6 +428,23 @@ def relink(text: str, here: str) -> str:
         new = target(html.unescape(m.group(2)))
         return m.group(0) if new is None else f'{m.group(1)}="{esc(new)}"'
     return re.sub(r'\b(href|action)="([^"]*)"', sub, text)
+
+
+def not_found() -> str:
+    """404.html: GitHub Pages serves it at any missing address, so every link on it is absolute; noindex, no canonical."""
+    body = """<main>
+  <div class="mq-wrap mq-prose" style="padding-top:56px;padding-bottom:64px">
+    <h1 class="mq-h1">الصفحة غير موجودة</h1><div class="mq-rule"></div>
+    <p class="mq-lead">ربما نُقلت هذه الصفحة أو تغيّر عنوانها. ابدأ من <a href="/benchmarks/">كل التجارب</a>.</p>
+    <div lang="en" dir="ltr" style="margin-top:44px">
+      <h2 class="mq-h2">Page not found</h2>
+      <p class="mq-lead">This page may have moved or changed its address. Start from <a href="/en/benchmarks/">all benchmarks</a>.</p>
+    </div>
+  </div>
+</main>"""
+    text = page("ar", "/404.html", "الصفحة غير موجودة · مختبر مقياس", "الصفحة غير موجودة على موقع مختبر مقياس. Page not found.", body)
+    text = re.sub(r'\n<link rel="canonical"[^>]*>|\n<meta property="og:url"[^>]*>', "", text)
+    return text.replace("<!-- /mq:meta -->", '<meta name="robots" content="noindex">\n<!-- /mq:meta -->', 1)
 
 
 def redirect(target: str) -> str:
@@ -641,7 +698,7 @@ def enrich(text: str, t: dict, trials, pages: dict) -> str:
             raise ValueError(f"{t['slug']}: no description (add one in site/pages.yaml)")
         desc = html.unescape(m.group(1))
     h1 = (t.get("h1") or {}).get("ar")
-    title = f"{h1 or t['title']} · {NAME['ar']}"
+    title = f"{(t.get('head_title') or {}).get('ar') or h1 or t['title']} · {NAME['ar']}"   # head_title: a short <title>; the H1 stays
     text = set_head(text, head_block("ar", path, title, desc, alt, findings_ld(t, pages, "ar", path)))
     if alt:
         text = re.sub(r'(<a class="mq-lang" href=")[^"]*(")', lambda m: m.group(1) + alt + m.group(2), text, count=1)
@@ -771,7 +828,7 @@ def en_findings(t: dict, trials, pages: dict) -> tuple:
   </section>
 </main>
 {cite_block(t, trials, pages, 'en')}"""
-    title = f"{t['en']['title']} · {NAME['en']}"
+    title = f"{(t.get('head_title') or {}).get('en') or t['en']['title']} · {NAME['en']}"
     return ("en", path, title, t["description"]["en"], body, link_ar(t), findings_ld(t, pages, "en", path))
 
 
@@ -810,7 +867,7 @@ def home(trials, pages, lang: str) -> tuple:
                ("حالات خاصة مختومة", "يشترط معيارنا مجموعة اختبار خاصة لا تُنشر ما دامت قيد الاستخدام، ونعلن أي تعرّض لها."),
                ("قابل لإعادة الإنتاج", "البروتوكول مسجّل في git قبل التشغيل، والكود والمحادثات الخام منشورة، والإصدارات مؤرشفة بمعرّف DOI على Zenodo.")]
         more = f'<a href="/benchmarks/">كل التجارب</a> · <a href="/independence/">الاستقلالية</a> · <a href="{GITHUB}">GitHub</a> · <a href="{HF}">Hugging Face</a>'
-        title = "مختبر مقياس (Miqyas Lab) — مختبر مستقل لتقييم نماذج الذكاء الاصطناعي العربية"
+        title = "مختبر مقياس (Miqyas Lab): تقييم مستقل للذكاء الاصطناعي العربي"
         desc = "مختبر مقياس مختبر مستقل في الإمارات يختبر نماذج الذكاء الاصطناعي في عمل حقيقي بالعربية، مثل استقبال عيادة على واتساب، وينشر كل محادثة وكل رقم."
         path, alt = "/", "/en/"
     else:
@@ -829,7 +886,7 @@ def home(trials, pages, lang: str) -> tuple:
                ("Reproducible", "Protocols are committed to git before any run, code and raw conversations are published, and releases are archived on Zenodo with a DOI.")]
         more = f'<a href="/en/benchmarks/">All benchmarks</a> · <a href="/en/independence/">Independence</a> · <a href="{GITHUB}">GitHub</a> · <a href="{HF}">Hugging Face</a>'
         title = "Miqyas Lab (مختبر مقياس) — independent Arabic AI evaluation lab"
-        desc = "Miqyas Lab is an independent lab in the United Arab Emirates that tests AI models on real work in Arabic, such as a clinic's WhatsApp front desk, and publishes every conversation and number."
+        desc = "Miqyas Lab is an independent lab in the United Arab Emirates that tests AI models on real work in Arabic and publishes every conversation and number."
         path, alt = "/en/", "/"
     explorer = ('<section class="mq-band" aria-label="مستكشف النتائج"><div class="mq-wrap" style="padding-top:48px;padding-bottom:48px">'
                 '<div id="mq-explorer"></div></div></section>') if lang == "ar" else ""
@@ -1099,13 +1156,31 @@ def contact(trials, pages, lang: str) -> tuple:
     return (lang, path, title, desc, body, alt, None)
 
 
+def ar_standard(trials, pages) -> tuple:
+    """The Arabic page of the Job Trial Standard, from docs/job_trial_standard_ar.md (a summary; the English text is
+    the reference). Until 17 Dec this address held the first measurements, now at /bench/ (builder fault)."""
+    src = (ROOT / "docs/job_trial_standard_ar.md").read_text(encoding="utf-8")
+    first, rest = src.split("\n", 1)
+    h1 = first.lstrip("# ").strip()
+    body = f"""<main>
+  <div class="mq-wrap" style="padding-top:40px;padding-bottom:16px"><h1 class="mq-h1">{esc(h1)}</h1><div class="mq-rule"></div>
+  <p class="mq-dim">ملخص عربي للمعيار من <a href="{GITHUB}/blob/main/docs/job_trial_standard_ar.md" dir="ltr">docs/job_trial_standard_ar.md</a>. النص الكامل بالإنجليزية هو المرجع: <a href="/en/standard/" hreflang="en" dir="ltr">The Miqyas Job Trial Standard</a>.</p></div>
+  <section class="mq-wrap mq-prose" style="padding-bottom:56px">
+{md(rest)}
+  </section>
+</main>"""
+    return ("ar", "/standard/", "معيار تجارب العمل · مختبر مقياس",
+            "معيار تجارب العمل في مختبر مقياس: ما يجب أن تفي به كل تجربة قبل التشغيل وبعده، من التسجيل المسبق إلى النشر الكامل.",
+            body, "/en/standard/", None)
+
+
 def en_standard(trials, pages) -> tuple:
     src = (ROOT / "docs/job_trial_standard.md").read_text(encoding="utf-8")
     first, rest = src.split("\n", 1)
     h1 = first.lstrip("# ").strip()
     body = f"""<main>
   <div class="mq-wrap mq-en" style="padding-top:40px;padding-bottom:16px"><h1 class="mq-h1">{esc(h1)}</h1><div class="mq-rule"></div>
-  <p class="mq-dim">The English text of the standard, from <a href="{GITHUB}/blob/main/docs/job_trial_standard.md">docs/job_trial_standard.md</a>. The Arabic page is at <a href="/standard/" hreflang="ar">{SITE}/standard/</a>. Errors in published trials are corrected under the <a href="/en/errata/">errata policy</a>.</p></div>
+  <p class="mq-dim">The English text of the standard, from <a href="{GITHUB}/blob/main/docs/job_trial_standard.md">docs/job_trial_standard.md</a>. An Arabic summary is at <a href="/standard/" hreflang="ar">{SITE}/standard/</a>. Errors in published trials are corrected under the <a href="/en/errata/">errata policy</a>.</p></div>
   <section class="mq-wrap mq-en mq-prose" style="padding-bottom:56px">
 {md(rest)}
   </section>
@@ -1269,7 +1344,7 @@ def calculator(trials, pages, lang: str) -> tuple:
                'الحاسبة لا تقارن بين الخيارات ولا توصي بأحدها.')
         conv_l, conv_h, notes_h = "المحادثات شهريًا", "عدد المحادثات الكاملة مع العملاء في الشهر", "قبل أن تقرأ النتائج"
         err = "تعذّر تحميل بيانات الحاسبة."
-        title = "حاسبة التكلفة: محادثات عربية على واجهة برمجية أو على جهازك · مختبر مقياس"
+        title = "حاسبة تكلفة المحادثات العربية: واجهة برمجية أو جهاز · مختبر مقياس"
         desc = "احسب تكلفة محادثات عمل عربية شهريًا على واجهة برمجية أو بطاقة مستأجرة أو جهاز تملكه، بأرقام قسناها في تجربة العمل #2."
         path, alt = "/calculator/", "/en/calculator/"
     else:
@@ -1290,7 +1365,7 @@ def calculator(trials, pages, lang: str) -> tuple:
                'The calculator does not rank the options or recommend one.')
         conv_l, conv_h, notes_h = "Conversations a month", "complete customer conversations a month", "Before you read the results"
         err = "The calculator data could not be loaded."
-        title = "Cost calculator: Arabic conversations on an API or your own machine · Miqyas Lab"
+        title = "Arabic AI cost calculator: API or your own machine · Miqyas Lab"
         desc = "Estimate the monthly cost of Arabic work conversations on an API, a rented GPU or a machine you own, from numbers measured in Job Trial #2."
         path, alt = "/en/calculator/", "/calculator/"
     body = f"""<main class="mq-calc">
@@ -1452,6 +1527,7 @@ def targets() -> dict[Path, str]:
     for fn in (home, benchmarks, atlas, tools, independence, about, contact, calculator, errata):
         for lang in ("ar", "en"):
             gen.append(fn(trials, pages, lang))
+    gen.append(ar_standard(trials, pages))
     gen.append(en_standard(trials, pages))
     for t in trials:
         if t.get("en_page"):
@@ -1471,15 +1547,26 @@ def targets() -> dict[Path, str]:
     for t in trials:
         f = ROOT / "findings" / t["slug"] / "index.html"
         out[f] = enrich(framed(f.read_text(encoding="utf-8"), skin=True), t, trials, pages)
-        entries.append((link_ar(t), link_en(t) if t.get("en_page") else None, "ar", t["date"]))
+        entries.append((link_ar(t), link_en(t) if t.get("en_page") else None, "ar", None))
     for d in REDIRECTS:
         new = MOVES[f"/{d}/"]
         out[ROOT / d / "index.html"] = redirect(new)
     for f, text in out.items():
         if f.name == "index.html" and 'http-equiv="refresh"' not in text:
             check_names(str(f.relative_to(ROOT)), text)
-    entries.sort(key=lambda e: (e[0].startswith("/en/"), e[0] != "/", e[0]))
-    out[ROOT / "sitemap.xml"] = sitemap(entries)
+    out[ROOT / "404.html"] = not_found()
+    store = ROOT / "site" / "lastmod.json"            # path -> {sha of what a reader sees, the day it last changed}
+    old = json.loads(store.read_text(encoding="utf-8")) if store.is_file() else {}
+    today = datetime.now(ZoneInfo("Asia/Dubai")).date().isoformat()
+    dated, new = [], {}
+    for path, alt, lang, _ in entries:
+        sha = content_sha(out[ROOT / path.strip("/") / "index.html" if path != "/" else ROOT / "index.html"])
+        day = old[path]["date"] if old.get(path, {}).get("sha") == sha else today
+        new[path] = {"sha": sha, "date": day}
+        dated.append((path, alt, lang, day))
+    out[store] = json.dumps(new, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+    dated.sort(key=lambda e: (e[0].startswith("/en/"), e[0] != "/", e[0]))
+    out[ROOT / "sitemap.xml"] = sitemap(dated)
     out[ROOT / "robots.txt"] = robots()
     out[ROOT / "llms.txt"] = llms(trials, pages)
     out[ROOT / "docs" / "huggingface" / "jt02_dataset_card.md"] = hf_card(trials, pages)

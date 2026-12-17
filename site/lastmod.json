@@ -1,0 +1,158 @@
+{
+ "/": {
+  "date": "2026-12-16",
+  "sha": "648259b362638753"
+ },
+ "/about/": {
+  "date": "2026-12-16",
+  "sha": "5259a155a4ae4783"
+ },
+ "/bench/": {
+  "date": "2026-12-17",
+  "sha": "8712dd5ee900363a"
+ },
+ "/benchmarks/": {
+  "date": "2026-12-16",
+  "sha": "54be86650896ce34"
+ },
+ "/calculator/": {
+  "date": "2026-12-17",
+  "sha": "a91cbe2073ef2a5b"
+ },
+ "/contact/": {
+  "date": "2026-12-16",
+  "sha": "8da93555e9d2fe2e"
+ },
+ "/en/": {
+  "date": "2026-12-16",
+  "sha": "0b261099012ef1c8"
+ },
+ "/en/about/": {
+  "date": "2026-12-16",
+  "sha": "cf708e307ae25299"
+ },
+ "/en/benchmarks/": {
+  "date": "2026-12-16",
+  "sha": "eca19cde1bcc25e5"
+ },
+ "/en/calculator/": {
+  "date": "2026-12-17",
+  "sha": "237a5db2a3ef3aa5"
+ },
+ "/en/contact/": {
+  "date": "2026-12-16",
+  "sha": "854f5086c60b24ee"
+ },
+ "/en/errata/": {
+  "date": "2026-12-17",
+  "sha": "4ba0375a7b4ede6f"
+ },
+ "/en/failure-atlas/": {
+  "date": "2026-12-16",
+  "sha": "b89e4ba91905183e"
+ },
+ "/en/findings/jt02-riyadh-stage1/": {
+  "date": "2026-12-16",
+  "sha": "1b89af90f61c77ae"
+ },
+ "/en/findings/jt02-riyadh-stage2/": {
+  "date": "2026-12-16",
+  "sha": "a2f0a7e63c9136fe"
+ },
+ "/en/findings/qt06-qwen3-8b/": {
+  "date": "2026-12-16",
+  "sha": "0532e66639264f0e"
+ },
+ "/en/independence/": {
+  "date": "2026-12-17",
+  "sha": "50fac0fb0654515f"
+ },
+ "/en/standard/": {
+  "date": "2026-12-17",
+  "sha": "50694d46bca69b38"
+ },
+ "/en/tools/": {
+  "date": "2026-12-17",
+  "sha": "f78342e1a1457222"
+ },
+ "/errata/": {
+  "date": "2026-12-17",
+  "sha": "12613afbfef4b7ef"
+ },
+ "/failure-atlas/": {
+  "date": "2026-12-16",
+  "sha": "87b34fdb9021852e"
+ },
+ "/findings/bf01-adapter-backfill/": {
+  "date": "2026-12-16",
+  "sha": "fff2cec2bfe21ce9"
+ },
+ "/findings/frontdesk-v2/": {
+  "date": "2026-12-16",
+  "sha": "208e35e766138fe3"
+ },
+ "/findings/jt02-riyadh-stage1/": {
+  "date": "2026-12-16",
+  "sha": "e6d35d1a66b12289"
+ },
+ "/findings/jt02-riyadh-stage2/": {
+  "date": "2026-12-16",
+  "sha": "fb50ab89d6ba64cc"
+ },
+ "/findings/qt01-allam-7b/": {
+  "date": "2026-12-16",
+  "sha": "c7551967e85f45c1"
+ },
+ "/findings/qt02-falcon-h1-7b/": {
+  "date": "2026-12-16",
+  "sha": "81ef97c4bfc562f0"
+ },
+ "/findings/qt03-fanar-2-27b/": {
+  "date": "2026-12-16",
+  "sha": "8c794184bcfa40e8"
+ },
+ "/findings/qt04-silma-9b/": {
+  "date": "2026-12-16",
+  "sha": "7ae1de437cc2da65"
+ },
+ "/findings/qt05-inkling-2-mini/": {
+  "date": "2026-12-16",
+  "sha": "50fdf9738ab2ec84"
+ },
+ "/findings/qt06-qwen3-8b/": {
+  "date": "2026-12-16",
+  "sha": "853ddd23e0448654"
+ },
+ "/findings/token-tax/": {
+  "date": "2026-12-16",
+  "sha": "00e2ef42a12373ff"
+ },
+ "/glossary/": {
+  "date": "2026-12-16",
+  "sha": "5b2b9cef68a64427"
+ },
+ "/independence/": {
+  "date": "2026-12-17",
+  "sha": "017600a0657c8503"
+ },
+ "/methodology/": {
+  "date": "2026-12-17",
+  "sha": "b2d0e342a27508a1"
+ },
+ "/standard/": {
+  "date": "2026-12-17",
+  "sha": "9913ba19d39e7467"
+ },
+ "/standard/contributors/": {
+  "date": "2026-12-16",
+  "sha": "b2a09d26156539b0"
+ },
+ "/tokenizer/": {
+  "date": "2026-12-16",
+  "sha": "e39318aeb7c41b78"
+ },
+ "/tools/": {
+  "date": "2026-12-17",
+  "sha": "9db577f3d12bd2de"
+ }
+}
