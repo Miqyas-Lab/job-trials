@@ -1166,7 +1166,7 @@ def calculator(trials, pages, lang: str) -> tuple:
                 + out("api-percompleted", L("تكلفة المحادثة المكتملة", "Cost per completed conversation")) + "</div></div>")
 
     card_rent = (f'<div class="mq-card mq-calc-card"><h3>{L("بطاقة RTX 4090 مستأجرة", "A rented RTX 4090")}</h3>'
-                 f'<p class="mq-sub">{rent_what}, {L("قرأناه في", "read on")} <span class="mq-n">{rental["read"]}</span>.</p>'
+                 f'<p class="mq-sub">{rent_what}{L("، ", ", ")}{L("قرأناه في", "read on")} <span class="mq-n">{rental["read"]}</span>.</p>'
                  + select("rent-model", L("النموذج المفتوح", "Open model"), model_opts, models[0]["key"])
                  + field("rent-rate", L("سعر الساعة", "Hourly rate"), rental["usd_per_hour"], hint=L("دولار لكل ساعة", "US dollars per hour"))
                  + '<div class="mq-outs">' + out("rent-machines", L("البطاقات المطلوبة", "GPUs needed"), False)
