@@ -47,7 +47,7 @@ scripts/inline.mjs         يزامن نسخ البيانات المضمّنة �
 python3 -m http.server 8000
 ```
 
-بعد بناء صفحة نتائج أو تعديل أي صفحة، شغّل `python3 scripts/build_site_pages.py` (و`--check` للتحقق).
+بعد بناء صفحة نتائج أو تعديل أي صفحة، شغّل `python3 scripts/build_site_pages.py` (و`--check` للتحقق). وقبل تسليم أي تعديل على الموقع شغّل `python3 -m pytest tests`.
 
 بعد تعديل أي ملف في `data/`، شغّل هذا الأمر ليعيد مزامنة النسخ المضمّنة في
 صفحات HTML (الاحتياط الذي يعمل حين يفشل `fetch` على `file://`):
@@ -99,6 +99,7 @@ python3 -m http.server 8000
 ```
 
 After building a findings page or editing any page, run `python3 scripts/build_site_pages.py` (`--check` to verify).
+Before handing over a site change, run `python3 -m pytest tests`.
 After editing anything in `data/`, resync the inlined `file://` fallback copies embedded in each HTML page:
 
 ```

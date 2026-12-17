@@ -1,182 +1,89 @@
-/* الحاسبة/ — moved out of the page so the page can run under script-src 'self'. */
-(function(){
+/* Miqyas Lab cost calculator v1 (CSO-ADR-007): reads /data/calculator.json, takes the reader's inputs and fills the
+   three result cards. The arithmetic is in calc-math.js; the words for each language are below. */
+(function () {
   "use strict";
+  var AR = document.documentElement.lang === "ar";
+  var T = AR ? {
+    noFit: "لا يتّسع في ذاكرة 32 غيغابايت",
+    notMeasured: "لم يُقَس بعد",
+    needsInput: "أدخل سعر الجهاز واستهلاكه وسعر الكهرباء والصيانة",
+    machines: function (n) { return n === 1 ? "جهاز واحد" : n === 2 ? "جهازان" : n + " أجهزة"; },
+    gpus: function (n) { return n === 1 ? "بطاقة واحدة" : n === 2 ? "بطاقتان" : n + " بطاقات"; }
+  } : {
+    noFit: "Does not fit in 32 GB",
+    notMeasured: "Not yet measured",
+    needsInput: "Enter the machine price, power draw, electricity price and maintenance",
+    machines: function (n) { return n === 1 ? "1 machine" : n + " machines"; },
+    gpus: function (n) { return n === 1 ? "1 GPU" : n + " GPUs"; }
+  };
+  var D = null, HOURS = 730;
 
-  let TOK_DATA = null;
-  let RESULTS_DATA = null;
-  let lastOutputs = null;
+  function el(id) { return document.getElementById(id); }
+  function num(id) { var v = parseFloat(el(id).value); return isFinite(v) ? v : null; }
+  function money(x) {
+    if (x === null || x === undefined || !isFinite(x)) return "—";
+    var o = x >= 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { minimumSignificantDigits: 3, maximumSignificantDigits: 3 };
+    return "$" + x.toLocaleString("en-US", o);
+  }
+  function put(id, text) { var e = el(id); if (e) e.textContent = text; }
+  function byKey(list, key) { for (var i = 0; i < list.length; i++) if (list[i].key === key) return list[i]; return null; }
 
-  async function loadJson(name, elId, path){
-    try {
-      const res = await fetch(path, { cache: "no-store" });
-      if (!res.ok) throw new Error(String(res.status));
-      return await res.json();
-    } catch (e) {
-      return JSON.parse(document.getElementById(elId).textContent);
+  function syncPrices() {
+    var m = byKey(D.api, el("api-model").value), p = m.prices_usd_per_mtok;
+    el("api-in").value = p.in; el("api-cached").value = p.cached; el("api-out").value = p.out;
+  }
+
+  function compute() {
+    var conv = Math.max(num("conv") || 0, 0);
+    // API
+    var am = byKey(D.api, el("api-model").value);
+    var prices = { in: num("api-in"), cached: num("api-cached"), out: num("api-out") };
+    if ([prices.in, prices.cached, prices.out].every(isFinite)) {
+      var a = MQCalc.api(am, conv, prices);
+      put("api-monthly", money(a.monthly)); put("api-perconv", money(a.perConversation));
+      put("api-typical", money(a.typical)); put("api-percompleted", money(a.perCompleted));
     }
+    // rented RTX 4090
+    var rm = byKey(D.local.models, el("rent-model").value);
+    var r = MQCalc.rental(rm, conv, num("rent-rate") || 0, HOURS);
+    if (r.status === "measured") {
+      put("rent-machines", T.gpus(r.machines)); put("rent-alwayson", money(r.alwaysOn));
+      put("rent-floor", money(r.floor)); put("rent-percompleted", money(r.perCompleted));
+    } else {
+      ["rent-machines", "rent-alwayson", "rent-floor", "rent-percompleted"].forEach(function (id) { put(id, T.notMeasured); });
+    }
+    // owned machine
+    var machine = el("own-machine").value, om = byKey(D.local.models, el("own-model").value);
+    el("own-cap-row").hidden = machine !== "custom";
+    var status = "", perHour = null;
+    if (machine === "custom") perHour = num("own-cap");
+    else {
+      var mc = om.machines[machine];
+      if (!mc || mc.status === "does_not_fit") status = mc ? T.noFit : T.notMeasured;
+      else if (mc.status !== "measured") status = T.notMeasured;
+      else perHour = mc.conversations_per_hour;
+    }
+    var o = { price: num("own-price"), months: num("own-months"), watts: num("own-watts"), kwh: num("own-kwh"),
+              maintHours: num("own-mhours"), maintRate: num("own-mrate") };
+    var w = status ? { status: "blocked" } : MQCalc.owned(om, conv, perHour, o, HOURS);
+    if (!status && w.status === "not_measured") status = T.notMeasured;
+    if (!status && w.status === "needs_input") status = T.needsInput;
+    put("own-status", status);
+    put("own-machines", w.machines ? T.machines(w.machines) : "—");
+    put("own-monthly", w.status === "ok" ? money(w.monthly) : "—");
+    put("own-percompleted", w.status === "ok" ? money(w.perCompleted) : "—");
   }
 
-  function num(id){
-    const v = parseFloat(document.getElementById(id).value);
-    return isFinite(v) ? v : 0;
-  }
-
-  function fmt(n){
-    return n.toLocaleString("en-US", { maximumFractionDigits: 2 });
-  }
-
-  function currentTokenizer(){
-    const id = document.getElementById("tokenizer-select").value;
-    return TOK_DATA.tokenizers.find(t => t.id === id);
-  }
-
-  function suggestPowerDraw(){
-    if (!RESULTS_DATA) return; // data still loading
-    const size = num("model-size");
-    const powerField = document.getElementById("power-draw");
-    if (!size || powerField.value) return; // don't override a value the user already typed
-    const profiles = (RESULTS_DATA.hardware_profiles || []).filter(p => p.model_size_b != null && p.power_draw_w != null);
-    if (!profiles.length) return; // no measured profiles published yet — nothing to suggest
-    let best = null, bestDiff = Infinity;
-    profiles.forEach(p => {
-      const diff = Math.abs(p.model_size_b - size);
-      if (diff < bestDiff) { bestDiff = diff; best = p; }
+  function init(d) {
+    D = d; HOURS = d.local.hours_per_month;
+    el("api-model").addEventListener("change", function () { syncPrices(); compute(); });
+    document.querySelectorAll(".mq-calc input, .mq-calc select").forEach(function (x) {
+      x.addEventListener("input", compute); x.addEventListener("change", compute);
     });
-    if (best) powerField.placeholder = "مقترح من قياس منشور: " + best.power_draw_w + " (" + best.hardware_name + ")";
-  }
-
-  function compute(){
-    if (!TOK_DATA) return; // data still loading
-    const words = num("monthly-words");
-    const utilPct = num("utilization");
-    const hwBudget = num("hardware-budget");
-    const amortMonths = num("amort-months") || 36;
-    const powerW = num("power-draw");
-    const elecPrice = num("electricity-price");
-    const opsHours = num("ops-hours");
-    const opsRate = num("ops-rate");
-    const apiPrice = num("api-price");
-
-    const tok = currentTokenizer();
-    const arPerWord = tok ? tok.arabic_tokens_per_word : null;
-
-    const hoursActive = (utilPct / 100) * 24 * 30;
-    const elecCostMonth = (powerW / 1000) * hoursActive * elecPrice;
-    const hwAmortMonth = hwBudget / amortMonths;
-    const opsCostMonth = opsHours * opsRate;
-    const localCostMonth = hwAmortMonth + elecCostMonth + opsCostMonth;
-
-    let tokensMonth = null, apiCostMonth = null, crossoverWords = null, paybackMonths = null, paybackState = "unmeasured";
-
-    if (arPerWord != null && words > 0) {
-      tokensMonth = words * arPerWord;
-    }
-    if (tokensMonth != null && apiPrice > 0) {
-      apiCostMonth = (tokensMonth / 1000) * apiPrice;
-    }
-    if (arPerWord != null && apiPrice > 0) {
-      const crossoverTokens = localCostMonth / (apiPrice / 1000);
-      crossoverWords = crossoverTokens / arPerWord;
-    }
-    if (apiCostMonth != null) {
-      const monthlySavings = apiCostMonth - (elecCostMonth + opsCostMonth);
-      if (monthlySavings > 0 && hwBudget > 0) {
-        paybackMonths = hwBudget / monthlySavings;
-        paybackState = "ok";
-      } else if (hwBudget > 0) {
-        paybackState = "never"; // computable, but local never recoups vs. API at these prices
-      }
-    }
-
-    lastOutputs = { localCostMonth, apiCostMonth, crossoverWords, paybackMonths, paybackState, tokensMonth, words, tok };
-    render(lastOutputs);
-  }
-
-  function render(o){
-    document.getElementById("out-local").textContent = fmt(o.localCostMonth);
-    document.getElementById("out-api").textContent = o.apiCostMonth != null ? fmt(o.apiCostMonth) : "لم يُقَس بعد";
-    document.getElementById("out-crossover").textContent = o.crossoverWords != null ? fmt(Math.round(o.crossoverWords)) : "لم يُقَس بعد";
-
-    const paybackEl = document.getElementById("out-payback");
-    if (o.paybackState === "ok") paybackEl.textContent = fmt(o.paybackMonths);
-    else if (o.paybackState === "never") paybackEl.textContent = "لا يتحقق ضمن هذا السيناريو";
-    else paybackEl.textContent = "لم يُقَس بعد";
-  }
-
-  function toggleResidencyNote(){
-    document.getElementById("residency-note").classList.toggle("show", document.getElementById("residency-toggle").checked);
-  }
-
-  function populateTokenizerSelect(){
-    const sel = document.getElementById("tokenizer-select");
-    sel.innerHTML = TOK_DATA.tokenizers.map(t =>
-      '<option value="' + MiqyasUtil.escapeHtml(t.id) + '"' + (t.id === TOK_DATA.default_tokenizer ? " selected" : "") + ">" + MiqyasUtil.escapeHtml(t.name) + "</option>"
-    ).join("");
-  }
-
-  document.querySelectorAll(".form-grid input, .form-grid select, #tokenizer-select").forEach(el => {
-    el.addEventListener("input", () => { suggestPowerDraw(); compute(); });
-  });
-  document.getElementById("residency-toggle").addEventListener("change", toggleResidencyNote);
-
-  document.getElementById("card-btn").addEventListener("click", async () => {
-    if (!lastOutputs) return;
-    const o = lastOutputs;
-    const cv = document.getElementById("cv");
-
-    await MiqyasCard.renderCard({
-      canvas: cv,
-      label: "مقياس · الحاسبة",
-      footerUrl: "miqyaslab.com/الحاسبة",
-      draw(ctx, g){
-        let y = 240;
-        ctx.font = "500 34px 'IBM Plex Sans Arabic'";
-        ctx.fillStyle = g.colors.dim;
-        ctx.fillText("التكلفة المحلية شهريًا", g.right, y);
-        y += 90;
-        ctx.font = "700 90px 'IBM Plex Mono'";
-        ctx.fillStyle = g.colors.signal;
-        ctx.direction = "ltr"; ctx.textAlign = "right";
-        ctx.fillText(fmt(o.localCostMonth), g.right, y);
-        ctx.direction = "rtl";
-        y += 130;
-
-        ctx.font = "500 34px 'IBM Plex Sans Arabic'";
-        ctx.fillStyle = g.colors.dim;
-        ctx.fillText("تكلفة الواجهة البرمجية شهريًا", g.right, y);
-        y += 90;
-        ctx.font = "700 90px 'IBM Plex Mono'";
-        ctx.fillStyle = o.apiCostMonth != null ? g.colors.signal : g.colors.dim;
-        ctx.direction = "ltr"; ctx.textAlign = "right";
-        ctx.fillText(o.apiCostMonth != null ? fmt(o.apiCostMonth) : "n/a", g.right, y);
-        ctx.direction = "rtl";
-        y += 130;
-
-        ctx.font = "400 34px 'IBM Plex Mono'";
-        ctx.fillStyle = g.colors.ink;
-        ctx.direction = "ltr"; ctx.textAlign = "right";
-        const crossoverText = o.crossoverWords != null ? "crossover " + fmt(Math.round(o.crossoverWords)) + " words/mo" : "crossover n/a";
-        ctx.fillText(crossoverText, g.right, y);
-        y += 56;
-        const paybackText = o.paybackState === "ok" ? "payback " + fmt(o.paybackMonths) + " months"
-          : o.paybackState === "never" ? "payback: not within this scenario"
-          : "payback n/a";
-        ctx.fillText(paybackText, g.right, y);
-        ctx.direction = "rtl";
-      },
-    });
-    MiqyasCard.downloadCanvas(cv, "miqyas-calc.png");
-  });
-
-  Promise.all([
-    loadJson("tokenizers", "tokenizers-data", "../data/tokenizers.json"),
-    loadJson("results", "results-data", "../data/results.json"),
-  ]).then(([tok, results]) => {
-    TOK_DATA = tok;
-    RESULTS_DATA = results;
-    document.getElementById("v").textContent = "v" + TOK_DATA.version;
-    document.getElementById("d").textContent = TOK_DATA.updated || "لم يُحدَّث بعد";
-    populateTokenizerSelect();
     compute();
+  }
+
+  fetch("/data/calculator.json").then(function (r) { return r.json(); }).then(init).catch(function () {
+    var e = el("calc-error"); if (e) e.hidden = false;
   });
 })();
