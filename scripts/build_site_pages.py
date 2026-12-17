@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import html
 import json
+import math
 import posixpath
 import re
 import sys
@@ -78,10 +79,9 @@ FRAMED = {
                  "معجم مختبر مقياس: عشرة مصطلحات على طريق واحد، من سؤالك إلى إجابة النموذج.", None),
     "tokenizer": ("أداة الرموز · مختبر مقياس",
                   "قسّم نصًا عربيًا عبر عدة مقسّمات رموز، وقارن استهلاك الرموز بالعربية مقابل الإنجليزية.", None),
-    "calculator": ("حاسبة التكلفة · مختبر مقياس",
-                   "احسب تكلفة تشغيل نموذج محليًا مقابل واجهة برمجية سحابية، بأرقامك أنت.", None),
 }
-NOT_LAUNCHED = ["/calculator/"]     # kept out of the sitemap and disallowed in robots.txt (as before this ADR)
+NOT_LAUNCHED = ["/calculator/", "/en/calculator/"]   # out of the sitemap, disallowed in robots.txt and noindex until
+                                                      # the Founder approves both texts (CSO-ADR-007)
 CRAWLERS = ["Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "GPTBot", "ClaudeBot", "PerplexityBot",
             "Google-Extended"]
 
@@ -317,6 +317,8 @@ def head_block(lang: str, path: str, title: str, desc: str, alt: str | None, ld=
         lines += [f'<link rel="alternate" hreflang="ar" href="{SITE + ar}">',
                   f'<link rel="alternate" hreflang="en" href="{SITE + en}">',
                   f'<link rel="alternate" hreflang="x-default" href="{SITE + ar}">']
+    if path in NOT_LAUNCHED:
+        lines.append('<meta name="robots" content="noindex">')
     if ld:
         lines.append(jsonld(ld))
     return "<!-- mq:meta -->\n" + "\n".join(lines) + "\n<!-- /mq:meta -->"
@@ -930,7 +932,7 @@ def atlas(trials, pages, lang: str) -> tuple:
 def tools(trials, pages, lang: str) -> tuple:
     if lang == "ar":
         items = [("أداة الرموز", "قسّم نصًا عربيًا عبر عدة مقسّمات رموز، وقارن عدد الرموز بالعربية والإنجليزية.", "/tokenizer/"),
-                 ("حاسبة التكلفة", "قارن تكلفة تشغيل نموذج على جهازك بتكلفة واجهة برمجية سحابية، بأرقامك أنت.", "/calculator/"),
+                 ("حاسبة التكلفة", "قارن تكلفة المحادثات العربية شهريًا على واجهة برمجية أو بطاقة مستأجرة أو جهاز تملكه، بأرقام قسناها.", "/calculator/"),
                  ("المعجم", "عشرة مصطلحات على طريق واحد، من سؤالك إلى إجابة النموذج.", "/glossary/")]
         h, open_l = intro("الأدوات", "أدوات صغيرة تعمل في المتصفح، بلا حساب ولا إرسال لنصك إلى أي خادم."), "افتح"
         title, desc, path, alt = ("الأدوات: أداة الرموز وحاسبة التكلفة والمعجم · مختبر مقياس",
@@ -938,16 +940,17 @@ def tools(trials, pages, lang: str) -> tuple:
                                   "/tools/", "/en/tools/")
     else:
         items = [("Tokenizer", "Split an Arabic text with several tokenizers and compare token counts in Arabic and English.", "/tokenizer/"),
-                 ("Cost calculator", "Compare the cost of running a model on your own machine with a cloud API, with your own numbers.", "/calculator/"),
+                 ("Cost calculator", "Compare the monthly cost of Arabic conversations on an API, a rented GPU or your own machine, from numbers we measured.", "/en/calculator/"),
                  ("Glossary", "Ten terms along one path, from your question to the model's answer.", "/glossary/")]
         h, open_l = intro("Tools", "Small tools that run in your browser, with no account and without sending your text to any server. "
-                          "The tools are in Arabic."), "Open (Arabic)"
+                          "The tokenizer and the glossary are in Arabic."), "Open"
         title, desc, path, alt = ("Tools: tokenizer, cost calculator and glossary · Miqyas Lab",
                                   "Miqyas Lab tools: compare Arabic and English token counts, estimate local-hosting cost, and read the glossary.",
                                   "/en/tools/", "/tools/")
     cards = "".join(f'<div class="mq-card" style="padding:24px;display:flex;flex-direction:column"><h3>{a}</h3>'
                     f'<p style="margin:10px 0 20px;font-size:16px;line-height:1.7;color:#3A3F47;flex:1">{b}</p>'
-                    f'<a class="mq-btn-line" style="align-self:flex-start" href="{c}">{open_l}</a></div>' for a, b, c in items)
+                    f'<a class="mq-btn-line" style="align-self:flex-start" href="{c}">{open_l}'
+                    f'{" (Arabic)" if lang == "en" and not c.startswith("/en/") else ""}</a></div>' for a, b, c in items)
     body = f'<main>\n  {h}\n  <section class="mq-band"><div class="mq-wrap mq-grid" style="padding-top:40px;padding-bottom:56px">{cards}</div></section>\n</main>'
     return (lang, path, title, desc, body, alt, None)
 
@@ -1110,6 +1113,168 @@ def en_standard(trials, pages) -> tuple:
     return ("en", "/en/standard/", title, desc, body, "/standard/", None)
 
 
+def calculator(trials, pages, lang: str) -> tuple:
+    """CSO-ADR-007: the cost calculator from data/calculator.json, the same page in Arabic and English. Everything
+    measured is printed from the data file; the browser only does the arithmetic (assets/pages/calc-math.js)."""
+    d = json.loads((ROOT / "data/calculator.json").read_text(encoding="utf-8"))
+    ar = lang == "ar"
+    L = (lambda a, e: a if ar else e)
+    n = lambda v, nd=None: f'<span class="mq-n">{v:,}</span>' if nd is None else f'<span class="mq-n">{v:,.{nd}f}</span>'
+    api0, models = d["api"][0], d["local"]["models"]
+    rental = d["local"]["rental"]
+    typ = d["job"]["typical_conversation"]
+    cached = max(a["mean"]["cached_tokens"] / a["mean"]["input_tokens"] for a in d["api"])
+    cached_pct = math.ceil(100 * cached)
+    jt = "/findings/jt02-riyadh-stage2/" if ar else "/en/findings/jt02-riyadh-stage2/"
+
+    def field(fid, label, value="", step="any", hint="", placeholder=""):
+        v = f' value="{value}"' if value != "" else ""
+        ph = f' placeholder="{esc(placeholder)}"' if placeholder else ""
+        h = f'<small class="mq-dim">{hint}</small>' if hint else ""
+        return (f'<label class="mq-field" for="{fid}"><span>{label}</span>'
+                f'<input id="{fid}" type="number" min="0" step="{step}" inputmode="decimal"{v}{ph} dir="ltr">{h}</label>')
+
+    def select(fid, label, options, chosen):
+        opts = "".join(f'<option value="{k}"{" selected" if k == chosen else ""}>{esc(t)}</option>' for k, t in options)
+        return f'<label class="mq-field" for="{fid}"><span>{label}</span><select id="{fid}">{opts}</select></label>'
+
+    def out(oid, label, numeric=True):
+        return f'<div class="mq-out"><span>{label}</span><strong id="{oid}"{" class=mq-n" if numeric else ""}>—</strong></div>'
+
+    api_opts = [(a["key"], f'{a["provider"]} {a["model_id"]}') for a in d["api"]]
+    model_opts = [(m["key"], m["name"]) for m in models]
+    mach = d["machines"]
+    machine_opts = [("rtx4090", mach["rtx4090"]["name"]), ("mac_m4_32gb", mach["mac_m4_32gb"]["name"]),
+                    ("custom", L("جهاز آخر (أدخل أرقامه)", "Other machine (enter its numbers)"))]
+    p0 = api0["prices_usd_per_mtok"]
+    usd_m = L("دولار لكل مليون رمز", "US dollars per million tokens")
+    if rental["what"] != "RunPod Secure Cloud on-demand, RTX 4090, compute only":
+        raise ValueError("the rental changed: update the calculator's sentence about it")
+    rent_what = L("السعر المعلن لاستئجار بطاقة RTX 4090 عند الطلب على RunPod Secure Cloud، للحوسبة فقط",
+                  "Published on-demand rate for an RTX 4090 on RunPod Secure Cloud, compute only")
+
+    card_api = (f'<div class="mq-card mq-calc-card"><h3>{L("واجهة برمجية", "An API")}</h3>'
+                f'<p class="mq-sub">{L("الأسعار المعلنة كما قرأناها في", "Published prices as read on")} <span class="mq-n">{api0["prices_read"]}</span>{L("؛ ", "; ")}'
+                f'{L("غيّرها إن تغيّرت.", "change them if they have changed.")}</p>'
+                + select("api-model", L("النموذج (كما اختُبر)", "Model (as tested)"), api_opts, api0["key"])
+                + field("api-in", L("سعر الإدخال", "Input price"), p0["in"], hint=usd_m)
+                + field("api-cached", L("سعر الإدخال المخزّن مؤقتًا", "Cached input price"), p0["cached"], hint=usd_m)
+                + field("api-out", L("سعر الإخراج (يشمل رموز التفكير)", "Output price (thinking tokens included)"), p0["out"], hint=usd_m)
+                + '<div class="mq-outs">' + out("api-monthly", L("التكلفة الشهرية", "Monthly cost"))
+                + out("api-perconv", L("متوسط تكلفة المحادثة", "Mean cost per conversation"))
+                + out("api-typical", L("محادثة نموذجية (الوسيط)", "Typical conversation (median)"))
+                + out("api-percompleted", L("تكلفة المحادثة المكتملة", "Cost per completed conversation")) + "</div></div>")
+
+    card_rent = (f'<div class="mq-card mq-calc-card"><h3>{L("بطاقة RTX 4090 مستأجرة", "A rented RTX 4090")}</h3>'
+                 f'<p class="mq-sub">{rent_what}, {L("قرأناه في", "read on")} <span class="mq-n">{rental["read"]}</span>.</p>'
+                 + select("rent-model", L("النموذج المفتوح", "Open model"), model_opts, models[0]["key"])
+                 + field("rent-rate", L("سعر الساعة", "Hourly rate"), rental["usd_per_hour"], hint=L("دولار لكل ساعة", "US dollars per hour"))
+                 + '<div class="mq-outs">' + out("rent-machines", L("البطاقات المطلوبة", "GPUs needed"), False)
+                 + out("rent-alwayson", L("إيجار دائم شهريًا (للردود الحية)", "Always-on rental a month (for live replies)"))
+                 + out("rent-floor", L("حد الحوسبة الفعلية الأدنى (نظري)", "Active-compute floor (theoretical)"))
+                 + out("rent-percompleted", L("تكلفة المحادثة المكتملة (إيجار دائم)", "Cost per completed conversation (always-on)")) + "</div></div>")
+
+    card_own = (f'<div class="mq-card mq-calc-card"><h3>{L("جهاز تملكه", "A machine you own")}</h3>'
+                f'<p class="mq-sub">{L("سعر الجهاز والكهرباء والصيانة من عندك؛ السعة من قياسنا.", "The machine price, electricity and maintenance are yours; the capacity is what we measured.")}</p>'
+                + select("own-machine", L("الجهاز", "Machine"), machine_opts, "mac_m4_32gb")
+                + select("own-model", L("النموذج المفتوح", "Open model"), model_opts, models[0]["key"])
+                + f'<div id="own-cap-row" hidden>{field("own-cap", L("محادثات في الساعة على هذا الجهاز", "Conversations an hour on this machine"), step="1")}</div>'
+                + field("own-price", L("سعر الجهاز", "Machine price"), hint=L("دولار، للجهاز الواحد", "US dollars, per machine"))
+                + field("own-months", L("فترة الإهلاك", "Depreciation period"), 36, step="1", hint=L("بالأشهر؛ افتراض قابل للتعديل", "months; an editable assumption"))
+                + field("own-watts", L("استهلاك الجهاز", "Power draw"), hint=L("واط أثناء العمل", "watts while running"))
+                + field("own-kwh", L("سعر الكهرباء", "Electricity price"), hint=L("دولار لكل كيلوواط ساعة", "US dollars per kWh"))
+                + field("own-mhours", L("ساعات الصيانة شهريًا", "Maintenance hours a month"))
+                + field("own-mrate", L("تكلفة ساعة الصيانة", "Cost of a maintenance hour"), hint=L("دولار", "US dollars"))
+                + '<p id="own-status" class="mq-status" role="status"></p>'
+                + '<div class="mq-outs">' + out("own-machines", L("الأجهزة المطلوبة", "Machines needed"), False)
+                + out("own-monthly", L("التكلفة الشهرية", "Monthly cost"))
+                + out("own-percompleted", L("تكلفة المحادثة المكتملة", "Cost per completed conversation")) + "</div></div>")
+
+    # the measured inputs, printed from the data file
+    api_rows = "".join(
+        f'<tr><td>{esc(a["provider"])} <code class="mq-sha">{esc(a["model_id"])}</code></td><td class="mq-num">{n(a["mean"]["input_tokens"], 0)}</td>'
+        f'<td class="mq-num">{n(a["mean"]["output_tokens"], 0)}</td><td class="mq-num">{n(a["mean"]["cost_usd"], 4)}</td>'
+        f'<td class="mq-num">{n(a["success_pct"], 1)}</td><td class="mq-num">{n(a["conversations"])}</td></tr>' for a in d["api"])
+    def mcell(mc):
+        if mc["status"] == "measured":
+            return (f'{n(mc["active_s_mean"], 2)} {L("ث", "s")} · {n(mc["conversations_per_hour"])} {L("في الساعة", "an hour")}'
+                    f' <small class="mq-dim">({n(mc["conversations"])} {L("محادثة", "conversations")})</small>')
+        return L("لا يتّسع في ذاكرة 32 غيغابايت", "Does not fit in 32 GB") if mc["status"] == "does_not_fit" else L("لم يُقَس بعد", "Not yet measured")
+    loc_rows = "".join(f'<tr><td>{esc(m["name"])}</td><td class="mq-num">{n(m["success_pct"], 1)}</td>'
+                       f'<td>{mcell(m["machines"]["rtx4090"])}</td><td>{mcell(m["machines"]["mac_m4_32gb"])}</td></tr>' for m in models)
+    th = lambda *cols: "<thead><tr>" + "".join(f"<th{' class=mq-num' if i else ''}>{c}</th>" for i, c in enumerate(cols)) + "</tr></thead>"
+    measured = (f'<h2 class="mq-h2">{L("الأرقام المقيسة التي تستخدمها الحاسبة", "The measured numbers the calculator uses")}</h2>'
+                f'<p>{L("متوسط المحادثة على الحالات العامة، إعداد أداة التاريخ، المحاولات الرئيسية.", "Mean conversation, public scenarios, date-tool setup, main runs.")}</p>'
+                f'<div class="mq-scroll"><table class="mq-tbl">'
+                + th(L("الواجهة البرمجية", "API model"), L("رموز إدخال", "Input tokens"), L("رموز إخراج", "Output tokens"),
+                     L("تكلفة المحادثة (دولار)", "Cost per conversation (US dollars)"), L("مكتملة (%)", "Completed (%)"), L("محادثات", "Conversations"))
+                + f"<tbody>{api_rows}</tbody></table></div>"
+                f'<div class="mq-scroll" style="margin-top:20px"><table class="mq-tbl">'
+                + "<thead><tr>" + f'<th>{L("النموذج المفتوح", "Open model")}</th><th class="mq-num">{L("مكتملة (%)", "Completed (%)")}</th>'
+                f'<th>{L("RTX 4090: ثوانٍ فعلية للمحادثة · السعة", "RTX 4090: active seconds per conversation · capacity")}</th>'
+                f'<th>{L("Mac mini M4، 32 غيغابايت", "Mac mini M4, 32 GB")}</th></tr></thead>'
+                + f"<tbody>{loc_rows}</tbody></table></div>")
+
+    if ar:
+        h1, lead = "حاسبة التكلفة", (
+            f'كم تكلّف محادثات عمل بالعربية كل شهر على واجهة برمجية، أو على بطاقة مستأجرة، أو على جهاز تملكه؟ الأرقام من تجربة العمل #2: '
+            f'استقبال واتساب لعيادة أسنان في الرياض. المحادثة النموذجية فيها {n(typ["patient_messages"], 0)} رسائل من المريض و{n(typ["patient_words"], 0)} كلمة، '
+            f'لكن النموذج يُعاد إرسال تعليماته وأدواته وسياقه في كل خطوة، فتُحسب آلاف الرموز. آخر تحديث للبيانات: <span class="mq-n">{d["updated"]}</span>.')
+        notes = [
+            f'لم نستخدم التخزين المؤقت للطلبات في jt-02؛ خزّن مزوّدان جزءًا صغيرًا تلقائيًا (أقل من {n(cached_pct)}٪ من رموز الإدخال). مع إعداده قد تنخفض تكلفة الإدخال المتكرر كثيرًا.',
+            f'تكلفة المحادثة المكتملة تستخدم نسب النجاح المسجّلة مسبقًا بمصحّح score_v2 على الحالات العامة. جدول الحساسية ونتائج الحالات المختومة للنماذج المفتوحة في <a href="{jt}">صفحة jt-02</a>.',
+            'عدد الأجهزة محسوب على تشغيل متواصل على مدار الساعة، وهذا سقف: حركة العيادة الحقيقية تتجمّع في ساعات الذروة، فقد تحتاج أجهزة أكثر.',
+            'حد الحوسبة الفعلية يحسب الثواني التي يجيب فيها النموذج فقط: حد أدنى نظري لخدمة تُدفع بالاستخدام، لا فاتورة خادم يعمل دائمًا.',
+            'قسنا محادثة واحدة في كل مرة؛ الخادم الذي يخدم عدة محادثات معًا يخدم أكثر.',
+            'غالبًا ما تكون السيادة على البيانات هي الدافع الحقيقي للتشغيل المحلي، لا التكلفة وحدها. حتى لو كانت الواجهة البرمجية أرخص شهريًا، قد يبقى التشغيل المحلي هو الخيار الصحيح إن كانت بياناتك لا يجوز أن تغادر جهازك أو بلدك.']
+        src = (f'المصدر: <a href="{GITHUB}/blob/main/data/calculator.json">data/calculator.json</a>، يكتبه '
+               f'<a href="{GITHUB}/blob/main/scripts/build_calc_data.py">scripts/build_calc_data.py</a> من المحادثات الخام في results/jt02*. '
+               'الحاسبة لا تقارن بين الخيارات ولا توصي بأحدها.')
+        conv_l, conv_h, notes_h = "المحادثات شهريًا", "عدد المحادثات الكاملة مع العملاء في الشهر", "قبل أن تقرأ النتائج"
+        err = "تعذّر تحميل بيانات الحاسبة."
+        title = "حاسبة التكلفة: محادثات عربية على واجهة برمجية أو على جهازك · مختبر مقياس"
+        desc = "احسب تكلفة محادثات عمل عربية شهريًا على واجهة برمجية أو بطاقة مستأجرة أو جهاز تملكه، بأرقام قسناها في تجربة العمل #2."
+        path, alt = "/calculator/", "/en/calculator/"
+    else:
+        h1, lead = "Cost calculator", (
+            f'What do work conversations in Arabic cost a month on an API, a rented GPU or a machine you own? The numbers come '
+            f'from Job Trial #2, a Riyadh dental clinic\'s WhatsApp front desk. A typical conversation there has {n(typ["patient_messages"], 0)} '
+            f'patient messages and {n(typ["patient_words"], 0)} words, but the model\'s instructions, tools and history are sent again at every '
+            f'step, so thousands of tokens are billed. Data last updated: <span class="mq-n">{d["updated"]}</span>.')
+        notes = [
+            f'We did not use prompt caching in jt-02; two providers cached a small part automatically (under {n(cached_pct)}% of input tokens). With caching set up, repeated input can cost much less.',
+            f'Cost per completed conversation uses the pre-registered score_v2 rates on the public scenarios. The sensitivity table and the open models\' sealed-set scores are on the <a href="{jt}">jt-02 page</a>.',
+            'The machine count assumes round-the-clock use, which is a ceiling: real clinic traffic clusters in peak hours, so you may need more machines.',
+            'The active-compute floor counts only the seconds the model is answering: a theoretical lower bound for a pay-per-use service, not an always-on server bill.',
+            'We measured one conversation at a time; a server that handles several at once serves more.',
+            'Data sovereignty is often the real reason to run locally, not cost alone. Even if an API is cheaper each month, running locally may still be right when your data must not leave your machine or your country.']
+        src = (f'Source: <a href="{GITHUB}/blob/main/data/calculator.json">data/calculator.json</a>, written by '
+               f'<a href="{GITHUB}/blob/main/scripts/build_calc_data.py">scripts/build_calc_data.py</a> from the raw conversations in results/jt02*. '
+               'The calculator does not rank the options or recommend one.')
+        conv_l, conv_h, notes_h = "Conversations a month", "complete customer conversations a month", "Before you read the results"
+        err = "The calculator data could not be loaded."
+        title = "Cost calculator: Arabic conversations on an API or your own machine · Miqyas Lab"
+        desc = "Estimate the monthly cost of Arabic work conversations on an API, a rented GPU or a machine you own, from numbers measured in Job Trial #2."
+        path, alt = "/en/calculator/", "/calculator/"
+    body = f"""<main class="mq-calc">
+  {intro(h1, lead)}
+  <section class="mq-band"><div class="mq-wrap" style="padding-top:32px;padding-bottom:40px">
+    <div class="mq-calc-top">{field("conv", conv_l, 3000, step="1", hint=conv_h)}</div>
+    <p id="calc-error" class="mq-status" hidden>{err}</p>
+    <div class="mq-calc-grid">{card_api}{card_rent}{card_own}</div>
+  </div></section>
+  <section class="mq-wrap mq-prose" style="padding-top:32px;padding-bottom:16px">
+    <h2 class="mq-h2">{notes_h}</h2>
+    <ul>{"".join(f"<li>{x}</li>" for x in notes)}</ul>
+    {measured}
+    <p class="mq-dim" style="margin-top:20px">{src}</p>
+  </section>
+</main>
+<script src="/assets/pages/calc-math.js" defer></script>
+<script src="/assets/pages/calc.js" defer></script>"""
+    return (lang, path, title, desc, body, alt, None)
+
+
 # ---------------------------------------------------------------- crawl files
 
 def sitemap(entries: list) -> str:
@@ -1244,7 +1409,7 @@ def targets() -> dict[Path, str]:
     out: dict[Path, str] = {}
     entries = []          # (path, alt, lang, lastmod) for the sitemap
     gen = []
-    for fn in (home, benchmarks, atlas, tools, independence, about, contact):
+    for fn in (home, benchmarks, atlas, tools, independence, about, contact, calculator):
         for lang in ("ar", "en"):
             gen.append(fn(trials, pages, lang))
     gen.append(en_standard(trials, pages))

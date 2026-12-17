@@ -4,46 +4,55 @@
 User-agent: Googlebot
 Allow: /
 Disallow: /calculator/
+Disallow: /en/calculator/
 Disallow: /calc/
 
 User-agent: Bingbot
 Allow: /
 Disallow: /calculator/
+Disallow: /en/calculator/
 Disallow: /calc/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /calculator/
+Disallow: /en/calculator/
 Disallow: /calc/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /calculator/
+Disallow: /en/calculator/
 Disallow: /calc/
 
 User-agent: GPTBot
 Allow: /
 Disallow: /calculator/
+Disallow: /en/calculator/
 Disallow: /calc/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /calculator/
+Disallow: /en/calculator/
 Disallow: /calc/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /calculator/
+Disallow: /en/calculator/
 Disallow: /calc/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /calculator/
+Disallow: /en/calculator/
 Disallow: /calc/
 
 User-agent: *
 Allow: /
 Disallow: /calculator/
+Disallow: /en/calculator/
 Disallow: /calc/
 
 Sitemap: https://miqyaslab.com/sitemap.xml
