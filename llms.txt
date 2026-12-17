@@ -6,6 +6,7 @@
 - The Job Trial Standard: https://miqyaslab.com/en/standard/ (Markdown: https://github.com/Miqyas-Lab/job-trials/blob/main/docs/job_trial_standard.md)
 - Miqyas Failure Atlas: https://miqyaslab.com/en/failure-atlas/ (dataset: https://huggingface.co/Miqyas-Lab/miqyas-failure-atlas)
 - Independence, funding and how to cite: https://miqyaslab.com/en/independence/
+- Cost calculator (API, rented GPU or own machine, from jt-02 measurements): https://miqyaslab.com/en/calculator/ (data: https://github.com/Miqyas-Lab/job-trials/blob/main/data/calculator.json)
 - Archive: Miqyas Lab — Miqyas Job Trials (jt-02), release jt-02-v1.0, DOI https://doi.org/10.5281/zenodo.25299282
 - Code and raw data (MIT): https://github.com/Miqyas-Lab/job-trials; datasets: https://huggingface.co/Miqyas-Lab
 

@@ -35,17 +35,28 @@ def page(path):
     return (ROOT / path.strip("/") / "index.html").read_text(encoding="utf-8")
 
 
-def test_the_calculator_is_hidden_from_search_until_launch():
+def not_launched():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("bsp", ROOT / "scripts/build_site_pages.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.NOT_LAUNCHED
+
+
+def test_a_page_is_in_search_only_once_launched():
+    """A page in NOT_LAUNCHED is hidden (robots, noindex, no sitemap); the calculator, launched 17 Dec, is not."""
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
-    groups = [g for g in robots.split("\n\n") if g.startswith("User-agent:") or "\nUser-agent:" in g]
-    assert groups
-    for g in groups:
-        for p in CALC:
-            assert f"Disallow: {p}" in g, g.splitlines()[0]
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-    for p in CALC:
-        assert SITE + p not in sitemap
-        assert '<meta name="robots" content="noindex">' in page(p)
+    hidden = not_launched()
+    groups = [g for g in robots.split("\n\n") if "User-agent:" in g]
+    assert groups
+    for p in set(hidden) | set(CALC):
+        if p in hidden:
+            assert all(f"Disallow: {p}" in g for g in groups) and SITE + p not in sitemap, p
+            assert '<meta name="robots" content="noindex">' in page(p), p
+        else:
+            assert f"Disallow: {p}" not in robots and f"<loc>{SITE}{p}</loc>" in sitemap, p
+            assert 'name="robots"' not in page(p), p
 
 
 def test_the_two_calculator_pages_point_at_each_other():
