@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -132,7 +133,8 @@ def run(waraqa: Path, out: Path) -> int:
         cmd = [sys.executable, "data/build_corpus.py", "--out-corpus", str(corpora[key].resolve()), "--skip-eval",
                "--seed", "42", *extra]
         print("[qt07] " + " ".join(cmd), flush=True)
-        subprocess.run(cmd, cwd=waraqa, check=True)
+        env = {**os.environ, "PYTHONPATH": str((waraqa / "src").resolve())}   # the package is in src/, not installed
+        subprocess.run(cmd, cwd=waraqa, check=True, env=env)
     from huggingface_hub import hf_hub_download   # cached by the builds above: nothing is downloaded twice
     shard_files = {name: Path(hf_hub_download(repo, file, repo_type="dataset"))
                    for name, (repo, file, _, _) in SHARDS.items()}
