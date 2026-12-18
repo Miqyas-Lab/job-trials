@@ -26,6 +26,9 @@ promise:
     - {who: Miqyas, post: question, at: "2026-12-15 13:33 UTC", link: "https://x.com/miqyaslab/status/2132831530129281422"}
     - {who: developer, post: answer, at: "2026-12-15 13:40 UTC", link: "https://x.com/alihfadel/status/2132833231825461339"}
     - {who: Miqyas, post: commitment, at: "2026-12-15 13:56 UTC", link: "https://x.com/miqyaslab/status/2132837243287179274"}
+  change: >
+    The promise named turath pages. The trial uses printed books from 1960 to 2016 instead, with no turath (CSO-ADR-008,
+    18 Dec 2026); the developer was told on 18 Dec and agreed. Every artefact says so.
 job: "Reading printed Arabic book pages into text (OCR). Not a simulated workplace."
 not_a_job_trial: >
   This is a promised single-model test, not a Job Trial: no simulator, no episodes, no dev/test split. Fields of the
@@ -42,7 +45,7 @@ model:
   package: "waraqa 0.1.2 from PyPI (wheel sha256 45cb03a2f4e02ad9d47ec803cf990d07f3a26861bd943957993d4c8408bae0f1)"
   source: "github.com/ieasybooks/waraqa at 48142bd (2026-12-14), release 0.1.2"
   licence: "apache-2.0; allows evaluation and publication of results"
-  arabic_claim: "printed Arabic books, modern and classical (README)"
+  arabic_claim: "printed Arabic books, modern and classical (README); this trial tests books printed 1960-2016"
   checkpoints:               # the only thing that differs between the two arms
     - version: v1
       file: models/v1.onnx
@@ -65,34 +68,56 @@ developer_check: >
   only. Each change it causes is listed under amendments with its reason.
 
 pages:
+  decided_by: "CSO-ADR-008 (18 Dec 2026): the Founder's eleven books, and only these; replaces CSO-ADR-004 D2 and CSO-ADR-005 item 5"
   sets:
-    turath: {pages: 15, works_min: 5, presses_or_eras_min: 3, note: "heavy tashkeel; some pages with commentary or footnotes"}
-    modern: {pages: 15, books_min: 5, note: "Modern Standard Arabic; ordinary book layout"}
+    print_1960_1975: {pages: 15, books: 5, note: "mostly metal type; two dictionaries, heavily vowelled"}
+    print_1988_2016: {pages: 15, books: 6, note: "computer typesetting; one book of verse"}
+  per_book: "2 to 4 pages from each book, 2 from each dictionary; fixed in pages.csv before registration"
+  books:                     # read from each book's title and imprint pages, photographed by the Founder on 18 Dec
+    - {id: b01, set: print_1960_1975, title: "ملوك العرب، ج1", author: "أمين الريحاني (d. 1940)", edition: "4th, Beirut 1960", publisher: "دار الريحاني للطباعة والنشر", layout: prose, permission: "not needed: author died 1940"}
+    - {id: b02, set: print_1960_1975, title: "سليمان البستاني والإلياذة", author: "جوزف الهاشم", edition: "2nd, September 1960", publisher: "مكتبة المدرسة ودار الكتاب اللبناني", layout: prose, permission: "دار الكتاب اللبناني"}
+    - {id: b03, set: print_1960_1975, title: "الرائد", author: "جبران مسعود", edition: "2nd, Beirut 1967", publisher: "دار العلم للملايين", layout: dictionary, permission: "دار العلم للملايين"}
+    - {id: b04, set: print_1960_1975, title: "المنجد الأبجدي", author: "دار المشرق", edition: "1st, Beirut 1967", publisher: "دار المشرق", layout: dictionary, permission: "دار المشرق"}
+    - {id: b05, set: print_1960_1975, title: "الأيام، ج1", author: "طه حسين", edition: "1st, 1973", publisher: "دار الكتاب اللبناني", layout: prose, permission: "دار الكتاب اللبناني"}
+    - {id: b06, set: print_1988_2016, title: "تطور منصب قاضي القضاة في الفترتين البويهية والسلجوقية", author: "صفية سعادة", edition: "1st, 1988", publisher: "دار أمواج", layout: prose, permission: "دار أمواج (same P.O. box as بيسان)"}
+    - {id: b07, set: print_1988_2016, title: "دم في الخواء", author: "سعيد الحوماني", edition: "1st, 1996", publisher: "بيسان", layout: verse, permission: "the author (rights reserved to him)"}
+    - {id: b08, set: print_1988_2016, title: "الإنسان العالمي", author: "فضيل أبو النصر", edition: "1st, January 2001", publisher: "بيسان", layout: prose, permission: "بيسان"}
+    - {id: b09, set: print_1988_2016, title: "المنسيّون، ج1", author: "ندى عيد", edition: "1st, 2012", publisher: "Stampa Media", layout: prose, permission: "the author (rights reserved to her)"}
+    - {id: b10, set: print_1988_2016, title: "البحث عن عالمين", author: "أنطوان يزبك", edition: "1st, January 2014", publisher: "بيسان", layout: prose, permission: "بيسان"}
+    - {id: b11, set: print_1988_2016, title: "قاب جرحين", author: "جيهان الكندي", edition: "1st, March 2016", publisher: "بيسان", layout: prose, permission: "بيسان"}
   source: >
     Every page is a new scan or photograph made by Miqyas for this trial; the device and resolution are recorded. No
     page comes from a public archive.
   rights: >
-    Turath pages from editions printed before 1970 and in the public domain; modern pages openly licensed or cleared
-    with the publisher. Page images are published with the results.
+    Page images and transcriptions are published with the results, so every book except b01 needs the rights holder's
+    written permission before registration (six requests: بيسان with دار أمواج, سعيد الحوماني, ندى عيد, دار الكتاب
+    اللبناني with مكتبة المدرسة, دار العلم للملايين, دار المشرق). A book without permission is dropped and its pages
+    are spread over the other books; nothing is used privately.
   out_of_training:
     image: "new scans only, as above"
     text: >
       Waraqa's training corpus is rebuilt with its own data/build_corpus.py at 48142bd (defaults, seed 42). A page
       with any direct 5-gram match against it, or against the labels of its real training lines, is replaced before
-      registration. Works whose titles appear in the Shamela or Hindawi shards it samples are not used.
+      registration. A book whose title appears in the Shamela or Hindawi shards it samples is dropped, whatever the
+      edition (the risk is the text, not the print), and its pages are spread over the other books.
     font: >
-      The typeface of each modern page is recorded, and marked when it is in data/fetch_fonts.py's catalogue, so the
-      results can be split by seen and unseen fonts.
-  manifest: "trials/qt-07/pages.csv: page_id, book_id, set, title, edition, year, press, image sha256 (at registration)"
+      The typeface of each page is recorded where it can be identified, and marked when it is in data/fetch_fonts.py's
+      catalogue, so the results can be split by seen and unseen fonts.
+  manifest: "trials/qt-07/pages.csv: page_id, book_id, set, layout, title, edition, year, press, image sha256 (at registration)"
+  layouts: >
+    prose; dictionary (dense multi-column, b03 and b04); verse (b07). Every layout is scored and counted in the totals,
+    and dictionary and verse pages also get their own line. Tables stay out of scope.
   scored_text: >
     Main text, commentary, footnotes, headings and verse. Running headers and page numbers are not scored, as in
     Waraqa's own page scorer. The truth is written in the printed reading order, main text before footnotes.
 
 ground_truth:
-  draft: null                # open: how the first typing draft is made and named
+  draft: >
+    An AI model, chosen on the three-page pilot, types the first draft of each page. It is named by its exact model ID,
+    neutrally, in the method section only, as a pre-correction typing draft that was not evaluated (A187).
   proofreading: >
     One paid proofreader checks every page against its scan, letters and tashkeel. A second, working independently,
-    checks 10 pages (5 turath, 5 modern); their agreement on letters and on diacritics is published, and their
+    checks 10 pages (5 from each set); their agreement on letters and on diacritics is published, and their
     differences on those pages are settled against the scan.
   blind_audit: >
     Every place where the FP16 and INT8 outputs differ, on every page and both paths, is shown to a reviewer with the
@@ -107,7 +132,8 @@ measures:
   comparison: "Waraqa's eval/benchmark.py at 48142bd is also run on the page path, base and strict, for comparison."
   headline: >
     The difference INT8 minus FP16, in percentage points with its interval, on der and letter_cer, page path, all
-    30 pages, on the Apple machine. Every other measure, path, set and machine is reported in the same table.
+    30 pages, on the Apple machine. Every other measure, path, set, layout and machine is reported in the same table,
+    and the per-book numbers are published.
 paths:
   line: "both checkpoints read byte-identical line crops; isolates the quantised reader"
   page: "the full book pipeline, end to end, as a user runs it"
@@ -156,5 +182,6 @@ disclosure: >
   before the runs and the results before publication, under the terms above.
 
 preregistration_commit: null
-amendments: []
+amendments:
+  - {date: "2026-12-18", what: "pages: the Founder's eleven books in two sets by printing era; turath dropped with the developer's agreement; publisher permission; layout tags; title rule whatever the edition; draft model named in the method section", why: "CSO-ADR-008 (A189); A187", before_registration: true}
 results: null

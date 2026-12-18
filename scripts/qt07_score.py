@@ -7,7 +7,8 @@ The trial file trials/qt-07-waraqa-fp16-int8.yaml defines the measures; this scr
 
   --truth     <page_id>.txt for each page: the verified transcription (UTF-8)
   --fp16/int8 <page_id>.txt for each page: the text the harness kept from that checkpoint
-  --manifest  CSV with columns page_id, book_id, set (turath or modern)
+  --manifest  CSV with columns page_id, book_id, set (print_1960_1975 or print_1988_2016) and, optionally, layout
+              (prose, dictionary or verse); each set and each layout is also summarised on its own (CSO-ADR-008)
   --path      which reading path the texts came from: "line" (identical line crops) or "page" (the book pipeline)
 
 Measures, each summed over pages (errors over truth characters) and given as a percentage:
@@ -217,16 +218,18 @@ def score(truth: Path, fp16: Path, int8: Path, manifest: Path, path: str, draws:
             missing += gone
             continue
         t, a, b = (x.read_text(encoding="utf-8") for x in files)
-        rows.append({"page_id": p["page_id"], "book_id": p["book_id"], "set": p["set"],
+        rows.append({"page_id": p["page_id"], "book_id": p["book_id"], "set": p["set"], "layout": p.get("layout") or "",
                      "fp16": page_counts(a, t), "int8": page_counts(b, t),
                      "output_difference": output_difference(a, b), "identical": their_strict(a) == their_strict(b)})
     if missing:
         raise SystemExit("missing files (every registered page is scored, none skipped):\n" + "\n".join(missing))
     sets = {"all": rows, **{s: [r for r in rows if r["set"] == s] for s in sorted({r["set"] for r in rows})}}
+    layouts = {k: [r for r in rows if r["layout"] == k] for k in sorted({r["layout"] for r in rows} - {""})}
     return {"trial": "qt-07-waraqa-fp16-int8", "scorer": "scripts/qt07_score.py", "path": path,
             "bootstrap": {"draws": draws, "seed": SEED, "cluster": "book", "interval": "95% percentile"},
             "sets": {k: summarise(v, draws) for k, v in sets.items() if v},
-            "pages": [{k: r[k] for k in ("page_id", "book_id", "set", "fp16", "int8", "output_difference", "identical")}
+            "layouts": {k: summarise(v, draws) for k, v in layouts.items()},
+            "pages": [{k: r[k] for k in ("page_id", "book_id", "set", "layout", "fp16", "int8", "output_difference", "identical")}
                       for r in rows]}
 
 
