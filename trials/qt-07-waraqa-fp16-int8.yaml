@@ -71,7 +71,7 @@ pages:
   decided_by: "CSO-ADR-008 (18 Dec 2026): the Founder's eleven books, and only these; replaces CSO-ADR-004 D2 and CSO-ADR-005 item 5"
   sets:
     print_1960_1975: {pages: 11, books: 4, note: "mostly metal type; two dictionaries, heavily vowelled; b01 dropped (D5)"}
-    print_1988_2016: {pages: 19, books: 6, note: "computer typesetting; one book of verse; takes b01's 4 pages (A190, option A)"}
+    print_1988_2016: {pages: 19, books: 6, note: "computer typesetting; two books of verse (b07, b11); takes b01's 4 pages (A190, option A)"}
   per_book: "2 to 4 pages from each book (the pages field below), 2 from each dictionary; fixed in pages.csv before registration"
   books:                     # read from each book's title and imprint pages, photographed by the Founder on 18 Dec
     - {id: b01, set: print_1960_1975, title: "ملوك العرب، ج1", author: "أمين الريحاني (d. 1940)", edition: "4th, Beirut 1960", publisher: "دار الريحاني للطباعة والنشر", layout: prose, pages: 0, dropped: "the same work is in Hindawi shard 0 (أمين الريحاني, hindawi.org/books/83158373), the shard Waraqa's corpus samples; CSO-ADR-008 D5; results/qt07/corpus_check.json, 18 Dec"}
@@ -111,7 +111,7 @@ pages:
        permission: "granted 18 Dec by بيسان للنشر والتوزيع, on condition of the credit below and testing use (A190)",
        credit_ar: "من كتاب «البحث عن عالمين» لأنطوان يزبك، الطبعة الأولى، كانون الثاني 2014، بيسان للنشر والتوزيع. استُخدمت لأغراض الاختبار بإذن من بيسان للنشر والتوزيع.",
        credit_en: "From «البحث عن عالمين» by أنطوان يزبك (1st, January 2014, بيسان). Used for testing purposes with the permission of بيسان للنشر والتوزيع."}
-    - {id: b11, set: print_1988_2016, title: "قاب جرحين", author: "جيهان الكندي", edition: "1st, March 2016", publisher: "بيسان", layout: prose, pages: 3,
+    - {id: b11, set: print_1988_2016, title: "قاب جرحين", author: "جيهان الكندي", edition: "1st, March 2016", publisher: "بيسان", layout: verse, pages: 3,
        permission: "granted 18 Dec by بيسان للنشر والتوزيع, on condition of the credit below and testing use (A190)",
        credit_ar: "من كتاب «قاب جرحين» لجيهان الكندي، الطبعة الأولى، آذار 2016، بيسان للنشر والتوزيع. استُخدمت لأغراض الاختبار بإذن من بيسان للنشر والتوزيع.",
        credit_en: "From «قاب جرحين» by جيهان الكندي (1st, March 2016, بيسان). Used for testing purposes with the permission of بيسان للنشر والتوزيع."}
@@ -135,7 +135,7 @@ pages:
       catalogue, so the results can be split by seen and unseen fonts.
   manifest: "trials/qt-07/pages.csv: page_id, book_id, set, layout, title, edition, year, press, image sha256 (at registration)"
   layouts: >
-    prose; dictionary (dense multi-column, b03 and b04); verse (b07). Every layout is scored and counted in the totals,
+    prose; dictionary (dense multi-column, b03 and b04); verse (b07, b11). Every layout is scored and counted in the totals,
     and dictionary and verse pages also get their own line. Tables stay out of scope.
   scored_text: >
     Main text, commentary, footnotes, headings and verse. Running headers and page numbers are not scored, as in
@@ -216,4 +216,5 @@ amendments:
   - {date: "2026-12-18", what: "pages: the Founder's eleven books in two sets by printing era; turath dropped with the developer's agreement; publisher permission; layout tags; title rule whatever the edition; draft model named in the method section", why: "CSO-ADR-008 (A189); A187", before_registration: true}
   - {date: "2026-12-18", what: "training-data check, part 1 (scripts/qt07_corpus_check.py): b01 ملوك العرب dropped (title in Hindawi shard 0); b05 الأيام clear (only الأيام الخضراء, another book); the other nine clear. Where its pages go is decided before registration", why: "CSO-ADR-008 D5", before_registration: true}
   - {date: "2026-12-18", what: "b01's 4 pages to print_1988_2016 (11 + 19 pages; every book 2-4); permission from every rights holder, with a credit line per book", why: "A190", before_registration: true}
+  - {date: "2026-12-18", what: "b11 قاب جرحين tagged verse, not prose: its pages are short centred lines in pieces split by ornaments (page 30 photographed 18 Dec). Sets and page counts unchanged; verse pages are now b07 and b11 (7 of 30)", why: "a wrong layout tag from the title pages alone (A93)", before_registration: true}
 results: null
