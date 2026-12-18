@@ -74,7 +74,7 @@ pages:
     print_1988_2016: {pages: 15, books: 6, note: "computer typesetting; one book of verse"}
   per_book: "2 to 4 pages from each book, 2 from each dictionary; fixed in pages.csv before registration"
   books:                     # read from each book's title and imprint pages, photographed by the Founder on 18 Dec
-    - {id: b01, set: print_1960_1975, title: "ملوك العرب، ج1", author: "أمين الريحاني (d. 1940)", edition: "4th, Beirut 1960", publisher: "دار الريحاني للطباعة والنشر", layout: prose, permission: "not needed: author died 1940"}
+    - {id: b01, set: print_1960_1975, title: "ملوك العرب، ج1", author: "أمين الريحاني (d. 1940)", edition: "4th, Beirut 1960", publisher: "دار الريحاني للطباعة والنشر", layout: prose, permission: "not needed: author died 1940", dropped: "the same work is in Hindawi shard 0 (أمين الريحاني, hindawi.org/books/83158373), the shard Waraqa's corpus samples; CSO-ADR-008 D5; results/qt07/corpus_check.json, 18 Dec"}
     - {id: b02, set: print_1960_1975, title: "سليمان البستاني والإلياذة", author: "جوزف الهاشم", edition: "2nd, September 1960", publisher: "مكتبة المدرسة ودار الكتاب اللبناني", layout: prose, permission: "دار الكتاب اللبناني"}
     - {id: b03, set: print_1960_1975, title: "الرائد", author: "جبران مسعود", edition: "2nd, Beirut 1967", publisher: "دار العلم للملايين", layout: dictionary, permission: "دار العلم للملايين"}
     - {id: b04, set: print_1960_1975, title: "المنجد الأبجدي", author: "دار المشرق", edition: "1st, Beirut 1967", publisher: "دار المشرق", layout: dictionary, permission: "دار المشرق"}
@@ -184,4 +184,5 @@ disclosure: >
 preregistration_commit: null
 amendments:
   - {date: "2026-12-18", what: "pages: the Founder's eleven books in two sets by printing era; turath dropped with the developer's agreement; publisher permission; layout tags; title rule whatever the edition; draft model named in the method section", why: "CSO-ADR-008 (A189); A187", before_registration: true}
+  - {date: "2026-12-18", what: "training-data check, part 1 (scripts/qt07_corpus_check.py): b01 ملوك العرب dropped (title in Hindawi shard 0); b05 الأيام clear (only الأيام الخضراء, another book); the other nine clear. Where its pages go is decided before registration", why: "CSO-ADR-008 D5", before_registration: true}
 results: null
