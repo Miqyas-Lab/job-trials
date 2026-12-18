@@ -70,29 +70,59 @@ developer_check: >
 pages:
   decided_by: "CSO-ADR-008 (18 Dec 2026): the Founder's eleven books, and only these; replaces CSO-ADR-004 D2 and CSO-ADR-005 item 5"
   sets:
-    print_1960_1975: {pages: 15, books: 5, note: "mostly metal type; two dictionaries, heavily vowelled"}
-    print_1988_2016: {pages: 15, books: 6, note: "computer typesetting; one book of verse"}
-  per_book: "2 to 4 pages from each book, 2 from each dictionary; fixed in pages.csv before registration"
+    print_1960_1975: {pages: 11, books: 4, note: "mostly metal type; two dictionaries, heavily vowelled; b01 dropped (D5)"}
+    print_1988_2016: {pages: 19, books: 6, note: "computer typesetting; one book of verse; takes b01's 4 pages (A190, option A)"}
+  per_book: "2 to 4 pages from each book (the pages field below), 2 from each dictionary; fixed in pages.csv before registration"
   books:                     # read from each book's title and imprint pages, photographed by the Founder on 18 Dec
-    - {id: b01, set: print_1960_1975, title: "ملوك العرب، ج1", author: "أمين الريحاني (d. 1940)", edition: "4th, Beirut 1960", publisher: "دار الريحاني للطباعة والنشر", layout: prose, permission: "not needed: author died 1940", dropped: "the same work is in Hindawi shard 0 (أمين الريحاني, hindawi.org/books/83158373), the shard Waraqa's corpus samples; CSO-ADR-008 D5; results/qt07/corpus_check.json, 18 Dec"}
-    - {id: b02, set: print_1960_1975, title: "سليمان البستاني والإلياذة", author: "جوزف الهاشم", edition: "2nd, September 1960", publisher: "مكتبة المدرسة ودار الكتاب اللبناني", layout: prose, permission: "دار الكتاب اللبناني"}
-    - {id: b03, set: print_1960_1975, title: "الرائد", author: "جبران مسعود", edition: "2nd, Beirut 1967", publisher: "دار العلم للملايين", layout: dictionary, permission: "دار العلم للملايين"}
-    - {id: b04, set: print_1960_1975, title: "المنجد الأبجدي", author: "دار المشرق", edition: "1st, Beirut 1967", publisher: "دار المشرق", layout: dictionary, permission: "دار المشرق"}
-    - {id: b05, set: print_1960_1975, title: "الأيام، ج1", author: "طه حسين", edition: "1st, 1973", publisher: "دار الكتاب اللبناني", layout: prose, permission: "دار الكتاب اللبناني"}
-    - {id: b06, set: print_1988_2016, title: "تطور منصب قاضي القضاة في الفترتين البويهية والسلجوقية", author: "صفية سعادة", edition: "1st, 1988", publisher: "دار أمواج", layout: prose, permission: "دار أمواج (same P.O. box as بيسان)"}
-    - {id: b07, set: print_1988_2016, title: "دم في الخواء", author: "سعيد الحوماني", edition: "1st, 1996", publisher: "بيسان", layout: verse, permission: "the author (rights reserved to him)"}
-    - {id: b08, set: print_1988_2016, title: "الإنسان العالمي", author: "فضيل أبو النصر", edition: "1st, January 2001", publisher: "بيسان", layout: prose, permission: "بيسان"}
-    - {id: b09, set: print_1988_2016, title: "المنسيّون، ج1", author: "ندى عيد", edition: "1st, 2012", publisher: "Stampa Media", layout: prose, permission: "the author (rights reserved to her)"}
-    - {id: b10, set: print_1988_2016, title: "البحث عن عالمين", author: "أنطوان يزبك", edition: "1st, January 2014", publisher: "بيسان", layout: prose, permission: "بيسان"}
-    - {id: b11, set: print_1988_2016, title: "قاب جرحين", author: "جيهان الكندي", edition: "1st, March 2016", publisher: "بيسان", layout: prose, permission: "بيسان"}
+    - {id: b01, set: print_1960_1975, title: "ملوك العرب، ج1", author: "أمين الريحاني (d. 1940)", edition: "4th, Beirut 1960", publisher: "دار الريحاني للطباعة والنشر", layout: prose, pages: 0, dropped: "the same work is in Hindawi shard 0 (أمين الريحاني, hindawi.org/books/83158373), the shard Waraqa's corpus samples; CSO-ADR-008 D5; results/qt07/corpus_check.json, 18 Dec"}
+    - {id: b02, set: print_1960_1975, title: "سليمان البستاني والإلياذة", author: "جوزف الهاشم", edition: "2nd, September 1960", publisher: "مكتبة المدرسة ودار الكتاب اللبناني", layout: prose, pages: 4,
+       permission: "granted 18 Dec by دار الكتاب اللبناني, on condition of the credit below and testing use (A190)",
+       credit_ar: "من كتاب «سليمان البستاني والإلياذة» لجوزف الهاشم، الطبعة الثانية، أيلول 1960، مكتبة المدرسة ودار الكتاب اللبناني. استُخدمت لأغراض الاختبار بإذن من دار الكتاب اللبناني.",
+       credit_en: "From «سليمان البستاني والإلياذة» by جوزف الهاشم (2nd, September 1960, مكتبة المدرسة ودار الكتاب اللبناني). Used for testing purposes with the permission of دار الكتاب اللبناني."}
+    - {id: b03, set: print_1960_1975, title: "الرائد", author: "جبران مسعود", edition: "2nd, Beirut 1967", publisher: "دار العلم للملايين", layout: dictionary, pages: 2,
+       permission: "granted 18 Dec by دار العلم للملايين, on condition of the credit below and testing use (A190)",
+       credit_ar: "من معجم «الرائد» لجبران مسعود، الطبعة الثانية، بيروت 1967، دار العلم للملايين. استُخدمت لأغراض الاختبار بإذن من دار العلم للملايين.",
+       credit_en: "From «الرائد» by جبران مسعود (2nd, Beirut 1967, دار العلم للملايين). Used for testing purposes with the permission of دار العلم للملايين."}
+    - {id: b04, set: print_1960_1975, title: "المنجد الأبجدي", author: "دار المشرق", edition: "1st, Beirut 1967", publisher: "دار المشرق", layout: dictionary, pages: 2,
+       permission: "granted 18 Dec by دار المشرق, on condition of the credit below and testing use (A190)",
+       credit_ar: "من «المنجد الأبجدي»، الطبعة الأولى، بيروت 1967، دار المشرق. استُخدمت لأغراض الاختبار بإذن من دار المشرق.",
+       credit_en: "From «المنجد الأبجدي» (1st, Beirut 1967, دار المشرق). Used for testing purposes with the permission of دار المشرق."}
+    - {id: b05, set: print_1960_1975, title: "الأيام، ج1", author: "طه حسين", edition: "1st, 1973", publisher: "دار الكتاب اللبناني", layout: prose, pages: 3,
+       permission: "granted 18 Dec by دار الكتاب اللبناني, on condition of the credit below and testing use (A190)",
+       credit_ar: "من كتاب «الأيام»، الجزء الأول، لطه حسين، الطبعة الأولى 1973، دار الكتاب اللبناني. استُخدمت لأغراض الاختبار بإذن من دار الكتاب اللبناني.",
+       credit_en: "From «الأيام» by طه حسين (1st, 1973, دار الكتاب اللبناني). Used for testing purposes with the permission of دار الكتاب اللبناني."}
+    - {id: b06, set: print_1988_2016, title: "تطور منصب قاضي القضاة في الفترتين البويهية والسلجوقية", author: "صفية سعادة", edition: "1st, 1988", publisher: "دار أمواج", layout: prose, pages: 3,
+       permission: "granted 18 Dec by دار أمواج, on condition of the credit below and testing use (A190)",
+       credit_ar: "من كتاب «تطور منصب قاضي القضاة في الفترتين البويهية والسلجوقية» للدكتورة صفية سعادة، الطبعة الأولى 1988، دار أمواج. استُخدمت لأغراض الاختبار بإذن من دار أمواج.",
+       credit_en: "From «تطور منصب قاضي القضاة في الفترتين البويهية والسلجوقية» by صفية سعادة (1st, 1988, دار أمواج). Used for testing purposes with the permission of دار أمواج."}
+    - {id: b07, set: print_1988_2016, title: "دم في الخواء", author: "سعيد الحوماني", edition: "1st, 1996", publisher: "بيسان", layout: verse, pages: 4,
+       permission: "granted 18 Dec by سعيد الحوماني, on condition of the credit below and testing use (A190)",
+       credit_ar: "من ديوان «دم في الخواء» لسعيد الحوماني، الطبعة الأولى 1996، بيسان للنشر والتوزيع والإعلام. استُخدمت لأغراض الاختبار بإذن من الشاعر.",
+       credit_en: "From «دم في الخواء» by سعيد الحوماني (1st, 1996, بيسان). Used for testing purposes with the permission of سعيد الحوماني."}
+    - {id: b08, set: print_1988_2016, title: "الإنسان العالمي", author: "فضيل أبو النصر", edition: "1st, January 2001", publisher: "بيسان", layout: prose, pages: 3,
+       permission: "granted 18 Dec by بيسان للنشر والتوزيع, on condition of the credit below and testing use (A190)",
+       credit_ar: "من كتاب «الإنسان العالمي» لفضيل أبو النصر، الطبعة الأولى، كانون الثاني 2001، بيسان للنشر والتوزيع. استُخدمت لأغراض الاختبار بإذن من بيسان للنشر والتوزيع.",
+       credit_en: "From «الإنسان العالمي» by فضيل أبو النصر (1st, January 2001, بيسان). Used for testing purposes with the permission of بيسان للنشر والتوزيع."}
+    - {id: b09, set: print_1988_2016, title: "المنسيّون، ج1", author: "ندى عيد", edition: "1st, 2012", publisher: "Stampa Media", layout: prose, pages: 3,
+       permission: "granted 18 Dec by ندى عيد, on condition of the credit below and testing use (A190)",
+       credit_ar: "من كتاب «المنسيّون»، الجزء الأول، لندى عيد، الطبعة الأولى 2012، Stampa Media. استُخدمت لأغراض الاختبار بإذن من المؤلفة.",
+       credit_en: "From «المنسيّون» by ندى عيد (1st, 2012, Stampa Media). Used for testing purposes with the permission of ندى عيد."}
+    - {id: b10, set: print_1988_2016, title: "البحث عن عالمين", author: "أنطوان يزبك", edition: "1st, January 2014", publisher: "بيسان", layout: prose, pages: 3,
+       permission: "granted 18 Dec by بيسان للنشر والتوزيع, on condition of the credit below and testing use (A190)",
+       credit_ar: "من كتاب «البحث عن عالمين» لأنطوان يزبك، الطبعة الأولى، كانون الثاني 2014، بيسان للنشر والتوزيع. استُخدمت لأغراض الاختبار بإذن من بيسان للنشر والتوزيع.",
+       credit_en: "From «البحث عن عالمين» by أنطوان يزبك (1st, January 2014, بيسان). Used for testing purposes with the permission of بيسان للنشر والتوزيع."}
+    - {id: b11, set: print_1988_2016, title: "قاب جرحين", author: "جيهان الكندي", edition: "1st, March 2016", publisher: "بيسان", layout: prose, pages: 3,
+       permission: "granted 18 Dec by بيسان للنشر والتوزيع, on condition of the credit below and testing use (A190)",
+       credit_ar: "من كتاب «قاب جرحين» لجيهان الكندي، الطبعة الأولى، آذار 2016، بيسان للنشر والتوزيع. استُخدمت لأغراض الاختبار بإذن من بيسان للنشر والتوزيع.",
+       credit_en: "From «قاب جرحين» by جيهان الكندي (1st, March 2016, بيسان). Used for testing purposes with the permission of بيسان للنشر والتوزيع."}
   source: >
     Every page is a new scan or photograph made by Miqyas for this trial; the device and resolution are recorded. No
     page comes from a public archive.
   rights: >
-    Page images and transcriptions are published with the results, so every book except b01 needs the rights holder's
-    written permission before registration (six requests: بيسان with دار أمواج, سعيد الحوماني, ندى عيد, دار الكتاب
-    اللبناني with مكتبة المدرسة, دار العلم للملايين, دار المشرق). A book without permission is dropped and its pages
-    are spread over the other books; nothing is used privately.
+    Page images and transcriptions are published with the results. Every rights holder gave permission on 18 Dec, on
+    condition that we say the books were used for testing purposes and credit them (A190; the replies are kept by the
+    Founder). Each published page image carries its book's credit_ar line (credit_en on English pages), and the
+    findings page lists all of them. Nothing is used privately.
   out_of_training:
     image: "new scans only, as above"
     text: >
@@ -185,4 +215,5 @@ preregistration_commit: null
 amendments:
   - {date: "2026-12-18", what: "pages: the Founder's eleven books in two sets by printing era; turath dropped with the developer's agreement; publisher permission; layout tags; title rule whatever the edition; draft model named in the method section", why: "CSO-ADR-008 (A189); A187", before_registration: true}
   - {date: "2026-12-18", what: "training-data check, part 1 (scripts/qt07_corpus_check.py): b01 ملوك العرب dropped (title in Hindawi shard 0); b05 الأيام clear (only الأيام الخضراء, another book); the other nine clear. Where its pages go is decided before registration", why: "CSO-ADR-008 D5", before_registration: true}
+  - {date: "2026-12-18", what: "b01's 4 pages to print_1988_2016 (11 + 19 pages; every book 2-4); permission from every rights holder, with a credit line per book", why: "A190", before_registration: true}
 results: null
