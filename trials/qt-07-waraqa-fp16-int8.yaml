@@ -1,5 +1,5 @@
-# Quick Trial 7 (qt-07). DRAFT: not yet registered. It is registered (status: registered, with the commit) only after
-# the developer's configuration check and before any page is run. Numbers only, no verdict.
+# Quick Trial 7 (qt-07). DRAFT: not yet registered. It is registered (status: registered, with the commit) before any
+# page is run. Numbers only, no verdict.
 id: qt-07-waraqa-fp16-int8
 type: quick-trial            # numbers only: no verdict word, no verdict label, no verdict colour (standard v1.3, Quick Trials)
 status: draft
@@ -61,11 +61,12 @@ model:
     sha256 differs between machines stops the run.
   settings: >
     As released. Page path: the command line with --workers 4, the developer's stated setting, and --version v1 or
-    v1-int8. Line path: the same line crops read by Waraqa.from_hub(version). Any other flag is listed here after the
-    developer's check.
+    v1-int8. Line path: the same line crops read by Waraqa.from_hub(version). Any other flag is listed here before
+    registration.
 developer_check: >
-  Before registration this file, without any page, is sent to the developer for a 48-hour check of the configuration
-  only. Each change it causes is listed under amendments with its reason.
+  None (CSO-ADR-009, 19 Dec 2026). The developer did not review the configuration; the method is Miqyas's alone. The
+  setup is taken from Waraqa's README and code at 48142bd and the developer's public release thread, and registration
+  waits for no one outside Miqyas.
 
 pages:
   decided_by: "CSO-ADR-008 (18 Dec 2026): the Founder's eleven books, and only these; replaces CSO-ADR-004 D2 and CSO-ADR-005 item 5"
@@ -208,8 +209,8 @@ preview: >
   Only demonstrable errors of fact or setup are corrected, each logged publicly with its reason; the preview gives no
   right to approve or delay.
 disclosure: >
-  Tested because Miqyas promised to. Miqyas receives no money from the developer. The developer saw the configuration
-  before the runs and the results before publication, under the terms above.
+  Tested because Miqyas promised to. Miqyas receives no money from the developer. The developer did not review the
+  configuration; the method is Miqyas's alone. He receives the draft results before publication, under the terms above.
 
 preregistration_commit: null
 amendments:
@@ -219,4 +220,5 @@ amendments:
   - {date: "2026-12-18", what: "b11 قاب جرحين tagged verse, not prose: its pages are short centred lines in pieces split by ornaments (page 30 photographed 18 Dec). Sets and page counts unchanged; verse pages are now b07 and b11 (7 of 30)", why: "a wrong layout tag from the title pages alone (A93)", before_registration: true}
   - {date: "2026-12-19", what: "b02 page 210 tagged verse at page level (all verse: the book's vowelled Iliad translation in metal type); the book stays prose. Verse pages now 8 of 30 (b07 4, b11 3, b02 1), the only verse in print_1960_1975. Photos final 19 Dec: b02 pages 53, 105, 162, 210, spares 135, 236", why: "Founder 19 Dec; a page's tag is read from its own text", before_registration: true}
   - {date: "2026-12-19", what: "Permission records corrected: بيسان replied for its own books and for دار أمواج (b06); the publishers, which hold the rights, gave permission for b07 (بيسان) and b09 (Stampa Media), not the authors. Credit lines name them; the 10 credit lines confirmed by the Founder", why: "Founder 19 Dec; the earlier fields named repliers not on record", before_registration: true}
+  - {date: "2026-12-19", what: "No developer configuration check: developer_check, the header, settings and disclosure now say the developer did not review the configuration and the method is Miqyas's alone; the 5-working-day factual preview is unchanged", why: "CSO-ADR-009", before_registration: true}
 results: null
