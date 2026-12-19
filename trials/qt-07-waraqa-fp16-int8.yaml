@@ -205,12 +205,12 @@ publish: >
   checkpoint, path and machine; the scans; both scorers' outputs; the proofreaders' agreement; the blind audit.
   An X thread as a reply in the developer's release thread, and a short comment on the model's Hugging Face page.
 preview: >
-  The draft page, the numbers and the raw outputs go to the developer five working days before publication, to read.
-  Only demonstrable errors of fact or setup are corrected, each logged publicly with its reason; the preview gives no
-  right to approve or delay.
+  None (CSO-ADR-009, 19 Dec 2026). The developer does not see the draft before publication. Errors found afterwards
+  are corrected under the errata policy (docs/errata_policy.md, miqyaslab.com/errata/), each logged publicly with its
+  reason.
 disclosure: >
   Tested because Miqyas promised to. Miqyas receives no money from the developer. The developer did not review the
-  configuration; the method is Miqyas's alone. He receives the draft results before publication, under the terms above.
+  configuration or the results before publication; the method is Miqyas's alone.
 
 preregistration_commit: null
 amendments:
@@ -221,4 +221,5 @@ amendments:
   - {date: "2026-12-19", what: "b02 page 210 tagged verse at page level (all verse: the book's vowelled Iliad translation in metal type); the book stays prose. Verse pages now 8 of 30 (b07 4, b11 3, b02 1), the only verse in print_1960_1975. Photos final 19 Dec: b02 pages 53, 105, 162, 210, spares 135, 236", why: "Founder 19 Dec; a page's tag is read from its own text", before_registration: true}
   - {date: "2026-12-19", what: "Permission records corrected: بيسان replied for its own books and for دار أمواج (b06); the publishers, which hold the rights, gave permission for b07 (بيسان) and b09 (Stampa Media), not the authors. Credit lines name them; the 10 credit lines confirmed by the Founder", why: "Founder 19 Dec; the earlier fields named repliers not on record", before_registration: true}
   - {date: "2026-12-19", what: "No developer configuration check: developer_check, the header, settings and disclosure now say the developer did not review the configuration and the method is Miqyas's alone; the 5-working-day factual preview is unchanged", why: "CSO-ADR-009", before_registration: true}
+  - {date: "2026-12-19", what: "No developer preview either: the draft is not sent before publication; corrections after it follow the errata policy; disclosure updated", why: "CSO-ADR-009, extended by the Founder the same day", before_registration: true}
 results: null
