@@ -123,7 +123,7 @@ pages:
     Page images and transcriptions are published with the results. Every rights holder gave permission on 18 Dec, on
     condition that we say the books were used for testing purposes and credit them (A190; the replies are kept by the
     Founder). Each published page image carries its book's credit_ar line (credit_en on English pages), and the
-    findings page lists all of them. Nothing is used privately.
+    findings page lists all of them. Published images carry no photo metadata. Nothing is used privately.
   out_of_training:
     image: "new scans only, as above"
     text: >
@@ -140,7 +140,9 @@ pages:
     and dictionary and verse pages also get their own line. Tables stay out of scope.
   scored_text: >
     Main text, commentary, footnotes, headings and verse. Running headers and page numbers are not scored, as in
-    Waraqa's own page scorer. The truth is written in the printed reading order, main text before footnotes.
+    Waraqa's own page scorer. The truth is written in the printed reading order, main text before footnotes. A printed
+    dash of any length is typed as "-" (U+002D), because print does not show which dash it is; the drafts are given to
+    the proofreader with their dashes changed the same way (both drafts, the change counted and kept).
 
 ground_truth:
   draft: >
@@ -232,4 +234,5 @@ amendments:
   - {date: "2026-12-19", what: "No developer configuration check: developer_check, the header, settings and disclosure now say the developer did not review the configuration and the method is Miqyas's alone; the 5-working-day factual preview is unchanged", why: "CSO-ADR-009", before_registration: true}
   - {date: "2026-12-19", what: "No developer preview either: the draft is not sent before publication; corrections after it follow the errata policy; disclosure updated", why: "CSO-ADR-009, extended by the Founder the same day", before_registration: true}
   - {date: "2026-12-19", what: "pilot: the three pages, both draft models, each page corrected from both drafts, the choice rule and the cost halt written out", why: "how CSO-ADR-004 D3's choice of draft model is made, fixed before any draft is read", before_registration: true}
+  - {date: "2026-12-19", what: "dash convention for the truth (U+002D) and for the drafts sent to the proofreader; published images without photo metadata", why: "the two pilot drafts differed in 82 dashes that look the same in print; the originals hold the photo location", before_registration: true}
 results: null
