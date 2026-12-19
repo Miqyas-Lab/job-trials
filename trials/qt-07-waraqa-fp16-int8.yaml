@@ -198,7 +198,16 @@ validity:
   - "line crops are byte-identical across the two checkpoints"
   - "one page outside the set is run and scored first as a harness check; it is not reported as a result"
 pilot: >
-  Three pages are proofread first to fix the time per page. The full proofreading starts only after the pilot.
+  Three pages are proofread first, to fix the time per page and to choose the draft model: b03_p546 (dictionary,
+  1967), b02_p105 (prose with vowelled verse, 1960) and b08_p40 (prose, 2001). Both models CSO-ADR-004 D3 allows,
+  claude-sonnet-5-5 and gemini-4-neon, draft all three from the same image and instructions (scripts/qt07_images.py,
+  scripts/qt07_draft.py; the book is not named to the model). The proofreader corrects each pilot page twice, once from
+  each draft, on different days, the Claude draft first for b03_p546 and b08_p40 and the Gemini draft first for
+  b02_p105. The two corrected versions of each page are compared and every difference settled against the scan; that is
+  the pilot pages' truth. The model whose drafts are closer to it, by letters plus diacritics changed summed over the
+  three pages, drafts the other 27; a tie goes to the cheaper. The time per page is the mean time of correcting the
+  chosen model's drafts. If the projected cost of all the proofreading and the blind audit passes the USD 600 cap,
+  the work halts and is reported (CSO-ADR-004 D1). The full proofreading starts only after the pilot.
 
 publish: >
   A findings page and scorecard in this repository, numbers only, with the Quick Trial label; raw outputs per page,
@@ -222,4 +231,5 @@ amendments:
   - {date: "2026-12-19", what: "Permission records corrected: بيسان replied for its own books and for دار أمواج (b06); the publishers, which hold the rights, gave permission for b07 (بيسان) and b09 (Stampa Media), not the authors. Credit lines name them; the 10 credit lines confirmed by the Founder", why: "Founder 19 Dec; the earlier fields named repliers not on record", before_registration: true}
   - {date: "2026-12-19", what: "No developer configuration check: developer_check, the header, settings and disclosure now say the developer did not review the configuration and the method is Miqyas's alone; the 5-working-day factual preview is unchanged", why: "CSO-ADR-009", before_registration: true}
   - {date: "2026-12-19", what: "No developer preview either: the draft is not sent before publication; corrections after it follow the errata policy; disclosure updated", why: "CSO-ADR-009, extended by the Founder the same day", before_registration: true}
+  - {date: "2026-12-19", what: "pilot: the three pages, both draft models, each page corrected from both drafts, the choice rule and the cost halt written out", why: "how CSO-ADR-004 D3's choice of draft model is made, fixed before any draft is read", before_registration: true}
 results: null
