@@ -92,21 +92,21 @@ pages:
        credit_ar: "من كتاب «الأيام»، الجزء الأول، لطه حسين، الطبعة الأولى 1973، دار الكتاب اللبناني. استُخدمت لأغراض الاختبار بإذن من دار الكتاب اللبناني.",
        credit_en: "From «الأيام» by طه حسين (1st, 1973, دار الكتاب اللبناني). Used for testing purposes with the permission of دار الكتاب اللبناني."}
     - {id: b06, set: print_1988_2016, title: "تطور منصب قاضي القضاة في الفترتين البويهية والسلجوقية", author: "صفية سعادة", edition: "1st, 1988", publisher: "دار أمواج", layout: prose, pages: 3,
-       permission: "granted 18 Dec by دار أمواج, on condition of the credit below and testing use (A190)",
-       credit_ar: "من كتاب «تطور منصب قاضي القضاة في الفترتين البويهية والسلجوقية» للدكتورة صفية سعادة، الطبعة الأولى 1988، دار أمواج. استُخدمت لأغراض الاختبار بإذن من دار أمواج.",
-       credit_en: "From «تطور منصب قاضي القضاة في الفترتين البويهية والسلجوقية» by صفية سعادة (1st, 1988, دار أمواج). Used for testing purposes with the permission of دار أمواج."}
+       permission: "granted 18 Dec by بيسان للنشر والتوزيع on behalf of دار أمواج, on condition of the credit below and testing use (A190)",
+       credit_ar: "من كتاب «تطور منصب قاضي القضاة في الفترتين البويهية والسلجوقية» للدكتورة صفية سعادة، الطبعة الأولى 1988، دار أمواج. استُخدمت لأغراض الاختبار بإذن من بيسان للنشر والتوزيع، بالنيابة عن دار أمواج.",
+       credit_en: "From «تطور منصب قاضي القضاة في الفترتين البويهية والسلجوقية» by صفية سعادة (1st, 1988, دار أمواج). Used for testing purposes with the permission of بيسان للنشر والتوزيع, on behalf of دار أمواج."}
     - {id: b07, set: print_1988_2016, title: "دم في الخواء", author: "سعيد الحوماني", edition: "1st, 1996", publisher: "بيسان", layout: verse, pages: 4,
-       permission: "granted 18 Dec by سعيد الحوماني, on condition of the credit below and testing use (A190)",
-       credit_ar: "من ديوان «دم في الخواء» لسعيد الحوماني، الطبعة الأولى 1996، بيسان للنشر والتوزيع والإعلام. استُخدمت لأغراض الاختبار بإذن من الشاعر.",
-       credit_en: "From «دم في الخواء» by سعيد الحوماني (1st, 1996, بيسان). Used for testing purposes with the permission of سعيد الحوماني."}
+       permission: "granted 18 Dec by بيسان للنشر والتوزيع, which holds the rights, on condition of the credit below and testing use (A190)",
+       credit_ar: "من ديوان «دم في الخواء» لسعيد الحوماني، الطبعة الأولى 1996، بيسان للنشر والتوزيع والإعلام. استُخدمت لأغراض الاختبار بإذن من بيسان للنشر والتوزيع.",
+       credit_en: "From «دم في الخواء» by سعيد الحوماني (1st, 1996, بيسان). Used for testing purposes with the permission of بيسان للنشر والتوزيع."}
     - {id: b08, set: print_1988_2016, title: "الإنسان العالمي", author: "فضيل أبو النصر", edition: "1st, January 2001", publisher: "بيسان", layout: prose, pages: 3,
        permission: "granted 18 Dec by بيسان للنشر والتوزيع, on condition of the credit below and testing use (A190)",
        credit_ar: "من كتاب «الإنسان العالمي» لفضيل أبو النصر، الطبعة الأولى، كانون الثاني 2001، بيسان للنشر والتوزيع. استُخدمت لأغراض الاختبار بإذن من بيسان للنشر والتوزيع.",
        credit_en: "From «الإنسان العالمي» by فضيل أبو النصر (1st, January 2001, بيسان). Used for testing purposes with the permission of بيسان للنشر والتوزيع."}
     - {id: b09, set: print_1988_2016, title: "المنسيّون، ج1", author: "ندى عيد", edition: "1st, 2012", publisher: "Stampa Media", layout: prose, pages: 3,
-       permission: "granted 18 Dec by ندى عيد, on condition of the credit below and testing use (A190)",
-       credit_ar: "من كتاب «المنسيّون»، الجزء الأول، لندى عيد، الطبعة الأولى 2012، Stampa Media. استُخدمت لأغراض الاختبار بإذن من المؤلفة.",
-       credit_en: "From «المنسيّون» by ندى عيد (1st, 2012, Stampa Media). Used for testing purposes with the permission of ندى عيد."}
+       permission: "granted 18 Dec by Stampa Media, which holds the rights, on condition of the credit below and testing use (A190)",
+       credit_ar: "من كتاب «المنسيّون»، الجزء الأول، لندى عيد، الطبعة الأولى 2012، Stampa Media. استُخدمت لأغراض الاختبار بإذن من Stampa Media.",
+       credit_en: "From «المنسيّون» by ندى عيد (1st, 2012, Stampa Media). Used for testing purposes with the permission of Stampa Media."}
     - {id: b10, set: print_1988_2016, title: "البحث عن عالمين", author: "أنطوان يزبك", edition: "1st, January 2014", publisher: "بيسان", layout: prose, pages: 3,
        permission: "granted 18 Dec by بيسان للنشر والتوزيع, on condition of the credit below and testing use (A190)",
        credit_ar: "من كتاب «البحث عن عالمين» لأنطوان يزبك، الطبعة الأولى، كانون الثاني 2014، بيسان للنشر والتوزيع. استُخدمت لأغراض الاختبار بإذن من بيسان للنشر والتوزيع.",
@@ -218,4 +218,5 @@ amendments:
   - {date: "2026-12-18", what: "b01's 4 pages to print_1988_2016 (11 + 19 pages; every book 2-4); permission from every rights holder, with a credit line per book", why: "A190", before_registration: true}
   - {date: "2026-12-18", what: "b11 قاب جرحين tagged verse, not prose: its pages are short centred lines in pieces split by ornaments (page 30 photographed 18 Dec). Sets and page counts unchanged; verse pages are now b07 and b11 (7 of 30)", why: "a wrong layout tag from the title pages alone (A93)", before_registration: true}
   - {date: "2026-12-19", what: "b02 page 210 tagged verse at page level (all verse: the book's vowelled Iliad translation in metal type); the book stays prose. Verse pages now 8 of 30 (b07 4, b11 3, b02 1), the only verse in print_1960_1975. Photos final 19 Dec: b02 pages 53, 105, 162, 210, spares 135, 236", why: "Founder 19 Dec; a page's tag is read from its own text", before_registration: true}
+  - {date: "2026-12-19", what: "Permission records corrected: بيسان replied for its own books and for دار أمواج (b06); the publishers, which hold the rights, gave permission for b07 (بيسان) and b09 (Stampa Media), not the authors. Credit lines name them; the 10 credit lines confirmed by the Founder", why: "Founder 19 Dec; the earlier fields named repliers not on record", before_registration: true}
 results: null
