@@ -15,7 +15,7 @@ Measures, each summed over pages (errors over truth characters) and given as a p
   base_cer_theirs    edit distance on Waraqa's own base_text (diacritics removed; ي/ى/ئ, ة/ه, hamza forms of alef and
                      ؤ folded; digits folded; punctuation removed), whitespace collapsed, as in its eval/benchmark.py
   letter_cer         diacritics removed, nothing folded: every letter, hamza form, ي/ى, ة/ه, digit and punctuation mark
-                     stays distinct
+                     stays distinct; a space before closing or after opening punctuation is dropped in both texts
   strict_cer_theirs  edit distance on Waraqa's normalize_label (NFC, diacritics and punctuation kept), whitespace collapsed
   der                over letters aligned to the same letter in the truth: the share whose set of diacritics differs,
                      counted where the truth or the output carries at least one diacritic
@@ -81,9 +81,19 @@ def their_strict(text: str) -> str:
     return " ".join(normalize_label(text).split())
 
 
+CLOSING_PUNCT = ".,:;!?،؛؟»)]"
+OPENING_PUNCT = "«(["
+SPACE_BEFORE_CLOSING = re.compile(r" ([" + re.escape(CLOSING_PUNCT) + r"])")
+SPACE_AFTER_OPENING = re.compile(r"([" + re.escape(OPENING_PUNCT) + r"]) ")
+
+
 def common(text: str) -> str:
-    """NFC, tatweel removed, every run of whitespace (line breaks included) made one space."""
-    return " ".join(unicodedata.normalize("NFC", text).replace("ـ", "").split())
+    """NFC, tatweel removed, every run of whitespace (line breaks included) made one space, and no space before closing
+    punctuation or after opening punctuation: print does not show those spaces reliably, so they are not scored (A194).
+    A space between two words still counts."""
+    s = " ".join(unicodedata.normalize("NFC", text).replace("ـ", "").split())
+    s = SPACE_BEFORE_CLOSING.sub(r"\1", s)
+    return SPACE_AFTER_OPENING.sub(r"\1", s)
 
 
 def letters(text: str) -> str:
