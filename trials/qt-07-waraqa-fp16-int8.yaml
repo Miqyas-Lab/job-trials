@@ -150,11 +150,17 @@ pages:
 ground_truth:
   draft: >
     An AI model, chosen on the three-page pilot, types the first draft of each page. It is named by its exact model ID,
-    neutrally, in the method section only, as a pre-correction typing draft that was not evaluated (A187).
+    neutrally, in the method section only, as a pre-correction typing draft that was not evaluated (A187). The pilot
+    chose gemini-4-neon. The other pilot model, claude-sonnet-5-5, types the second proofreader's starting draft for
+    their 10 pages, and is named the same way.
   proofreading: >
     One paid proofreader checks every page against its scan, letters and tashkeel. A second, working independently,
-    checks 10 pages (5 from each set); their agreement on letters and on diacritics is published, and their
-    differences on those pages are settled against the scan.
+    checks 10 pages (5 from each set), starting from the other model's draft of those pages and without seeing the
+    first correction (CSO-ADR-010), so the two do not share one draft's misses. Their agreement on letters and on
+    diacritics is published, described as corrections of two different drafts; their differences on those pages are
+    settled against the scan; and the share of settled places where the first correction was wrong is published as
+    the limit on the 20 pages corrected once. A mark printed between two letters is written on the letter the word
+    gives it.
   blind_audit: >
     Every place where the FP16 and INT8 outputs differ, on every page and both paths, is shown to a reviewer with the
     scan and the two readings in random order, unlabelled. The reviewer marks which reading matches the page: the
@@ -239,4 +245,5 @@ amendments:
   - {date: "2026-12-19", what: "pilot: the three pages, both draft models, each page corrected from both drafts, the choice rule and the cost halt written out", why: "how CSO-ADR-004 D3's choice of draft model is made, fixed before any draft is read", before_registration: true}
   - {date: "2026-12-19", what: "dash convention for the truth (U+002D) and for the drafts sent to the proofreader; published images without photo metadata", why: "the two pilot drafts differed in 82 dashes that look the same in print; the originals hold the photo location", before_registration: true}
   - {date: "2026-12-20", what: "a space beside punctuation is not scored (dropped in the truth and both outputs); a space between words is", why: "in the pilot, 17 of the 56 differences between the two corrections of a page were such spaces, and each correction kept its draft's: the truth's spacing came from the draft model, not the page", before_registration: true}
+  - {date: "2026-12-20", what: "the second proofreader starts from the other pilot model's draft of their 10 pages (CSO-ADR-010); the pilot's choice of draft model recorded; a mark printed between two letters goes on the letter the word gives it", why: "in the pilot each correction kept its own draft's reading at 34 of the 56 places where the two differed, so two corrections of one draft would share its misses", before_registration: true}
 results: null
