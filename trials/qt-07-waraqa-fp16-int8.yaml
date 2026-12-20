@@ -143,6 +143,9 @@ pages:
     Waraqa's own page scorer. The truth is written in the printed reading order, main text before footnotes. A printed
     dash of any length is typed as "-" (U+002D), because print does not show which dash it is; the drafts are given to
     the proofreader with their dashes changed the same way (both drafts, the change counted and kept).
+    A space before closing punctuation (. , : ; ! ? ، ؛ ؟ » ) ]) or after opening punctuation (« ( [) is not scored:
+    the scorer drops it in the truth and in both outputs, because print does not show it reliably. A space between two
+    words is scored. Waraqa's own strict measure is left as Waraqa computes it.
 
 ground_truth:
   draft: >
@@ -235,4 +238,5 @@ amendments:
   - {date: "2026-12-19", what: "No developer preview either: the draft is not sent before publication; corrections after it follow the errata policy; disclosure updated", why: "CSO-ADR-009, extended by the Founder the same day", before_registration: true}
   - {date: "2026-12-19", what: "pilot: the three pages, both draft models, each page corrected from both drafts, the choice rule and the cost halt written out", why: "how CSO-ADR-004 D3's choice of draft model is made, fixed before any draft is read", before_registration: true}
   - {date: "2026-12-19", what: "dash convention for the truth (U+002D) and for the drafts sent to the proofreader; published images without photo metadata", why: "the two pilot drafts differed in 82 dashes that look the same in print; the originals hold the photo location", before_registration: true}
+  - {date: "2026-12-20", what: "a space beside punctuation is not scored (dropped in the truth and both outputs); a space between words is", why: "in the pilot, 17 of the 56 differences between the two corrections of a page were such spaces, and each correction kept its draft's: the truth's spacing came from the draft model, not the page", before_registration: true}
 results: null
