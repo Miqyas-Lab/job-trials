@@ -162,9 +162,10 @@ ground_truth:
     the limit on the 20 pages corrected once. A mark printed between two letters is written on the letter the word
     gives it.
   second_proofreader_pages: >
-    b02_p210, b02_p53, b03_p1092, b04_p394, b05_p521 (print_1960_1975); b06_p138, b08_p120, b09_p24, b09_p72, b11_p92
+    b02_p210, b02_p53, b03_p1092, b04_p394, b05_p434 (print_1960_1975); b06_p70, b08_p120, b09_p24, b09_p72, b11_p92
     (print_1988_2016). Drawn 20 Dec before any of their drafts was read: Python random.Random(20261220), 5 per set from
-    the sorted page ids of that set less the pilot pages, sets in sorted order.
+    the sorted page ids of that set less the pilot pages, sets in sorted order. b05_p434 and b06_p70 took the places of
+    b05_p521 and b06_p138 when those pages were replaced (21 Dec).
   blind_audit: >
     Every place where the FP16 and INT8 outputs differ, on every page and both paths, is shown to a reviewer with the
     scan and the two readings in random order, unlabelled. The reviewer marks which reading matches the page: the
@@ -251,4 +252,5 @@ amendments:
   - {date: "2026-12-20", what: "a space beside punctuation is not scored (dropped in the truth and both outputs); a space between words is", why: "in the pilot, 17 of the 56 differences between the two corrections of a page were such spaces, and each correction kept its draft's: the truth's spacing came from the draft model, not the page", before_registration: true}
   - {date: "2026-12-20", what: "the second proofreader starts from the other pilot model's draft of their 10 pages (CSO-ADR-010); the pilot's choice of draft model recorded; a mark printed between two letters goes on the letter the word gives it", why: "in the pilot each correction kept its own draft's reading at 34 of the 56 places where the two differed, so two corrections of one draft would share its misses", before_registration: true}
   - {date: "2026-12-20", what: "the second proofreader's 10 pages drawn (seed 20261220, 5 per set, pilot pages left out)", why: "fixed before any of their drafts is read", before_registration: true}
+  - {date: "2026-12-21", what: "5-gram check run on the drafts of all 30 pages (checked again on the final text before registration): b05_p521 and b06_p138 matched the rebuilt corpus and are replaced by their book's spares, b05_p434 and b06_p70; b06's nearer spare, p115, matched too; the replacements take their places among the second proofreader's 10", why: "the out_of_training rule: a page with any direct 5-gram match is replaced before registration (the matches were a stock phrase and chains of names)", before_registration: true}
 results: null
