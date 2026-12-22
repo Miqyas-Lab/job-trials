@@ -10,10 +10,11 @@
   "fp16": "models/v1.onnx",
   "int8": "models/v1-int8.onnx"
  },
- "model_sha256": [
-  "4b365feb518204c465543c94174d839234c07d3f00444d1ed9b7d963ee3b65d5",
-  "37acb6288f5d557b0dbf16cbd864baa7aedd6cd10e630fbf8f4f2b5ce5b9f8a6"
- ],
+ "checkpoint_sha256": {
+  "fp16": "4b365feb518204c465543c94174d839234c07d3f00444d1ed9b7d963ee3b65d5",
+  "int8": "37acb6288f5d557b0dbf16cbd864baa7aedd6cd10e630fbf8f4f2b5ce5b9f8a6"
+ },
+ "model_provenance": "findings/qt07-waraqa-fp16-int8/model_provenance.txt",
  "pages": {
   "count": 30,
   "books": 10,
