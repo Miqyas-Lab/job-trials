@@ -1,0 +1,151 @@
+{
+ "trial": "qt-07-waraqa-fp16-int8",
+ "waraqa_commit": "48142bd",
+ "seed": 42,
+ "sha256": {
+  "shard_shamela": "6189390588c986af5a8fa96e4fbf62f48ed0a7491821cd5bde91229837b3b3a5",
+  "shard_hindawi": "3cb4337f657e58a3589a84dbab7e7084147703598037ccd4d73d1c1d9e7964c6",
+  "corpus_default": "fab97bef5bf7d4e39e5b3715c0dccf2350ab05c51b35ff8e5f72ab079cf19b16",
+  "corpus_no_exclusion": "59401893693afae537247bfd3535ff38747526e2687e1f867f3443d472766ee5"
+ },
+ "corpus_lines": {
+  "default": 169783,
+  "no_exclusion": 250000
+ },
+ "schemas": {
+  "shamela": {
+   "columns": [
+    "title",
+    "page",
+    "text"
+   ],
+   "title_column": "title"
+  },
+  "hindawi": {
+   "columns": [
+    "BookLink",
+    "BookName",
+    "AuthorName",
+    "AboutBook",
+    "ChapterLink",
+    "ChapterName",
+    "ChapterText",
+    "AboutAuthor"
+   ],
+   "title_column": "BookName"
+  }
+ },
+ "rows": {
+  "shamela": {
+   "rows": 168950,
+   "titles": 452
+  },
+  "hindawi": {
+   "rows": 16607,
+   "titles": 1147
+  }
+ },
+ "books": [
+  {
+   "id": "b01",
+   "title": "ملوك العرب، ج1",
+   "searched_as": "ملوك العرب",
+   "candidates": [
+    {
+     "shard": "hindawi",
+     "match": "exact",
+     "shard_title": "ملوك العرب",
+     "rows": 11,
+     "book_5grams": 136942,
+     "in_corpus": {
+      "default": 9,
+      "no_exclusion": 38
+     }
+    }
+   ],
+   "verdict": "DROP (exact title in a shard; CSO-ADR-008 D5)"
+  },
+  {
+   "id": "b02",
+   "title": "سليمان البستاني والإلياذة",
+   "searched_as": "سليمان البستاني والإلياذة",
+   "candidates": [],
+   "verdict": "clear (no title match)"
+  },
+  {
+   "id": "b03",
+   "title": "الرائد",
+   "searched_as": "الرائد",
+   "candidates": [],
+   "verdict": "clear (no title match)"
+  },
+  {
+   "id": "b04",
+   "title": "المنجد الأبجدي",
+   "searched_as": "المنجد الأبجدي",
+   "candidates": [],
+   "verdict": "clear (no title match)"
+  },
+  {
+   "id": "b05",
+   "title": "الأيام، ج1",
+   "searched_as": "الأيام",
+   "candidates": [
+    {
+     "shard": "hindawi",
+     "match": "contains",
+     "shard_title": "الأيام الخضراء",
+     "rows": 16,
+     "book_5grams": 21833,
+     "in_corpus": {
+      "default": 3,
+      "no_exclusion": 5
+     }
+    }
+   ],
+   "verdict": "REVIEW (partial matches only)"
+  },
+  {
+   "id": "b06",
+   "title": "تطور منصب قاضي القضاة في الفترتين البويهية والسلجوقية",
+   "searched_as": "تطور منصب قاضي القضاة في الفترتين البويهية والسلجوقية",
+   "candidates": [],
+   "verdict": "clear (no title match)"
+  },
+  {
+   "id": "b07",
+   "title": "دم في الخواء",
+   "searched_as": "دم في الخواء",
+   "candidates": [],
+   "verdict": "clear (no title match)"
+  },
+  {
+   "id": "b08",
+   "title": "الإنسان العالمي",
+   "searched_as": "الإنسان العالمي",
+   "candidates": [],
+   "verdict": "clear (no title match)"
+  },
+  {
+   "id": "b09",
+   "title": "المنسيّون، ج1",
+   "searched_as": "المنسيّون",
+   "candidates": [],
+   "verdict": "clear (no title match)"
+  },
+  {
+   "id": "b10",
+   "title": "البحث عن عالمين",
+   "searched_as": "البحث عن عالمين",
+   "candidates": [],
+   "verdict": "clear (no title match)"
+  },
+  {
+   "id": "b11",
+   "title": "قاب جرحين",
+   "searched_as": "قاب جرحين",
+   "candidates": [],
+   "verdict": "clear (no title match)"
+  }
+ ]
+}

@@ -1,0 +1,304 @@
+# Quick Trial 7 (qt-07). Pre-registered before any page of the set was run. Numbers only, no verdict.
+id: qt-07-waraqa-fp16-int8
+type: quick-trial            # numbers only: no verdict word, no verdict label, no verdict colour (standard v1.3, Quick Trials)
+status: registered
+date_registered: 2026-12-22
+approved_by: Miqyas Lab
+approved_on: 2026-12-22
+standard: Job Trial Standard v1.3
+label: "تجربة سريعة · استكشافية / Quick Trial · exploratory"   # on every artefact
+question_ar: هل يغيّر تكميم «ورقة» إلى INT8 دقّة الحروف والتشكيل وسرعة القراءة مقارنةً بـ FP16، على صفحات لم يُدرَّب عليها؟
+question: >
+  Does quantising the Waraqa v1 line reader to INT8 change its accuracy on letters and on tashkeel, or its speed,
+  compared with FP16, on printed Arabic pages it was not trained on?
+why: >
+  Waraqa's developer publishes INT8 results on base letters only, scored with a measure that folds ي/ى, ة/ه and the
+  hamza forms, on three sets, and a speed ratio on unnamed hardware. No INT8 result with tashkeel is published. In the
+  release thread on X, Miqyas asked how much tashkeel accuracy INT8 loses, the developer welcomed an independent test
+  of both versions, and Miqyas committed to run it as worded below.
+promise:
+  text_ar: >
+    اتفقنا, سنختبر FP16 وINT8 على صفحات تراث وكتب حديثة من خارج بيانات التدريب، ونقيس الخطأ في الحروف والتشكيل،
+    والسرعة على معالج قديم وعلى Apple Silicon. وسننشر المنهجية والنتائج كاملةً، ونرسلها لك قبل النشر للاطلاع.
+  link: https://x.com/miqyaslab/status/2132837243287179274   # 2026-12-15 13:56 UTC
+  thread:                    # times read from the post IDs
+    - {who: Miqyas, post: question, at: "2026-12-15 13:33 UTC", link: "https://x.com/miqyaslab/status/2132831530129281422"}
+    - {who: developer, post: answer, at: "2026-12-15 13:40 UTC", link: "https://x.com/alihfadel/status/2132833231825461339"}
+    - {who: Miqyas, post: commitment, at: "2026-12-15 13:56 UTC", link: "https://x.com/miqyaslab/status/2132837243287179274"}
+  change: >
+    The promise named turath pages. The trial uses printed books from 1960 to 2016 instead, with no turath (CSO-ADR-008,
+    18 Dec 2026); the developer was told on 18 Dec and agreed. Every artefact says so.
+job: "Reading printed Arabic book pages into text (OCR). Not a simulated workplace."
+not_a_job_trial: >
+  This is a promised single-model test, not a Job Trial: no simulator, no episodes, no dev/test split. Fields of the
+  standard that do not apply are left out, and the page says so.
+inclusion: >
+  Standard §4 admits open-weight models that claim Arabic and run in llama.cpp. Waraqa is open (apache-2.0) and made
+  for Arabic, but it is an OCR model that runs in ONNX Runtime. It is tested under a dated exception, for this trial
+  only, because Miqyas promised to test it. §4 is unchanged. The older x86 machine is likewise outside the v1.3
+  hardware ladder and is used only because the promise names an old processor. Every artefact says: "tested because
+  we promised to".
+
+model:
+  name: Waraqa v1
+  package: "waraqa 0.1.2 from PyPI (wheel sha256 45cb03a2f4e02ad9d47ec803cf990d07f3a26861bd943957993d4c8408bae0f1)"
+  source: "github.com/ieasybooks/waraqa at 48142bd (2026-12-14), release 0.1.2"
+  licence: "apache-2.0; allows evaluation and publication of results"
+  arabic_claim: "printed Arabic books, modern and classical (README); this trial tests books printed 1960-2016"
+  checkpoints:               # the only thing that differs between the two arms
+    - version: v1
+      file: models/v1.onnx
+      described: "FP16 weights (README: 24.3 MB, the default)"
+    - version: v1-int8
+      file: models/v1-int8.onnx
+      described: "ONNX Runtime dynamic quantisation, per-tensor QInt8 weights (train/quantize.py; README: 14.4 MB)"
+  shared_models: >
+    The line finder, layout, table, couplet and Latin-fallback models are the same files in both arms.
+  pins: >
+    The model files of ieasybooks-org/waraqa at revision e4832897906b6de6fdbe4245653031ddc70ede33 on Hugging Face (the
+    files are unchanged since their upload of 12 Dec, 6b7b57c; later commits change only the README), downloaded by
+    scripts/qt07_run.py fetch. sha256: models/v1.onnx 4b365feb518204c465543c94174d839234c07d3f00444d1ed9b7d963ee3b65d5;
+    models/v1-int8.onnx 37acb6288f5d557b0dbf16cbd864baa7aedd6cd10e630fbf8f4f2b5ce5b9f8a6; book/lines.onnx
+    6e58ad7b36ebe196f8dfabc26bb5a47e2dde247d8aba0c084149a00ef67af85e; book/layout.onnx
+    5ce841cb310364d095f77e3093f5c105f87ee31292b3699cc8827713740b399e; book/couplets.onnx
+    dde9a28ca81d40702cce02293f76321425727a976eb74cddb74b15693f649139; book/tables.onnx
+    d57a942af6a2f57d6a4a0372573c696a2379bf5857c45e2ac69993f3b334514b; book/english.onnx
+    4fe33db7096d5f684c4432f857f395c82a6cdfae783bee493aff207ee1e888fb. Before the first page each machine writes the
+    revision, every model file's sha256 and the package and Python versions to results/qt07/<machine>/pins.txt; a
+    model file, revision or package version that differs from trials/qt-07/pins_expected.json stops the run.
+  environment: >
+    The same versions on every machine: Python 3.13.18 and scripts/qt07_requirements.txt (waraqa 0.1.2, onnxruntime
+    1.32.0, numpy 2.5.5, opencv-python-headless 5.1.0.95, pillow 13.0.0 and the rest, exactly). On Apple Silicon these
+    wheels need macOS 15 or later.
+  settings: >
+    As released. Input: each page's published JPEG (from the photo, orientation applied, quality 95, no metadata), the
+    same file the proofreaders read, checked against jpg_sha256 in pages.csv. Page path: the command line, once per
+    book with that book's pages in page order, so the book-level rules (running headers found across a book's pages,
+    which the truth also leaves out) see them as a user's book run would: `waraqa <pages> --page --workers 4 --version
+    v1|v1-int8 --model-dir <the pinned files> -o <folder>`. --page is required for image files and --model-dir makes the
+    run use the pinned files; no other flag. Each page's text is its record in book.jsonl. Line path: each page's lines
+    are found by book/lines.onnx and cropped by Waraqa's own line_crop, in a separate process for each checkpoint; both
+    read the same crops with recognize(crop=False, split=False), as the page pipeline calls it; each checkpoint's line
+    readings are put in the reading order, roles and verse pairs of the FP16 page run, so only the reader differs.
+developer_check: >
+  None (CSO-ADR-009, 19 Dec 2026). The developer did not review the configuration; the method is Miqyas's alone. The
+  setup is taken from Waraqa's README and code at 48142bd and the developer's public release thread, and registration
+  waits for no one outside Miqyas.
+
+pages:
+  decided_by: "CSO-ADR-008 (18 Dec 2026): the Founder's eleven books, and only these; replaces CSO-ADR-004 D2 and CSO-ADR-005 item 5"
+  sets:
+    print_1960_1975: {pages: 11, books: 4, note: "mostly metal type; two dictionaries, heavily vowelled; b01 dropped (D5)"}
+    print_1988_2016: {pages: 19, books: 6, note: "computer typesetting; two books of verse (b07, b11); takes b01's 4 pages (A190, option A)"}
+  per_book: "2 to 4 pages from each book (the pages field below), 2 from each dictionary; fixed in pages.csv before registration"
+  books:                     # read from each book's title and imprint pages, photographed by the Founder on 18 Dec
+    - {id: b01, set: print_1960_1975, title: "ملوك العرب، ج1", author: "أمين الريحاني (d. 1940)", edition: "4th, Beirut 1960", publisher: "دار الريحاني للطباعة والنشر", layout: prose, pages: 0, dropped: "the same work is in Hindawi shard 0 (أمين الريحاني, hindawi.org/books/83158373), the shard Waraqa's corpus samples; CSO-ADR-008 D5; results/qt07/corpus_check.json, 18 Dec"}
+    - {id: b02, set: print_1960_1975, title: "سليمان البستاني والإلياذة", author: "جوزف الهاشم", edition: "2nd, September 1960", publisher: "مكتبة المدرسة ودار الكتاب اللبناني", layout: prose, page_layouts: {"210": verse}, pages: 4,
+       permission: "granted 18 Dec by دار الكتاب اللبناني, on condition of the credit below and testing use (A190)",
+       credit_ar: "من كتاب «سليمان البستاني والإلياذة» لجوزف الهاشم، الطبعة الثانية، أيلول 1960، مكتبة المدرسة ودار الكتاب اللبناني. استُخدمت لأغراض الاختبار بإذن من دار الكتاب اللبناني.",
+       credit_en: "From «سليمان البستاني والإلياذة» by جوزف الهاشم (2nd, September 1960, مكتبة المدرسة ودار الكتاب اللبناني). Used for testing purposes with the permission of دار الكتاب اللبناني."}
+    - {id: b03, set: print_1960_1975, title: "الرائد", author: "جبران مسعود", edition: "2nd, Beirut 1967", publisher: "دار العلم للملايين", layout: dictionary, pages: 2,
+       permission: "granted 18 Dec by دار العلم للملايين, on condition of the credit below and testing use (A190)",
+       credit_ar: "من معجم «الرائد» لجبران مسعود، الطبعة الثانية، بيروت 1967، دار العلم للملايين. استُخدمت لأغراض الاختبار بإذن من دار العلم للملايين.",
+       credit_en: "From «الرائد» by جبران مسعود (2nd, Beirut 1967, دار العلم للملايين). Used for testing purposes with the permission of دار العلم للملايين."}
+    - {id: b04, set: print_1960_1975, title: "المنجد الأبجدي", author: "دار المشرق", edition: "1st, Beirut 1967", publisher: "دار المشرق", layout: dictionary, pages: 2,
+       permission: "granted 18 Dec by دار المشرق, on condition of the credit below and testing use (A190)",
+       credit_ar: "من «المنجد الأبجدي»، الطبعة الأولى، بيروت 1967، دار المشرق. استُخدمت لأغراض الاختبار بإذن من دار المشرق.",
+       credit_en: "From «المنجد الأبجدي» (1st, Beirut 1967, دار المشرق). Used for testing purposes with the permission of دار المشرق."}
+    - {id: b05, set: print_1960_1975, title: "الأيام، ج1", author: "طه حسين", edition: "1st, 1973", publisher: "دار الكتاب اللبناني", layout: prose, pages: 3,
+       permission: "granted 18 Dec by دار الكتاب اللبناني, on condition of the credit below and testing use (A190)",
+       credit_ar: "من كتاب «الأيام»، الجزء الأول، لطه حسين، الطبعة الأولى 1973، دار الكتاب اللبناني. استُخدمت لأغراض الاختبار بإذن من دار الكتاب اللبناني.",
+       credit_en: "From «الأيام» by طه حسين (1st, 1973, دار الكتاب اللبناني). Used for testing purposes with the permission of دار الكتاب اللبناني."}
+    - {id: b06, set: print_1988_2016, title: "تطور منصب قاضي القضاة في الفترتين البويهية والسلجوقية", author: "صفية سعادة", edition: "1st, 1988", publisher: "دار أمواج", layout: prose, pages: 3,
+       permission: "granted 18 Dec by بيسان للنشر والتوزيع on behalf of دار أمواج, on condition of the credit below and testing use (A190)",
+       credit_ar: "من كتاب «تطور منصب قاضي القضاة في الفترتين البويهية والسلجوقية» للدكتورة صفية سعادة، الطبعة الأولى 1988، دار أمواج. استُخدمت لأغراض الاختبار بإذن من بيسان للنشر والتوزيع، بالنيابة عن دار أمواج.",
+       credit_en: "From «تطور منصب قاضي القضاة في الفترتين البويهية والسلجوقية» by صفية سعادة (1st, 1988, دار أمواج). Used for testing purposes with the permission of بيسان للنشر والتوزيع, on behalf of دار أمواج."}
+    - {id: b07, set: print_1988_2016, title: "دم في الخواء", author: "سعيد الحوماني", edition: "1st, 1996", publisher: "بيسان", layout: verse, pages: 4,
+       permission: "granted 18 Dec by بيسان للنشر والتوزيع, which holds the rights, on condition of the credit below and testing use (A190)",
+       credit_ar: "من ديوان «دم في الخواء» لسعيد الحوماني، الطبعة الأولى 1996، بيسان للنشر والتوزيع والإعلام. استُخدمت لأغراض الاختبار بإذن من بيسان للنشر والتوزيع.",
+       credit_en: "From «دم في الخواء» by سعيد الحوماني (1st, 1996, بيسان). Used for testing purposes with the permission of بيسان للنشر والتوزيع."}
+    - {id: b08, set: print_1988_2016, title: "الإنسان العالمي", author: "فضيل أبو النصر", edition: "1st, January 2001", publisher: "بيسان", layout: prose, pages: 3,
+       permission: "granted 18 Dec by بيسان للنشر والتوزيع, on condition of the credit below and testing use (A190)",
+       credit_ar: "من كتاب «الإنسان العالمي» لفضيل أبو النصر، الطبعة الأولى، كانون الثاني 2001، بيسان للنشر والتوزيع. استُخدمت لأغراض الاختبار بإذن من بيسان للنشر والتوزيع.",
+       credit_en: "From «الإنسان العالمي» by فضيل أبو النصر (1st, January 2001, بيسان). Used for testing purposes with the permission of بيسان للنشر والتوزيع."}
+    - {id: b09, set: print_1988_2016, title: "المنسيّون، ج1", author: "ندى عيد", edition: "1st, 2012", publisher: "Stampa Media", layout: prose, pages: 3,
+       permission: "granted 18 Dec by Stampa Media, which holds the rights, on condition of the credit below and testing use (A190)",
+       credit_ar: "من كتاب «المنسيّون»، الجزء الأول، لندى عيد، الطبعة الأولى 2012، Stampa Media. استُخدمت لأغراض الاختبار بإذن من Stampa Media.",
+       credit_en: "From «المنسيّون» by ندى عيد (1st, 2012, Stampa Media). Used for testing purposes with the permission of Stampa Media."}
+    - {id: b10, set: print_1988_2016, title: "البحث عن عالمين", author: "أنطوان يزبك", edition: "1st, January 2014", publisher: "بيسان", layout: prose, pages: 3,
+       permission: "granted 18 Dec by بيسان للنشر والتوزيع, on condition of the credit below and testing use (A190)",
+       credit_ar: "من كتاب «البحث عن عالمين» لأنطوان يزبك، الطبعة الأولى، كانون الثاني 2014، بيسان للنشر والتوزيع. استُخدمت لأغراض الاختبار بإذن من بيسان للنشر والتوزيع.",
+       credit_en: "From «البحث عن عالمين» by أنطوان يزبك (1st, January 2014, بيسان). Used for testing purposes with the permission of بيسان للنشر والتوزيع."}
+    - {id: b11, set: print_1988_2016, title: "قاب جرحين", author: "جيهان الكندي", edition: "1st, March 2016", publisher: "بيسان", layout: verse, pages: 3,
+       permission: "granted 18 Dec by بيسان للنشر والتوزيع, on condition of the credit below and testing use (A190)",
+       credit_ar: "من كتاب «قاب جرحين» لجيهان الكندي، الطبعة الأولى، آذار 2016، بيسان للنشر والتوزيع. استُخدمت لأغراض الاختبار بإذن من بيسان للنشر والتوزيع.",
+       credit_en: "From «قاب جرحين» by جيهان الكندي (1st, March 2016, بيسان). Used for testing purposes with the permission of بيسان للنشر والتوزيع."}
+  source: >
+    Every page is a new scan or photograph made by Miqyas for this trial; the device and resolution are recorded. No
+    page comes from a public archive.
+  rights: >
+    Page images and transcriptions are published with the results. Every rights holder gave permission on 18 Dec, on
+    condition that we say the books were used for testing purposes and credit them (A190; the replies are kept by the
+    Founder). Each published page image carries its book's credit_ar line (credit_en on English pages), and the
+    findings page lists all of them. Published images carry no photo metadata. Nothing is used privately.
+  out_of_training:
+    image: "new scans only, as above"
+    text: >
+      Waraqa's training corpus is rebuilt with its own data/build_corpus.py at 48142bd (defaults, seed 42). A page
+      with any direct 5-gram match against it is replaced before registration. The label files of its real training
+      lines are not published, so the full text of the sources they are drawn from is checked instead
+      (seemorg/books-ocr shards 0-2 at ca9e2ab0; the four freococo/ocr_arabic_books books at 81ed12e6); a match there
+      is reported, not replaced: b04_p394 «من غير ان يكون له» and b04_p783 «في القول او الفعل او», one stock phrase
+      each (normalised as the check reads them). A book whose title appears in the Shamela or Hindawi shards it samples is dropped, whatever the
+      edition (the risk is the text, not the print), and its pages are spread over the other books.
+    font: >
+      The typeface of each page is recorded where it can be identified, and marked when it is in data/fetch_fonts.py's
+      catalogue, so the results can be split by seen and unseen fonts.
+  manifest: "trials/qt-07/pages.csv: page_id, book_id, set, layout, title, edition, year, press, image sha256 (at registration)"
+  layouts: >
+    prose; dictionary (dense multi-column, b03 and b04); verse (b07, b11, and b02 page 210). A page is tagged by its own text: page_layouts overrides the book's layout for that page. Every layout is scored and counted in the totals,
+    and dictionary and verse pages also get their own line. Tables stay out of scope.
+  scored_text: >
+    Main text, commentary, footnotes, headings and verse. Running headers and page numbers are not scored, as in
+    Waraqa's own page scorer. The truth is written in the printed reading order, main text before footnotes. A printed
+    dash of any length is typed as "-" (U+002D), because print does not show which dash it is; the drafts are given to
+    the proofreader with their dashes changed the same way (both drafts, the change counted and kept).
+    A space before closing punctuation (. , : ; ! ? ، ؛ ؟ » ) ]) or after opening punctuation (« ( [) is not scored:
+    the scorer drops it in the truth and in both outputs, because print does not show it reliably. A space between two
+    words is scored. A group made only of ornament symbols (* * *, ❖, •) is not scored either: ornaments are not text
+    and their shape cannot be typed faithfully; a symbol on a word, such as a footnote asterisk, is scored. Every quote
+    shape (straight or curly) reads as one mark, as dashes do; « » stay a different mark. Waraqa's own
+    strict measure is left as Waraqa computes it.
+
+ground_truth:
+  draft: >
+    An AI model, chosen on the three-page pilot, types the first draft of each page. It is named by its exact model ID,
+    neutrally, in the method section only, as a pre-correction typing draft that was not evaluated (A187). The pilot
+    chose gemini-4-neon. The other pilot model, claude-sonnet-5-5, types the second proofreader's starting draft for
+    their 10 pages, and is named the same way.
+  proofreading: >
+    One paid proofreader checks every page against its scan, letters and tashkeel. A second, working independently,
+    checks 10 pages (5 from each set), starting from the other model's draft of those pages and without seeing the
+    first correction (CSO-ADR-010), so the two do not share one draft's misses. Their agreement on letters and on
+    diacritics is published, described as corrections of two different drafts; their differences on those pages are
+    settled against the scan; and the share of settled places where the first correction was wrong is published as
+    the limit on the 20 pages corrected once. A mark printed between two letters is written on the letter the word
+    gives it.
+  second_proofreader_pages: >
+    b02_p210, b02_p53, b03_p1092, b04_p394, b05_p434 (print_1960_1975); b06_p70, b08_p120, b09_p24, b09_p72, b11_p92
+    (print_1988_2016). Drawn 20 Dec before any of their drafts was read: Python random.Random(20261220), 5 per set from
+    the sorted page ids of that set less the pilot pages, sets in sorted order. b05_p434 and b06_p70 took the places of
+    b05_p521 and b06_p138 when those pages were replaced (21 Dec).
+  fixed_before_runs: >
+    The truth of all 30 pages was final before registration: the sha256 of each page's truth file is in
+    trials/qt-07/truth_sha256.csv (pilot 3, two proofreaders 10, one proofreader 17). The texts are published with the
+    results and must match it; no truth file changes after any output is seen, except under the errata policy.
+  blind_audit: >
+    Every place where the FP16 and INT8 outputs differ, on every page and both paths, is shown to a reviewer with the
+    scan and the two readings in random order, unlabelled. The reviewer marks which reading matches the page: the
+    first, the second, neither, or both.
+  reviewers: "paid; IP assignment, NDA and a pledge not to use AI tools; never named"
+
+measures:
+  scorer: "scripts/qt07_score.py (written and tested before registration; its docstring defines every measure)"
+  list: [base_cer_theirs, letter_cer, strict_cer_theirs, der, der_marked]
+  output_difference: "letter and strict edit distance between the FP16 and INT8 texts; aligned letters whose diacritics differ"
+  comparison: "Waraqa's eval/benchmark.py at 48142bd is also run on the page path, base and strict, for comparison."
+  headline: >
+    The difference INT8 minus FP16, in percentage points with its interval, on der and letter_cer, page path, all
+    30 pages, on the Apple machine. Every other measure, path, set, layout and machine is reported in the same table,
+    and the per-book numbers are published.
+paths:
+  line: "both checkpoints read byte-identical line crops, assembled in the FP16 page run's order; isolates the quantised reader"
+  page: "the full book pipeline, end to end, as a user runs it"
+statistics: >
+  95% confidence interval by bootstrap over books, 4,000 draws, seed 7, for each checkpoint and for the paired difference. A difference is
+  reported with its interval; "no loss" is never written when the interval is wide.
+
+sampling: >
+  None to set: Waraqa reads by greedy CTC decoding (src/waraqa/ocr.py in 0.1.2, as released), with no temperature or
+  sampling option, so both checkpoints run as the maker ships them; every run is repeated 3 times and must give
+  identical text.
+split: "test only: all 30 pages, a public set (the page images and their truth are published with the results); no private held-out set (CSO-ADR-004 D2)"
+stop_rules:
+  - "a model file, revision or package version that differs from trials/qt-07/pins_expected.json stops that machine before any page"
+  - "the harness check page (b06_p115s) fails to run: stop"
+  - "a repeat whose text differs from the first repeat stops the run"
+  - "line crops that differ between the two checkpoints stop the run"
+  - "the older x86 pod's CPU is not a first-generation EPYC with AVX2 and no AVX-512 or VNNI: that pod is not used; if none can be had, the machine is dropped and the developer told before any run"
+  - "the projected cost passing the cap (CSO-ADR-004 D1): halt and report"
+
+machines:
+  apple:
+    what: "Mac mini M4, rented"
+    recorded: "chip, memory, macOS version, power mode"
+  older_x86:
+    what: >
+      A RunPod pod whose host CPU, read on the pod, is a 2017-era x86 server chip (AMD EPYC 7551, 7601, 7281 or
+      7351P class: AVX2, no AVX-512, no VNNI), limited to 4 threads (every step under taskset -c 0-3). It is called "an older x86 server processor",
+      not a laptop. If no such pod can be had, this machine is dropped and the developer is told before any run.
+    recorded: "lscpu verbatim (model, cores, flags), memory, OS"
+  modern_x86:
+    what: "not run: the 5-gram check ran on Miqyas's own workspace, not on a RunPod pod"
+speed:
+  line_latency: "1 thread; milliseconds per line, median and 90th percentile, after a 20-line warm-up"
+  page_throughput: "--workers 4, and all cores; seconds per page"
+  cold_start: "loading all of a checkpoint's models from disk, timed separately; downloads not timed"
+  memory: "peak resident memory, summed over the waraqa process and all its workers, sampled every 50 ms"
+  repeats: "3, plugged in, other programs closed"
+cross_machine: "accuracy is computed on every machine; we report whether each checkpoint's text is identical across machines"
+
+validity:
+  - "every machine runs scripts/run_qt07.sh (setup, inputs, check, run, pack); Python 3.13.18 is installed by uv 0.14.0"
+  - "model sha256, revision and package versions match trials/qt-07/pins_expected.json on every machine"
+  - "every page run is repeated 3 times (the speed repeats); a repeat whose text differs stops the run"
+  - "line crops are byte-identical across the two checkpoints"
+  - "one page outside the set, b06_p115s, is run and scored first as a harness check (in Miqyas's workspace before registration); each machine runs it first and compares its text with that run; it is not reported as a result"
+pilot: >
+  Three pages are proofread first, to fix the time per page and to choose the draft model: b03_p546 (dictionary,
+  1967), b02_p105 (prose with vowelled verse, 1960) and b08_p40 (prose, 2001). Both models CSO-ADR-004 D3 allows,
+  claude-sonnet-5-5 and gemini-4-neon, draft all three from the same image and instructions (scripts/qt07_images.py,
+  scripts/qt07_draft.py; the book is not named to the model). The proofreader corrects each pilot page twice, once from
+  each draft, on different days, the Claude draft first for b03_p546 and b08_p40 and the Gemini draft first for
+  b02_p105. The two corrected versions of each page are compared and every difference settled against the scan; that is
+  the pilot pages' truth. The model whose drafts are closer to it, by letters plus diacritics changed summed over the
+  three pages, drafts the other 27; a tie goes to the cheaper. The time per page is the mean time of correcting the
+  chosen model's drafts. If the projected cost of all the proofreading and the blind audit passes the cap
+  CSO-ADR-004 D1 set, the work halts and is reported. The full proofreading starts only after the pilot.
+
+publish: >
+  A findings page and scorecard in this repository, numbers only, with the Quick Trial label; raw outputs per page,
+  checkpoint, path and machine; the scans; both scorers' outputs; the proofreaders' agreement; the blind audit.
+  An X thread as a reply in the developer's release thread, and a short comment on the model's Hugging Face page.
+preview: >
+  None (CSO-ADR-009, 19 Dec 2026). The developer does not see the draft before publication. Errors found afterwards
+  are corrected under the errata policy (docs/errata_policy.md, miqyaslab.com/errata/), each logged publicly with its
+  reason.
+disclosure: >
+  Tested because Miqyas promised to. Miqyas receives no money from the developer. The developer did not review the
+  configuration or the results before publication; the method is Miqyas's alone.
+
+preregistration_commit: null  # the commit that sets status: registered
+amendments:
+  - {date: "2026-12-18", what: "pages: the Founder's eleven books in two sets by printing era; turath dropped with the developer's agreement; publisher permission; layout tags; title rule whatever the edition; draft model named in the method section", why: "CSO-ADR-008 (A189); A187", before_registration: true}
+  - {date: "2026-12-18", what: "training-data check, part 1 (scripts/qt07_corpus_check.py): b01 ملوك العرب dropped (title in Hindawi shard 0); b05 الأيام clear (only الأيام الخضراء, another book); the other nine clear. Where its pages go is decided before registration", why: "CSO-ADR-008 D5", before_registration: true}
+  - {date: "2026-12-18", what: "b01's 4 pages to print_1988_2016 (11 + 19 pages; every book 2-4); permission from every rights holder, with a credit line per book", why: "A190", before_registration: true}
+  - {date: "2026-12-18", what: "b11 قاب جرحين tagged verse, not prose: its pages are short centred lines in pieces split by ornaments (page 30 photographed 18 Dec). Sets and page counts unchanged; verse pages are now b07 and b11 (7 of 30)", why: "a wrong layout tag from the title pages alone (A93)", before_registration: true}
+  - {date: "2026-12-19", what: "b02 page 210 tagged verse at page level (all verse: the book's vowelled Iliad translation in metal type); the book stays prose. Verse pages now 8 of 30 (b07 4, b11 3, b02 1), the only verse in print_1960_1975. Photos final 19 Dec: b02 pages 53, 105, 162, 210, spares 135, 236", why: "Founder 19 Dec; a page's tag is read from its own text", before_registration: true}
+  - {date: "2026-12-19", what: "Permission records corrected: بيسان replied for its own books and for دار أمواج (b06); the publishers, which hold the rights, gave permission for b07 (بيسان) and b09 (Stampa Media), not the authors. Credit lines name them; the 10 credit lines confirmed by the Founder", why: "Founder 19 Dec; the earlier fields named repliers not on record", before_registration: true}
+  - {date: "2026-12-19", what: "No developer configuration check: developer_check, the header, settings and disclosure now say the developer did not review the configuration and the method is Miqyas's alone; the 5-working-day factual preview is unchanged", why: "CSO-ADR-009", before_registration: true}
+  - {date: "2026-12-19", what: "No developer preview either: the draft is not sent before publication; corrections after it follow the errata policy; disclosure updated", why: "CSO-ADR-009, extended by the Founder the same day", before_registration: true}
+  - {date: "2026-12-19", what: "pilot: the three pages, both draft models, each page corrected from both drafts, the choice rule and the cost halt written out", why: "how CSO-ADR-004 D3's choice of draft model is made, fixed before any draft is read", before_registration: true}
+  - {date: "2026-12-19", what: "dash convention for the truth (U+002D) and for the drafts sent to the proofreader; published images without photo metadata", why: "the two pilot drafts differed in 82 dashes that look the same in print; the originals hold the photo location", before_registration: true}
+  - {date: "2026-12-20", what: "a space beside punctuation is not scored (dropped in the truth and both outputs); a space between words is", why: "in the pilot, 17 of the 56 differences between the two corrections of a page were such spaces, and each correction kept its draft's: the truth's spacing came from the draft model, not the page", before_registration: true}
+  - {date: "2026-12-20", what: "the second proofreader starts from the other pilot model's draft of their 10 pages (CSO-ADR-010); the pilot's choice of draft model recorded; a mark printed between two letters goes on the letter the word gives it", why: "in the pilot each correction kept its own draft's reading at 34 of the 56 places where the two differed, so two corrections of one draft would share its misses", before_registration: true}
+  - {date: "2026-12-20", what: "the second proofreader's 10 pages drawn (seed 20261220, 5 per set, pilot pages left out)", why: "fixed before any of their drafts is read", before_registration: true}
+  - {date: "2026-12-21", what: "5-gram check run on the drafts of all 30 pages (checked again on the final text before registration): b05_p521 and b06_p138 matched the rebuilt corpus and are replaced by their book's spares, b05_p434 and b06_p70; b06's nearer spare, p115, matched too; the replacements take their places among the second proofreader's 10", why: "the out_of_training rule: a page with any direct 5-gram match is replaced before registration (the matches were a stock phrase and chains of names)", before_registration: true}
+  - {date: "2026-12-21", what: "a group made only of ornament symbols is not scored (dropped in the truth and both outputs); a symbol on a word is", why: "b11_p92 prints three ornaments that its draft left out and the proofreader did not add; ornaments are not text and are typed with whatever symbol the typist picks", before_registration: true}
+  - {date: "2026-12-22", what: "run settings written before registration: one command per book in page order; flags --page and --model-dir; input = the published JPEGs (jpg_sha256 added to pages.csv); line path assembled in the FP16 page run's order; model revision e4832897 with every file's sha256; one package lock on every machine; memory summed over workers; three repeats each checked for identical text", why: "the harness (scripts/qt07_run.py) ran end to end on a spare page outside the set on 21 Dec; these are the choices it makes, approved by the founder", before_registration: true}
+  - {date: "2026-12-22", what: "every double-quote shape is read as one mark, every single-quote shape as another (« » stay distinct); the differences between the second proofreader's and the first's corrections are settled by the founder against the photo", why: "on b09_p72 the two corrections differed in 5 places only by quote shape, which neither proofreader changed; the first correction's error share is published, so neither proofreader settles", before_registration: true}
+  - {date: "2026-12-22", what: "final text of all 30 pages checked: no 5-gram match with the rebuilt corpus; against the text of the real-line label sources (the labels are not published), b04_p394 and b04_p783 share one stock phrase each with seemorg/books-ocr and are kept, the matches reported; the four freococo books clear; the optional modern x86 machine not run", why: "the founder's decision, 22 Dec: the sources are a superset of the labels, and the matches are stock phrases", before_registration: true}
+  - {date: "2026-12-22", what: "the truth of all 30 pages fixed before registration: each file's sha256 in trials/qt-07/truth_sha256.csv", why: "so that no truth file can move after the outputs are seen", before_registration: true}
+  - {date: "2026-12-22", what: "the run script and its checks: scripts/run_qt07.sh on every machine; Python 3.13.18 through uv; pins checked against trials/qt-07/pins_expected.json; the harness check page named (b06_p115s); the older x86 limit by taskset -c 0-3", why: "tested end to end in Miqyas's workspace on three spare pages outside the set, 22 Dec; that test found Waraqa's benchmark given a relative folder, fixed in scripts/qt07_run.py", before_registration: true}
+  - {date: "2026-12-22", what: "sampling, split and stop rules stated in their own fields; a spending figure taken out of the pilot rule (it now points to CSO-ADR-004 D1)", why: "the pre-registration checklist, run before registration: internal finances stay out of public files", before_registration: true}
+results: null

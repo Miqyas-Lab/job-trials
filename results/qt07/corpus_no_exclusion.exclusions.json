@@ -1,0 +1,41 @@
+{
+  "corpus_path": "/home/claude/qt07_corpus/corpus_no_exclusion.txt",
+  "total_lines": 250000,
+  "seed": 42,
+  "ngram_size": 5,
+  "doc_min_ngram_hits": 3,
+  "eval_dirs": [],
+  "indexed_eval_files": 0,
+  "digest_paths": [],
+  "digest_indexed_files": 0,
+  "indexed_ngrams": 0,
+  "indexed_short_lines": 0,
+  "sources": {
+    "shamela": {
+      "excluded_books": 0,
+      "excluded_works": 0,
+      "excluded_work_names": [],
+      "excluded_volumes": 0,
+      "excluded_book_names": [],
+      "excluded_documents": 0,
+      "excluded_lines": 0,
+      "kept_lines": 87500
+    },
+    "tashkeela": {
+      "excluded_documents": 0,
+      "excluded_lines": 0,
+      "kept_lines": 37500
+    },
+    "hindawi": {
+      "excluded_books": 0,
+      "excluded_book_names": [],
+      "excluded_documents": 0,
+      "excluded_lines": 0,
+      "kept_lines": 87500
+    },
+    "specialty": {
+      "excluded_lines": 0,
+      "kept_lines": 37500
+    }
+  }
+}
