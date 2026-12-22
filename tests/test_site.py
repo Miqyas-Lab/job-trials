@@ -264,3 +264,18 @@ def test_the_organisation_names_its_own_profiles():
     assert "https://doi.org/10.5281/zenodo.25299281" in org["sameAs"]
     assert "https://www.linkedin.com/company/miqyas-lab" in org["sameAs"]
     assert not any("linkedin.com/in/" in u for u in org["sameAs"])   # a person's profile would name the founder
+
+
+def test_the_newest_trial_leads_the_lists_and_the_home_page():
+    """qt-07 (22 Dec) was published third in the trials list and missing from the home page's latest trials, because
+    the home page picks its rows by slug and the list keeps site/index.yaml's order."""
+    import yaml
+    trials = yaml.safe_load((ROOT / "site/index.yaml").read_text(encoding="utf-8"))["trials"]
+    dates = [t["date"] for t in trials]
+    assert dates == sorted(dates, reverse=True), "site/index.yaml trials are not newest first"
+    newest = trials[0]["slug"]
+    for page in ("index.html", "en/index.html"):
+        text = (ROOT / page).read_text(encoding="utf-8")
+        table = text.split('class="mq-tbl"', 1)[1].split("</table>", 1)[0]
+        first = re.search(r'href="(?:/en)?/findings/([^/"]+)/"', table).group(1)
+        assert first == newest, f"{page}: the latest-trials table starts with {first}, not {newest}"

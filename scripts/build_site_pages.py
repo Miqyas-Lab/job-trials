@@ -851,7 +851,7 @@ SCALE = """<div class="mq-column" aria-hidden="true"><div class="mq-scale">
 
 
 def home(trials, pages, lang: str) -> tuple:
-    latest = [t for t in trials if t["slug"] in ("jt02-riyadh-stage2", "jt02-riyadh-stage1", "qt06-qwen3-8b", "frontdesk-v2")]
+    latest = [t for t in trials if t["slug"] in ("qt07-waraqa-fp16-int8", "jt02-riyadh-stage2", "jt02-riyadh-stage1", "frontdesk-v2")]
     if lang == "ar":
         hero = f"""<section class="mq-wrap" style="padding-top:64px;padding-bottom:40px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-end">
     <div style="flex:7 1 520px;min-width:0">
