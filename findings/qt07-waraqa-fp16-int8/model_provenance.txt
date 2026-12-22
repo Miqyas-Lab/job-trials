@@ -1,0 +1,15 @@
+qt-07 model provenance: the files both machines ran (scripts/qt07_run.py pins; checked equal to
+trials/qt-07/pins_expected.json on each machine before any page).
+
+repository: ieasybooks-org/waraqa (Hugging Face)
+revision:   e4832897906b6de6fdbe4245653031ddc70ede33
+
+dde9a28ca81d40702cce02293f76321425727a976eb74cddb74b15693f649139  book/couplets.onnx
+4fe33db7096d5f684c4432f857f395c82a6cdfae783bee493aff207ee1e888fb  book/english.onnx
+5ce841cb310364d095f77e3093f5c105f87ee31292b3699cc8827713740b399e  book/layout.onnx
+6e58ad7b36ebe196f8dfabc26bb5a47e2dde247d8aba0c084149a00ef67af85e  book/lines.onnx
+d57a942af6a2f57d6a4a0372573c696a2379bf5857c45e2ac69993f3b334514b  book/tables.onnx
+37acb6288f5d557b0dbf16cbd864baa7aedd6cd10e630fbf8f4f2b5ce5b9f8a6  models/v1-int8.onnx
+4b365feb518204c465543c94174d839234c07d3f00444d1ed9b7d963ee3b65d5  models/v1.onnx
+
+packages: waraqa 0.1.2, onnxruntime 1.32.0, numpy 2.5.5, opencv-python-headless 5.1.0.95, pillow 13.0.0, psutil 7.2.2; Python 3.13.18

@@ -22,6 +22,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "results" / "qt07"
 TRIAL = yaml.safe_load((ROOT / "trials" / "qt-07-waraqa-fp16-int8.yaml").read_text(encoding="utf-8"))
+PINS = json.loads((ROOT / "trials" / "qt-07" / "pins_expected.json").read_text(encoding="utf-8"))
 MACHINES = ["apple", "older_x86"]
 VERSIONS = {"v1": "fp16", "v1-int8": "int8"}
 MEASURES = ["letter_cer", "der", "der_marked", "base_cer_theirs", "strict_cer_theirs"]
@@ -191,6 +192,7 @@ def main():
         "model": "Waraqa v1 (ieasybooks-org/waraqa, Apache-2.0)",
         "revision": "e4832897906b6de6fdbe4245653031ddc70ede33",
         "checkpoints": {"fp16": "models/v1.onnx", "int8": "models/v1-int8.onnx"},
+        "model_sha256": [PINS["files"]["models/v1.onnx"], PINS["files"]["models/v1-int8.onnx"]],
         "pages": {"count": 30, "books": 10,
                   "sets": {k: v["pages"] for k, v in acc["apple"]["page"]["sets"].items()},
                   "layouts": {k: v["pages"] for k, v in acc["apple"]["page"]["layouts"].items()}},
@@ -221,6 +223,14 @@ def main():
                                          capture_output=True, text=True, check=True).stdout.strip()
     r["scorecard_checkpoints"] = [
         {"key": v, "letter_cer": head["letter_cer"][v], "der": head["der"][v]} for v in ("fp16", "int8")]
+    for m in MACHINES:   # every machine ran the registered files
+        assert jload(RES / m / "pins.json")["files"] == PINS["files"], m
+    prov = ["qt-07 model provenance: the files both machines ran (scripts/qt07_run.py pins; checked equal to",
+            "trials/qt-07/pins_expected.json on each machine before any page).", "",
+            f"repository: {PINS['hf_repo']} (Hugging Face)", f"revision:   {PINS['hf_revision']}", ""]
+    prov += [f"{h}  {f}" for f, h in sorted(PINS["files"].items())]
+    prov += ["", "packages: " + ", ".join(f"{k} {v}" for k, v in PINS["packages"].items()) + f"; Python {PINS['python']}"]
+    (Path(__file__).parent / "model_provenance.txt").write_text("\n".join(prov) + "\n", encoding="utf-8")
     (Path(__file__).parent / "results.json").write_text(json.dumps(r, ensure_ascii=False, indent=1) + "\n",
                                                          encoding="utf-8")
     print("headline (Apple, page path): letter_cer", r["headline"]["letter_cer"], "der", r["headline"]["der"])
