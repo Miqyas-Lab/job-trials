@@ -12,8 +12,8 @@
   "sha": "8712dd5ee900363a"
  },
  "/benchmarks/": {
-  "date": "2026-12-16",
-  "sha": "54be86650896ce34"
+  "date": "2026-12-22",
+  "sha": "5332847f994271a1"
  },
  "/calculator/": {
   "date": "2026-12-17",
@@ -32,8 +32,8 @@
   "sha": "cf708e307ae25299"
  },
  "/en/benchmarks/": {
-  "date": "2026-12-16",
-  "sha": "eca19cde1bcc25e5"
+  "date": "2026-12-22",
+  "sha": "3789dfde01e13721"
  },
  "/en/calculator/": {
   "date": "2026-12-17",
@@ -63,6 +63,10 @@
   "date": "2026-12-16",
   "sha": "0532e66639264f0e"
  },
+ "/en/findings/qt07-waraqa-fp16-int8/": {
+  "date": "2026-12-22",
+  "sha": "6fd620a02fa5996b"
+ },
  "/en/independence/": {
   "date": "2026-12-17",
   "sha": "50fac0fb0654515f"
@@ -84,12 +88,12 @@
   "sha": "87b34fdb9021852e"
  },
  "/findings/bf01-adapter-backfill/": {
-  "date": "2026-12-16",
-  "sha": "fff2cec2bfe21ce9"
+  "date": "2026-12-22",
+  "sha": "dbbb6cf96a4f4de6"
  },
  "/findings/frontdesk-v2/": {
-  "date": "2026-12-16",
-  "sha": "208e35e766138fe3"
+  "date": "2026-12-22",
+  "sha": "e888c9893659fb04"
  },
  "/findings/jt02-riyadh-stage1/": {
   "date": "2026-12-16",
@@ -100,32 +104,36 @@
   "sha": "fb50ab89d6ba64cc"
  },
  "/findings/qt01-allam-7b/": {
-  "date": "2026-12-16",
-  "sha": "c7551967e85f45c1"
+  "date": "2026-12-22",
+  "sha": "f2455e589cd853d3"
  },
  "/findings/qt02-falcon-h1-7b/": {
-  "date": "2026-12-16",
-  "sha": "81ef97c4bfc562f0"
+  "date": "2026-12-22",
+  "sha": "d7cf9d09c4882950"
  },
  "/findings/qt03-fanar-2-27b/": {
-  "date": "2026-12-16",
-  "sha": "8c794184bcfa40e8"
+  "date": "2026-12-22",
+  "sha": "ca809c4a7bcd5625"
  },
  "/findings/qt04-silma-9b/": {
-  "date": "2026-12-16",
-  "sha": "7ae1de437cc2da65"
+  "date": "2026-12-22",
+  "sha": "2b136db700c131ae"
  },
  "/findings/qt05-inkling-2-mini/": {
-  "date": "2026-12-16",
-  "sha": "50fdf9738ab2ec84"
+  "date": "2026-12-22",
+  "sha": "14de078024189170"
  },
  "/findings/qt06-qwen3-8b/": {
   "date": "2026-12-16",
   "sha": "853ddd23e0448654"
  },
+ "/findings/qt07-waraqa-fp16-int8/": {
+  "date": "2026-12-22",
+  "sha": "042f2437e0c6c49c"
+ },
  "/findings/token-tax/": {
-  "date": "2026-12-16",
-  "sha": "00e2ef42a12373ff"
+  "date": "2026-12-22",
+  "sha": "9ad69cef15b34735"
  },
  "/glossary/": {
   "date": "2026-12-16",

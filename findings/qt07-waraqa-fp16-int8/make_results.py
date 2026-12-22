@@ -188,6 +188,9 @@ def main():
         "amendments_after_registration": [a for a in TRIAL["amendments"] if not a.get("before_registration")],
         "disclosure": TRIAL["disclosure"].strip(),
     }
+    import subprocess
+    r["results_commit"] = subprocess.run(["git", "-C", str(ROOT), "log", "-1", "--format=%H", "--", "results/qt07"],
+                                         capture_output=True, text=True, check=True).stdout.strip()
     r["scorecard_checkpoints"] = [
         {"key": v, "letter_cer": head["letter_cer"][v], "der": head["der"][v]} for v in ("fp16", "int8")]
     (Path(__file__).parent / "results.json").write_text(json.dumps(r, ensure_ascii=False, indent=1) + "\n",

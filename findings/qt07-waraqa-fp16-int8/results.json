@@ -10673,6 +10673,7 @@
   }
  ],
  "disclosure": "Tested because Miqyas promised to. Miqyas receives no money from the developer. The developer did not review the configuration or the results before publication; the method is Miqyas's alone.",
+ "results_commit": "377034fe891cde192c7b316ff4e7867a921ae2ec",
  "scorecard_checkpoints": [
   {
    "key": "fp16",
