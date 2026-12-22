@@ -190,6 +190,10 @@ ground_truth:
     (print_1988_2016). Drawn 20 Dec before any of their drafts was read: Python random.Random(20261220), 5 per set from
     the sorted page ids of that set less the pilot pages, sets in sorted order. b05_p434 and b06_p70 took the places of
     b05_p521 and b06_p138 when those pages were replaced (21 Dec).
+  fixed_before_runs: >
+    The truth of all 30 pages was final before registration: the sha256 of each page's truth file is in
+    trials/qt-07/truth_sha256.csv (pilot 3, two proofreaders 10, one proofreader 17). The texts are published with the
+    results and must match it; no truth file changes after any output is seen, except under the errata policy.
   blind_audit: >
     Every place where the FP16 and INT8 outputs differ, on every page and both paths, is shown to a reviewer with the
     scan and the two readings in random order, unlabelled. The reviewer marks which reading matches the page: the
@@ -281,4 +285,5 @@ amendments:
   - {date: "2026-12-22", what: "run settings written before registration: one command per book in page order; flags --page and --model-dir; input = the published JPEGs (jpg_sha256 added to pages.csv); line path assembled in the FP16 page run's order; model revision e4832897 with every file's sha256; one package lock on every machine; memory summed over workers; three repeats each checked for identical text", why: "the harness (scripts/qt07_run.py) ran end to end on a spare page outside the set on 21 Dec; these are the choices it makes, approved by the founder", before_registration: true}
   - {date: "2026-12-22", what: "every double-quote shape is read as one mark, every single-quote shape as another (« » stay distinct); the differences between the second proofreader's and the first's corrections are settled by the founder against the photo", why: "on b09_p72 the two corrections differed in 5 places only by quote shape, which neither proofreader changed; the first correction's error share is published, so neither proofreader settles", before_registration: true}
   - {date: "2026-12-22", what: "final text of all 30 pages checked: no 5-gram match with the rebuilt corpus; against the text of the real-line label sources (the labels are not published), b04_p394 and b04_p783 share one stock phrase each with seemorg/books-ocr and are kept, the matches reported; the four freococo books clear; the optional modern x86 machine not run", why: "the founder's decision, 22 Dec: the sources are a superset of the labels, and the matches are stock phrases", before_registration: true}
+  - {date: "2026-12-22", what: "the truth of all 30 pages fixed before registration: each file's sha256 in trials/qt-07/truth_sha256.csv", why: "so that no truth file can move after the outputs are seen", before_registration: true}
 results: null
