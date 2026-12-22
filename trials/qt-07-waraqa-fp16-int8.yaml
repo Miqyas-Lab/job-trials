@@ -164,7 +164,8 @@ pages:
     A space before closing punctuation (. , : ; ! ? ، ؛ ؟ » ) ]) or after opening punctuation (« ( [) is not scored:
     the scorer drops it in the truth and in both outputs, because print does not show it reliably. A space between two
     words is scored. A group made only of ornament symbols (* * *, ❖, •) is not scored either: ornaments are not text
-    and their shape cannot be typed faithfully; a symbol on a word, such as a footnote asterisk, is scored. Waraqa's own
+    and their shape cannot be typed faithfully; a symbol on a word, such as a footnote asterisk, is scored. Every quote
+    shape (straight or curly) reads as one mark, as dashes do; « » stay a different mark. Waraqa's own
     strict measure is left as Waraqa computes it.
 
 ground_truth:
@@ -275,4 +276,5 @@ amendments:
   - {date: "2026-12-21", what: "5-gram check run on the drafts of all 30 pages (checked again on the final text before registration): b05_p521 and b06_p138 matched the rebuilt corpus and are replaced by their book's spares, b05_p434 and b06_p70; b06's nearer spare, p115, matched too; the replacements take their places among the second proofreader's 10", why: "the out_of_training rule: a page with any direct 5-gram match is replaced before registration (the matches were a stock phrase and chains of names)", before_registration: true}
   - {date: "2026-12-21", what: "a group made only of ornament symbols is not scored (dropped in the truth and both outputs); a symbol on a word is", why: "b11_p92 prints three ornaments that its draft left out and the proofreader did not add; ornaments are not text and are typed with whatever symbol the typist picks", before_registration: true}
   - {date: "2026-12-22", what: "run settings written before registration: one command per book in page order; flags --page and --model-dir; input = the published JPEGs (jpg_sha256 added to pages.csv); line path assembled in the FP16 page run's order; model revision e4832897 with every file's sha256; one package lock on every machine; memory summed over workers; three repeats each checked for identical text", why: "the harness (scripts/qt07_run.py) ran end to end on a spare page outside the set on 21 Dec; these are the choices it makes, approved by the founder", before_registration: true}
+  - {date: "2026-12-22", what: "every double-quote shape is read as one mark, every single-quote shape as another (« » stay distinct); the differences between the second proofreader's and the first's corrections are settled by the founder against the photo", why: "on b09_p72 the two corrections differed in 5 places only by quote shape, which neither proofreader changed; the first correction's error share is published, so neither proofreader settles", before_registration: true}
 results: null
