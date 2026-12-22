@@ -1,0 +1,17 @@
+{
+  "headline": "هل يُضعف التكميم دقّة «ورقة» في الحروف والتشكيل؟",
+  "names_ok": ["Waraqa", "ورقة"],
+  "context": {
+    "text": "تجربة سريعة · استكشافية · {n} صفحة مطبوعة من {b} كتب، على Apple Silicon",
+    "values": {"n": {"path": "pages.count"}, "b": {"path": "pages.books"}}
+  },
+  "groups": {"path": "scorecard_checkpoints", "id": "key", "names": {"fp16": "FP16", "int8": "INT8"}},
+  "series": [
+    {"field": "letter_cer", "label": "خطأ الحروف", "colour": "nile"},
+    {"field": "der", "label": "خطأ التشكيل", "colour": "red"}
+  ],
+  "value": "pct",
+  "interval": "ci95_pct",
+  "rank_by": "der",
+  "caveat": {"text": "بلا صفحات تراث: كتب مطبوعة حديثة، خلافًا لوعدنا الأول", "values": {}}
+}

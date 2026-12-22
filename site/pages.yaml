@@ -139,6 +139,61 @@ trials:
         en: "Sorted by private scenarios with the date tool. Cost per correct conversation is in stage 2, for the two finalists."
     details_en: {source: "docs/jt02_technical_summary.md", sections: ["1. Question", "2. Design", "3. Stage 1: eight models, fourteen paths", "6. Limits and disclosures"]}
 
+  qt07-waraqa-fp16-int8:
+    head_title: {ar: "هل يغيّر INT8 دقّة «ورقة» في الحروف والتشكيل؟", en: "Does INT8 change Waraqa's accuracy on letters and tashkeel?"}
+    id: {ar: "qt-07", en: "qt-07"}
+    en: {title: "Does quantising Waraqa's line reader to INT8 change its accuracy or speed? (FP16 against INT8)"}
+    en_page: true
+    description:
+      ar: "تجربة سريعة: قرأت نسختا «ورقة» FP16 وINT8 ثلاثين صفحة مطبوعة من عشرة كتب على Mac mini M4 ومعالج خوادم AMD EPYC من جيل 2017. خطأ الحروف والتشكيل والسرعة وتدقيق أعمى للفروق. أرقام فقط."
+      en: "Quick Trial: Waraqa's FP16 and INT8 checkpoints read thirty printed pages from ten books on a Mac mini M4 and a 2017-era AMD EPYC server processor. Letter and tashkeel error, speed and a blind audit of the differences. Numbers only."
+    checks:
+      - {ref: "qt07-waraqa-fp16-int8:pages.count", equals: 30}
+      - {ref: "qt07-waraqa-fp16-int8:pages.books", equals: 10}
+    summary:
+      ar: >-
+        قرأت نسختا «ورقة» FP16 وINT8 الصفحاتِ الثلاثين نفسها، كما وعدنا مطوّرها. على Mac mini M4 كان خطأ الحروف {a} بـ FP16
+        و{b} بـ INT8، وخطأ التشكيل {c} و{d}. وفي تدقيق أعمى لكل موضع اختلفت فيه النسختان طابقت قراءةُ FP16 المطبوع في {e}
+        موضعًا وقراءةُ INT8 في {f}، ولم تطابقه أيٌّ منهما في {g}.
+      en: >-
+        As promised to its developer, Waraqa's FP16 and INT8 checkpoints read the same thirty pages. On the Mac mini M4 the
+        letter error was {a} with FP16 and {b} with INT8, and the tashkeel error {c} and {d}. In a blind audit of every
+        place where the two differ, FP16's reading matched the print at {e} places and INT8's at {f}; neither did at {g}.
+      values:
+        a: "qt07-waraqa-fp16-int8:headline.letter_cer.fp16_pct"
+        b: "qt07-waraqa-fp16-int8:headline.letter_cer.int8_pct"
+        c: "qt07-waraqa-fp16-int8:headline.der.fp16_pct"
+        d: "qt07-waraqa-fp16-int8:headline.der.int8_pct"
+        e: {ref: "qt07-waraqa-fp16-int8:audit.all.fp16", fmt: int}
+        f: {ref: "qt07-waraqa-fp16-int8:audit.all.int8", fmt: int}
+        g: {ref: "qt07-waraqa-fp16-int8:audit.all.neither", fmt: int}
+    table:
+      columns:
+        - {ar: "النسخة", en: "Checkpoint", field: name}
+        - {ar: "خطأ الحروف (%)", en: "Letter error (%)", field: letters, fmt: pct1}
+        - {ar: "خطأ التشكيل (%)", en: "Tashkeel error (%)", field: tashkeel, fmt: pct1}
+      rows:
+        - {name: "FP16", letters: "qt07-waraqa-fp16-int8:headline.letter_cer.fp16_pct", tashkeel: "qt07-waraqa-fp16-int8:headline.der.fp16_pct"}
+        - {name: "INT8", letters: "qt07-waraqa-fp16-int8:headline.letter_cer.int8_pct", tashkeel: "qt07-waraqa-fp16-int8:headline.der.int8_pct"}
+      note:
+        ar: "على Mac mini M4، مسار الصفحة الكامل، الصفحات الثلاثون."
+        en: "Mac mini M4, the full page pipeline, all thirty pages."
+    details_en_text: |
+      ## How we tested
+
+      In Waraqa's release thread on X we asked how much tashkeel accuracy the INT8 checkpoint loses against FP16, and
+      promised to measure it independently. Both checkpoints of Waraqa v1 (Waraqa 0.1.2, models at a pinned revision)
+      read thirty photographed pages from ten printed Arabic books (1960 to 2016) on two machines: a Mac mini M4 and an
+      AWS m5a.xlarge on a first-generation AMD EPYC 7571, limited to 4 threads. Each page's text was typed from the photo
+      by a proofreader starting from a model's draft, and its fingerprint registered before any run. The Arabic page has
+      every table: accuracy per machine, layout and book, speed, the blind audit and its check, and the files.
+
+      ## Limits
+
+      Thirty pages from ten books, so each checkpoint's interval is wide; the paired difference is narrower. The promise
+      named turath pages; printed books from 1960 to 2016 were used instead, and the developer agreed. One reviewer did
+      the blind audit. This is a Quick Trial: it gives numbers, not a verdict.
+
   qt06-qwen3-8b:
     head_title: {ar: "هل تتغيّر إجابة Qwen3 8B بدقة أعلى؟", en: "Does Qwen3 8B's answer change at higher precision?"}
     id: {ar: "qt-06", en: "qt-06"}

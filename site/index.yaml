@@ -13,6 +13,7 @@ models:            # display colour per model, the same in every chart (site ame
   Inkling 2 Mini: {lab: Thinking Machines, colour: "#EC4899"}
   SILMA 9B: {lab: SILMA, colour: "#0891B2"}
   ALLaM 7B: {lab: ALLaM, colour: "#65A30D"}
+  Waraqa v1: {lab: ieasybooks, colour: "#0F766E"}
 
 types:
   job: تجربة عمل
@@ -85,6 +86,17 @@ trials:            # newest first
       Fanar 2 27B: 'jt02-riyadh-stage1:stage2_selection.ranking[key=fanar-2-27b].private_tool_pct'
       Qwen3 8B: 'jt02-riyadh-stage1:stage2_selection.ranking[key=qwen3-8b].private_tool_pct'
       Falcon-H1 7B: 'jt02-riyadh-stage1:stage2_selection.ranking[key=falcon-h1-7b].private_tool_pct'
+  - slug: qt07-waraqa-fp16-int8
+    type: quick
+    date: '2026-12-22'
+    title: 'هل يغيّر INT8 دقّة «ورقة» في الحروف والتشكيل؟'
+    metric: 'خطأ الحروف والتشكيل، Mac mini M4'
+    model: Waraqa v1
+    bars:
+      الحروف FP16: 'qt07-waraqa-fp16-int8:headline.letter_cer.fp16_pct'
+      الحروف INT8: 'qt07-waraqa-fp16-int8:headline.letter_cer.int8_pct'
+      التشكيل FP16: 'qt07-waraqa-fp16-int8:headline.der.fp16_pct'
+      التشكيل INT8: 'qt07-waraqa-fp16-int8:headline.der.int8_pct'
   - slug: qt06-qwen3-8b
     type: quick
     date: '2026-12-13'

@@ -1,0 +1,12 @@
+{
+ "source": "seemorg/books-ocr finetune-data-0..2.json at ca9e2ab0, reviewedContent and ocrOutput",
+ "records": 30000,
+ "matches": {
+  "b04_p394": [
+   "من غير ان يكون له"
+  ],
+  "b04_p783": [
+   "في القول او الفعل او"
+  ]
+ }
+}

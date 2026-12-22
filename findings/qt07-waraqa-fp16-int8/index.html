@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- mq:meta -->
+<title>هل يغيّر INT8 دقّة «ورقة» في الحروف والتشكيل؟ · مختبر مقياس</title>
+<meta name="description" content="تجربة سريعة: قرأت نسختا «ورقة» FP16 وINT8 ثلاثين صفحة مطبوعة من عشرة كتب على Mac mini M4 ومعالج خوادم AMD EPYC من جيل 2017. خطأ الحروف والتشكيل والسرعة وتدقيق أعمى للفروق. أرقام فقط.">
+<link rel="canonical" href="https://miqyaslab.com/findings/qt07-waraqa-fp16-int8/">
+<meta property="og:title" content="هل يغيّر INT8 دقّة «ورقة» في الحروف والتشكيل؟ · مختبر مقياس">
+<meta property="og:description" content="تجربة سريعة: قرأت نسختا «ورقة» FP16 وINT8 ثلاثين صفحة مطبوعة من عشرة كتب على Mac mini M4 ومعالج خوادم AMD EPYC من جيل 2017. خطأ الحروف والتشكيل والسرعة وتدقيق أعمى للفروق. أرقام فقط.">
+<meta property="og:url" content="https://miqyaslab.com/findings/qt07-waraqa-fp16-int8/">
+<meta property="og:site_name" content="مختبر مقياس">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:image" content="https://miqyaslab.com/findings/qt07-waraqa-fp16-int8/scorecard.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1350">
+<meta property="og:image:alt" content="هل يغيّر INT8 دقّة «ورقة» في الحروف والتشكيل؟ · مختبر مقياس">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@miqyaslab">
+<meta name="twitter:image" content="https://miqyaslab.com/findings/qt07-waraqa-fp16-int8/scorecard.png">
+<link rel="alternate" hreflang="ar" href="https://miqyaslab.com/findings/qt07-waraqa-fp16-int8/">
+<link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/findings/qt07-waraqa-fp16-int8/">
+<link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/findings/qt07-waraqa-fp16-int8/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Dataset","@id":"https://miqyaslab.com/findings/qt07-waraqa-fp16-int8/#dataset","name":"Does quantising Waraqa's line reader to INT8 change its accuracy or speed? (FP16 against INT8)","alternateName":"هل يغيّر INT8 دقّة «ورقة» في الحروف والتشكيل؟","description":"تجربة سريعة: قرأت نسختا «ورقة» FP16 وINT8 ثلاثين صفحة مطبوعة من عشرة كتب على Mac mini M4 ومعالج خوادم AMD EPYC من جيل 2017. خطأ الحروف والتشكيل والسرعة وتدقيق أعمى للفروق. أرقام فقط.","url":"https://miqyaslab.com/findings/qt07-waraqa-fp16-int8/","inLanguage":"ar","isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","creator":{"@id":"https://miqyaslab.com/#org"},"publisher":{"@id":"https://miqyaslab.com/#org"},"datePublished":"2026-12-22","isPartOf":{"@type":"CreativeWorkSeries","name":"Miqyas Job Trials","url":"https://miqyaslab.com/benchmarks/"},"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://raw.githubusercontent.com/Miqyas-Lab/job-trials/main/findings/qt07-waraqa-fp16-int8/results.json"}]},{"@type":"ScholarlyArticle","@id":"https://miqyaslab.com/findings/qt07-waraqa-fp16-int8/#article","headline":"هل يغيّر INT8 دقّة «ورقة» في الحروف والتشكيل؟","inLanguage":"ar","datePublished":"2026-12-22","author":{"@id":"https://miqyaslab.com/#org"},"publisher":{"@id":"https://miqyaslab.com/#org"},"url":"https://miqyaslab.com/findings/qt07-waraqa-fp16-int8/","about":{"@id":"https://miqyaslab.com/findings/qt07-waraqa-fp16-int8/#dataset"},"isBasedOn":{"@id":"https://miqyaslab.com/findings/qt07-waraqa-fp16-int8/#dataset"}},{"@type":"ResearchOrganization","@id":"https://miqyaslab.com/#org","name":"Miqyas Lab","alternateName":"مختبر مقياس","url":"https://miqyaslab.com/","logo":"https://miqyaslab.com/assets/brand/miqyas-lockup-on-light.svg","disambiguatingDescription":"Miqyas Lab (miqyaslab.com) is an independent Arabic AI evaluation laboratory in the United Arab Emirates. It is not affiliated with Miqyas Al Dhad (miqyasaldhad.com) or with Miqyas, the Saudi clothing-sizing company.","address":{"@type":"PostalAddress","addressCountry":"AE"},"sameAs":["https://github.com/Miqyas-Lab","https://huggingface.co/Miqyas-Lab","https://x.com/miqyaslab","https://doi.org/10.5281/zenodo.25299281","https://www.linkedin.com/company/miqyas-lab"]}]}</script>
+<!-- /mq:meta -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- mq:skin -->
+<link rel="stylesheet" href="/assets/findings.css">
+<!-- /mq:skin -->
+</head>
+<body>
+<!-- mq:header -->
+<link rel="stylesheet" href="/assets/site.css">
+<header class="mq-header">
+  <div class="mq-bar">
+    <nav class="mq-nav" aria-label="الأقسام">
+      <button type="button" class="mq-menu-btn" aria-label="القائمة" aria-expanded="false"><img src="/assets/brand/miqyas-favicon.svg" alt=""></button>
+      <div class="mq-menu">
+        <a href="/benchmarks/">التجارب</a>
+        <a href="/failure-atlas/">أطلس الإخفاقات</a>
+        <a href="/standard/">المعيار</a>
+        <a href="/tools/">الأدوات</a>
+        <a href="/independence/">الاستقلالية</a>
+      </div>
+    </nav>
+    <div class="mq-brand">
+      <a href="/" aria-label="مختبر مقياس: الصفحة الرئيسية"><img src="/assets/brand/miqyas-lockup-on-light.svg" alt="مختبر مقياس · Miqyas Lab"></a>
+      <span class="mq-sep"></span>
+      <a class="mq-lang" href="/en/findings/qt07-waraqa-fp16-int8/" hreflang="en" lang="en">English</a>
+      <a class="mq-ext" href="https://github.com/Miqyas-Lab/job-trials">GitHub</a>
+      <a class="mq-ext" href="https://huggingface.co/Miqyas-Lab">Hugging Face</a>
+    </div>
+  </div>
+</header>
+<!-- /mq:header -->
+<main>
+<div class="mq-wrap mq-trial-head">
+  <!-- mq:top -->
+<nav class="mq-crumb" aria-label="المسار"><a href="/benchmarks/">التجارب</a> › <span>qt-07</span></nav>
+<div class="mq-trialbar" role="group" aria-label="بيانات التجربة"><span class="mq-badge">qt-07</span><span>تجربة سريعة</span><span class="mq-n">2026-12-22</span><span>إيداع النتائج <a class="mq-n" href="https://github.com/Miqyas-Lab/job-trials/commit/377034fe891cde192c7b316ff4e7867a921ae2ec">377034f</a></span><span><a href="/en/findings/qt07-waraqa-fp16-int8/" hreflang="en" lang="en">English</a></span></div>
+<!-- /mq:top -->
+<h1 class="mq-h1">هل يغيّر تكميم «ورقة» إلى INT8 دقّة الحروف والتشكيل وسرعة القراءة مقارنةً بـ FP16، على صفحات لم يُدرَّب عليها؟</h1>
+<!-- mq:answer -->
+<div class="mq-answer">
+<p class="mq-summary">قرأت نسختا «ورقة» FP16 وINT8 الصفحاتِ الثلاثين نفسها، كما وعدنا مطوّرها. على Mac mini M4 كان خطأ الحروف <span class="mq-n">14.2%</span> بـ FP16 و<span class="mq-n">14.2%</span> بـ INT8، وخطأ التشكيل <span class="mq-n">36.1%</span> و<span class="mq-n">35.9%</span>. وفي تدقيق أعمى لكل موضع اختلفت فيه النسختان طابقت قراءةُ FP16 المطبوع في <span class="mq-n">34</span> موضعًا وقراءةُ INT8 في <span class="mq-n">26</span>، ولم تطابقه أيٌّ منهما في <span class="mq-n">161</span>.</p>
+<div class="mq-scroll"><table class="mq-tbl">
+<thead><tr><th>النسخة</th><th class=mq-num>خطأ الحروف (%)</th><th class=mq-num>خطأ التشكيل (%)</th></tr></thead><tbody>
+<tr><td>FP16</td><td class=mq-num><span class="mq-n">14.2</span></td><td class=mq-num><span class="mq-n">36.1</span></td></tr>
+<tr><td>INT8</td><td class=mq-num><span class="mq-n">14.2</span></td><td class=mq-num><span class="mq-n">35.9</span></td></tr>
+</tbody></table></div>
+<p class="mq-tnote">على Mac mini M4، مسار الصفحة الكامل، الصفحات الثلاثون.</p>
+</div>
+<!-- /mq:answer -->
+  <div class="mq-rule"></div>
+  <p class="mq-meta">تجربة سريعة · استكشافية · <span class="num" dir="ltr">30</span> صفحة من <span class="num" dir="ltr">10</span> كتب · Mac mini M4 وAMD EPYC 7571 · مسجّلة مسبقًا</p>
+  <p class="mq-lead">سألنا مطوّر «ورقة» في خيط إطلاقها على X كم يخسر INT8 من دقّة التشكيل مقارنةً بـ FP16، ووعدنا بأن نقيس ذلك مستقلّين وننشر النتائج كاملة. قرأت النسختان الصفحات الثلاثين نفسها على جهازين، وقارنّا كل قراءة بنصٍّ دقّقه مدقّقون لغويون على صورة الصفحة.</p>
+  <p class="claim">على Mac mini M4، في مسار الصفحة الكامل: خطأ الحروف <span class="num" dir="ltr">14.19%</span> بـ FP16 و<span class="num" dir="ltr">14.19%</span> بـ INT8، والفرق <span class="num" dir="ltr">−0.01</span> نقطة <span class="ci" dir="ltr">[−0.05، 0.04]</span>. خطأ التشكيل <span class="num" dir="ltr">36.07%</span> و<span class="num" dir="ltr">35.85%</span>، والفرق <span class="num" dir="ltr">−0.22</span> نقطة <span class="ci" dir="ltr">[−0.77، 0.12]</span>.</p>
+  <p class="note">وعدنا بصفحات تراث، ثم استبدلنا بها كتبًا مطبوعة بين 1960 و2016 بلا تراث (أُبلغ المطوّر ووافق). لم يراجع المطوّر الإعداد ولا النتائج قبل النشر.</p>
+  <img class="mq-scorecard" src="scorecard.png" alt="هل يغيّر تكميم «ورقة» إلى INT8 دقّة الحروف والتشكيل وسرعة القراءة مقارنةً بـ FP16، على صفحات لم يُدرَّب عليها؟" width="1200" height="675" style="max-width:100%;height:auto">
+</div>
+<section class="mq-wrap mq-trial-body">
+<div><h2>الدقّة على الجهازين</h2>
+<p>النسبة أخطاءٌ إلى حروف النص المرجعي، على الصفحات الثلاثين كلها في مسار الصفحة الكامل. الفرق نقاط مئوية (INT8 ناقص FP16) وبين قوسين فترة الثقة <span class="num" dir="ltr">95%</span>، من إعادة السحب على الكتب (<span class="num" dir="ltr">4000</span> سحبة).</p>
+<h3>Mac mini M4</h3>
+<div class="scroll">
+<table class="data-table">
+  <thead><tr><th>المقياس</th><th>FP16</th><th>INT8</th><th>الفرق وفترته</th></tr></thead>
+  <tbody>
+    <tr><td>خطأ الحروف</td><td><span class="num" dir="ltr">14.19%</span></td><td><span class="num" dir="ltr">14.19%</span></td><td><span class="num" dir="ltr">−0.01</span> <span class="ci" dir="ltr">[−0.05، 0.04]</span></td></tr>
+    <tr><td>خطأ التشكيل</td><td><span class="num" dir="ltr">36.07%</span></td><td><span class="num" dir="ltr">35.85%</span></td><td><span class="num" dir="ltr">−0.22</span> <span class="ci" dir="ltr">[−0.77، 0.12]</span></td></tr>
+    <tr><td>خطأ التشكيل حيث شكّل الكتاب</td><td><span class="num" dir="ltr">28.14%</span></td><td><span class="num" dir="ltr">27.92%</span></td><td><span class="num" dir="ltr">−0.22</span> <span class="ci" dir="ltr">[−0.71، 0.1]</span></td></tr>
+    <tr><td>خطأ الحروف بمقياس «ورقة» الأساسي</td><td><span class="num" dir="ltr">12.48%</span></td><td><span class="num" dir="ltr">12.48%</span></td><td><span class="num" dir="ltr">−0.01</span> <span class="ci" dir="ltr">[−0.08، 0.05]</span></td></tr>
+    <tr><td>خطأ الحروف بمقياس «ورقة» الصارم</td><td><span class="num" dir="ltr">17.87%</span></td><td><span class="num" dir="ltr">17.87%</span></td><td><span class="num" dir="ltr">0</span> <span class="ci" dir="ltr">[−0.05، 0.06]</span></td></tr>
+  </tbody>
+</table>
+</div>
+<h3>AMD EPYC 7571</h3>
+<div class="scroll">
+<table class="data-table">
+  <thead><tr><th>المقياس</th><th>FP16</th><th>INT8</th><th>الفرق وفترته</th></tr></thead>
+  <tbody>
+    <tr><td>خطأ الحروف</td><td><span class="num" dir="ltr">14.19%</span></td><td><span class="num" dir="ltr">14.19%</span></td><td><span class="num" dir="ltr">−0.01</span> <span class="ci" dir="ltr">[−0.05، 0.05]</span></td></tr>
+    <tr><td>خطأ التشكيل</td><td><span class="num" dir="ltr">36.07%</span></td><td><span class="num" dir="ltr">36.06%</span></td><td><span class="num" dir="ltr">0</span> <span class="ci" dir="ltr">[−0.74، 0.36]</span></td></tr>
+    <tr><td>خطأ التشكيل حيث شكّل الكتاب</td><td><span class="num" dir="ltr">28.14%</span></td><td><span class="num" dir="ltr">28.45%</span></td><td><span class="num" dir="ltr">0.31</span> <span class="ci" dir="ltr">[−0.23، 0.78]</span></td></tr>
+    <tr><td>خطأ الحروف بمقياس «ورقة» الأساسي</td><td><span class="num" dir="ltr">12.48%</span></td><td><span class="num" dir="ltr">12.47%</span></td><td><span class="num" dir="ltr">−0.01</span> <span class="ci" dir="ltr">[−0.06، 0.06]</span></td></tr>
+    <tr><td>خطأ الحروف بمقياس «ورقة» الصارم</td><td><span class="num" dir="ltr">17.87%</span></td><td><span class="num" dir="ltr">17.9%</span></td><td><span class="num" dir="ltr">0.03</span> <span class="ci" dir="ltr">[−0.03، 0.1]</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p>«خطأ التشكيل» هو نسبة الحروف المتطابقة مع المرجع التي اختلفت حركاتها، حيث يحمل المرجع أو القراءة حركةً واحدة على الأقل؛ و«حيث شكّل الكتاب» يقصره على ما شكّله الكتاب المطبوع. صفحات النسختين المتطابقة نصًّا: <span class="num" dir="ltr">11</span> من <span class="num" dir="ltr">30</span> على Mac mini M4، و<span class="num" dir="ltr">5</span> على AMD EPYC 7571.</p>
+<p class="claim">نصّ مسار السطر، حيث تقرأ النسختان قصاصات الأسطر نفسها بايتًا ببايت، مطابقٌ لنصّ مسار الصفحة في كل صفحة، في النسختين وعلى الجهازين (<span class="num" dir="ltr">30</span> من <span class="num" dir="ltr">30</span> في كل حالة). فأرقام المسارين واحدة، وكل فرق بين FP16 وINT8 مصدره قارئ الأسطر المكمَّم وحده.</p></div>
+<div><h2>أين يقع الخطأ</h2>
+<p>على Mac mini M4، مسار الصفحة، حسب نوع الصفحة ثم حسب الكتاب.</p>
+<div class="scroll">
+<table class="data-table">
+  <thead><tr><th>النوع</th><th>الصفحات</th><th>الحروف FP16</th><th>الحروف INT8</th><th>التشكيل FP16</th><th>التشكيل INT8</th></tr></thead>
+  <tbody>
+    <tr><td>نثر</td><td><span class="num" dir="ltr">18</span></td><td><span class="num" dir="ltr">3.55%</span></td><td><span class="num" dir="ltr">3.55%</span></td><td><span class="num" dir="ltr">24.83%</span></td><td><span class="num" dir="ltr">24.25%</span></td></tr>
+    <tr><td>معجم</td><td><span class="num" dir="ltr">4</span></td><td><span class="num" dir="ltr">40.13%</span></td><td><span class="num" dir="ltr">40.13%</span></td><td><span class="num" dir="ltr">49.08%</span></td><td><span class="num" dir="ltr">49.28%</span></td></tr>
+    <tr><td>شعر</td><td><span class="num" dir="ltr">8</span></td><td><span class="num" dir="ltr">7.32%</span></td><td><span class="num" dir="ltr">7.22%</span></td><td><span class="num" dir="ltr">26.32%</span></td><td><span class="num" dir="ltr">26.2%</span></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="scroll">
+<table class="data-table">
+  <thead><tr><th>الكتاب</th><th>الطبعة</th><th>الحروف FP16</th><th>الحروف INT8</th><th>التشكيل FP16</th><th>التشكيل INT8</th></tr></thead>
+  <tbody>
+    <tr><td>b02 · سليمان البستاني والإلياذة</td><td>2nd, September 1960</td><td><span class="num" dir="ltr">3.51%</span></td><td><span class="num" dir="ltr">3.39%</span></td><td><span class="num" dir="ltr">35.51%</span></td><td><span class="num" dir="ltr">34.69%</span></td></tr>
+    <tr><td>b03 · الرائد</td><td>2nd, Beirut 1967</td><td><span class="num" dir="ltr">8.43%</span></td><td><span class="num" dir="ltr">8.53%</span></td><td><span class="num" dir="ltr">37.61%</span></td><td><span class="num" dir="ltr">37.92%</span></td></tr>
+    <tr><td>b04 · المنجد الأبجدي</td><td>1st, Beirut 1967</td><td><span class="num" dir="ltr">69.14%</span></td><td><span class="num" dir="ltr">69.07%</span></td><td><span class="num" dir="ltr">67.04%</span></td><td><span class="num" dir="ltr">67.43%</span></td></tr>
+    <tr><td>b05 · الأيام، ج1</td><td>1st, 1973</td><td><span class="num" dir="ltr">1.54%</span></td><td><span class="num" dir="ltr">1.58%</span></td><td><span class="num" dir="ltr">13.07%</span></td><td><span class="num" dir="ltr">13.1%</span></td></tr>
+    <tr><td>b06 · تطور منصب قاضي القضاة في الفترتين البويهية والسلجوقية</td><td>1st, 1988</td><td><span class="num" dir="ltr">0.94%</span></td><td><span class="num" dir="ltr">0.97%</span></td><td><span class="num" dir="ltr">36.36%</span></td><td><span class="num" dir="ltr">36.36%</span></td></tr>
+    <tr><td>b07 · دم في الخواء</td><td>1st, 1996</td><td><span class="num" dir="ltr">7.74%</span></td><td><span class="num" dir="ltr">7.74%</span></td><td><span class="num" dir="ltr">44.23%</span></td><td><span class="num" dir="ltr">44.23%</span></td></tr>
+    <tr><td>b08 · الإنسان العالمي</td><td>1st, January 2001</td><td><span class="num" dir="ltr">1.94%</span></td><td><span class="num" dir="ltr">1.94%</span></td><td><span class="num" dir="ltr">38.71%</span></td><td><span class="num" dir="ltr">38.71%</span></td></tr>
+    <tr><td>b09 · المنسيّون، ج1</td><td>1st, 2012</td><td><span class="num" dir="ltr">10.71%</span></td><td><span class="num" dir="ltr">10.73%</span></td><td><span class="num" dir="ltr">44.44%</span></td><td><span class="num" dir="ltr">42.61%</span></td></tr>
+    <tr><td>b10 · البحث عن عالمين</td><td>1st, January 2014</td><td><span class="num" dir="ltr">0.38%</span></td><td><span class="num" dir="ltr">0.38%</span></td><td><span class="num" dir="ltr">22.22%</span></td><td><span class="num" dir="ltr">22.22%</span></td></tr>
+    <tr><td>b11 · قاب جرحين</td><td>1st, March 2016</td><td><span class="num" dir="ltr">8.69%</span></td><td><span class="num" dir="ltr">8.55%</span></td><td><span class="num" dir="ltr">13.73%</span></td><td><span class="num" dir="ltr">11.76%</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p>الخطأ المطلق يتركّز في صفحتَي المعجم من المنجد الأبجدي (<span dir="ltr" style="white-space:nowrap">b04_p783</span>: <span class="num" dir="ltr">70.7%</span>، <span dir="ltr" style="white-space:nowrap">b04_p394</span>: <span class="num" dir="ltr">67.6%</span> خطأ في الحروف بـ FP16). الأرقام لكل صفحة في results.json.</p></div>
+<div><h2>النص على الجهازين</h2>
+<p>نصّ FP16 متطابق على الجهازين في <span class="num" dir="ltr">29</span> من <span class="num" dir="ltr">30</span> صفحة، ونصّ INT8 في <span class="num" dir="ltr">6</span> من <span class="num" dir="ltr">30</span>. فقراءة INT8 تتغيّر مع المعالج: معالج AMD EPYC 7571 لا يحمل تعليمات VNNI ولا AVX-512، فيحسب INT8 بطريق غير طريق Apple Silicon. أرقام الدقّة أعلاه لكل جهاز على حدة.</p></div>
+<div><h2>السرعة</h2>
+<p>ثلاث مرات لكل قياس، والرقم الوسيط ومداه بين القوسين. مسار الصفحة بأربعة عمّال (worker) كما في التسجيل، وعلى Mac mini M4 بكل أنوية المعالج العشر أيضًا. زمن السطر بخيط واحد بعد إحماء بعشرين سطرًا. AMD EPYC 7571 آلة افتراضية على خادم مشترك (AWS EC2 m5a.xlarge) محصورة في أربعة خيوط.</p>
+<div class="scroll">
+<table class="data-table">
+  <thead><tr><th></th><th>FP16</th><th>INT8</th></tr></thead>
+  <tbody>
+    <tr><td>Mac mini M4: ثوانٍ لكل صفحة، أربعة عمّال</td><td><span class="num" dir="ltr">1.54</span> <span class="ci" dir="ltr">[1.529–1.543]</span></td><td><span class="num" dir="ltr">1.523</span> <span class="ci" dir="ltr">[1.51–1.537]</span></td></tr>
+    <tr><td>Mac mini M4: ثوانٍ لكل صفحة، كل الأنوية</td><td><span class="num" dir="ltr">1.547</span> <span class="ci" dir="ltr">[1.544–1.569]</span></td><td><span class="num" dir="ltr">1.527</span> <span class="ci" dir="ltr">[1.526–1.558]</span></td></tr>
+    <tr><td>Mac mini M4: ذروة الذاكرة (GiB)، أربعة عمّال</td><td><span class="num" dir="ltr">5.38</span></td><td><span class="num" dir="ltr">5.26</span></td></tr>
+    <tr><td>Mac mini M4: ملّي ثانية لكل سطر، الوسيط / المئين 90</td><td><span class="num" dir="ltr">31.6</span> / <span class="num" dir="ltr">70.5</span></td><td><span class="num" dir="ltr">30.6</span> / <span class="num" dir="ltr">69.2</span></td></tr>
+    <tr><td>Mac mini M4: ثوانٍ لتحميل النماذج</td><td><span class="num" dir="ltr">0.309</span> <span class="ci" dir="ltr">[0.304–0.309]</span></td><td><span class="num" dir="ltr">0.301</span> <span class="ci" dir="ltr">[0.299–0.307]</span></td></tr>
+    <tr><td>AMD EPYC 7571: ثوانٍ لكل صفحة، أربعة عمّال</td><td><span class="num" dir="ltr">10.179</span> <span class="ci" dir="ltr">[10.063–10.199]</span></td><td><span class="num" dir="ltr">9.704</span> <span class="ci" dir="ltr">[9.703–9.751]</span></td></tr>
+    <tr><td>AMD EPYC 7571: ذروة الذاكرة (GiB)، أربعة عمّال</td><td><span class="num" dir="ltr">4.47</span></td><td><span class="num" dir="ltr">4.46</span></td></tr>
+    <tr><td>AMD EPYC 7571: ملّي ثانية لكل سطر، الوسيط / المئين 90</td><td><span class="num" dir="ltr">175.6</span> / <span class="num" dir="ltr">321.1</span></td><td><span class="num" dir="ltr">165.7</span> / <span class="num" dir="ltr">305.5</span></td></tr>
+    <tr><td>AMD EPYC 7571: ثوانٍ لتحميل النماذج</td><td><span class="num" dir="ltr">1.743</span> <span class="ci" dir="ltr">[1.716–1.767]</span></td><td><span class="num" dir="ltr">1.679</span> <span class="ci" dir="ltr">[1.643–1.716]</span></td></tr>
+  </tbody>
+</table>
+</div></div>
+<div><h2>التدقيق الأعمى</h2>
+<p>عرضنا على مراجِع كل موضع اختلفت فيه قراءة FP16 عن قراءة INT8 على أيٍّ من الجهازين: <span class="num" dir="ltr">230</span> موضعًا، منها <span class="num" dir="ltr">58</span> على الجهازين معًا. رأى المراجِع صورة السطر وقراءتين لا تختلفان إلا في الموضع، بترتيب عشوائي ودون اسمَي النسختين، واختار أيّهما تطابق المطبوع.</p>
+<div class="scroll">
+<table class="data-table">
+  <thead><tr><th></th><th>المواضع</th><th>طابقت FP16</th><th>طابقت INT8</th><th>طابقتا معًا</th><th>لم تطابق أيٌّ منهما</th><th>p (اختبار الإشارة)</th></tr></thead>
+  <tbody>
+    <tr><td>كل المواضع</td><td><span class="num" dir="ltr">230</span></td><td><span class="num" dir="ltr">34</span></td><td><span class="num" dir="ltr">26</span></td><td><span class="num" dir="ltr">9</span></td><td><span class="num" dir="ltr">161</span></td><td><span class="num" dir="ltr">0.366</span></td></tr>
+    <tr><td>Mac mini M4</td><td><span class="num" dir="ltr">134</span></td><td><span class="num" dir="ltr">20</span></td><td><span class="num" dir="ltr">17</span></td><td><span class="num" dir="ltr">7</span></td><td><span class="num" dir="ltr">90</span></td><td><span class="num" dir="ltr">0.743</span></td></tr>
+    <tr><td>AMD EPYC 7571</td><td><span class="num" dir="ltr">154</span></td><td><span class="num" dir="ltr">23</span></td><td><span class="num" dir="ltr">19</span></td><td><span class="num" dir="ltr">7</span></td><td><span class="num" dir="ltr">105</span></td><td><span class="num" dir="ltr">0.644</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p>في معظم المواضع لم تطابق أيٌّ من القراءتين المطبوع: هذه في الغالب حركات أخطأتها النسختان. حين طابقت إحداهما كانت FP16 في <span class="num" dir="ltr">34</span> موضعًا وINT8 في <span class="num" dir="ltr">26</span>. راجع المواضعَ مراجِعٌ واحد. وقارنّا إجاباته بالنص المرجعي (فحص جودة، لا جزء من التدقيق المسجّل): في <span class="num" dir="ltr">66</span> موضعًا تظهر فيها قراءة واحدة فقط في المرجع، اختار المراجِع تلك القراءة <span class="num" dir="ltr">45</span> مرة والأخرى <span class="num" dir="ltr">3</span> مرات؛ وفي <span class="num" dir="ltr">163</span> موضعًا لا تظهر فيها أيٌّ من القراءتين، أجاب «ولا واحدة» <span class="num" dir="ltr">152</span> مرة.</p></div>
+<div><h2>بمقياس «ورقة» نفسه</h2>
+<p>شغّلنا سكربت التقييم الذي ينشره المطوّر (eval/benchmark.py عند الإيداع 48142bd) على مخرجات مسار الصفحة، بمقياسيه الصارم والأساسي. يتّفق مع مقياسَينا المقابلَين في الجدول الأول.</p>
+<div class="scroll">
+<table class="data-table">
+  <thead><tr><th></th><th>الصارم FP16</th><th>الصارم INT8</th><th>الأساسي FP16</th><th>الأساسي INT8</th></tr></thead>
+  <tbody>
+    <tr><td>Mac mini M4</td><td><span class="num" dir="ltr">17.87%</span></td><td><span class="num" dir="ltr">17.87%</span></td><td><span class="num" dir="ltr">12.48%</span></td><td><span class="num" dir="ltr">12.48%</span></td></tr>
+    <tr><td>AMD EPYC 7571</td><td><span class="num" dir="ltr">17.87%</span></td><td><span class="num" dir="ltr">17.9%</span></td><td><span class="num" dir="ltr">12.48%</span></td><td><span class="num" dir="ltr">12.47%</span></td></tr>
+  </tbody>
+</table>
+</div></div>
+<div><h2>النص المرجعي</h2>
+<p>صوّرنا الصفحات بهاتف، وكتب نموذجان مسودّة أولى لكل صفحة: gemini-4-neon، ثم claude-sonnet-5-5 لمسودّات المدقّق الثاني. المسودّات أداة كتابة فقط ولم تُقيَّم. صحّح مدقّق لغوي كل صفحة على الصورة، وصحّح مدقّق ثانٍ عشر صفحات منها من مسودّة النموذج الآخر، وحسم مختبر مقياس كل موضع اختلفا فيه. ثبّتنا بصمة كل نص مرجعي (sha256) في التسجيل قبل أي تشغيل.</p>
+<p>في الصفحات العشر اختلف التصحيحان في <span class="num" dir="ltr">114</span> موضعًا: كان الأول مخطئًا في <span class="num" dir="ltr">56</span> منها، والثاني في <span class="num" dir="ltr">63</span>، وكلاهما في <span class="num" dir="ltr">5</span>. الحروف ثابتة بعد تصحيح واحد، والحركات أقل ثباتًا، وهذا حدّ الصفحات السبع عشرة التي صُحّحت مرة واحدة.</p></div>
+<div><h2>خارج بيانات التدريب</h2>
+<p>قارنّا النص النهائي للصفحات الثلاثين بمتتاليات من خمس كلمات بمدوّنة تدريب «ورقة» التي أعدنا بناءها بسكربتها: لا تطابق (<span class="num" dir="ltr">0</span>). ملفات تسميات أسطر التدريب الحقيقية غير منشورة، فقارنّا بالنص الكامل لمصادرها: لا تطابق في كتب freococo الأربعة، وتطابق عبارة شائعة واحدة في كل من صفحتين مع seemorg/books-ocr، أبقيناهما ونذكرهما: <span dir="ltr" style="white-space:nowrap">b04_p394</span> «من غير ان يكون له»، <span dir="ltr" style="white-space:nowrap">b04_p783</span> «في القول او الفعل او».</p></div>
+<div><h2>حدود هذه التجربة</h2>
+<ul class="tight">
+<li><span class="num" dir="ltr">30</span> صفحة من <span class="num" dir="ltr">10</span> كتب، فالفترات حول كل نسخة واسعة؛ الفرق بين النسختين يُقاس على الصفحات نفسها فهو أضيق.</li>
+<li>وعدنا في الخيط بصفحات تراث، ثم استبدلنا بها كتبًا مطبوعة بين 1960 و2016 بلا تراث؛ أُبلغ المطوّر في 18 ديسمبر ووافق.</li>
+<li>صُحّحت سبع عشرة صفحة مرة واحدة، والحركات فيها أقل ثباتًا من الحروف.</li>
+<li>راجع التدقيقَ الأعمى مراجِعٌ واحد.</li>
+<li>AMD EPYC 7571 آلة افتراضية على خادم مشترك، لا خادم مخصّص.</li>
+<li>لا جداول ولا كتابة يدوية: خارج النطاق.</li>
+</ul></div>
+<div><h2>ما تغيّر بعد التسجيل</h2>
+<p>2026-12-22: الآلة القديمة استُؤجرت من AWS (EC2 m5a.xlarge، AMD EPYC 7571) بدل RunPod، قبل أي تشغيل: جرّبنا أربع آلات على RunPod ولم يكن في أيٍّ منها معالج EPYC من الجيل الأول.</p></div>
+<div><h2>الكتب</h2>
+<p>استُخدم كل كتاب لأغراض الاختبار بإذن صاحب حقوقه.</p>
+<ul class="tight">
+<li>من كتاب «سليمان البستاني والإلياذة» لجوزف الهاشم، الطبعة الثانية، أيلول 1960، مكتبة المدرسة ودار الكتاب اللبناني. استُخدمت لأغراض الاختبار بإذن من دار الكتاب اللبناني.</li>
+<li>من معجم «الرائد» لجبران مسعود، الطبعة الثانية، بيروت 1967، دار العلم للملايين. استُخدمت لأغراض الاختبار بإذن من دار العلم للملايين.</li>
+<li>من «المنجد الأبجدي»، الطبعة الأولى، بيروت 1967، دار المشرق. استُخدمت لأغراض الاختبار بإذن من دار المشرق.</li>
+<li>من كتاب «الأيام»، الجزء الأول، لطه حسين، الطبعة الأولى 1973، دار الكتاب اللبناني. استُخدمت لأغراض الاختبار بإذن من دار الكتاب اللبناني.</li>
+<li>من كتاب «تطور منصب قاضي القضاة في الفترتين البويهية والسلجوقية» للدكتورة صفية سعادة، الطبعة الأولى 1988، دار أمواج. استُخدمت لأغراض الاختبار بإذن من بيسان للنشر والتوزيع، بالنيابة عن دار أمواج.</li>
+<li>من ديوان «دم في الخواء» لسعيد الحوماني، الطبعة الأولى 1996، بيسان للنشر والتوزيع والإعلام. استُخدمت لأغراض الاختبار بإذن من بيسان للنشر والتوزيع.</li>
+<li>من كتاب «الإنسان العالمي» لفضيل أبو النصر، الطبعة الأولى، كانون الثاني 2001، بيسان للنشر والتوزيع. استُخدمت لأغراض الاختبار بإذن من بيسان للنشر والتوزيع.</li>
+<li>من كتاب «المنسيّون»، الجزء الأول، لندى عيد، الطبعة الأولى 2012، Stampa Media. استُخدمت لأغراض الاختبار بإذن من Stampa Media.</li>
+<li>من كتاب «البحث عن عالمين» لأنطوان يزبك، الطبعة الأولى، كانون الثاني 2014، بيسان للنشر والتوزيع. استُخدمت لأغراض الاختبار بإذن من بيسان للنشر والتوزيع.</li>
+<li>من كتاب «قاب جرحين» لجيهان الكندي، الطبعة الأولى، آذار 2016، بيسان للنشر والتوزيع. استُخدمت لأغراض الاختبار بإذن من بيسان للنشر والتوزيع.</li>
+</ul></div>
+<div><h2>الملفات</h2>
+<div class="mq-files">
+  <a class="mq-file" href="https://github.com/Miqyas-Lab/job-trials/blob/main/trials/qt-07-waraqa-fp16-int8.yaml"><span>التسجيل المسبق وتعديلاته</span><span class="mq-file-path" dir="ltr">trials/qt-07-waraqa-fp16-int8.yaml</span></a>
+  <a class="mq-file" href="https://github.com/Miqyas-Lab/job-trials/blob/main/findings/qt07-waraqa-fp16-int8/results.json"><span>النتائج المحسوبة</span><span class="mq-file-path" dir="ltr">findings/qt07-waraqa-fp16-int8/results.json</span></a>
+  <a class="mq-file" href="https://github.com/Miqyas-Lab/job-trials/tree/main/results/qt07"><span>المخرجات الخام لكل صفحة ونسخة ومسار وجهاز، والصور، والنص المرجعي، والتدقيق</span><span class="mq-file-path" dir="ltr">results/qt07</span></a>
+  <a class="mq-file" href="https://github.com/Miqyas-Lab/job-trials/blob/main/scripts/qt07_score.py"><span>المقياس</span><span class="mq-file-path" dir="ltr">scripts/qt07_score.py</span></a>
+  <a class="mq-file" href="https://github.com/Miqyas-Lab/job-trials/blob/main/scripts/qt07_run.py"><span>أداة التشغيل</span><span class="mq-file-path" dir="ltr">scripts/qt07_run.py</span></a>
+  <a class="mq-file" href="https://github.com/Miqyas-Lab/job-trials/blob/main/scripts/run_qt07.sh"><span>خطوات التشغيل على كل جهاز</span><span class="mq-file-path" dir="ltr">scripts/run_qt07.sh</span></a>
+</div></div>
+<div><h2>إفصاح</h2>
+<p>اختبرنا «ورقة» لأننا وعدنا بذلك. لا نتلقّى مالًا من مطوّرها، ولم يراجع الإعداد ولا النتائج قبل النشر؛ المنهجية لمقياس وحده.</p></div>
+</section>
+</main>
+<!-- mq:cite -->
+<section class="mq-wrap mq-cite" aria-label="إعادة الإنتاج والاستشهاد">
+  <h2>إعادة الإنتاج والاستشهاد</h2>
+  <p><strong>البيانات الخام:</strong> <a href="https://github.com/Miqyas-Lab/job-trials/blob/main/findings/qt07-waraqa-fp16-int8/results.json">results.json</a> · <a href="https://github.com/Miqyas-Lab/job-trials/tree/main/findings/qt07-waraqa-fp16-int8">مجلد التجربة</a> · <a href="/benchmarks/">كل التجارب</a></p>
+  <p><strong>للاستشهاد (BibTeX)</strong></p>
+  <pre dir="ltr">@misc{miqyaslab_qt07_waraqa_fp16_int8_2026,
+  title        = {Miqyas Lab — Miqyas Job Trials (qt-07): Does quantising Waraqa&#x27;s line reader to INT8 change its accuracy or speed? (FP16 against INT8)},
+  author       = {{Miqyas Lab}},
+  year         = {2026},
+  howpublished = {\url{https://miqyaslab.com/findings/qt07-waraqa-fp16-int8/}},
+  note         = {https://github.com/Miqyas-Lab/job-trials}
+}</pre>
+  <p><strong>تجارب منشورة أخرى:</strong> <a href="/findings/jt02-riyadh-stage2/">jt-02 · المرحلة 2</a> · <a href="/findings/jt02-riyadh-stage1/">jt-02 · المرحلة 1</a> · <a href="/findings/qt06-qwen3-8b/">qt-06</a> · <a href="/findings/qt05-inkling-2-mini/">qt-05</a> · <a href="/findings/bf01-adapter-backfill/">bf-01</a> · <a href="/findings/qt04-silma-9b/">qt-04</a> · <a href="/findings/qt03-fanar-2-27b/">qt-03</a> · <a href="/findings/qt02-falcon-h1-7b/">qt-02</a> · <a href="/findings/frontdesk-v2/">jt-01</a> · <a href="/findings/qt01-allam-7b/">qt-01</a> · <a href="/findings/token-tax/">ضريبة الرموز</a></p>
+</section>
+<!-- /mq:cite -->
+<!-- mq:footer -->
+<footer class="mq-footer">
+  <div class="mq-bar" data-nosnippet>
+    <span><span class="mq-n">miqyaslab.com</span> · مختبر مقياس</span>
+    <span><a href="/about/">عن المختبر</a><a href="/methodology/">المنهجية</a><a href="/contact/">تواصل</a><a href="https://github.com/Miqyas-Lab/job-trials">GitHub</a><a href="https://huggingface.co/Miqyas-Lab">Hugging Face</a><a href="https://x.com/miqyaslab">X @miqyaslab</a></span>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<!-- /mq:footer -->
+</body>
+</html>

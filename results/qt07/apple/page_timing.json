@@ -1,0 +1,1202 @@
+[
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 1,
+  "book": "b02",
+  "pages": 4,
+  "wall_s": 4.801,
+  "s_per_page": 1.2,
+  "maxrss_bytes": 5466062848
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 1,
+  "book": "b03",
+  "pages": 2,
+  "wall_s": 4.492,
+  "s_per_page": 2.246,
+  "maxrss_bytes": 3096870912
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 1,
+  "book": "b04",
+  "pages": 2,
+  "wall_s": 5.202,
+  "s_per_page": 2.601,
+  "maxrss_bytes": 3102408704
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 1,
+  "book": "b05",
+  "pages": 3,
+  "wall_s": 4.45,
+  "s_per_page": 1.483,
+  "maxrss_bytes": 4012572672
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 1,
+  "book": "b06",
+  "pages": 3,
+  "wall_s": 4.395,
+  "s_per_page": 1.465,
+  "maxrss_bytes": 4717936640
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 1,
+  "book": "b07",
+  "pages": 4,
+  "wall_s": 5.082,
+  "s_per_page": 1.271,
+  "maxrss_bytes": 5203296256
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 1,
+  "book": "b08",
+  "pages": 3,
+  "wall_s": 5.462,
+  "s_per_page": 1.821,
+  "maxrss_bytes": 4823957504
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 1,
+  "book": "b09",
+  "pages": 3,
+  "wall_s": 5.16,
+  "s_per_page": 1.72,
+  "maxrss_bytes": 4832329728
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 1,
+  "book": "b10",
+  "pages": 3,
+  "wall_s": 3.979,
+  "s_per_page": 1.326,
+  "maxrss_bytes": 4446027776
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 1,
+  "book": "b11",
+  "pages": 3,
+  "wall_s": 2.852,
+  "s_per_page": 0.951,
+  "maxrss_bytes": 3592437760
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 2,
+  "book": "b02",
+  "pages": 4,
+  "wall_s": 5.086,
+  "s_per_page": 1.272,
+  "maxrss_bytes": 5763743744
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 2,
+  "book": "b03",
+  "pages": 2,
+  "wall_s": 4.618,
+  "s_per_page": 2.309,
+  "maxrss_bytes": 3095871488
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 2,
+  "book": "b04",
+  "pages": 2,
+  "wall_s": 5.486,
+  "s_per_page": 2.743,
+  "maxrss_bytes": 3097460736
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 2,
+  "book": "b05",
+  "pages": 3,
+  "wall_s": 4.515,
+  "s_per_page": 1.505,
+  "maxrss_bytes": 4012752896
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 2,
+  "book": "b06",
+  "pages": 3,
+  "wall_s": 4.394,
+  "s_per_page": 1.465,
+  "maxrss_bytes": 4712988672
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 2,
+  "book": "b07",
+  "pages": 4,
+  "wall_s": 5.079,
+  "s_per_page": 1.27,
+  "maxrss_bytes": 5213421568
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 2,
+  "book": "b08",
+  "pages": 3,
+  "wall_s": 5.11,
+  "s_per_page": 1.703,
+  "maxrss_bytes": 4823384064
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 2,
+  "book": "b09",
+  "pages": 3,
+  "wall_s": 5.111,
+  "s_per_page": 1.704,
+  "maxrss_bytes": 4822581248
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 2,
+  "book": "b10",
+  "pages": 3,
+  "wall_s": 3.974,
+  "s_per_page": 1.325,
+  "maxrss_bytes": 4446797824
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 2,
+  "book": "b11",
+  "pages": 3,
+  "wall_s": 2.916,
+  "s_per_page": 0.972,
+  "maxrss_bytes": 3588718592
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 3,
+  "book": "b02",
+  "pages": 4,
+  "wall_s": 4.88,
+  "s_per_page": 1.22,
+  "maxrss_bytes": 5776474112
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 3,
+  "book": "b03",
+  "pages": 2,
+  "wall_s": 4.674,
+  "s_per_page": 2.337,
+  "maxrss_bytes": 3097083904
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 3,
+  "book": "b04",
+  "pages": 2,
+  "wall_s": 5.153,
+  "s_per_page": 2.576,
+  "maxrss_bytes": 3098247168
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 3,
+  "book": "b05",
+  "pages": 3,
+  "wall_s": 4.681,
+  "s_per_page": 1.56,
+  "maxrss_bytes": 4009754624
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 3,
+  "book": "b06",
+  "pages": 3,
+  "wall_s": 4.515,
+  "s_per_page": 1.505,
+  "maxrss_bytes": 4713316352
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 3,
+  "book": "b07",
+  "pages": 4,
+  "wall_s": 4.79,
+  "s_per_page": 1.197,
+  "maxrss_bytes": 5221597184
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 3,
+  "book": "b08",
+  "pages": 3,
+  "wall_s": 5.462,
+  "s_per_page": 1.821,
+  "maxrss_bytes": 4821123072
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 3,
+  "book": "b09",
+  "pages": 3,
+  "wall_s": 5.221,
+  "s_per_page": 1.74,
+  "maxrss_bytes": 4824891392
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 3,
+  "book": "b10",
+  "pages": 3,
+  "wall_s": 3.924,
+  "s_per_page": 1.308,
+  "maxrss_bytes": 4445634560
+ },
+ {
+  "workers": 4,
+  "version": "v1",
+  "repeat": 3,
+  "book": "b11",
+  "pages": 3,
+  "wall_s": 2.905,
+  "s_per_page": 0.968,
+  "maxrss_bytes": 3592208384
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 1,
+  "book": "b02",
+  "pages": 4,
+  "wall_s": 4.812,
+  "s_per_page": 1.203,
+  "maxrss_bytes": 5643223040
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 1,
+  "book": "b03",
+  "pages": 2,
+  "wall_s": 4.676,
+  "s_per_page": 2.338,
+  "maxrss_bytes": 2977071104
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 1,
+  "book": "b04",
+  "pages": 2,
+  "wall_s": 5.157,
+  "s_per_page": 2.578,
+  "maxrss_bytes": 3008724992
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 1,
+  "book": "b05",
+  "pages": 3,
+  "wall_s": 4.451,
+  "s_per_page": 1.484,
+  "maxrss_bytes": 3875799040
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 1,
+  "book": "b06",
+  "pages": 3,
+  "wall_s": 4.273,
+  "s_per_page": 1.424,
+  "maxrss_bytes": 4552818688
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 1,
+  "book": "b07",
+  "pages": 4,
+  "wall_s": 5.093,
+  "s_per_page": 1.273,
+  "maxrss_bytes": 5059575808
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 1,
+  "book": "b08",
+  "pages": 3,
+  "wall_s": 5.342,
+  "s_per_page": 1.781,
+  "maxrss_bytes": 4632920064
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 1,
+  "book": "b09",
+  "pages": 3,
+  "wall_s": 5.1,
+  "s_per_page": 1.7,
+  "maxrss_bytes": 4624252928
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 1,
+  "book": "b10",
+  "pages": 3,
+  "wall_s": 3.925,
+  "s_per_page": 1.308,
+  "maxrss_bytes": 4340989952
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 1,
+  "book": "b11",
+  "pages": 3,
+  "wall_s": 2.851,
+  "s_per_page": 0.95,
+  "maxrss_bytes": 3495936000
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 2,
+  "book": "b02",
+  "pages": 4,
+  "wall_s": 5.367,
+  "s_per_page": 1.342,
+  "maxrss_bytes": 5647892480
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 2,
+  "book": "b03",
+  "pages": 2,
+  "wall_s": 4.624,
+  "s_per_page": 2.312,
+  "maxrss_bytes": 2977218560
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 2,
+  "book": "b04",
+  "pages": 2,
+  "wall_s": 5.249,
+  "s_per_page": 2.625,
+  "maxrss_bytes": 3008184320
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 2,
+  "book": "b05",
+  "pages": 3,
+  "wall_s": 4.805,
+  "s_per_page": 1.602,
+  "maxrss_bytes": 3876372480
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 2,
+  "book": "b06",
+  "pages": 3,
+  "wall_s": 4.221,
+  "s_per_page": 1.407,
+  "maxrss_bytes": 4552785920
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 2,
+  "book": "b07",
+  "pages": 4,
+  "wall_s": 4.909,
+  "s_per_page": 1.227,
+  "maxrss_bytes": 5064163328
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 2,
+  "book": "b08",
+  "pages": 3,
+  "wall_s": 5.105,
+  "s_per_page": 1.702,
+  "maxrss_bytes": 4633591808
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 2,
+  "book": "b09",
+  "pages": 3,
+  "wall_s": 4.994,
+  "s_per_page": 1.665,
+  "maxrss_bytes": 4623040512
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 2,
+  "book": "b10",
+  "pages": 3,
+  "wall_s": 4.038,
+  "s_per_page": 1.346,
+  "maxrss_bytes": 4340809728
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 2,
+  "book": "b11",
+  "pages": 3,
+  "wall_s": 2.787,
+  "s_per_page": 0.929,
+  "maxrss_bytes": 3494035456
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 3,
+  "book": "b02",
+  "pages": 4,
+  "wall_s": 4.815,
+  "s_per_page": 1.204,
+  "maxrss_bytes": 5649448960
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 3,
+  "book": "b03",
+  "pages": 2,
+  "wall_s": 4.615,
+  "s_per_page": 2.308,
+  "maxrss_bytes": 2976514048
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 3,
+  "book": "b04",
+  "pages": 2,
+  "wall_s": 5.437,
+  "s_per_page": 2.718,
+  "maxrss_bytes": 3011919872
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 3,
+  "book": "b05",
+  "pages": 3,
+  "wall_s": 4.566,
+  "s_per_page": 1.522,
+  "maxrss_bytes": 3876093952
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 3,
+  "book": "b06",
+  "pages": 3,
+  "wall_s": 4.273,
+  "s_per_page": 1.424,
+  "maxrss_bytes": 4553146368
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 3,
+  "book": "b07",
+  "pages": 4,
+  "wall_s": 4.737,
+  "s_per_page": 1.184,
+  "maxrss_bytes": 5064949760
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 3,
+  "book": "b08",
+  "pages": 3,
+  "wall_s": 5.109,
+  "s_per_page": 1.703,
+  "maxrss_bytes": 4629561344
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 3,
+  "book": "b09",
+  "pages": 3,
+  "wall_s": 5.102,
+  "s_per_page": 1.701,
+  "maxrss_bytes": 4624662528
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 3,
+  "book": "b10",
+  "pages": 3,
+  "wall_s": 3.861,
+  "s_per_page": 1.287,
+  "maxrss_bytes": 4340596736
+ },
+ {
+  "workers": 4,
+  "version": "v1-int8",
+  "repeat": 3,
+  "book": "b11",
+  "pages": 3,
+  "wall_s": 2.789,
+  "s_per_page": 0.93,
+  "maxrss_bytes": 3499425792
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 1,
+  "book": "b02",
+  "pages": 4,
+  "wall_s": 5.107,
+  "s_per_page": 1.277,
+  "maxrss_bytes": 5768265728
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 1,
+  "book": "b03",
+  "pages": 2,
+  "wall_s": 4.726,
+  "s_per_page": 2.363,
+  "maxrss_bytes": 3093102592
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 1,
+  "book": "b04",
+  "pages": 2,
+  "wall_s": 5.258,
+  "s_per_page": 2.629,
+  "maxrss_bytes": 3098132480
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 1,
+  "book": "b05",
+  "pages": 3,
+  "wall_s": 4.635,
+  "s_per_page": 1.545,
+  "maxrss_bytes": 4013047808
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 1,
+  "book": "b06",
+  "pages": 3,
+  "wall_s": 4.44,
+  "s_per_page": 1.48,
+  "maxrss_bytes": 4714184704
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 1,
+  "book": "b07",
+  "pages": 4,
+  "wall_s": 4.77,
+  "s_per_page": 1.193,
+  "maxrss_bytes": 5209014272
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 1,
+  "book": "b08",
+  "pages": 3,
+  "wall_s": 5.466,
+  "s_per_page": 1.822,
+  "maxrss_bytes": 4822941696
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 1,
+  "book": "b09",
+  "pages": 3,
+  "wall_s": 5.139,
+  "s_per_page": 1.713,
+  "maxrss_bytes": 4823285760
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 1,
+  "book": "b10",
+  "pages": 3,
+  "wall_s": 3.982,
+  "s_per_page": 1.327,
+  "maxrss_bytes": 4445650944
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 1,
+  "book": "b11",
+  "pages": 3,
+  "wall_s": 2.88,
+  "s_per_page": 0.96,
+  "maxrss_bytes": 3587883008
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 2,
+  "book": "b02",
+  "pages": 4,
+  "wall_s": 5.405,
+  "s_per_page": 1.351,
+  "maxrss_bytes": 5768855552
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 2,
+  "book": "b03",
+  "pages": 2,
+  "wall_s": 4.751,
+  "s_per_page": 2.375,
+  "maxrss_bytes": 3096510464
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 2,
+  "book": "b04",
+  "pages": 2,
+  "wall_s": 5.26,
+  "s_per_page": 2.63,
+  "maxrss_bytes": 3099705344
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 2,
+  "book": "b05",
+  "pages": 3,
+  "wall_s": 4.695,
+  "s_per_page": 1.565,
+  "maxrss_bytes": 4011425792
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 2,
+  "book": "b06",
+  "pages": 3,
+  "wall_s": 4.379,
+  "s_per_page": 1.46,
+  "maxrss_bytes": 4730978304
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 2,
+  "book": "b07",
+  "pages": 4,
+  "wall_s": 4.762,
+  "s_per_page": 1.191,
+  "maxrss_bytes": 5205524480
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 2,
+  "book": "b08",
+  "pages": 3,
+  "wall_s": 5.151,
+  "s_per_page": 1.717,
+  "maxrss_bytes": 4824530944
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 2,
+  "book": "b09",
+  "pages": 3,
+  "wall_s": 4.951,
+  "s_per_page": 1.65,
+  "maxrss_bytes": 4830527488
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 2,
+  "book": "b10",
+  "pages": 3,
+  "wall_s": 3.931,
+  "s_per_page": 1.31,
+  "maxrss_bytes": 4446765056
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 2,
+  "book": "b11",
+  "pages": 3,
+  "wall_s": 3.024,
+  "s_per_page": 1.008,
+  "maxrss_bytes": 3599187968
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 3,
+  "book": "b02",
+  "pages": 4,
+  "wall_s": 4.904,
+  "s_per_page": 1.226,
+  "maxrss_bytes": 5763350528
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 3,
+  "book": "b03",
+  "pages": 2,
+  "wall_s": 4.743,
+  "s_per_page": 2.371,
+  "maxrss_bytes": 3097624576
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 3,
+  "book": "b04",
+  "pages": 2,
+  "wall_s": 5.575,
+  "s_per_page": 2.787,
+  "maxrss_bytes": 3096068096
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 3,
+  "book": "b05",
+  "pages": 3,
+  "wall_s": 4.567,
+  "s_per_page": 1.522,
+  "maxrss_bytes": 4012425216
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 3,
+  "book": "b06",
+  "pages": 3,
+  "wall_s": 4.44,
+  "s_per_page": 1.48,
+  "maxrss_bytes": 4713627648
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 3,
+  "book": "b07",
+  "pages": 4,
+  "wall_s": 5.216,
+  "s_per_page": 1.304,
+  "maxrss_bytes": 5208997888
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 3,
+  "book": "b08",
+  "pages": 3,
+  "wall_s": 5.384,
+  "s_per_page": 1.795,
+  "maxrss_bytes": 4836982784
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 3,
+  "book": "b09",
+  "pages": 3,
+  "wall_s": 4.959,
+  "s_per_page": 1.653,
+  "maxrss_bytes": 4832854016
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 3,
+  "book": "b10",
+  "pages": 3,
+  "wall_s": 4.245,
+  "s_per_page": 1.415,
+  "maxrss_bytes": 4447846400
+ },
+ {
+  "workers": 10,
+  "version": "v1",
+  "repeat": 3,
+  "book": "b11",
+  "pages": 3,
+  "wall_s": 3.027,
+  "s_per_page": 1.009,
+  "maxrss_bytes": 3585982464
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 1,
+  "book": "b02",
+  "pages": 4,
+  "wall_s": 4.897,
+  "s_per_page": 1.224,
+  "maxrss_bytes": 5643747328
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 1,
+  "book": "b03",
+  "pages": 2,
+  "wall_s": 4.756,
+  "s_per_page": 2.378,
+  "maxrss_bytes": 2978578432
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 1,
+  "book": "b04",
+  "pages": 2,
+  "wall_s": 5.509,
+  "s_per_page": 2.754,
+  "maxrss_bytes": 3011543040
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 1,
+  "book": "b05",
+  "pages": 3,
+  "wall_s": 4.805,
+  "s_per_page": 1.602,
+  "maxrss_bytes": 3876028416
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 1,
+  "book": "b06",
+  "pages": 3,
+  "wall_s": 4.32,
+  "s_per_page": 1.44,
+  "maxrss_bytes": 4552458240
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 1,
+  "book": "b07",
+  "pages": 4,
+  "wall_s": 4.967,
+  "s_per_page": 1.242,
+  "maxrss_bytes": 5066375168
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 1,
+  "book": "b08",
+  "pages": 3,
+  "wall_s": 5.406,
+  "s_per_page": 1.802,
+  "maxrss_bytes": 4630003712
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 1,
+  "book": "b09",
+  "pages": 3,
+  "wall_s": 5.153,
+  "s_per_page": 1.718,
+  "maxrss_bytes": 4622598144
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 1,
+  "book": "b10",
+  "pages": 3,
+  "wall_s": 3.981,
+  "s_per_page": 1.327,
+  "maxrss_bytes": 4339924992
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 1,
+  "book": "b11",
+  "pages": 3,
+  "wall_s": 2.953,
+  "s_per_page": 0.984,
+  "maxrss_bytes": 3493658624
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 2,
+  "book": "b02",
+  "pages": 4,
+  "wall_s": 4.926,
+  "s_per_page": 1.231,
+  "maxrss_bytes": 5645221888
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 2,
+  "book": "b03",
+  "pages": 2,
+  "wall_s": 4.691,
+  "s_per_page": 2.346,
+  "maxrss_bytes": 2981593088
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 2,
+  "book": "b04",
+  "pages": 2,
+  "wall_s": 5.441,
+  "s_per_page": 2.721,
+  "maxrss_bytes": 3012788224
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 2,
+  "book": "b05",
+  "pages": 3,
+  "wall_s": 4.568,
+  "s_per_page": 1.523,
+  "maxrss_bytes": 3876470784
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 2,
+  "book": "b06",
+  "pages": 3,
+  "wall_s": 4.19,
+  "s_per_page": 1.397,
+  "maxrss_bytes": 4539564032
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 2,
+  "book": "b07",
+  "pages": 4,
+  "wall_s": 4.712,
+  "s_per_page": 1.178,
+  "maxrss_bytes": 5059444736
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 2,
+  "book": "b08",
+  "pages": 3,
+  "wall_s": 5.43,
+  "s_per_page": 1.81,
+  "maxrss_bytes": 4634705920
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 2,
+  "book": "b09",
+  "pages": 3,
+  "wall_s": 5.087,
+  "s_per_page": 1.696,
+  "maxrss_bytes": 4625711104
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 2,
+  "book": "b10",
+  "pages": 3,
+  "wall_s": 3.989,
+  "s_per_page": 1.33,
+  "maxrss_bytes": 4339286016
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 2,
+  "book": "b11",
+  "pages": 3,
+  "wall_s": 2.775,
+  "s_per_page": 0.925,
+  "maxrss_bytes": 3492331520
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 3,
+  "book": "b02",
+  "pages": 4,
+  "wall_s": 4.727,
+  "s_per_page": 1.182,
+  "maxrss_bytes": 5643173888
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 3,
+  "book": "b03",
+  "pages": 2,
+  "wall_s": 4.665,
+  "s_per_page": 2.333,
+  "maxrss_bytes": 2977415168
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 3,
+  "book": "b04",
+  "pages": 2,
+  "wall_s": 5.452,
+  "s_per_page": 2.726,
+  "maxrss_bytes": 3012935680
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 3,
+  "book": "b05",
+  "pages": 3,
+  "wall_s": 4.57,
+  "s_per_page": 1.523,
+  "maxrss_bytes": 3876651008
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 3,
+  "book": "b06",
+  "pages": 3,
+  "wall_s": 4.251,
+  "s_per_page": 1.417,
+  "maxrss_bytes": 4553015296
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 3,
+  "book": "b07",
+  "pages": 4,
+  "wall_s": 4.914,
+  "s_per_page": 1.229,
+  "maxrss_bytes": 5067603968
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 3,
+  "book": "b08",
+  "pages": 3,
+  "wall_s": 5.273,
+  "s_per_page": 1.758,
+  "maxrss_bytes": 4646338560
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 3,
+  "book": "b09",
+  "pages": 3,
+  "wall_s": 5.088,
+  "s_per_page": 1.696,
+  "maxrss_bytes": 4622401536
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 3,
+  "book": "b10",
+  "pages": 3,
+  "wall_s": 3.933,
+  "s_per_page": 1.311,
+  "maxrss_bytes": 4339286016
+ },
+ {
+  "workers": 10,
+  "version": "v1-int8",
+  "repeat": 3,
+  "book": "b11",
+  "pages": 3,
+  "wall_s": 2.896,
+  "s_per_page": 0.965,
+  "maxrss_bytes": 3493838848
+ }
+]

@@ -1,0 +1,34 @@
+platform	macOS-27.2.1-arm64-arm-64bit-Mach-O
+python	3.13.18
+cpu_count	10
+== sysctl
+machdep.cpu.brand_string: Apple M4
+hw.model: Mac16,10
+hw.memsize: 17179869184
+hw.ncpu: 10
+hw.perflevel0.physicalcpu: 4
+hw.perflevel1.physicalcpu: 6
+
+== sw_vers
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+
+== pmset -g
+System-wide power settings:
+Currently in use:
+ standby              0
+ Sleep On Power Button 0
+ autorestartatconnect 0
+ autorestart          1
+ SleepServices        0
+ powernap             0
+ networkoversleep     0
+ disksleep            0
+ sleep                0 (sleep prevented by powerd, screensharingd)
+ ttyskeepawake        1
+ displaysleep         0
+ tcpkeepalive         1
+ lowpowermode         0
+ womp                 1
+

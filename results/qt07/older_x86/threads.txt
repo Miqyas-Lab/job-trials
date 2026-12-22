@@ -1,0 +1,3 @@
+taskset -c 0-3 for every step
+nproc under it: 4
+cgroup cpu.max: none

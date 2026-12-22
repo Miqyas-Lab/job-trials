@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "pages": [
+    {
+      "id": "p0001",
+      "source_name": "b09_p24"
+    },
+    {
+      "id": "p0002",
+      "source_name": "b09_p47"
+    },
+    {
+      "id": "p0003",
+      "source_name": "b09_p72"
+    }
+  ],
+  "artifact_digests": {
+    "assets/p0001_00_picture.png": "bcf14d831a9fd1a37165cd716a8a73c03492dd8647accee53d7536b11ea6c0aa",
+    "assets/p0002_00_picture.png": "0fb952cb25fe6b7c2d816332df5ad315ed5d0ffcbb64e087a3cdd50b489b174f",
+    "assets/p0003_00_picture.png": "79228337fadda7c0d1711f486aa2e8257188d345f5055b4c18e61c43d73b6c7d",
+    "book.docx": "16f1c8a9cc5fc1b32ce70ce5f792fa252dcb7c3fec8e4734bf1037703fd46339",
+    "book.epub": "21565ca22a246522ce762d6b1498707ee5b12b715e2561b4e31e4061f67808b6",
+    "book.html": "de430f85b9a67a68a26dfe3447a1f2e5e21f4599ab73ab400101029fd22fc899",
+    "book.jsonl": "9941ec3e6d049be6086976af454e5d1472616c40915002337f072317b1fcb2db",
+    "book.md": "fadbdd4633845620b884a8dbe22422509e780017888d86ff15cbca55da3fe5a1",
+    "book.txt": "70ee560dc86c088fb24ebbc133e13607287268a2ce674f27566646a2ca8b18a9",
+    "pages/p0001.json": "64304b8a3cd18f3fd469ec1f1e9ffa9caa8c4f08e6aa7ad6e97e755a8db3f7cb",
+    "pages/p0002.json": "b6874439bd4b38399742451ac7ff2b16ae6e29d9bf29634670398cac395aceb5",
+    "pages/p0003.json": "ce796f3f348282f29ab767611fbb806098f4a62946a183f51be5720a577aa6ee"
+  },
+  "manifest_sha256": "68157e29a077b52c07d80d5364e4971687d83f689a1463516658c65f5e75bc40"
+}

@@ -11,7 +11,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/about/"/>
   </url>
   <url><loc>https://miqyaslab.com/bench/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://miqyaslab.com/benchmarks/</loc><lastmod>2026-12-16</lastmod>
+  <url><loc>https://miqyaslab.com/benchmarks/</loc><lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/benchmarks/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/benchmarks/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/benchmarks/"/>
@@ -36,8 +36,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/failure-atlas/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/failure-atlas/"/>
   </url>
-  <url><loc>https://miqyaslab.com/findings/bf01-adapter-backfill/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://miqyaslab.com/findings/frontdesk-v2/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://miqyaslab.com/findings/bf01-adapter-backfill/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://miqyaslab.com/findings/frontdesk-v2/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://miqyaslab.com/findings/jt02-riyadh-stage1/</loc><lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/findings/jt02-riyadh-stage1/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/findings/jt02-riyadh-stage1/"/>
@@ -48,17 +48,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/findings/jt02-riyadh-stage2/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/findings/jt02-riyadh-stage2/"/>
   </url>
-  <url><loc>https://miqyaslab.com/findings/qt01-allam-7b/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://miqyaslab.com/findings/qt02-falcon-h1-7b/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://miqyaslab.com/findings/qt03-fanar-2-27b/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://miqyaslab.com/findings/qt04-silma-9b/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://miqyaslab.com/findings/qt05-inkling-2-mini/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://miqyaslab.com/findings/qt01-allam-7b/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://miqyaslab.com/findings/qt02-falcon-h1-7b/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://miqyaslab.com/findings/qt03-fanar-2-27b/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://miqyaslab.com/findings/qt04-silma-9b/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://miqyaslab.com/findings/qt05-inkling-2-mini/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://miqyaslab.com/findings/qt06-qwen3-8b/</loc><lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/findings/qt06-qwen3-8b/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/findings/qt06-qwen3-8b/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/findings/qt06-qwen3-8b/"/>
   </url>
-  <url><loc>https://miqyaslab.com/findings/token-tax/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://miqyaslab.com/findings/qt07-waraqa-fp16-int8/</loc><lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/findings/qt07-waraqa-fp16-int8/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/findings/qt07-waraqa-fp16-int8/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/findings/qt07-waraqa-fp16-int8/"/>
+  </url>
+  <url><loc>https://miqyaslab.com/findings/token-tax/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://miqyaslab.com/glossary/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://miqyaslab.com/independence/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/independence/"/>
@@ -88,7 +93,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/about/"/>
   </url>
-  <url><loc>https://miqyaslab.com/en/benchmarks/</loc><lastmod>2026-12-16</lastmod>
+  <url><loc>https://miqyaslab.com/en/benchmarks/</loc><lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/benchmarks/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/benchmarks/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/benchmarks/"/>
@@ -127,6 +132,11 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/findings/qt06-qwen3-8b/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/findings/qt06-qwen3-8b/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/findings/qt06-qwen3-8b/"/>
+  </url>
+  <url><loc>https://miqyaslab.com/en/findings/qt07-waraqa-fp16-int8/</loc><lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/findings/qt07-waraqa-fp16-int8/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/findings/qt07-waraqa-fp16-int8/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/findings/qt07-waraqa-fp16-int8/"/>
   </url>
   <url><loc>https://miqyaslab.com/en/independence/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://miqyaslab.com/independence/"/>

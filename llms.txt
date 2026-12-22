@@ -15,6 +15,7 @@
 
 - [jt-02 · stage 2: Job Trial #2, stage 2: Jais 3 7B and Fanar 2 27B under blind human review](https://miqyaslab.com/findings/jt02-riyadh-stage2/); English: https://miqyaslab.com/en/findings/jt02-riyadh-stage2/
 - [jt-02 · stage 1: Job Trial #2, stage 1: eight open Arabic models (Jais 3, Fanar 2, Qwen3, Falcon-H1, ALLaM, SILMA) on a Riyadh clinic's front desk](https://miqyaslab.com/findings/jt02-riyadh-stage1/); English: https://miqyaslab.com/en/findings/jt02-riyadh-stage1/
+- [qt-07: Does quantising Waraqa's line reader to INT8 change its accuracy or speed? (FP16 against INT8)](https://miqyaslab.com/findings/qt07-waraqa-fp16-int8/); English: https://miqyaslab.com/en/findings/qt07-waraqa-fp16-int8/
 - [qt-06: Does Qwen3 8B's answer to exam01 change at higher precision? (4-bit, Q8_0, F16)](https://miqyaslab.com/findings/qt06-qwen3-8b/); English: https://miqyaslab.com/en/findings/qt06-qwen3-8b/
 - [qt-05: Can Inkling 2 Mini run a clinic front desk?](https://miqyaslab.com/findings/qt05-inkling-2-mini/)
 - [bf-01: Two tool-calling paths for four models: Jais 3 7B, Jais 3 3.7B, Qwen3 8B, Fanar 2 27B](https://miqyaslab.com/findings/bf01-adapter-backfill/)
