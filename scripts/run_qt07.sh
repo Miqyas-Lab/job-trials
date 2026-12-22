@@ -14,7 +14,8 @@
 #   older_x86: setsid nohup bash scripts/run_qt07.sh run older_x86 > qt07_run_older_x86.log 2>&1 < /dev/null &
 #              (progress: tail -3 on the log; RUN DONE at the end; a STOP line ends it; alive while
 #              ps aux | grep -c "[q]t07_run.py" prints 1 or more, so a still log line alone is not a stop)
-#   bash scripts/run_qt07.sh pack MACHINE             writes qt07_MACHINE_results.tar.gz and prints its sha256
+#   bash scripts/run_qt07.sh pack MACHINE             writes qt07_MACHINE_results.tar.gz and prints its sha256 (run
+#                                                     also rewrites it after each part; a re-run skips finished parts)
 #
 # Results go to results/qt07/MACHINE. Nothing is sent anywhere and nothing is spent; setup is the only step that uses
 # the network (uv, Python, PyPI, Hugging Face). On older_x86 every step runs on CPUs 0-3 only (taskset): the trial's
@@ -56,6 +57,24 @@ run_py() {
 }
 
 sha_of() { "$PYBIN" -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$1"; }
+
+pack_now() {
+  local logs out
+  logs=$(ls qt07_run_"$machine".log 2>/dev/null || true)
+  out=qt07_${machine}_results.tar.gz
+  tar -czf "$out" "$R" $logs
+  echo "PACK $out $(sha_of "$out") $(wc -c < "$out" | tr -d ' ') bytes"
+}
+
+# One part of the run: skipped when its file shows it finished (a re-run after a lost connection or a crash), and
+# the results archive is rewritten after it, so a lost machine costs at most the part in progress.
+part() {
+  local name=$1 done=$2
+  shift 2
+  if [ -f "$R/$done" ]; then echo "RUN $name finished before: skipped (to start over, move $R away)"; return 0; fi
+  run_py "$@"
+  pack_now
+}
 
 cpu_check() {
   local model flags ok=1
@@ -152,21 +171,18 @@ run)
   echo "RUN START $machine $(date -u +%Y-%m-%dT%H:%M:%SZ)"
   run_py scripts/qt07_run.py pins --model-dir "$M" --out "$R" --expect trials/qt-07/pins_expected.json
   allcores=(); [ "$machine" = apple ] && allcores=(--also-all-cores)
-  run_py scripts/qt07_run.py page --model-dir "$M" --images qt07_images --pages-csv "$PAGES_CSV" \
-    --out "$R" --workers 4 --repeats 3 ${allcores[@]+"${allcores[@]}"}
-  run_py scripts/qt07_run.py lines --model-dir "$M" --images qt07_images --pages-csv "$PAGES_CSV" \
+  part page page_timing.json scripts/qt07_run.py page --model-dir "$M" --images qt07_images \
+    --pages-csv "$PAGES_CSV" --out "$R" --workers 4 --repeats 3 ${allcores[@]+"${allcores[@]}"}
+  part lines lines.json scripts/qt07_run.py lines --model-dir "$M" --images qt07_images --pages-csv "$PAGES_CSV" \
     --out "$R" --repeats 3
-  run_py scripts/qt07_run.py cold --model-dir "$M" --out "$R" --repeats 3
+  part cold cold_start.json scripts/qt07_run.py cold --model-dir "$M" --out "$R" --repeats 3
   echo "RUN DONE $machine $(date -u +%Y-%m-%dT%H:%M:%SZ)"
   ;;
 
 pack)
   need_machine
   [ -f "$R/cold_start.json" ] || echo "note: $R has no cold_start.json: the run did not finish"
-  logs=$(ls qt07_run_"$machine".log 2>/dev/null || true)
-  out=qt07_${machine}_results.tar.gz
-  tar -czf "$out" "$R" $logs
-  echo "PACK $out $(sha_of "$out") $(wc -c < "$out" | tr -d ' ') bytes"
+  pack_now
   ;;
 
 *)
