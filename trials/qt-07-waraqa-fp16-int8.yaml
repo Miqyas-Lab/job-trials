@@ -238,6 +238,10 @@ machines:
       7351P class: AVX2, no AVX-512, no VNNI), limited to 4 threads (every step under taskset -c 0-3). It is called "an older x86 server processor",
       not a laptop. If no such pod can be had, this machine is dropped and the developer is told before any run.
     recorded: "lscpu verbatim (model, cores, flags), memory, OS"
+    status: >
+      Dropped on 2026-12-22, before any run (amendment 1): four RunPod pods, none on a first-generation EPYC (Secure
+      Cloud RTX 4090: EPYC 7532, EPYC 7282; Community Cloud A100 SXM: EPYC 7742; a Community RTX 5080 did not start).
+      The developer was told in the release thread before any run.
   modern_x86:
     what: "not run: the 5-gram check ran on Miqyas's own workspace, not on a RunPod pod"
 speed:
@@ -301,4 +305,5 @@ amendments:
   - {date: "2026-12-22", what: "the truth of all 30 pages fixed before registration: each file's sha256 in trials/qt-07/truth_sha256.csv", why: "so that no truth file can move after the outputs are seen", before_registration: true}
   - {date: "2026-12-22", what: "the run script and its checks: scripts/run_qt07.sh on every machine; Python 3.13.18 through uv; pins checked against trials/qt-07/pins_expected.json; the harness check page named (b06_p115s); the older x86 limit by taskset -c 0-3", why: "tested end to end in Miqyas's workspace on three spare pages outside the set, 22 Dec; that test found Waraqa's benchmark given a relative folder, fixed in scripts/qt07_run.py", before_registration: true}
   - {date: "2026-12-22", what: "sampling, split and stop rules stated in their own fields; a spending figure taken out of the pilot rule (it now points to CSO-ADR-004 D1)", why: "the pre-registration checklist, run before registration: internal finances stay out of public files", before_registration: true}
+  - {date: "2026-12-22", what: "amendment 1: the older x86 machine is dropped before any run; speed is measured on the Apple machine only", why: "the trial's own rule (machines.older_x86): no RunPod pod on a 2017-era EPYC could be had in four tries on 22 Dec (EPYC 7532, 7282 and 7742; one pod did not start); the developer told in the release thread before any run", before_registration: false}
 results: null
