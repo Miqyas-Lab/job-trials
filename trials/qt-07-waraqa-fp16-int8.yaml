@@ -56,13 +56,31 @@ model:
   shared_models: >
     The line finder, layout, table, couplet and Latin-fallback models are the same files in both arms.
   pins: >
-    Before the first page: the Hugging Face revision of ieasybooks-org/waraqa and the sha256 of every model file
-    downloaded, the onnxruntime and Python versions, written to results/qt07/pins.txt on each machine. A file whose
-    sha256 differs between machines stops the run.
+    The model files of ieasybooks-org/waraqa at Hugging Face revision e4832897906b6de6fdbe4245653031ddc70ede33 (the
+    files are unchanged since their upload of 12 Dec, 6b7b57c; later commits change only the README), downloaded by
+    scripts/qt07_run.py fetch. sha256: models/v1.onnx 4b365feb518204c465543c94174d839234c07d3f00444d1ed9b7d963ee3b65d5;
+    models/v1-int8.onnx 37acb6288f5d557b0dbf16cbd864baa7aedd6cd10e630fbf8f4f2b5ce5b9f8a6; book/lines.onnx
+    6e58ad7b36ebe196f8dfabc26bb5a47e2dde247d8aba0c084149a00ef67af85e; book/layout.onnx
+    5ce841cb310364d095f77e3093f5c105f87ee31292b3699cc8827713740b399e; book/couplets.onnx
+    dde9a28ca81d40702cce02293f76321425727a976eb74cddb74b15693f649139; book/tables.onnx
+    d57a942af6a2f57d6a4a0372573c696a2379bf5857c45e2ac69993f3b334514b; book/english.onnx
+    4fe33db7096d5f684c4432f857f395c82a6cdfae783bee493aff207ee1e888fb. Before the first page each machine writes the
+    revision, every model file's sha256 and the package and Python versions to results/qt07/<machine>/pins.txt; a
+    model file, revision or package version that differs from the first machine's stops the run.
+  environment: >
+    The same versions on every machine: Python 3.13 and scripts/qt07_requirements.txt (waraqa 0.1.2, onnxruntime
+    1.32.0, numpy 2.5.5, opencv-python-headless 5.1.0.95, pillow 13.0.0 and the rest, exactly). On Apple Silicon these
+    wheels need macOS 15 or later.
   settings: >
-    As released. Page path: the command line with --workers 4, the developer's stated setting, and --version v1 or
-    v1-int8. Line path: the same line crops read by Waraqa.from_hub(version). Any other flag is listed here before
-    registration.
+    As released. Input: each page's published JPEG (from the photo, orientation applied, quality 95, no metadata), the
+    same file the proofreaders read, checked against jpg_sha256 in pages.csv. Page path: the command line, once per
+    book with that book's pages in page order, so the book-level rules (running headers found across a book's pages,
+    which the truth also leaves out) see them as a user's book run would: `waraqa <pages> --page --workers 4 --version
+    v1|v1-int8 --model-dir <the pinned files> -o <folder>`. --page is required for image files and --model-dir makes the
+    run use the pinned files; no other flag. Each page's text is its record in book.jsonl. Line path: each page's lines
+    are found by book/lines.onnx and cropped by Waraqa's own line_crop, in a separate process for each checkpoint; both
+    read the same crops with recognize(crop=False, split=False), as the page pipeline calls it; each checkpoint's line
+    readings are put in the reading order, roles and verse pairs of the FP16 page run, so only the reader differs.
 developer_check: >
   None (CSO-ADR-009, 19 Dec 2026). The developer did not review the configuration; the method is Miqyas's alone. The
   setup is taken from Waraqa's README and code at 48142bd and the developer's public release thread, and registration
@@ -184,7 +202,7 @@ measures:
     30 pages, on the Apple machine. Every other measure, path, set, layout and machine is reported in the same table,
     and the per-book numbers are published.
 paths:
-  line: "both checkpoints read byte-identical line crops; isolates the quantised reader"
+  line: "both checkpoints read byte-identical line crops, assembled in the FP16 page run's order; isolates the quantised reader"
   page: "the full book pipeline, end to end, as a user runs it"
 statistics: >
   95% bootstrap over books, 4,000 draws, seed 7, for each checkpoint and for the paired difference. A difference is
@@ -205,14 +223,14 @@ machines:
 speed:
   line_latency: "1 thread; milliseconds per line, median and 90th percentile, after a 20-line warm-up"
   page_throughput: "--workers 4, and all cores; seconds per page"
-  cold_start: "model load, timed separately; first-run downloads not timed"
-  memory: "peak resident memory"
+  cold_start: "loading all of a checkpoint's models from disk, timed separately; downloads not timed"
+  memory: "peak resident memory, summed over the waraqa process and all its workers, sampled every 50 ms"
   repeats: "3, plugged in, other programs closed"
 cross_machine: "accuracy is computed on every machine; we report whether each checkpoint's text is identical across machines"
 
 validity:
   - "model sha256 match pins.txt on every machine"
-  - "a second pass over 5 pages gives identical text"
+  - "every page run is repeated 3 times (the speed repeats); a repeat whose text differs stops the run"
   - "line crops are byte-identical across the two checkpoints"
   - "one page outside the set is run and scored first as a harness check; it is not reported as a result"
 pilot: >
@@ -256,4 +274,5 @@ amendments:
   - {date: "2026-12-20", what: "the second proofreader's 10 pages drawn (seed 20261220, 5 per set, pilot pages left out)", why: "fixed before any of their drafts is read", before_registration: true}
   - {date: "2026-12-21", what: "5-gram check run on the drafts of all 30 pages (checked again on the final text before registration): b05_p521 and b06_p138 matched the rebuilt corpus and are replaced by their book's spares, b05_p434 and b06_p70; b06's nearer spare, p115, matched too; the replacements take their places among the second proofreader's 10", why: "the out_of_training rule: a page with any direct 5-gram match is replaced before registration (the matches were a stock phrase and chains of names)", before_registration: true}
   - {date: "2026-12-21", what: "a group made only of ornament symbols is not scored (dropped in the truth and both outputs); a symbol on a word is", why: "b11_p92 prints three ornaments that its draft left out and the proofreader did not add; ornaments are not text and are typed with whatever symbol the typist picks", before_registration: true}
+  - {date: "2026-12-22", what: "run settings written before registration: one command per book in page order; flags --page and --model-dir; input = the published JPEGs (jpg_sha256 added to pages.csv); line path assembled in the FP16 page run's order; model revision e4832897 with every file's sha256; one package lock on every machine; memory summed over workers; three repeats each checked for identical text", why: "the harness (scripts/qt07_run.py) ran end to end on a spare page outside the set on 21 Dec; these are the choices it makes, approved by the founder", before_registration: true}
 results: null
