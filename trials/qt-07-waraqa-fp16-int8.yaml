@@ -225,7 +225,7 @@ stop_rules:
   - "the harness check page (b06_p115s) fails to run: stop"
   - "a repeat whose text differs from the first repeat stops the run"
   - "line crops that differ between the two checkpoints stop the run"
-  - "the older x86 pod's CPU is not a first-generation EPYC with AVX2 and no AVX-512 or VNNI: that pod is not used; if none can be had, the machine is dropped and the developer told before any run"
+  - "the older x86 machine's CPU is not a first-generation EPYC with AVX2 and no AVX-512 or VNNI: that machine is not used; if none can be had, the machine is dropped and the developer told before any run"
   - "the projected cost passing the cap (CSO-ADR-004 D1): halt and report"
 
 machines:
@@ -234,10 +234,16 @@ machines:
     recorded: "chip, memory, macOS version, power mode"
   older_x86:
     what: >
-      A RunPod pod whose host CPU, read on the pod, is a 2017-era x86 server chip (AMD EPYC 7551, 7601, 7281 or
-      7351P class: AVX2, no AVX-512, no VNNI), limited to 4 threads (every step under taskset -c 0-3). It is called "an older x86 server processor",
-      not a laptop. If no such pod can be had, this machine is dropped and the developer is told before any run.
+      An AWS EC2 m5a.xlarge (4 vCPUs, 16 GiB, eu-central-1) whose CPU, read on the machine, is an AMD EPYC 7571: a
+      first-generation (2017-era) EPYC, the 7551, 7601, 7281 or 7351P class (AVX2, no AVX-512, no VNNI), limited to
+      4 threads (every step under taskset -c 0-3). It is called "an older x86 server processor", not a laptop. It is
+      a virtual machine on a shared host, so the spread of the 3 repeats is reported with its times. If no such
+      machine can be had, this machine is dropped and the developer is told before any run.
     recorded: "lscpu verbatim (model, cores, flags), memory, OS"
+    provider: >
+      Amendment 1 (2026-12-22, before any run): registered as a RunPod pod; four RunPod pods were tried and none had
+      a first-generation EPYC (EPYC 7532, 7282 and 7742; one did not start), so the machine was rented from AWS,
+      whose m5a family is built on first-generation EPYC. The CPU check passed on it before any run.
   modern_x86:
     what: "not run: the 5-gram check ran on Miqyas's own workspace, not on a RunPod pod"
 speed:
@@ -301,4 +307,5 @@ amendments:
   - {date: "2026-12-22", what: "the truth of all 30 pages fixed before registration: each file's sha256 in trials/qt-07/truth_sha256.csv", why: "so that no truth file can move after the outputs are seen", before_registration: true}
   - {date: "2026-12-22", what: "the run script and its checks: scripts/run_qt07.sh on every machine; Python 3.13.18 through uv; pins checked against trials/qt-07/pins_expected.json; the harness check page named (b06_p115s); the older x86 limit by taskset -c 0-3", why: "tested end to end in Miqyas's workspace on three spare pages outside the set, 22 Dec; that test found Waraqa's benchmark given a relative folder, fixed in scripts/qt07_run.py", before_registration: true}
   - {date: "2026-12-22", what: "sampling, split and stop rules stated in their own fields; a spending figure taken out of the pilot rule (it now points to CSO-ADR-004 D1)", why: "the pre-registration checklist, run before registration: internal finances stay out of public files", before_registration: true}
+  - {date: "2026-12-22", what: "amendment 1: the older x86 machine is an AWS EC2 m5a.xlarge (AMD EPYC 7571, 4 vCPUs) in place of a RunPod pod", why: "four RunPod pods on 22 Dec, none on a first-generation EPYC (EPYC 7532, 7282, 7742; one did not start); the AWS m5a family is built on first-generation EPYC, and the CPU check passed on the machine (EPYC 7571, AVX2, no AVX-512 or VNNI, 4 logical CPUs) before any run", before_registration: false}
 results: null
