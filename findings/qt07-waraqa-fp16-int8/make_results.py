@@ -5,13 +5,14 @@
 Reads results/qt07/ (both machines' runs, scripts/qt07_score.py's outputs per machine and path, Waraqa's
 eval/benchmark.py outputs, the blind audit, the proofreaders' agreement, the training-data checks) and the trial file
 (trials/qt-07-waraqa-fp16-int8.yaml). Every number is copied or summed from those files; the intervals are the
-scorer's (4,000 draws, seed 7, over books). Speed: per repeat, seconds per page = the summed wall time of the ten book
+scorer's (4,000 draws, seed 7, over books), recomputed here by boot_books() and checked equal. Speed: per repeat, seconds per page = the summed wall time of the ten book
 runs over 30 pages; the median of the 3 repeats is reported with their range. Memory: the largest peak of any book
 run. Line latency and cold start: the median of the 3 repeats, with their range.
 """
 import collections
 import csv
 import json
+import random
 import statistics
 from math import comb
 from pathlib import Path
@@ -51,8 +52,35 @@ def machine_record(m):
     return rec
 
 
+def boot_books(pages, n=4000, seed=7):
+    """The registered interval (95%, bootstrap over books, 4,000 draws, seed 7), recomputed here from the per-page
+    counts the scorer wrote, the same way scripts/qt07_score.py draws them; main() checks the two agree."""
+    books = {}
+    for r in pages:
+        books.setdefault(r["book_id"], []).append(r)
+    keys = sorted(books); rnd = random.Random(seed)
+    draws = {k: ([], [], []) for k in MEASURES}
+    for _ in range(n):
+        sample = [r for b in (rnd.choice(keys) for _ in keys) for r in books[b]]
+        for k in MEASURES:
+            e16 = sum(r["fp16"][k][0] for r in sample); t16 = sum(r["fp16"][k][1] for r in sample)
+            e8 = sum(r["int8"][k][0] for r in sample); t8 = sum(r["int8"][k][1] for r in sample)
+            if t16 and t8:
+                a, b = 100.0 * e16 / t16, 100.0 * e8 / t8
+                draws[k][0].append(a); draws[k][1].append(b); draws[k][2].append(b - a)
+    def ci(xs):
+        s = sorted(xs)
+        return [round(s[int(0.025 * (len(s) - 1))], 2), round(s[int(0.975 * (len(s) - 1))], 2)]
+    return {k: {"fp16": ci(v[0]), "int8": ci(v[1]), "diff": ci(v[2])} for k, v in draws.items()}
+
+
 def accuracy(m, path):
     d = score(m, path)
+    mine = boot_books(d["pages"])
+    for k in MEASURES:
+        x = d["sets"]["all"]["measures"][k]
+        assert [x["fp16"]["ci95_pct"], x["int8"]["ci95_pct"], x["int8_minus_fp16_ci95_points"]] == \
+            [mine[k]["fp16"], mine[k]["int8"], mine[k]["diff"]], (m, path, k)
     out = {"all": d["sets"]["all"], "sets": {k: v for k, v in d["sets"].items() if k != "all"},
            "layouts": d["layouts"], "identical_pages": sum(p["identical"] for p in d["pages"])}
     diff = collections.Counter()
