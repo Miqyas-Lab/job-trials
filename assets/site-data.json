@@ -402,6 +402,34 @@
  ],
  "trials": [
   {
+   "slug": "qt07-waraqa-fp16-int8",
+   "type": "quick",
+   "type_label": "تجربة سريعة",
+   "date": "2026-12-22",
+   "title": "هل يغيّر INT8 دقّة «ورقة» في الحروف والتشكيل؟",
+   "metric": "خطأ الحروف والتشكيل، Mac mini M4",
+   "model": "Waraqa v1",
+   "bars": [
+    {
+     "label": "الحروف FP16",
+     "v": 14.19
+    },
+    {
+     "label": "الحروف INT8",
+     "v": 14.19
+    },
+    {
+     "label": "التشكيل FP16",
+     "v": 36.07
+    },
+    {
+     "label": "التشكيل INT8",
+     "v": 35.85
+    }
+   ],
+   "url": "/findings/qt07-waraqa-fp16-int8/"
+  },
+  {
    "slug": "jt02-riyadh-stage2",
    "type": "job",
    "type_label": "تجربة عمل",
@@ -448,34 +476,6 @@
     }
    ],
    "url": "/findings/jt02-riyadh-stage1/"
-  },
-  {
-   "slug": "qt07-waraqa-fp16-int8",
-   "type": "quick",
-   "type_label": "تجربة سريعة",
-   "date": "2026-12-22",
-   "title": "هل يغيّر INT8 دقّة «ورقة» في الحروف والتشكيل؟",
-   "metric": "خطأ الحروف والتشكيل، Mac mini M4",
-   "model": "Waraqa v1",
-   "bars": [
-    {
-     "label": "الحروف FP16",
-     "v": 14.19
-    },
-    {
-     "label": "الحروف INT8",
-     "v": 14.19
-    },
-    {
-     "label": "التشكيل FP16",
-     "v": 36.07
-    },
-    {
-     "label": "التشكيل INT8",
-     "v": 35.85
-    }
-   ],
-   "url": "/findings/qt07-waraqa-fp16-int8/"
   },
   {
    "slug": "qt06-qwen3-8b",

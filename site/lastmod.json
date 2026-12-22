@@ -1,7 +1,7 @@
 {
  "/": {
-  "date": "2026-12-16",
-  "sha": "648259b362638753"
+  "date": "2026-12-22",
+  "sha": "e1782ada878559be"
  },
  "/about/": {
   "date": "2026-12-16",
@@ -13,7 +13,7 @@
  },
  "/benchmarks/": {
   "date": "2026-12-22",
-  "sha": "5332847f994271a1"
+  "sha": "1f5bff303efba7ce"
  },
  "/calculator/": {
   "date": "2026-12-17",
@@ -24,8 +24,8 @@
   "sha": "8da93555e9d2fe2e"
  },
  "/en/": {
-  "date": "2026-12-16",
-  "sha": "0b261099012ef1c8"
+  "date": "2026-12-22",
+  "sha": "2572f332183e682d"
  },
  "/en/about/": {
   "date": "2026-12-16",
@@ -33,7 +33,7 @@
  },
  "/en/benchmarks/": {
   "date": "2026-12-22",
-  "sha": "3789dfde01e13721"
+  "sha": "c8e06c5fc9251ff2"
  },
  "/en/calculator/": {
   "date": "2026-12-17",
@@ -89,11 +89,11 @@
  },
  "/findings/bf01-adapter-backfill/": {
   "date": "2026-12-22",
-  "sha": "dbbb6cf96a4f4de6"
+  "sha": "d408faf3eb22a7f7"
  },
  "/findings/frontdesk-v2/": {
   "date": "2026-12-22",
-  "sha": "e888c9893659fb04"
+  "sha": "e96fa48dab4eea98"
  },
  "/findings/jt02-riyadh-stage1/": {
   "date": "2026-12-16",
@@ -105,23 +105,23 @@
  },
  "/findings/qt01-allam-7b/": {
   "date": "2026-12-22",
-  "sha": "f2455e589cd853d3"
+  "sha": "f34fe7d4175821b8"
  },
  "/findings/qt02-falcon-h1-7b/": {
   "date": "2026-12-22",
-  "sha": "d7cf9d09c4882950"
+  "sha": "d081bb0bd45c0c8e"
  },
  "/findings/qt03-fanar-2-27b/": {
   "date": "2026-12-22",
-  "sha": "ca809c4a7bcd5625"
+  "sha": "1c497aecbc2a0de5"
  },
  "/findings/qt04-silma-9b/": {
   "date": "2026-12-22",
-  "sha": "2b136db700c131ae"
+  "sha": "6e18b62fc3050420"
  },
  "/findings/qt05-inkling-2-mini/": {
   "date": "2026-12-22",
-  "sha": "14de078024189170"
+  "sha": "808388bdbe134daa"
  },
  "/findings/qt06-qwen3-8b/": {
   "date": "2026-12-16",
@@ -133,7 +133,7 @@
  },
  "/findings/token-tax/": {
   "date": "2026-12-22",
-  "sha": "9ad69cef15b34735"
+  "sha": "bce9ff41a4816b46"
  },
  "/glossary/": {
   "date": "2026-12-16",
