@@ -27,3 +27,7 @@ credentials*.json
 
 # private held-out test sets: never commit
 private/
+qt07_images/
+qt07_run_inputs.tar
+qt07_*_results.tar.gz
+results/qt07/test/

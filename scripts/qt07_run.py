@@ -393,6 +393,12 @@ THEIR_COMMIT = "48142bd4504f3757ba0b0de2dbbaec4bed76565a"
 EXCLUDED_ROLES = ("header", "pagenum", "other", "figure_text")      # eval/benchmark.py cmd_pages at 48142bd
 
 
+def benchmark_command(src: Path, run: Path, truth_dir: Path, flag: list[str]) -> list[str]:
+    """eval/benchmark.py pages runs with cwd = the Waraqa checkout, so every folder it is given is absolute."""
+    return [sys.executable, str(src / "eval" / "benchmark.py"), "pages", "--pred-dir", str(run.resolve()),
+            "--truth-dir", str(truth_dir.resolve()), *flag]
+
+
 def cmd_theirs(a) -> int:
     import importlib.util
     import re
@@ -422,8 +428,7 @@ def cmd_theirs(a) -> int:
                 try:
                     for p in pages:
                         shutil.copy(truth / f"{p['page_id']}.txt", tmp / f"{p['page_id']}.txt")
-                    r = subprocess.run([sys.executable, str(src / "eval" / "benchmark.py"), "pages", "--pred-dir",
-                                        str(run), "--truth-dir", str(tmp), *flag], capture_output=True, text=True,
+                    r = subprocess.run(benchmark_command(src, run, tmp, flag), capture_output=True, text=True,
                                        cwd=str(src))
                 finally:
                     shutil.rmtree(tmp)

@@ -66,9 +66,9 @@ model:
     d57a942af6a2f57d6a4a0372573c696a2379bf5857c45e2ac69993f3b334514b; book/english.onnx
     4fe33db7096d5f684c4432f857f395c82a6cdfae783bee493aff207ee1e888fb. Before the first page each machine writes the
     revision, every model file's sha256 and the package and Python versions to results/qt07/<machine>/pins.txt; a
-    model file, revision or package version that differs from the first machine's stops the run.
+    model file, revision or package version that differs from trials/qt-07/pins_expected.json stops the run.
   environment: >
-    The same versions on every machine: Python 3.13 and scripts/qt07_requirements.txt (waraqa 0.1.2, onnxruntime
+    The same versions on every machine: Python 3.13.18 and scripts/qt07_requirements.txt (waraqa 0.1.2, onnxruntime
     1.32.0, numpy 2.5.5, opencv-python-headless 5.1.0.95, pillow 13.0.0 and the rest, exactly). On Apple Silicon these
     wheels need macOS 15 or later.
   settings: >
@@ -223,7 +223,7 @@ machines:
   older_x86:
     what: >
       A RunPod pod whose host CPU, read on the pod, is a 2017-era x86 server chip (AMD EPYC 7551, 7601, 7281 or
-      7351P class: AVX2, no AVX-512, no VNNI), limited to 4 threads. It is called "an older x86 server processor",
+      7351P class: AVX2, no AVX-512, no VNNI), limited to 4 threads (every step under taskset -c 0-3). It is called "an older x86 server processor",
       not a laptop. If no such pod can be had, this machine is dropped and the developer is told before any run.
     recorded: "lscpu verbatim (model, cores, flags), memory, OS"
   modern_x86:
@@ -237,10 +237,11 @@ speed:
 cross_machine: "accuracy is computed on every machine; we report whether each checkpoint's text is identical across machines"
 
 validity:
-  - "model sha256 match pins.txt on every machine"
+  - "every machine runs scripts/run_qt07.sh (setup, inputs, check, run, pack); Python 3.13.18 is installed by uv 0.14.0"
+  - "model sha256, revision and package versions match trials/qt-07/pins_expected.json on every machine"
   - "every page run is repeated 3 times (the speed repeats); a repeat whose text differs stops the run"
   - "line crops are byte-identical across the two checkpoints"
-  - "one page outside the set is run and scored first as a harness check; it is not reported as a result"
+  - "one page outside the set, b06_p115s, is run and scored first as a harness check (in Miqyas's workspace before registration); each machine runs it first and compares its text with that run; it is not reported as a result"
 pilot: >
   Three pages are proofread first, to fix the time per page and to choose the draft model: b03_p546 (dictionary,
   1967), b02_p105 (prose with vowelled verse, 1960) and b08_p40 (prose, 2001). Both models CSO-ADR-004 D3 allows,
@@ -286,4 +287,5 @@ amendments:
   - {date: "2026-12-22", what: "every double-quote shape is read as one mark, every single-quote shape as another (« » stay distinct); the differences between the second proofreader's and the first's corrections are settled by the founder against the photo", why: "on b09_p72 the two corrections differed in 5 places only by quote shape, which neither proofreader changed; the first correction's error share is published, so neither proofreader settles", before_registration: true}
   - {date: "2026-12-22", what: "final text of all 30 pages checked: no 5-gram match with the rebuilt corpus; against the text of the real-line label sources (the labels are not published), b04_p394 and b04_p783 share one stock phrase each with seemorg/books-ocr and are kept, the matches reported; the four freococo books clear; the optional modern x86 machine not run", why: "the founder's decision, 22 Dec: the sources are a superset of the labels, and the matches are stock phrases", before_registration: true}
   - {date: "2026-12-22", what: "the truth of all 30 pages fixed before registration: each file's sha256 in trials/qt-07/truth_sha256.csv", why: "so that no truth file can move after the outputs are seen", before_registration: true}
+  - {date: "2026-12-22", what: "the run script and its checks: scripts/run_qt07.sh on every machine; Python 3.13.18 through uv; pins checked against trials/qt-07/pins_expected.json; the harness check page named (b06_p115s); the older x86 limit by taskset -c 0-3", why: "tested end to end in Miqyas's workspace on three spare pages outside the set, 22 Dec; that test found Waraqa's benchmark given a relative folder, fixed in scripts/qt07_run.py", before_registration: true}
 results: null
