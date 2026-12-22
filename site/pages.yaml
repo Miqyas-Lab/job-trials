@@ -1,0 +1,389 @@
+# Words for the site's pages (CSO-ADR-006, 16 Dec 2026): the three-sentence summary and the answer table that open
+# each findings page, its English names, and the lab's own details. scripts/build_site_pages.py reads this file with
+# site/index.yaml (which holds each trial's date, type, Arabic title and headline bars).
+# No number is typed here. A value is a path into a results.json, "slug:path" ("@file:path" for another JSON file):
+# [k=v] picks a list item by its fields (several as [k=v,k2=v2]), [n] by place, [*] every item; min(), max() and len()
+# work over a path; sha:slug:Model is that model's GGUF hash in the trial's model_sha256. Words that state a count
+# are tested under checks:.
+
+updated: "2026-12-16"        # the "Last updated" date of the benchmarks index
+release: {tag: "jt-02-v1.0", doi: "10.5281/zenodo.25299282"}
+same_as:                     # the lab's own accounts; a Wikidata item goes here once it exists
+  - https://github.com/Miqyas-Lab
+  - https://huggingface.co/Miqyas-Lab
+  - https://x.com/miqyaslab
+  - https://doi.org/10.5281/zenodo.25299281   # the Zenodo archive, all versions (concept DOI)
+  - https://www.linkedin.com/company/miqyas-lab   # the lab's company page (Founder, 17 Dec)
+non_affiliation:             # only names verified on 16 Dec 2026 (A182: each name verified before it is published)
+  ar: "مختبر مقياس (miqyaslab.com) مختبر مستقل لتقييم نماذج الذكاء الاصطناعي العربية في الإمارات العربية المتحدة، ولا صلة له بـ«مقياس الضاد» (miqyasaldhad.com)، ولا بشركة Miqyas السعودية لقياس مقاسات الملابس."
+  en: "Miqyas Lab (miqyaslab.com) is an independent Arabic AI evaluation laboratory in the United Arab Emirates. It is not affiliated with Miqyas Al Dhad (miqyasaldhad.com) or with Miqyas, the Saudi clothing-sizing company."
+
+types:
+  job: {ar: "تجربة عمل", en: "Job Trial"}
+  quick: {ar: "تجربة سريعة", en: "Quick Trial"}
+  fill: {ar: "استكمال", en: "Back-fill"}
+  meas: {ar: "قياس", en: "Measurement"}
+
+labels_en:                   # English for the setup labels of site/index.yaml's bars
+  بلا مساعدة: "No help"
+  تقويم: "Calendar"
+  أداة: "Date tool"
+  محوّل: "Adapter"
+  4-bit أصلي: "4-bit, original"
+  F16 أصلي: "F16, original"
+  4-bit تفكير: "4-bit, thinking"
+  F16 تفكير: "F16, thinking"
+
+trials:
+  jt02-riyadh-stage2:
+    head_title: {ar: "تجربة العمل #2، المرحلة 2: Jais 3 7B وFanar 2 27B", en: "Job Trial #2, stage 2: Jais 3 7B and Fanar 2 27B"}
+    id: {ar: "jt-02 · المرحلة 2", en: "jt-02 · stage 2"}
+    h1: {ar: "تجربة العمل #2، المرحلة الثانية: Jais 3 7B وFanar 2 27B تحت مراجعة بشرية عمياء"}
+    en: {title: "Job Trial #2, stage 2: Jais 3 7B and Fanar 2 27B under blind human review"}
+    en_page: true
+    doi: true
+    description:
+      ar: "تجربة العمل #2، المرحلة الثانية: Jais 3 7B وFanar 2 27B في استقبال واتساب لعيادة أسنان بالرياض، بمراجعة بشرية عمياء وخط مرجعي من نماذج مغلقة. أرقام بلا حكم."
+      en: "Job Trial #2, stage 2, numbers only: Jais 3 7B and Fanar 2 27B on a Riyadh clinic's WhatsApp front desk, with blind human review and closed reference models."
+    checks:
+      - {ref: "len(jt02-riyadh-stage2:reference_line.models)", equals: 3}
+      - {count_true: "jt02-riyadh-stage2:audit.models[*].reviewers.*.meets_rule", equals: 0}
+    summary:
+      ar: >-
+        راجعنا النموذجين الأوّلين من المرحلة الأولى، Jais 3 7B وFanar 2 27B، بمراجعة بشرية عمياء وإعادة تشغيل وعلى جهاز
+        Mac، ووضعنا بجانبهما ثلاثة نماذج مغلقة للمقارنة. بأداة التاريخ أكمل Jais 3 7B {a} من المحادثات العامة وFanar 2
+        27B {b}، وأكملت النماذج المرجعية من {c} إلى {d}. لم يبلغ أي مراجع شرط الاتفاق المسجّل مع المصحّح الآلي، فالنتائج
+        نهائية: أرقام فقط، بلا حكم.
+      en: >-
+        We put the two finalists of stage 1, Jais 3 7B and Fanar 2 27B, through blind human review, reruns and a Mac,
+        beside three closed models as a reference. With the date tool, Jais 3 7B completed {a} of the public
+        conversations and Fanar 2 27B {b}; the reference models completed {c} to {d}. No reviewer met the registered
+        agreement rule with the automatic scorer, so the results are final: numbers only, no verdict.
+      values:
+        a: "jt02-riyadh-stage2:picks[key=jais3-7b].public.tool.success_pct"
+        b: "jt02-riyadh-stage2:picks[key=fanar-2-27b].public.tool.success_pct"
+        c: "min(jt02-riyadh-stage2:reference_line.models[*].arms.tool.success_pct)"
+        d: "max(jt02-riyadh-stage2:reference_line.models[*].arms.tool.success_pct)"
+    table:
+      columns:
+        - {ar: "النموذج", en: "Model", field: name}
+        - {ar: "الإصدار المختبَر", en: "Snapshot tested", field: snapshot, snap: true}
+        - {ar: "عامة · أداة (%)", en: "Public · tool (%)", field: pub, fmt: pct1}
+        - {ar: "خاصة · أداة (%)", en: "Private · tool (%)", field: priv, fmt: pct1}
+        - {ar: "تكلفة المحادثة الصحيحة (دولار)", en: "Cost per correct (US dollars)", field: cost, fmt: usd}
+      rows:
+        - {name: "Jais 3 7B", snapshot: "sha:jt02-riyadh-stage1:Jais 3 7B",
+           pub: "jt02-riyadh-stage2:picks[key=jais3-7b].public.tool.success_pct",
+           priv: "jt02-riyadh-stage2:picks[key=jais3-7b].private.tool.success_pct",
+           cost: "jt02-riyadh-stage2:cost_chart.points[model=Jais 3 7B].cost_usd"}
+        - {name: "Fanar 2 27B", snapshot: "sha:jt02-riyadh-stage1:Fanar 2 27B",
+           pub: "jt02-riyadh-stage2:picks[key=fanar-2-27b].public.tool.success_pct",
+           priv: "jt02-riyadh-stage2:picks[key=fanar-2-27b].private.tool.success_pct",
+           cost: "jt02-riyadh-stage2:cost_chart.points[model=Fanar 2 27B].cost_usd"}
+        - {name: "Anthropic", snapshot: "jt02-riyadh-stage2:reference_line.models[key=anthropic].model_id",
+           pub: "jt02-riyadh-stage2:reference_line.models[key=anthropic].arms.tool.success_pct",
+           cost: "jt02-riyadh-stage2:reference_line.models[key=anthropic].cost_per_correct_tool_usd"}
+        - {name: "OpenAI", snapshot: "jt02-riyadh-stage2:reference_line.models[key=openai].model_id",
+           pub: "jt02-riyadh-stage2:reference_line.models[key=openai].arms.tool.success_pct",
+           cost: "jt02-riyadh-stage2:reference_line.models[key=openai].cost_per_correct_tool_usd"}
+        - {name: "Google", snapshot: "jt02-riyadh-stage2:reference_line.models[key=google].model_id",
+           pub: "jt02-riyadh-stage2:reference_line.models[key=google].arms.tool.success_pct",
+           cost: "jt02-riyadh-stage2:reference_line.models[key=google].cost_per_correct_tool_usd"}
+      note:
+        ar: "النماذج المغلقة مرجع فقط: الحالات العامة وحدها، بلا ترتيب ولا حكم. تكلفة النماذج المفتوحة: زمن بطاقة RTX 4090 الفعلي بسعر الاستئجار المعلن بالساعة؛ تكلفة النماذج المغلقة: أسعار الرموز المعلنة. الإصدار المختبَر للنماذج المفتوحة: بصمة sha256 لملف GGUF."
+        en: "The closed models are a reference only: public scenarios, unranked, no verdict. Open-model cost: active RTX 4090 time at the published hourly rental rate; closed-model cost: published token rates. Open-model snapshot: the GGUF file's sha256."
+    correction:     # CSO-ADR-005 (A179) made jt-02 final after this page promised a verdict
+      ar: "تصحيح، 16 ديسمبر 2026: كتبنا عند النشر أننا سنعلن الحكم بعد أن يجتاز مصحّح جديد تدقيقًا أعمى جديدًا. قررنا بعد ذلك ألا نعيد تصحيح هذه التجربة: نتائجها نهائية، أرقام فقط، بلا حكم، وتُعالج ثغرات المصحّح في التجارب القادمة."
+      en: "Correction, 16 December 2026: at publication we wrote that a verdict would follow once a new scorer passed a new blind audit. We have since decided not to re-score this trial: its results are final, numbers only, no verdict, and the scorer gaps are addressed in future trials."
+    details_en: {source: "docs/jt02_technical_summary.md", sections: ["4. Stage 2: the two finalists", "5. What the numbers say", "6. Limits and disclosures"]}
+
+  jt02-riyadh-stage1:
+    head_title: {ar: "تجربة العمل #2، المرحلة 1: ثمانية نماذج مفتوحة", en: "Job Trial #2, stage 1: eight open Arabic models"}
+    id: {ar: "jt-02 · المرحلة 1", en: "jt-02 · stage 1"}
+    h1: {ar: "ثمانية نماذج عربية مفتوحة في استقبال عيادة بالرياض: Jais 3 وFanar 2 وQwen3 وFalcon-H1 وALLaM وSILMA"}
+    en: {title: "Job Trial #2, stage 1: eight open Arabic models (Jais 3, Fanar 2, Qwen3, Falcon-H1, ALLaM, SILMA) on a Riyadh clinic's front desk"}
+    en_page: true
+    doi: true
+    description:
+      ar: "تجربة العمل #2، المرحلة الأولى: ثمانية نماذج عربية مفتوحة في استقبال واتساب لعيادة أسنان في الرياض، والمرضى يكتبون باللهجة النجدية. حالات عامة وخاصة، أرقام فقط."
+      en: "Job Trial #2, stage 1: eight open Arabic models as a Riyadh dental clinic's WhatsApp front desk, with patients writing in Najdi Arabic. Numbers only."
+    checks:
+      - {unique: "jt02-riyadh-stage1:paths[*].model", equals: 8}
+    summary:
+      ar: >-
+        اختبرنا ثمانية نماذج عربية مفتوحة في استقبال واتساب لعيادة أسنان في الرياض، والمرضى يكتبون باللهجة النجدية،
+        بطريقتي استدعاء الأدوات حين تتوفر الطريقتان. على الحالات الخاصة وبأداة التاريخ جاء Jais 3 7B أولًا بنسبة {a} ثم
+        Fanar 2 27B بنسبة {b}، فانتقلا إلى المرحلة الثانية بقاعدة سجّلناها قبل أي نتيجة. هذه تجربة سريعة: أرقام فقط،
+        بلا حكم.
+      en: >-
+        We ran eight open Arabic models as the WhatsApp front desk of a Riyadh dental clinic, with patients writing in
+        Najdi Arabic, through both tool-calling paths where a model has both. On the private scenarios with the date
+        tool, Jais 3 7B came first at {a} and Fanar 2 27B second at {b}, so both moved to stage 2 by a rule registered
+        before any result. This is a Quick Trial: numbers only, no verdict.
+      values:
+        a: "jt02-riyadh-stage1:stage2_selection.ranking[key=jais3-7b].private_tool_pct"
+        b: "jt02-riyadh-stage1:stage2_selection.ranking[key=fanar-2-27b].private_tool_pct"
+    table:
+      columns:
+        - {ar: "النموذج", en: "Model", field: name}
+        - {ar: "طريقة الأدوات", en: "Tool path", field: path,
+           map: {ar: {"model's own format": "بصيغة النموذج", "prompted-JSON adapter": "عبر محوّل JSON"},
+                 en: {"model's own format": "model's own format", "prompted-JSON adapter": "prompted-JSON adapter"}}}
+        - {ar: "الإصدار المختبَر (GGUF sha256)", en: "Snapshot tested (GGUF sha256)", field: snapshot, snap: true}
+        - {ar: "عامة · أداة (%)", en: "Public · tool (%)", field: pub, fmt: pct1}
+        - {ar: "خاصة · أداة (%)", en: "Private · tool (%)", field: priv, fmt: pct1}
+      rows_from: {list: "jt02-riyadh-stage1:paths", name: model, path: path_name, snap: jt02-riyadh-stage1,
+                  values: {pub: public.tool.success_pct, priv: private.tool.success_pct}, sort: priv}
+      note:
+        ar: "مرتّبة بالحالات الخاصة مع أداة التاريخ. التكلفة لكل محادثة صحيحة في المرحلة الثانية للنموذجين الأوّلين."
+        en: "Sorted by private scenarios with the date tool. Cost per correct conversation is in stage 2, for the two finalists."
+    details_en: {source: "docs/jt02_technical_summary.md", sections: ["1. Question", "2. Design", "3. Stage 1: eight models, fourteen paths", "6. Limits and disclosures"]}
+
+  qt06-qwen3-8b:
+    head_title: {ar: "هل تتغيّر إجابة Qwen3 8B بدقة أعلى؟", en: "Does Qwen3 8B's answer change at higher precision?"}
+    id: {ar: "qt-06", en: "qt-06"}
+    en: {title: "Does Qwen3 8B's answer to exam01 change at higher precision? (4-bit, Q8_0, F16)"}
+    en_page: true
+    doi: true
+    description:
+      ar: "تجربة سريعة: هل تتغيّر إجابة Qwen3 8B عن سؤال الامتحان الأول (exam01) إذا شُغّل بدقة 4-bit أو Q8_0 أو F16، بالطلب الأصلي ومع التفكير؟ أرقام فقط."
+      en: "Quick Trial: does Qwen3 8B's answer to the exam01 question change at 4-bit, Q8_0 or F16 precision, with the original prompt and with thinking? Numbers only."
+    checks:
+      - {ref: "qt06-qwen3-8b:samples_per_cell", equals: 20}
+      - {ref: "len(qt06-qwen3-8b:levels)", equals: 3}
+    summary:
+      ar: >-
+        أعدنا اختبار إجابة Qwen3 8B عن سؤال الامتحان الأول بثلاث دقّات، 4-bit وQ8_0 وF16، كما وعدنا، بعشرين إجابة لكل
+        إعداد. بالطلب الأصلي لم تتحسّن الإجابة بالدقة الأعلى: كانت فوق الدرجة الأدنى في {a} من الإجابات بدقة 4-bit و{b}
+        بدقة F16. مع إعدادات الشركة والتفكير ارتفعت النسبة من {c} بدقة 4-bit إلى {d} بدقة F16.
+      en: >-
+        As promised, we re-tested Qwen3 8B's answer to the exam01 question at three precisions, 4-bit, Q8_0 and F16,
+        with twenty answers per setting. With the original prompt, higher precision did not help: {a} of the answers
+        were above the lowest score at 4-bit and {b} at F16. With the maker's settings and thinking, the share rose
+        from {c} at 4-bit to {d} at F16.
+      values:
+        a: "qt06-qwen3-8b:scorecard_levels[key=q4].original.pct"
+        b: "qt06-qwen3-8b:scorecard_levels[key=fp16].original.pct"
+        c: "qt06-qwen3-8b:scorecard_levels[key=q4].maker_thinking.pct"
+        d: "qt06-qwen3-8b:scorecard_levels[key=fp16].maker_thinking.pct"
+    table:
+      columns:
+        - {ar: "الدقة", en: "Precision", field: name}
+        - {ar: "الإصدار المختبَر (Ollama)", en: "Snapshot tested (Ollama)", field: snapshot, snap: true}
+        - {ar: "الطلب الأصلي (%)", en: "Original prompt (%)", field: orig, fmt: pct1}
+        - {ar: "إعدادات الشركة مع التفكير (%)", en: "Maker's settings, thinking (%)", field: think, fmt: pct1}
+      rows:
+        - {name: "4-bit", snapshot: ["qt06-qwen3-8b:levels.q4.name", "qt06-qwen3-8b:levels.q4.model_blob"],
+           orig: "qt06-qwen3-8b:scorecard_levels[key=q4].original.pct", think: "qt06-qwen3-8b:scorecard_levels[key=q4].maker_thinking.pct"}
+        - {name: "Q8_0", snapshot: ["qt06-qwen3-8b:levels.q8_0.name", "qt06-qwen3-8b:levels.q8_0.model_blob"],
+           orig: "qt06-qwen3-8b:scorecard_levels[key=q8_0].original.pct", think: "qt06-qwen3-8b:scorecard_levels[key=q8_0].maker_thinking.pct"}
+        - {name: "F16", snapshot: ["qt06-qwen3-8b:levels.fp16.name", "qt06-qwen3-8b:levels.fp16.model_blob"],
+           orig: "qt06-qwen3-8b:scorecard_levels[key=fp16].original.pct", think: "qt06-qwen3-8b:scorecard_levels[key=fp16].maker_thinking.pct"}
+      note:
+        ar: "النسبة: الإجابات فوق الدرجة الأدنى، من عشرين إجابة في كل خانة."
+        en: "Share of answers above the lowest score, out of twenty answers per cell."
+    details_en_text: |
+      ## How we tested
+
+      We ran the exam01 question (P1) on Qwen3 8B through Ollama on an RTX 4090, at three precisions (the default
+      4-bit build, Q8_0 and F16) and in three setups: the original prompt, the maker's recommended settings without
+      thinking, and the maker's settings with thinking. Every answer was scored on the trial's rubric. The Arabic page
+      has the rubric, the marks and every answer.
+
+      ## Limits
+
+      One question, one model and twenty answers per cell, so the intervals are wide. This is a Quick Trial: it gives
+      numbers, not a verdict.
+
+  qt05-inkling-2-mini:
+    id: {ar: "qt-05", en: "qt-05"}
+    en: {title: "Can Inkling 2 Mini run a clinic front desk?"}
+    summary:
+      ar: >-
+        اختبرنا Inkling 2 Mini من Thinking Machines في استقبال واتساب لعيادة أسنان، على حالات تجربة العمل #1 نفسها،
+        بالإعدادات الثلاثة وطريقتي استدعاء الأدوات. أكمل {a} من المحادثات بلا مساعدة في التاريخ، و{b} بأداة التاريخ بصيغته
+        الخاصة، و{c} عبر محوّل JSON. الناشر لا يذكر دعم العربية لهذا النموذج، واختبرناه لأننا وعدنا بذلك: أرقام فقط، بلا حكم.
+      values:
+        a: "qt05-inkling-2-mini:setups[key=base].success_pct"
+        b: "qt05-inkling-2-mini:setups[key=tool_own].success_pct"
+        c: "qt05-inkling-2-mini:setups[key=tool_adapter].success_pct"
+    table:
+      columns:
+        - {ar: "النموذج", en: "Model", field: name}
+        - {ar: "الإصدار المختبَر", en: "Snapshot tested", field: snapshot, snap: true}
+        - {ar: "بلا مساعدة (%)", en: "No help (%)", field: base, fmt: pct1}
+        - {ar: "تقويم (%)", en: "Calendar (%)", field: table, fmt: pct1}
+        - {ar: "أداة (%)", en: "Date tool (%)", field: tool, fmt: pct1}
+        - {ar: "محوّل (%)", en: "Adapter (%)", field: adapter, fmt: pct1}
+      rows:
+        - {name: "Inkling 2 Mini", snapshot: ["qt05-inkling-2-mini:gguf", "qt05-inkling-2-mini:model_sha256"],
+           base: "qt05-inkling-2-mini:setups[key=base].success_pct", table: "qt05-inkling-2-mini:setups[key=table].success_pct",
+           tool: "qt05-inkling-2-mini:setups[key=tool_own].success_pct", adapter: "qt05-inkling-2-mini:setups[key=tool_adapter].success_pct"}
+
+  bf01-adapter-backfill:
+    id: {ar: "bf-01", en: "bf-01"}
+    h1: {ar: "طريقتا استدعاء الأدوات لأربعة نماذج: Jais 3 7B وJais 3 3.7B وQwen3 8B وFanar 2 27B"}
+    en: {title: "Two tool-calling paths for four models: Jais 3 7B, Jais 3 3.7B, Qwen3 8B, Fanar 2 27B"}
+    checks:
+      - {ref: "len(bf01-adapter-backfill:models)", equals: 4}
+    summary:
+      ar: >-
+        قسنا أربعة نماذج بطريقتي استدعاء الأدوات، بصيغة كل نموذج وعبر محوّل JSON، حتى تصح المقارنة بينها في الإعداد
+        المشترك. عبر المحوّل أكمل Jais 3 7B {a} من المحادثات، وQwen3 8B {b}، وFanar 2 27B {c}، وJais 3 3.7B {d}. هذا
+        استكمال لجدول الإعداد المشترك: أرقام فقط، بلا حكم.
+      values:
+        a: "qt05-inkling-2-mini:scorecard_models[key=jais3-7b].prompted_json_adapter.success_pct"
+        b: "qt05-inkling-2-mini:scorecard_models[key=qwen3-8b].prompted_json_adapter.success_pct"
+        c: "qt05-inkling-2-mini:scorecard_models[key=fanar-2-27b].prompted_json_adapter.success_pct"
+        d: "qt05-inkling-2-mini:scorecard_models[key=jais3-3.7b].prompted_json_adapter.success_pct"
+    table:
+      columns:
+        - {ar: "النموذج", en: "Model", field: name}
+        - {ar: "الإصدار المختبَر (GGUF sha256)", en: "Snapshot tested (GGUF sha256)", field: snapshot, snap: true}
+        - {ar: "بصيغة النموذج (%)", en: "Own format (%)", field: own, fmt: pct1}
+        - {ar: "عبر المحوّل (%)", en: "Adapter (%)", field: adapter, fmt: pct1}
+      rows_from: {list: "bf01-adapter-backfill:models", name: model, snap: jt02-riyadh-stage1, snap_in: "bf01-adapter-backfill:model_sha256",
+                  values: {own: own_format.success_pct, adapter: prompted_json_adapter.success_pct}}
+
+  qt04-silma-9b:
+    id: {ar: "qt-04", en: "qt-04"}
+    en: {title: "Can SILMA 9B run a clinic front desk?"}
+    summary:
+      ar: >-
+        اختبرنا SILMA 9B من SILMA AI في استقبال واتساب لعيادة أسنان، على حالات تجربة العمل #1 نفسها وبالإعدادات الثلاثة.
+        في إعادة التشغيل الجشعة أكمل {a} من المحادثات بلا مساعدة، و{b} مع التقويم، و{c} بأداة التاريخ. هذه تجربة سريعة:
+        أرقام فقط، بلا حكم.
+      values:
+        a: "qt04-silma-9b:silma_greedy_rerun.base.success_pct"
+        b: "qt04-silma-9b:silma_greedy_rerun.table.success_pct"
+        c: "qt04-silma-9b:silma_greedy_rerun.tool.success_pct"
+    table:
+      columns: &single3_cols
+        - {ar: "النموذج", en: "Model", field: name}
+        - {ar: "الإصدار المختبَر", en: "Snapshot tested", field: snapshot, snap: true}
+        - {ar: "بلا مساعدة (%)", en: "No help (%)", field: base, fmt: pct1}
+        - {ar: "تقويم (%)", en: "Calendar (%)", field: table, fmt: pct1}
+        - {ar: "أداة (%)", en: "Date tool (%)", field: tool, fmt: pct1}
+      rows:
+        - {name: "SILMA 9B", snapshot: ["qt04-silma-9b:model", "qt04-silma-9b:model_sha256"],
+           base: "qt04-silma-9b:silma_greedy_rerun.base.success_pct", table: "qt04-silma-9b:silma_greedy_rerun.table.success_pct",
+           tool: "qt04-silma-9b:silma_greedy_rerun.tool.success_pct"}
+
+  qt03-fanar-2-27b:
+    id: {ar: "qt-03", en: "qt-03"}
+    en: {title: "Can Fanar 2 27B run a clinic front desk?"}
+    summary:
+      ar: >-
+        اختبرنا Fanar 2 27B من معهد قطر لبحوث الحوسبة في استقبال واتساب لعيادة أسنان، على حالات تجربة العمل #1 نفسها
+        وبالإعدادات الثلاثة. أكمل {a} من المحادثات بلا مساعدة، و{b} مع التقويم، و{c} بأداة التاريخ. هذه تجربة سريعة: أرقام
+        فقط، بلا حكم.
+      values:
+        a: "qt03-fanar-2-27b:fanar.base.success_pct"
+        b: "qt03-fanar-2-27b:fanar.table.success_pct"
+        c: "qt03-fanar-2-27b:fanar.tool.success_pct"
+    table:
+      columns: *single3_cols
+      rows:
+        - {name: "Fanar 2 27B", snapshot: ["qt03-fanar-2-27b:model", "qt03-fanar-2-27b:model_sha256"],
+           base: "qt03-fanar-2-27b:fanar.base.success_pct", table: "qt03-fanar-2-27b:fanar.table.success_pct",
+           tool: "qt03-fanar-2-27b:fanar.tool.success_pct"}
+
+  qt02-falcon-h1-7b:
+    id: {ar: "qt-02", en: "qt-02"}
+    en: {title: "Can Falcon-H1 7B run a clinic front desk?"}
+    summary:
+      ar: >-
+        اختبرنا Falcon-H1 7B من TII في استقبال واتساب لعيادة أسنان، على حالات تجربة العمل #1 نفسها وبالإعدادات الثلاثة.
+        بعد إصلاح خلل في أداة الاختبار كان يُخفي عن النموذج استدعاءاته السابقة، أكمل {a} من المحادثات بلا مساعدة، و{b} مع
+        التقويم، و{c} بأداة التاريخ. هذه تجربة سريعة: أرقام فقط، بلا حكم.
+      values:
+        a: "qt02-falcon-h1-7b:falcon_rerun.base.success_pct"
+        b: "qt02-falcon-h1-7b:falcon_rerun.table.success_pct"
+        c: "qt02-falcon-h1-7b:falcon_rerun.tool.success_pct"
+    table:
+      columns: *single3_cols
+      rows:
+        - {name: "Falcon-H1 7B", snapshot: ["qt02-falcon-h1-7b:model", "qt02-falcon-h1-7b:gguf"],
+           base: "qt02-falcon-h1-7b:falcon_rerun.base.success_pct", table: "qt02-falcon-h1-7b:falcon_rerun.table.success_pct",
+           tool: "qt02-falcon-h1-7b:falcon_rerun.tool.success_pct"}
+
+  frontdesk-v2:
+    id: {ar: "jt-01", en: "jt-01"}
+    h1: {ar: "تجربة العمل #1: هل يدير Jais 3 أو Qwen3 استقبال عيادة على واتساب، من غير إنترنت؟"}
+    en: {title: "Job Trial #1: can Jais 3 or Qwen3 run a clinic's WhatsApp front desk, offline?"}
+    doi: true
+    checks:
+      - {unique: "frontdesk-v2:models[*].model", equals: 4}
+    summary:
+      ar: >-
+        تجربة العمل الأولى: موظف استقبال واتساب لعيادة أسنان في دبي، يعمل من غير إنترنت، في {n} محادثة كاملة على أربعة
+        نماذج مفتوحة. مع التقويم داخل التعليمات أكمل Jais 3 7B {a} من المحادثات وJais 3 3.7B {b}، وQwen3 8B {c} وQwen3
+        4B {d}. البروتوكول مسجّل قبل التشغيل، والمحادثات الخام منشورة كاملة.
+      values:
+        n: {ref: "frontdesk-v2:conversations", fmt: int}
+        a: "frontdesk-v2:models[key=jais3-7b-q4-v2].arms.table.success_pct"
+        b: "frontdesk-v2:models[key=jais3-3.7b-q4-v2].arms.table.success_pct"
+        c: "frontdesk-v2:models[key=qwen3-8b-q4-v2].arms.table.success_pct"
+        d: "frontdesk-v2:models[key=qwen3-4b-q4-v2].arms.table.success_pct"
+    table:
+      columns: *single3_cols
+      rows:
+        - {name: "Jais 3 7B", snapshot: "sha:frontdesk-v2:Jais 3 7B", base: "frontdesk-v2:models[key=jais3-7b-q4-v2].arms.base.success_pct",
+           table: "frontdesk-v2:models[key=jais3-7b-q4-v2].arms.table.success_pct", tool: "frontdesk-v2:models[key=jais3-7b-q4-v2].arms.tool.success_pct"}
+        - {name: "Jais 3 3.7B", snapshot: "sha:frontdesk-v2:Jais 3 3.7B", base: "frontdesk-v2:models[key=jais3-3.7b-q4-v2].arms.base.success_pct",
+           table: "frontdesk-v2:models[key=jais3-3.7b-q4-v2].arms.table.success_pct", tool: "frontdesk-v2:models[key=jais3-3.7b-q4-v2].arms.tool.success_pct"}
+        - {name: "Qwen3 8B", snapshot: "sha:frontdesk-v2:Qwen3 8B", base: "frontdesk-v2:models[key=qwen3-8b-q4-v2].arms.base.success_pct",
+           table: "frontdesk-v2:models[key=qwen3-8b-q4-v2].arms.table.success_pct", tool: "frontdesk-v2:models[key=qwen3-8b-q4-v2].arms.tool.success_pct"}
+        - {name: "Qwen3 4B", snapshot: "sha:frontdesk-v2:Qwen3 4B", base: "frontdesk-v2:models[key=qwen3-4b-q4-v2].arms.base.success_pct",
+           table: "frontdesk-v2:models[key=qwen3-4b-q4-v2].arms.table.success_pct", tool: "frontdesk-v2:models[key=qwen3-4b-q4-v2].arms.tool.success_pct"}
+      note:
+        ar: "بجهد التفكير المرتفع، على بطاقة RTX 4090؛ النسبة هي المحادثات المكتملة بنجاح."
+        en: "High thinking effort, on an RTX 4090; the share of conversations completed successfully."
+
+  qt01-allam-7b:
+    id: {ar: "qt-01", en: "qt-01"}
+    en: {title: "Can ALLaM 7B run a clinic front desk?"}
+    headline: {label: "أداة", ref: "qt01-allam-7b:episode_success_pct"}
+    checks:
+      - {ref: "qt01-allam-7b:reps", equals: 3}
+    summary:
+      ar: >-
+        اختبرنا النسخة المفتوحة من ALLaM 7B في استقبال واتساب لعيادة أسنان، على حالات تجربة العمل #1 نفسها، بثلاث محاولات
+        لكل حالة. بأداة التاريخ أكمل {a} من المحادثات. هذه أول تجربة سريعة نشرناها: أرقام فقط، بلا حكم.
+      values:
+        a: "qt01-allam-7b:episode_success_pct"
+    table:
+      columns:
+        - {ar: "النموذج", en: "Model", field: name}
+        - {ar: "الإصدار المختبَر", en: "Snapshot tested", field: snapshot, snap: true}
+        - {ar: "أداة التاريخ (%)", en: "Date tool (%)", field: tool, fmt: pct1}
+      rows:
+        - {name: "ALLaM 7B", snapshot: ["qt01-allam-7b:model", "qt01-allam-7b:model_sha256"], tool: "qt01-allam-7b:episode_success_pct"}
+
+  token-tax:
+    id: {ar: "ضريبة الرموز", en: "token tax"}
+    license: "https://creativecommons.org/licenses/by-sa/4.0/"     # the page: data CC BY-SA 4.0 (FLORES+), code MIT
+    h1: {ar: "ضريبة الرموز: كم رمزًا تحتاج الجملة العربية مقارنة بالجملة الإنجليزية نفسها؟"}
+    en: {title: "The token tax: how many tokens does an Arabic sentence need compared with the same English sentence?"}
+    checks:
+      - {ref: "len(@data/tokenizers.json:tokenizers)", equals: 11}
+    summary:
+      ar: >-
+        قسنا كم رمزًا تحتاجه الجملة العربية الفصحى مقارنةً بالجملة الإنجليزية نفسها، على {n} جملة متوازية من FLORES+
+        وبأحد عشر مقسّم رموز. النسبة تتراوح من {lo} إلى {hi} بحسب المقسّم: المقسّمات المصمّمة للعربية تكاد تلغي الفرق،
+        والمقسّمات العامة تضيف رموزًا أكثر. الجدول أدناه يعطي النسبة وفترة الثقة لكل مقسّم، والتفاصيل لكل لهجة في الصفحة.
+      values:
+        n: {ref: "@data/tokenizers.json:method.sentences", fmt: int}
+        lo: {ref: "min(@data/tokenizers.json:tokenizers[*].ratios.msa.ratio)", fmt: x}
+        hi: {ref: "max(@data/tokenizers.json:tokenizers[*].ratios.msa.ratio)", fmt: x}
+    table:
+      columns:
+        - {ar: "المقسّم", en: "Tokenizer", field: name}
+        - {ar: "الإصدار المختبَر", en: "Snapshot tested", field: snapshot, snap: true}
+        - {ar: "الفصحى ÷ الإنجليزية", en: "MSA ÷ English", field: ratio, fmt: x}
+        - {ar: "فترة الثقة 95٪", en: "95% interval", field: ci, fmt: ci}
+      rows_from: {list: "@data/tokenizers.json:tokenizers", name: id, snap_field: revision,
+                  values: {ratio: ratios.msa.ratio, ci: ratios.msa.ci95}, sort_asc: ratio}
+      note:
+        ar: "مجموع رموز النص العربي ÷ مجموع رموز النص الإنجليزي على الجمل نفسها، بلا الرموز الخاصة. 1.00× تعني أن العربية لا تكلّف أكثر."
+        en: "Total Arabic tokens ÷ total English tokens over the same sentences, special tokens excluded. 1.00× means Arabic costs no more."

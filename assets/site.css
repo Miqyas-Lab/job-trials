@@ -46,7 +46,7 @@
 .mq-footer{border-top:1px solid var(--mq-rule);font-family:var(--mq-sans);direction:rtl;background:var(--mq-paper);margin-top:48px}
 .mq-footer .mq-bar{max-width:1200px;margin:0 auto;padding:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
   font-size:14px;color:var(--mq-dim)}
-.mq-footer a{color:var(--mq-nile);text-decoration:none;margin-inline-start:20px}
+.mq-footer a{color:var(--mq-nile);text-decoration:none;margin-inline-start:20px;display:inline-block;white-space:nowrap}
 .mq-footer a:hover{text-decoration:underline}
 
 /* page parts */
@@ -125,3 +125,68 @@
   .mq-menu-btn{width:44px;height:44px;flex:0 0 44px}
   .mq-column{display:none}
 }
+
+/* CSO-ADR-006 (16 Dec 2026): the five sections as plain links on wide screens (menu button on narrow ones), the
+   language link, English pages left to right, and the answer tables, metadata bar and citation box, in the site's
+   existing colours (links in Nile blue), with tabular numbers. */
+@media (min-width:900px){
+  .mq-menu-btn{display:none}
+  .mq-menu{display:flex;position:static;flex-direction:row;flex-wrap:wrap;gap:2px;min-width:0;padding:0;border:0;box-shadow:none;background:none}
+  .mq-menu a{padding:10px 12px}
+}
+.mq-brand a.mq-lang{font-size:14px;font-weight:600;color:var(--mq-ink);text-decoration:underline;padding:12px 0}
+.mq-ltr .mq-header,.mq-ltr .mq-footer{direction:ltr}
+.mq-ltr .mq-menu{right:auto;left:0}
+.mq-ltr .mq-crumb{font-size:14px;color:var(--mq-dim);margin:0 0 8px}
+.mq-trialbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:8px 0 18px;padding:8px 0;font-size:13px;
+  color:var(--mq-body);border-top:1px solid var(--mq-rule);border-bottom:1px solid var(--mq-rule);line-height:1.6}
+.mq-trialbar a{color:var(--mq-nile)}
+.mq-badge{display:inline-block;border:1px solid var(--mq-ink);border-radius:4px;padding:0 8px;font-weight:600;color:var(--mq-ink);
+  font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mq-answer{margin:18px 0 8px;max-width:1100px}
+.mq-summary{margin:0 0 18px;font-size:18px;line-height:1.8;color:var(--mq-ink);max-width:860px}
+.mq-correction{margin:0 0 16px;padding:12px 16px;border:1px solid var(--mq-ink);border-radius:8px;font-size:15px;line-height:1.7}
+.mq-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mq-tbl{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;background:var(--mq-paper)}
+.mq-tbl th,.mq-tbl td{border-bottom:1px solid var(--mq-rule);padding:9px 12px;text-align:start;vertical-align:top}
+.mq-tbl th{font-size:13px;font-weight:600;color:var(--mq-body);border-bottom-color:var(--mq-ink)}
+.mq-tbl .mq-num{text-align:end;white-space:nowrap}
+.mq-tbl a{color:var(--mq-nile)}
+.mq-sha{display:inline-block;max-width:30ch;font:11px/1.45 var(--mq-mono);word-break:break-all;color:var(--mq-body);
+  direction:ltr;unicode-bidi:isolate;text-align:left}
+.mq-tnote{margin:8px 0 0;font-size:13px;line-height:1.6;color:var(--mq-dim)}
+.mq-dim{color:var(--mq-dim)}
+.mq-gov{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;margin:0 0 24px}
+.mq-more a,.mq-prose a,.mq-dim a,.mq-ltr .mq-crumb a{color:var(--mq-nile)}
+.mq-prose{font-size:17px;line-height:1.8}
+.mq-prose p{margin:0 0 16px}
+.mq-prose h2{font-family:var(--mq-serif);font-size:26px;margin:32px 0 12px}
+.mq-prose h3{font-family:var(--mq-serif);font-size:20px;margin:24px 0 8px}
+.mq-prose table{margin:8px 0 20px}
+.mq-cite{padding-top:32px;padding-bottom:16px;border-top:1px solid var(--mq-rule);margin-top:40px}
+.mq-cite h2{font-family:var(--mq-serif);font-size:24px;margin:0 0 12px}
+.mq-cite p{margin:0 0 10px;font-size:15px;line-height:1.7}
+.mq-cite a{color:var(--mq-nile)}
+.mq-cite pre,.mq-cite-box{margin:0 0 14px;white-space:pre-wrap;direction:ltr;text-align:left;font:12px/1.6 var(--mq-mono);
+  background:var(--mq-tint);border:1px solid var(--mq-rule);border-radius:8px;padding:14px;overflow-x:auto}
+.mq-summary .mq-n,.mq-tbl .mq-n,.mq-trialbar .mq-n,.mq-gov .mq-n{white-space:nowrap}
+.mq-pair{display:inline-block;margin-inline-end:14px;unicode-bidi:isolate;white-space:nowrap}
+@media (max-width:640px){.mq-brand a.mq-ext{display:none}.mq-brand a.mq-lang{font-size:13px}}
+
+/* CSO-ADR-007 (17 Dec 2026): the cost calculator, in the site's existing colours */
+.mq-calc-top{max-width:360px;margin-bottom:20px}
+.mq-calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
+.mq-calc-card h3{margin-bottom:4px}
+.mq-field{display:flex;flex-direction:column;gap:4px;margin:0 0 12px;font-size:14px;color:var(--mq-body)}
+.mq-field span{font-weight:600;color:var(--mq-ink)}
+.mq-field input,.mq-field select{font:16px var(--mq-sans);padding:9px 10px;border:1px solid var(--mq-rule);border-radius:8px;
+  background:var(--mq-paper);color:var(--mq-ink);width:100%;box-sizing:border-box}
+.mq-field input{font-family:var(--mq-mono);font-variant-numeric:tabular-nums}
+.mq-field input:focus,.mq-field select:focus{outline:2px solid var(--mq-nile);outline-offset:1px;border-color:var(--mq-nile)}
+.mq-field small{font-size:12px}
+.mq-outs{margin-top:14px;border-top:1px solid var(--mq-rule);padding-top:10px}
+.mq-out{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;font-size:14px;color:var(--mq-body)}
+.mq-out strong{font-size:18px;color:var(--mq-ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mq-status{margin:8px 0 0;font-size:14px;font-weight:600;color:var(--mq-ink)}
+.mq-status:empty{display:none}
+.mq-lead .mq-n,.mq-sub .mq-n,.mq-calc .mq-n{white-space:nowrap}

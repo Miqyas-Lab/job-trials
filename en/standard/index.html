@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- mq:meta -->
+<title>The Job Trial Standard (Miqyas Job Trials) · Miqyas Lab</title>
+<meta name="description" content="The Miqyas Lab Job Trial Standard: what every trial must do before and after it runs, from pre-registration and private test sets to full publication.">
+<link rel="canonical" href="https://miqyaslab.com/en/standard/">
+<meta property="og:title" content="The Job Trial Standard (Miqyas Job Trials) · Miqyas Lab">
+<meta property="og:description" content="The Miqyas Lab Job Trial Standard: what every trial must do before and after it runs, from pre-registration and private test sets to full publication.">
+<meta property="og:url" content="https://miqyaslab.com/en/standard/">
+<meta property="og:site_name" content="Miqyas Lab">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://miqyaslab.com/assets/og/miqyas-lab-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Job Trial Standard (Miqyas Job Trials) · Miqyas Lab">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@miqyaslab">
+<meta name="twitter:image" content="https://miqyaslab.com/assets/og/miqyas-lab-1200x630.png">
+<link rel="alternate" hreflang="ar" href="https://miqyaslab.com/standard/">
+<link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/standard/">
+<link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/standard/">
+<!-- /mq:meta -->
+<link rel="icon" href="/assets/brand/miqyas-favicon.svg" type="image/svg+xml">
+</head>
+<body class="mq-page mq-ltr">
+<!-- mq:header -->
+<link rel="stylesheet" href="/assets/site.css">
+<header class="mq-header">
+  <div class="mq-bar">
+    <nav class="mq-nav" aria-label="Sections">
+      <button type="button" class="mq-menu-btn" aria-label="Menu" aria-expanded="false"><img src="/assets/brand/miqyas-favicon.svg" alt=""></button>
+      <div class="mq-menu">
+        <a href="/en/benchmarks/">Benchmarks</a>
+        <a href="/en/failure-atlas/">Failure Atlas</a>
+        <a href="/en/standard/">Standard</a>
+        <a href="/en/tools/">Tools</a>
+        <a href="/en/independence/">Independence</a>
+      </div>
+    </nav>
+    <div class="mq-brand">
+      <a href="/en/" aria-label="Miqyas Lab: home"><img src="/assets/brand/miqyas-lockup-on-light.svg" alt="مختبر مقياس · Miqyas Lab"></a>
+      <span class="mq-sep"></span>
+      <a class="mq-lang" href="/standard/" hreflang="ar" lang="ar">العربية</a>
+      <a class="mq-ext" href="https://github.com/Miqyas-Lab/job-trials">GitHub</a>
+      <a class="mq-ext" href="https://huggingface.co/Miqyas-Lab">Hugging Face</a>
+    </div>
+  </div>
+</header>
+<!-- /mq:header -->
+<main>
+  <div class="mq-wrap mq-en" style="padding-top:40px;padding-bottom:16px"><h1 class="mq-h1">The Miqyas Job Trial Standard, v1.3</h1><div class="mq-rule"></div>
+  <p class="mq-dim">The English text of the standard, from <a href="https://github.com/Miqyas-Lab/job-trials/blob/main/docs/job_trial_standard.md">docs/job_trial_standard.md</a>. An Arabic summary is at <a href="/standard/" hreflang="ar">https://miqyaslab.com/standard/</a>. Errors in published trials are corrected under the <a href="/en/errata/">errata policy</a>.</p></div>
+  <section class="mq-wrap mq-en mq-prose" style="padding-bottom:56px">
+<p><strong>Status:</strong> v1 adopted 26 October 2026; v1.1 adopted 28 October 2026 (private held-out test set, Quick Trials); v1.2 adopted 29 October 2026 (fair shot); v1.3 adopted 3 December 2026 (closed-frontier reference line, commercial hardware tiers A and B, cross-provider rubric grading with a calibration gate, job selection weights). Licence: CC BY 4.0. Anyone may run a Job Trial under this standard and say so, provided the trial meets every requirement below and the report says which version of the standard it follows. <strong>Maintainer:</strong> Miqyas Lab (مقياس). Changes to the standard are versioned; a trial is judged against the version named in its protocol. <strong>Reference implementation:</strong> Job Trial #1, <code>findings/frontdesk-v2/</code>, protocol <code>docs/frontdesk_protocol_v2.md</code>.</p>
+<h2>1. What a Job Trial is</h2>
+<p>A Job Trial asks one plain question: <strong>can this model do this job, on this machine?</strong> It answers with evidence from complete, multi-turn interactions in a simulated workplace, scored on the final state of that workplace, and ends with one of three verdicts. It is not a leaderboard, not an aggregate score, and not a ranking without a job.</p>
+<p>The three verdicts, in Arabic and English, are fixed:</p>
+<div class="mq-scroll"><table class="mq-tbl"><thead><tr><th></th><th>Arabic</th><th>Meaning</th></tr></thead><tbody><tr><td>▪ Deploy</td><td>يُنشر</td><td>The model can do this job unattended on this hardware.</td></tr><tr><td>▪ Deploy with supervision</td><td>بإشراف بشري</td><td>The model can do this job if a person checks its work or handles named sub-tasks.</td></tr><tr><td>▪ Don't deploy</td><td>لا يُنشر</td><td>The model, or the hardware, fails the bar for this job.</td></tr></tbody></table></div>
+<p>A verdict is always attached to a model, a sub-task, and named hardware. There is no fourth verdict.</p>
+<h2>2. Requirements</h2>
+<p>A trial is valid under this standard only if all ten requirements hold.</p>
+<h3>R1. One question</h3>
+<p>The trial has one question that the evidence answers, written as a plain-language question in the target language (e.g. «هل يقدر نموذج عربي مفتوح يدير استقبال عيادة، بلا إنترنت؟»). The question is the title of the report. The verdict never appears in the title.</p>
+<h3>R2. A job and a simulated workplace</h3>
+<p>The job is a real role (front desk, returns desk, IT helpdesk). The workplace is a deterministic simulator with tools and state: the model reads and changes the state only through tools, and the simulator's answers are reproducible from a seed. Success is judged on the final state of the simulator against pre-registered accept conditions, never on the wording of the model's replies alone.</p>
+<h3>R3. Episodes with a dev/test split</h3>
+<p>Users are scripted episodes in the target dialect, with categories fixed in advance (e.g. booking, cancel, reschedule, emergency, adversarial). A dev set is used for building and piloting; the test set is untouched after pre-registration. Safety-critical categories get extra repetitions. Each episode has an oracle: a scripted perfect worker that must succeed.</p>
+<p><strong>Private held-out test set (v1.1).</strong> Every job keeps two test sets:</p>
+<ul><li>a <strong>public test set</strong>, published with each edition so anyone can read and rerun it;</li><li>a <strong>private held-out test set</strong>, never published while it is in use, so that models trained after publication cannot have seen it.</li></ul>
+<p>Both sets follow the same categories, dialect and accept conditions. The private set lives outside the public repository; its SHA-256 hash is committed at pre-registration so the set can later be shown to be unchanged. Results on the public and the private set are reported separately, and a gap between them is reported as possible contamination. A private set is retired (published, and replaced by a new one) when it has been used for 12 months or when contamination is suspected. Editions that predate v1.1 (Job Trial #1) have a public test set only and say so.</p>
+<h3>R4. Pre-registration</h3>
+<p>The protocol, episodes, scorer, pass marks, and hypotheses are committed to a public repository before any model is run, and the commit hash is reported. Any later change is a dated, reasoned amendment in the same repository. A change prompted by a model's score is not allowed; a change prompted by a scorer bug found in the dev pilot is allowed and must be disclosed.</p>
+<h3>R5. Validity suite</h3>
+<p>Before results are reported:</p>
+<ul><li>the oracle replays at 100% in every arm;</li><li>a set of deliberately bad agents (negative controls: inventing times, silence, booking without asking, delayed escalation, and others relevant to the job) are all caught by the scorer;</li><li>every automatic critical flag is reviewed by hand and the confirmed and cleared counts are reported;</li><li>a blind human audit of at least 30 interactions, graded without knowledge of model, arm or scorer verdict, reaches at least 90% agreement on success;</li><li>a reproduction run (same seeds, fresh server) is reported as the share of identical outcomes.</li></ul>
+<h3>R6. Statistics</h3>
+<p>Report, for every model and arm: success with a 95% confidence interval from a cluster bootstrap by episode; pass^k across repetitions; paired comparisons between models with intervals; critical failures as counts; and cost per correctly completed interaction (seconds of compute and generated tokens). Report the automatic numbers and the numbers after human review, and their difference.</p>
+<h3>R7. The hardware ladder</h3>
+<p>Every trial reports waiting time per user message on three named machines:</p>
+<ul><li><strong>floor</strong>: an ordinary laptop a small business already owns (the reference floor is a 2020 Intel laptop with 8 GB);</li><li><strong>middle</strong>: a machine a small business would buy today (an Apple-silicon Mac or a 12–16 GB consumer GPU);</li><li><strong>ceiling</strong>: a workstation GPU (RTX 4090 class).</li></ul>
+<p>Times come from direct runs or from a speed model that has been validated on real interactions on that machine class (median absolute error reported). Models that do not fit in memory are reported as "does not fit", not as a time.</p>
+<h3>R8. The verdict</h3>
+<p>Stated once, after the evidence, per model and per sub-task, on named hardware, using the three fixed words. Sub-tasks that fail for every model (e.g. rescheduling) get their own line.</p>
+<h3>R9. The publication set</h3>
+<p>A permanent URL holding: the report in the target language with an English technical summary; a scorecard image; a slide document; the social text used; a <code>results.json</code> with every number in the report; and the raw interactions in full. A tagged release and a persistent identifier (DOI) per edition.</p>
+<h3>R10. Disclosure</h3>
+<p>The report states: the model list and the inclusion rule; quantisation and runtime; sampling settings and their source; licences of models and corpus; funding and independence; the author's competence in the dialect and who reviewed the episodes; what was not measured; and a corrections log.</p>
+<h3>Quick Trials (v1.1)</h3>
+<p>A Quick Trial is a fast check of a new model on an existing job, run within days of the model's release. It is exploratory and is published as <strong>numbers only</strong>:</p>
+<ul><li>no verdict word, no verdict label, and no colour that stands for a verdict;</li><li>labelled «تجربة سريعة · استكشافية» / "Quick Trial · exploratory" on every artefact;</li><li>the setups are declared in a committed config before the run, and every declared setup is reported (no best-of selection); the headline number is the common setup (see Fair shot);</li><li>run on the job's private held-out test set when one exists, otherwise on the public set, and the report says which;</li><li>at least one named machine, with the raw interactions and the config published.</li></ul>
+<p>A model earns a verdict only through a full Job Trial that meets R1 to R10.</p>
+<h3>Fair shot (v1.2)</h3>
+<p>Every lab's model gets the same chance to do its best, and every comparison is like for like:</p>
+<ol><li><strong>Common setup.</strong> Every model is reported in one shared setup: the job's tool setup, with thinking off (or the lowest effort the model offers). This is the like-for-like column, and the headline number of a Quick Trial.</li><li><strong>The model's own best.</strong> Where the model's context window allows, the job's other declared setups are run too and all are reported. A setup that does not fit the window is reported as "does not fit", never hidden.</li><li><strong>Tool format.</strong> A probe sent before any model answer is read decides the path: native tool calling when the tool list reaches the model, otherwise the Miqyas prompted-JSON adapter. The adapter's cost is measured on a calibration model that has native tool syntax (the same model run both ways, same test set), published, and cited next to every adapter result.</li><li><strong>Maker's settings.</strong> Each model runs with its maker's recommended sampling, cited; thinking or effort modes are reported as separate setups.</li><li><strong>Comparison rows are chosen by setup, never by lab.</strong> A reference row is shown only when it was measured in the same setup.</li><li><strong>Lab rerun.</strong> Any lab may send a recommended configuration for its model (template, tool format, sampling, quantisation). Miqyas runs it once on the same test set and publishes both results side by side. The same terms apply to every lab.</li></ol>
+<h2>3. What a Job Trial never does</h2>
+<ul><li>Publish an aggregate score or a ranking without a job.</li><li>State a verdict in a headline, or without hardware.</li><li>Make an empirical claim without a link to the data behind it.</li><li>Change the test after seeing a score.</li><li>Use a fourth verdict word, or colour alone to carry a verdict.</li><li>Attach a verdict to a Quick Trial.</li><li>Publish a private held-out test set while it is in use.</li></ul>
+<h2>4. Inclusion rule for models (Miqyas editions)</h2>
+<p>Open weights, Arabic capability claimed by the publisher, runs in llama.cpp at the quantisation stated. Vendor-recommended sampling settings, cited. A model is tested as released; deployment-tuned configurations are reported separately and labelled.</p>
+<h2>5. Reproduction</h2>
+<p>Each edition ships a reproduction kit: ten test episodes, one command, and a result file format. A reproducer who returns a result is named on the edition page in the same type as the author, with their numbers published as received.</p>
+<h2>6. Versioning of this standard</h2>
+<p>v1, 26 October 2026. v1.1, 28 October 2026: private held-out test set (R3) and Quick Trials (numbers only). v1.2, 29 October 2026: fair shot (common setup, all declared setups reported, adapter calibration, lab rerun). v1.3, 3 December 2026: the amendment below, for trials registered on or after that date. Proposed changes are issues in the repository; accepted changes produce v1.1, v2, and so on. An edition names the version it follows in its measurement strip.</p>
+<h2>Amendment v1.3 (2026-12-03) — Enterprise Reference Lines, Modern Hardware Ladder &amp; Cross-Provider Grading</h2>
+<p>This amendment updates Job Trial Standard v1.2 for all trials registered on or after 2026-12-03. Earlier published trials remain governed by their registered standard version.</p>
+<h3>1. Unranked Closed-Frontier Reference Line</h3>
+<ul><li>Inclusion rules and deployment verdicts (Standard §4 and R8) remain strictly for open-weight models.</li><li>Every full Job Trial (and multi-model benchmark track) may include <strong>2 to 3 closed frontier API models</strong> from distinct providers (e.g., Anthropic Claude Sonnet 5.5, OpenAI GPT-6.2 Sol, Google Gemini 4 Neon / Hydrogen) run on the exact same scenarios, tools, and deterministic scorer.</li><li>Closed-frontier models are rendered as <strong>unranked dashed reference lines</strong> on results charts and <strong>Quality-vs-Cost Pareto plots</strong> (Success Rate vs. Cost per Correctly Completed Conversation). They never receive Miqyas deployment verdicts or rankings.</li><li>Required provenance for API reference runs: exact provider model snapshot ID, run date (UTC), explicit reasoning/thinking effort parameter, sampling parameters, and published input/output/cached token rates on the run date recorded in <code>meta.json</code>.</li></ul>
+<h3>2. Commercial Hardware Ladder (2026–2027)</h3>
+<ul><li>The R7 floor of v1.2 (a 2020 Intel laptop with 8 GB) is retired for new Job Trials (it remains documented on Job Trial #1).</li><li>New trials measure latency, memory fit, and cost per correctly completed conversation across up to two commercial tiers (each clearly labelled, never mixed across tiers):</li><li><strong>Tier A — Edge / SMB:</strong> Apple Silicon (32–64 GB unified memory) or single consumer GPU (1× RTX 4090 / 5090, 24–32 GB VRAM).</li><li><strong>Tier B — Enterprise Single-Node:</strong> Single datacenter GPU (1× L40S 48 GB or 1× A100 80 GB), covering 27B–70B open-weight models.</li><li>The tier is declared at pre-registration; a model that does not fit the declared tier is reported as "does not fit" (R7).</li><li>Larger multi-GPU configurations are not part of this standard; they will be added by a later amendment only after Miqyas has run one.</li></ul>
+<h3>3. Cross-Provider Automated Rubric Grading (L3 / L4 / Multimodal Tracks)</h3>
+<ul><li>Factual, state, citation and refusal scoring stays deterministic code wherever possible.</li><li>Where deterministic state/citation scoring cannot capture 100% of deliverable quality (e.g., L3 Regulatory Grounding explanations or Track 4 Multimodal Docs presentation), Miqyas may use a <strong>blind cross-provider automated grading panel</strong> (minimum two distinct model families, neither matching the model under test, with a deterministic tie-breaker).</li><li><strong>Mandatory Calibration Gate:</strong> No automated rubric grader may score a test set until a blind human audit by vetted native/domain specialists on <strong>at least 60 stratified items</strong> shows, against the automated panel, a <strong>95% Wilson lower bound on agreement of at least 85%</strong> and a <strong>Cohen's kappa of at least 0.75</strong>. The number of audit items, the point agreement, its 95% Wilson interval and Cohen's kappa are published in <code>results.json</code>.</li></ul>
+<h3>4. New-Job Selection Weighting Rule</h3>
+<p>Candidate jobs are prioritized strictly by weighted market value rather than simulator reuse:</p>
+<ol><li>Sovereign Data-Residency Pull (2.0×)</li><li>Failure-Mode Distinctiveness vs. Existing Miqyas Tracks (2.0×)</li><li>Deterministic Verifiability via Code / Job Compiler (1.5×)</li><li>Dialect &amp; Bilingual AR/EN Friction (1.0×)</li><li>Non-Lab Enterprise Consortium Sponsorability (1.0×)</li></ol>
+  </section>
+</main>
+<!-- mq:footer -->
+<footer class="mq-footer">
+  <div class="mq-bar" data-nosnippet>
+    <span><span class="mq-n">miqyaslab.com</span> · Miqyas Lab</span>
+    <span><a href="/en/about/">About</a><a href="/methodology/">Methodology</a><a href="/en/contact/">Contact</a><a href="https://github.com/Miqyas-Lab/job-trials">GitHub</a><a href="https://huggingface.co/Miqyas-Lab">Hugging Face</a><a href="https://x.com/miqyaslab">X @miqyaslab</a></span>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<!-- /mq:footer -->
+</body>
+</html>

@@ -1,0 +1,190 @@
+{
+ "version": "1.0",
+ "decision": "CSO-ADR-007",
+ "updated": "2026-12-11",
+ "job": {
+  "trial": "jt-02",
+  "page": "/findings/jt02-riyadh-stage2/",
+  "what": "WhatsApp front desk of a Riyadh dental clinic, patients writing in Najdi Arabic",
+  "scope": "public scenarios, date-tool setup, main runs (reps 0-2), scored by score_v2 as registered",
+  "typical_conversation": {
+   "patient_messages": 3.0,
+   "patient_words": 12.0
+  }
+ },
+ "api": [
+  {
+   "key": "anthropic",
+   "provider": "Anthropic",
+   "model_id": "claude-sonnet-5-5",
+   "models_returned": [
+    "claude-sonnet-5-5"
+   ],
+   "effort": "medium",
+   "run_date": "2026-12-07",
+   "prices_usd_per_mtok": {
+    "in": 2.0,
+    "out": 10.0,
+    "cached": 0.1
+   },
+   "prices_read": "2026-12-07",
+   "conversations": 126,
+   "error_rows_skipped": 0,
+   "mean": {
+    "input_tokens": 14693.84127,
+    "cached_tokens": 0,
+    "output_tokens": 524.150794,
+    "cost_usd": 0.03462919
+   },
+   "median": {
+    "input_tokens": 15724.0,
+    "output_tokens": 538.0,
+    "cost_usd": 0.036329
+   },
+   "success_pct": 98.4,
+   "correct": 124,
+   "runs": 126,
+   "cost_per_correct_usd": 0.035188
+  },
+  {
+   "key": "openai",
+   "provider": "OpenAI",
+   "model_id": "gpt-6.2-sol",
+   "models_returned": [
+    "gpt-6.2-sol"
+   ],
+   "effort": "medium",
+   "run_date": "2026-12-07",
+   "prices_usd_per_mtok": {
+    "in": 2.0,
+    "out": 10.0,
+    "cached": 0.1
+   },
+   "prices_read": "2026-12-07",
+   "conversations": 126,
+   "error_rows_skipped": 0,
+   "mean": {
+    "input_tokens": 6646.079365,
+    "cached_tokens": 178.698413,
+    "output_tokens": 206.873016,
+    "cost_usd": 0.015021362
+   },
+   "median": {
+    "input_tokens": 6962.0,
+    "output_tokens": 213.5,
+    "cost_usd": 0.01611
+   },
+   "success_pct": 100.0,
+   "correct": 126,
+   "runs": 126,
+   "cost_per_correct_usd": 0.015021
+  },
+  {
+   "key": "google",
+   "provider": "Google",
+   "model_id": "gemini-4-neon",
+   "models_returned": [
+    "gemini-4-neon"
+   ],
+   "effort": "medium",
+   "run_date": "2026-12-07",
+   "prices_usd_per_mtok": {
+    "in": 3.0,
+    "out": 15.0,
+    "cached": 0.15
+   },
+   "prices_read": "2026-12-07",
+   "conversations": 126,
+   "error_rows_skipped": 1,
+   "mean": {
+    "input_tokens": 10730.68254,
+    "cached_tokens": 283.944444,
+    "output_tokens": 810.753968,
+    "cost_usd": 0.043544115
+   },
+   "median": {
+    "input_tokens": 10743.0,
+    "output_tokens": 826.0,
+    "cost_usd": 0.04377
+   },
+   "success_pct": 94.4,
+   "correct": 119,
+   "runs": 126,
+   "cost_per_correct_usd": 0.046106
+  }
+ ],
+ "local": {
+  "rental": {
+   "machine": "rtx4090",
+   "usd_per_hour": 0.89,
+   "what": "RunPod Secure Cloud on-demand, RTX 4090, compute only",
+   "read": "2026-12-09"
+  },
+  "hours_per_month": 730,
+  "models": [
+   {
+    "key": "jais3-7b",
+    "name": "Jais 3 7B",
+    "tool_path": "prompted-JSON adapter",
+    "success_pct": 72.2,
+    "correct": 91,
+    "runs": 126,
+    "machines": {
+     "rtx4090": {
+      "status": "measured",
+      "conversations": 126,
+      "active_s_mean": 1.83,
+      "active_s_median": 1.94,
+      "conversations_per_hour": 1967,
+      "source": "results/jt02/jais3-7b-prompted-public"
+     },
+     "mac_m4_32gb": {
+      "status": "measured",
+      "conversations": 42,
+      "active_s_mean": 13.76,
+      "active_s_median": 14.53,
+      "conversations_per_hour": 261,
+      "source": "results/jt02_mac/jais3-7b-mac-tool"
+     }
+    }
+   },
+   {
+    "key": "fanar-2-27b",
+    "name": "Fanar 2 27B",
+    "tool_path": "prompted-JSON adapter",
+    "success_pct": 66.7,
+    "correct": 84,
+    "runs": 126,
+    "machines": {
+     "rtx4090": {
+      "status": "measured",
+      "conversations": 126,
+      "active_s_mean": 12.85,
+      "active_s_median": 12.44,
+      "conversations_per_hour": 280,
+      "source": "results/jt02/fanar-2-27b-prompted-public"
+     },
+     "mac_m4_32gb": {
+      "status": "does_not_fit",
+      "source": "results/jt02_mac/fit.txt",
+      "note": "swap rose during the run",
+      "conversations": 3
+     }
+    }
+   }
+  ]
+ },
+ "machines": {
+  "rtx4090": {
+   "name": "NVIDIA GeForce RTX 4090",
+   "memory": "24564 MiB",
+   "source": "results/jt02/gpu.txt"
+  },
+  "mac_m4_32gb": {
+   "name": "Mac mini M4, 32 GB",
+   "chip": "Apple M4",
+   "memory_gb": 32,
+   "source": "results/jt02_mac/mac.txt"
+  }
+ }
+}

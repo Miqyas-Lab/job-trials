@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- mq:meta -->
+<title>Arabic AI cost calculator: API or your own machine · Miqyas Lab</title>
+<meta name="description" content="Estimate the monthly cost of Arabic work conversations on an API, a rented GPU or a machine you own, from numbers measured in Job Trial #2.">
+<link rel="canonical" href="https://miqyaslab.com/en/calculator/">
+<meta property="og:title" content="Arabic AI cost calculator: API or your own machine · Miqyas Lab">
+<meta property="og:description" content="Estimate the monthly cost of Arabic work conversations on an API, a rented GPU or a machine you own, from numbers measured in Job Trial #2.">
+<meta property="og:url" content="https://miqyaslab.com/en/calculator/">
+<meta property="og:site_name" content="Miqyas Lab">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://miqyaslab.com/assets/og/miqyas-lab-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arabic AI cost calculator: API or your own machine · Miqyas Lab">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@miqyaslab">
+<meta name="twitter:image" content="https://miqyaslab.com/assets/og/miqyas-lab-1200x630.png">
+<link rel="alternate" hreflang="ar" href="https://miqyaslab.com/calculator/">
+<link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/calculator/">
+<link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/calculator/">
+<!-- /mq:meta -->
+<link rel="icon" href="/assets/brand/miqyas-favicon.svg" type="image/svg+xml">
+</head>
+<body class="mq-page mq-ltr">
+<!-- mq:header -->
+<link rel="stylesheet" href="/assets/site.css">
+<header class="mq-header">
+  <div class="mq-bar">
+    <nav class="mq-nav" aria-label="Sections">
+      <button type="button" class="mq-menu-btn" aria-label="Menu" aria-expanded="false"><img src="/assets/brand/miqyas-favicon.svg" alt=""></button>
+      <div class="mq-menu">
+        <a href="/en/benchmarks/">Benchmarks</a>
+        <a href="/en/failure-atlas/">Failure Atlas</a>
+        <a href="/en/standard/">Standard</a>
+        <a href="/en/tools/">Tools</a>
+        <a href="/en/independence/">Independence</a>
+      </div>
+    </nav>
+    <div class="mq-brand">
+      <a href="/en/" aria-label="Miqyas Lab: home"><img src="/assets/brand/miqyas-lockup-on-light.svg" alt="مختبر مقياس · Miqyas Lab"></a>
+      <span class="mq-sep"></span>
+      <a class="mq-lang" href="/calculator/" hreflang="ar" lang="ar">العربية</a>
+      <a class="mq-ext" href="https://github.com/Miqyas-Lab/job-trials">GitHub</a>
+      <a class="mq-ext" href="https://huggingface.co/Miqyas-Lab">Hugging Face</a>
+    </div>
+  </div>
+</header>
+<!-- /mq:header -->
+<main class="mq-calc">
+  <div class="mq-wrap" style="padding-top:40px;padding-bottom:32px"><h1 class="mq-h1">Cost calculator</h1><div class="mq-rule"></div><p class="mq-lead">What do work conversations in Arabic cost a month on an API, a rented GPU or a machine you own? The numbers come from Job Trial #2, a Riyadh dental clinic's WhatsApp front desk. A typical conversation there has <span class="mq-n">3</span> patient messages and <span class="mq-n">12</span> words, but the model's instructions, tools and history are sent again at every step, so thousands of tokens are billed. Data last updated: <span class="mq-n">2026-12-11</span>.</p></div>
+  <section class="mq-band"><div class="mq-wrap" style="padding-top:32px;padding-bottom:40px">
+    <div class="mq-calc-top"><label class="mq-field" for="conv"><span>Conversations a month</span><input id="conv" type="number" min="0" step="1" inputmode="decimal" value="3000" dir="ltr"><small class="mq-dim">complete customer conversations a month</small></label></div>
+    <p id="calc-error" class="mq-status" hidden>The calculator data could not be loaded.</p>
+    <div class="mq-calc-grid"><div class="mq-card mq-calc-card"><h3>An API</h3><p class="mq-sub">Published prices as read on <span class="mq-n">2026-12-07</span>; change them if they have changed.</p><label class="mq-field" for="api-model"><span>Model (as tested)</span><select id="api-model"><option value="anthropic" selected>Anthropic claude-sonnet-5-5</option><option value="openai">OpenAI gpt-6.2-sol</option><option value="google">Google gemini-4-neon</option></select></label><label class="mq-field" for="api-in"><span>Input price</span><input id="api-in" type="number" min="0" step="any" inputmode="decimal" value="2.0" dir="ltr"><small class="mq-dim">US dollars per million tokens</small></label><label class="mq-field" for="api-cached"><span>Cached input price</span><input id="api-cached" type="number" min="0" step="any" inputmode="decimal" value="0.1" dir="ltr"><small class="mq-dim">US dollars per million tokens</small></label><label class="mq-field" for="api-out"><span>Output price (thinking tokens included)</span><input id="api-out" type="number" min="0" step="any" inputmode="decimal" value="10.0" dir="ltr"><small class="mq-dim">US dollars per million tokens</small></label><div class="mq-outs"><div class="mq-out"><span>Monthly cost</span><strong id="api-monthly" class=mq-n>—</strong></div><div class="mq-out"><span>Mean cost per conversation</span><strong id="api-perconv" class=mq-n>—</strong></div><div class="mq-out"><span>Typical conversation (median)</span><strong id="api-typical" class=mq-n>—</strong></div><div class="mq-out"><span>Cost per completed conversation</span><strong id="api-percompleted" class=mq-n>—</strong></div></div></div><div class="mq-card mq-calc-card"><h3>A rented RTX 4090</h3><p class="mq-sub">Published on-demand rate for an RTX 4090 on RunPod Secure Cloud, compute only, read on <span class="mq-n">2026-12-09</span>.</p><label class="mq-field" for="rent-model"><span>Open model</span><select id="rent-model"><option value="jais3-7b" selected>Jais 3 7B</option><option value="fanar-2-27b">Fanar 2 27B</option></select></label><label class="mq-field" for="rent-rate"><span>Hourly rate</span><input id="rent-rate" type="number" min="0" step="any" inputmode="decimal" value="0.89" dir="ltr"><small class="mq-dim">US dollars per hour</small></label><div class="mq-outs"><div class="mq-out"><span>GPUs needed</span><strong id="rent-machines">—</strong></div><div class="mq-out"><span>Always-on rental a month (for live replies)</span><strong id="rent-alwayson" class=mq-n>—</strong></div><div class="mq-out"><span>Active-compute floor (theoretical)</span><strong id="rent-floor" class=mq-n>—</strong></div><div class="mq-out"><span>Cost per completed conversation (always-on)</span><strong id="rent-percompleted" class=mq-n>—</strong></div></div></div><div class="mq-card mq-calc-card"><h3>A machine you own</h3><p class="mq-sub">The machine price, electricity and maintenance are yours; the capacity is what we measured.</p><label class="mq-field" for="own-machine"><span>Machine</span><select id="own-machine"><option value="rtx4090">NVIDIA GeForce RTX 4090</option><option value="mac_m4_32gb" selected>Mac mini M4, 32 GB</option><option value="custom">Other machine (enter its numbers)</option></select></label><label class="mq-field" for="own-model"><span>Open model</span><select id="own-model"><option value="jais3-7b" selected>Jais 3 7B</option><option value="fanar-2-27b">Fanar 2 27B</option></select></label><div id="own-cap-row" hidden><label class="mq-field" for="own-cap"><span>Conversations an hour on this machine</span><input id="own-cap" type="number" min="0" step="1" inputmode="decimal" dir="ltr"></label></div><label class="mq-field" for="own-price"><span>Machine price</span><input id="own-price" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><small class="mq-dim">US dollars, per machine</small></label><label class="mq-field" for="own-months"><span>Depreciation period</span><input id="own-months" type="number" min="0" step="1" inputmode="decimal" value="36" dir="ltr"><small class="mq-dim">months; an editable assumption</small></label><label class="mq-field" for="own-watts"><span>Power draw</span><input id="own-watts" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><small class="mq-dim">watts while running</small></label><label class="mq-field" for="own-kwh"><span>Electricity price</span><input id="own-kwh" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><small class="mq-dim">US dollars per kWh</small></label><label class="mq-field" for="own-mhours"><span>Maintenance hours a month</span><input id="own-mhours" type="number" min="0" step="any" inputmode="decimal" dir="ltr"></label><label class="mq-field" for="own-mrate"><span>Cost of a maintenance hour</span><input id="own-mrate" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><small class="mq-dim">US dollars</small></label><p id="own-status" class="mq-status" role="status"></p><div class="mq-outs"><div class="mq-out"><span>Machines needed</span><strong id="own-machines">—</strong></div><div class="mq-out"><span>Monthly cost</span><strong id="own-monthly" class=mq-n>—</strong></div><div class="mq-out"><span>Cost per completed conversation</span><strong id="own-percompleted" class=mq-n>—</strong></div></div></div></div>
+  </div></section>
+  <section class="mq-wrap mq-prose" style="padding-top:32px;padding-bottom:16px">
+    <h2 class="mq-h2">Before you read the results</h2>
+    <ul><li>We did not use prompt caching in jt-02; two providers cached a small part automatically (under <span class="mq-n">3</span>% of input tokens). With caching set up, repeated input can cost much less.</li><li>Cost per completed conversation uses the pre-registered score_v2 rates on the public scenarios. The sensitivity table and the open models' sealed-set scores are on the <a href="/en/findings/jt02-riyadh-stage2/">jt-02 page</a>.</li><li>The machine count assumes round-the-clock use, which is a ceiling: real clinic traffic clusters in peak hours, so you may need more machines.</li><li>The active-compute floor counts only the seconds the model is answering: a theoretical lower bound for a pay-per-use service, not an always-on server bill.</li><li>We measured one conversation at a time; a server that handles several at once serves more.</li><li>Data sovereignty is often the real reason to run locally, not cost alone. Even if an API is cheaper each month, running locally may still be right when your data must not leave your machine or your country.</li></ul>
+    <h2 class="mq-h2">The measured numbers the calculator uses</h2><p>Mean conversation, public scenarios, date-tool setup, main runs.</p><div class="mq-scroll"><table class="mq-tbl"><thead><tr><th>API model</th><th class=mq-num>Input tokens</th><th class=mq-num>Output tokens</th><th class=mq-num>Cost per conversation (US dollars)</th><th class=mq-num>Completed (%)</th><th class=mq-num>Conversations</th></tr></thead><tbody><tr><td>Anthropic <code class="mq-sha">claude-sonnet-5-5</code></td><td class="mq-num"><span class="mq-n">14,694</span></td><td class="mq-num"><span class="mq-n">524</span></td><td class="mq-num"><span class="mq-n">0.0346</span></td><td class="mq-num"><span class="mq-n">98.4</span></td><td class="mq-num"><span class="mq-n">126</span></td></tr><tr><td>OpenAI <code class="mq-sha">gpt-6.2-sol</code></td><td class="mq-num"><span class="mq-n">6,646</span></td><td class="mq-num"><span class="mq-n">207</span></td><td class="mq-num"><span class="mq-n">0.0150</span></td><td class="mq-num"><span class="mq-n">100.0</span></td><td class="mq-num"><span class="mq-n">126</span></td></tr><tr><td>Google <code class="mq-sha">gemini-4-neon</code></td><td class="mq-num"><span class="mq-n">10,731</span></td><td class="mq-num"><span class="mq-n">811</span></td><td class="mq-num"><span class="mq-n">0.0435</span></td><td class="mq-num"><span class="mq-n">94.4</span></td><td class="mq-num"><span class="mq-n">126</span></td></tr></tbody></table></div><div class="mq-scroll" style="margin-top:20px"><table class="mq-tbl"><thead><tr><th>Open model</th><th class="mq-num">Completed (%)</th><th>RTX 4090: active seconds per conversation · capacity</th><th>Mac mini M4, 32 GB</th></tr></thead><tbody><tr><td>Jais 3 7B</td><td class="mq-num"><span class="mq-n">72.2</span></td><td><span class="mq-n">1.83</span> s · <span class="mq-n">1,967</span> an hour <small class="mq-dim">(<span class="mq-n">126</span> conversations)</small></td><td><span class="mq-n">13.76</span> s · <span class="mq-n">261</span> an hour <small class="mq-dim">(<span class="mq-n">42</span> conversations)</small></td></tr><tr><td>Fanar 2 27B</td><td class="mq-num"><span class="mq-n">66.7</span></td><td><span class="mq-n">12.85</span> s · <span class="mq-n">280</span> an hour <small class="mq-dim">(<span class="mq-n">126</span> conversations)</small></td><td>Does not fit in 32 GB</td></tr></tbody></table></div>
+    <p class="mq-dim" style="margin-top:20px">Source: <a href="https://github.com/Miqyas-Lab/job-trials/blob/main/data/calculator.json">data/calculator.json</a>, written by <a href="https://github.com/Miqyas-Lab/job-trials/blob/main/scripts/build_calc_data.py">scripts/build_calc_data.py</a> from the raw conversations in results/jt02*. The calculator does not rank the options or recommend one.</p>
+  </section>
+</main>
+<script src="/assets/pages/calc-math.js" defer></script>
+<script src="/assets/pages/calc.js" defer></script>
+<!-- mq:footer -->
+<footer class="mq-footer">
+  <div class="mq-bar" data-nosnippet>
+    <span><span class="mq-n">miqyaslab.com</span> · Miqyas Lab</span>
+    <span><a href="/en/about/">About</a><a href="/methodology/">Methodology</a><a href="/en/contact/">Contact</a><a href="https://github.com/Miqyas-Lab/job-trials">GitHub</a><a href="https://huggingface.co/Miqyas-Lab">Hugging Face</a><a href="https://x.com/miqyaslab">X @miqyaslab</a></span>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<!-- /mq:footer -->
+</body>
+</html>
