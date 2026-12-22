@@ -11,6 +11,7 @@ ieasybooks-org/waraqa at the pinned revision in one folder (models/ and book/, a
                                      [--also-all-cores] [--pages ids]
   python3 scripts/qt07_run.py lines  --model-dir M --images I --pages-csv P --out R [--repeats 3] [--pages ids]
   python3 scripts/qt07_run.py cold   --model-dir M --out R [--repeats 3]
+  python3 scripts/qt07_run.py theirs --waraqa-src W --truth T --pages-csv P --out R [--workers 4]
 
 R is this machine's results folder (results/qt07/<machine>). Every subcommand writes JSON into R and prints one line per
 step. Nothing is sent anywhere and nothing is spent: the runs are local and the model files are read from M.
@@ -26,6 +27,9 @@ lines  The line path: each page's lines are found once by the line finder (book/
        repeat 1), so only the reader differs. Latency: one thread, milliseconds per line, median and 90th percentile,
        after a 20-line warm-up.
 cold   Loading all the book models for each checkpoint, timed (files already on disk).
+theirs Waraqa's own eval/benchmark.py (a checkout at 48142bd) on the page path, strict and --base-only, once per book
+       run with that book's truth files, for comparison; the same counts are also summed over all pages with the
+       benchmark's own functions, and each book's printed percentage must equal them.
 pins   The model files' sha256, the Hugging Face revision recorded in M/REVISION, and the versions of Python, waraqa,
        onnxruntime, numpy, opencv, pillow and psutil. With --expect (the first machine's pins.json), any model file
        whose sha256 differs, or any of those versions, stops the run.
@@ -383,13 +387,85 @@ def cmd_cold(a) -> int:
     return 0
 
 
+# ---------------------------------------------------------------------------------------------------------- theirs
+
+THEIR_COMMIT = "48142bd4504f3757ba0b0de2dbbaec4bed76565a"
+EXCLUDED_ROLES = ("header", "pagenum", "other", "figure_text")      # eval/benchmark.py cmd_pages at 48142bd
+
+
+def cmd_theirs(a) -> int:
+    import importlib.util
+    import re
+    import shutil
+    import tempfile
+    from waraqa.alphabet import base_text, normalize_label
+    src = Path(a.waraqa_src)
+    head = subprocess.run(["git", "-C", str(src), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    if head != THEIR_COMMIT:
+        raise SystemExit(f"{src} is at {head or 'no commit'}, not {THEIR_COMMIT}")
+    spec = importlib.util.spec_from_file_location("waraqa_benchmark", src / "eval" / "benchmark.py")
+    bench = importlib.util.module_from_spec(spec)
+    sys.modules["waraqa_benchmark"] = bench
+    spec.loader.exec_module(bench)
+    with Path(a.pages_csv).open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    books = by_book([dict(r) for r in rows])
+    out, truth = Path(a.out), Path(a.truth)
+    result = {}
+    for version in VERSIONS:
+        for mode, flag, norm in (("strict", [], normalize_label), ("base", ["--base-only"], base_text)):
+            err = tot = 0
+            printed = {}
+            for book, pages in books.items():
+                run = out / "page" / f"w{a.workers}" / version / "rep1" / book
+                tmp = Path(tempfile.mkdtemp())
+                try:
+                    for p in pages:
+                        shutil.copy(truth / f"{p['page_id']}.txt", tmp / f"{p['page_id']}.txt")
+                    r = subprocess.run([sys.executable, str(src / "eval" / "benchmark.py"), "pages", "--pred-dir",
+                                        str(run), "--truth-dir", str(tmp), *flag], capture_output=True, text=True,
+                                       cwd=str(src))
+                finally:
+                    shutil.rmtree(tmp)
+                m = re.search(r"Pages scored: (\d+)/(\d+).*Page error: ([0-9.]+)%", r.stdout)
+                if r.returncode != 0 or not m or m.group(1) != m.group(2):
+                    raise SystemExit(f"eval/benchmark.py failed on {run}:\n{r.stdout}\n{r.stderr[-1500:]}")
+                b_err = b_tot = 0
+                for p in pages:
+                    rec = next(json.loads(f.read_text(encoding="utf-8")) for f in sorted((run / "pages").glob("*.json"))
+                               if json.loads(f.read_text(encoding="utf-8")).get("source_name") == p["page_id"])
+                    pred = " ".join(rec["lines"][i]["text"] for i in rec["order"]
+                                    if rec["lines"][i]["role"] not in EXCLUDED_ROLES)
+                    pn = " ".join(norm(pred).split())
+                    tn = " ".join(norm((truth / f"{p['page_id']}.txt").read_text(encoding="utf-8")).split())
+                    b_err += bench.edit_distance(pn, tn)
+                    b_tot += len(tn)
+                if f"{100 * b_err / max(1, b_tot):.2f}" != m.group(3):
+                    raise SystemExit(f"{run} {mode}: benchmark printed {m.group(3)}%, the same functions give "
+                                     f"{100 * b_err / max(1, b_tot):.2f}%")
+                printed[book] = float(m.group(3))
+                err, tot = err + b_err, tot + b_tot
+            result.setdefault(version, {})[mode] = {"errors": err, "total": tot, "pct": round(100 * err / max(1, tot), 2),
+                                                    "printed_per_book": printed}
+            print(f"theirs {version} {mode}: page error {100 * err / max(1, tot):.2f}% ({err}/{tot}), "
+                  f"{len(printed)} books agree with the script's own output")
+    write_json(out / "theirs.json", {"benchmark": f"eval/benchmark.py pages at {THEIR_COMMIT}", "path": "page",
+                                     "workers": a.workers, "results": result})
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("fetch", "machine", "pins", "page", "lines", "cold", "_read"):
+    for name in ("fetch", "machine", "pins", "page", "lines", "cold", "theirs", "_read"):
         s = sub.add_parser(name)
-        if name != "machine":
+        if name not in ("machine", "theirs"):
             s.add_argument("--model-dir", required=True)
+        if name == "theirs":
+            s.add_argument("--waraqa-src", required=True)
+            s.add_argument("--truth", required=True)
+            s.add_argument("--pages-csv", required=True)
+            s.add_argument("--workers", type=int, default=4)
         if name not in ("_read", "fetch"):
             s.add_argument("--out", required=True)
         if name == "fetch":
@@ -410,7 +486,7 @@ def main(argv: list[str] | None = None) -> int:
             s.add_argument("--version", choices=VERSIONS, required=True)
     a = ap.parse_args(argv)
     return {"fetch": cmd_fetch, "machine": cmd_machine, "pins": cmd_pins, "page": cmd_page, "lines": cmd_lines,
-            "cold": cmd_cold, "_read": cmd_read}[a.cmd](a)
+            "cold": cmd_cold, "theirs": cmd_theirs, "_read": cmd_read}[a.cmd](a)
 
 
 if __name__ == "__main__":
