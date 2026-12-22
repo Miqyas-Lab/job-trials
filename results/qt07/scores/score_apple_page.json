@@ -1,0 +1,2591 @@
+{
+ "trial": "qt-07-waraqa-fp16-int8",
+ "scorer": "scripts/qt07_score.py",
+ "path": "page",
+ "bootstrap": {
+  "draws": 4000,
+  "seed": 7,
+  "cluster": "book",
+  "interval": "95% percentile"
+ },
+ "sets": {
+  "all": {
+   "pages": 30,
+   "books": 10,
+   "measures": {
+    "base_cer_theirs": {
+     "fp16": {
+      "errors": 4378,
+      "total": 35068,
+      "pct": 12.48,
+      "ci95_pct": [
+       2.22,
+       29.87
+      ]
+     },
+     "int8": {
+      "errors": 4375,
+      "total": 35068,
+      "pct": 12.48,
+      "ci95_pct": [
+       2.18,
+       29.84
+      ]
+     },
+     "int8_minus_fp16_points": -0.01,
+     "int8_minus_fp16_ci95_points": [
+      -0.08,
+      0.05
+     ]
+    },
+    "letter_cer": {
+     "fp16": {
+      "errors": 5286,
+      "total": 37249,
+      "pct": 14.19,
+      "ci95_pct": [
+       2.65,
+       32.66
+      ]
+     },
+     "int8": {
+      "errors": 5284,
+      "total": 37249,
+      "pct": 14.19,
+      "ci95_pct": [
+       2.64,
+       32.64
+      ]
+     },
+     "int8_minus_fp16_points": -0.01,
+     "int8_minus_fp16_ci95_points": [
+      -0.05,
+      0.04
+     ]
+    },
+    "strict_cer_theirs": {
+     "fp16": {
+      "errors": 7210,
+      "total": 40358,
+      "pct": 17.87,
+      "ci95_pct": [
+       4.29,
+       37.3
+      ]
+     },
+     "int8": {
+      "errors": 7210,
+      "total": 40358,
+      "pct": 17.87,
+      "ci95_pct": [
+       4.27,
+       37.31
+      ]
+     },
+     "int8_minus_fp16_points": 0.0,
+     "int8_minus_fp16_ci95_points": [
+      -0.05,
+      0.06
+     ]
+    },
+    "der": {
+     "fp16": {
+      "errors": 726,
+      "total": 2013,
+      "pct": 36.07,
+      "ci95_pct": [
+       21.15,
+       52.38
+      ]
+     },
+     "int8": {
+      "errors": 717,
+      "total": 2000,
+      "pct": 35.85,
+      "ci95_pct": [
+       20.89,
+       52.12
+      ]
+     },
+     "int8_minus_fp16_points": -0.22,
+     "int8_minus_fp16_ci95_points": [
+      -0.77,
+      0.12
+     ]
+    },
+    "der_marked": {
+     "fp16": {
+      "errors": 504,
+      "total": 1791,
+      "pct": 28.14,
+      "ci95_pct": [
+       16.72,
+       42.53
+      ]
+     },
+     "int8": {
+      "errors": 497,
+      "total": 1780,
+      "pct": 27.92,
+      "ci95_pct": [
+       16.52,
+       42.19
+      ]
+     },
+     "int8_minus_fp16_points": -0.22,
+     "int8_minus_fp16_ci95_points": [
+      -0.71,
+      0.1
+     ]
+    }
+   },
+   "output_difference": {
+    "letter_edits": 129,
+    "strict_edits": 177,
+    "letters_with_diacritics_either": 2257,
+    "letters_with_diacritics_differing": 52,
+    "fp16_letters": 29575,
+    "pages_identical": 11
+   }
+  },
+  "print_1960_1975": {
+   "pages": 11,
+   "books": 4,
+   "measures": {
+    "base_cer_theirs": {
+     "fp16": {
+      "errors": 3659,
+      "total": 15511,
+      "pct": 23.59,
+      "ci95_pct": [
+       2.33,
+       53.25
+      ]
+     },
+     "int8": {
+      "errors": 3653,
+      "total": 15511,
+      "pct": 23.55,
+      "ci95_pct": [
+       2.24,
+       53.2
+      ]
+     },
+     "int8_minus_fp16_points": -0.04,
+     "int8_minus_fp16_ci95_points": [
+      -0.15,
+      0.1
+     ]
+    },
+    "letter_cer": {
+     "fp16": {
+      "errors": 4415,
+      "total": 17146,
+      "pct": 25.75,
+      "ci95_pct": [
+       2.77,
+       56.02
+      ]
+     },
+     "int8": {
+      "errors": 4412,
+      "total": 17146,
+      "pct": 25.73,
+      "ci95_pct": [
+       2.71,
+       55.94
+      ]
+     },
+     "int8_minus_fp16_points": -0.02,
+     "int8_minus_fp16_ci95_points": [
+      -0.09,
+      0.08
+     ]
+    },
+    "strict_cer_theirs": {
+     "fp16": {
+      "errors": 6165,
+      "total": 19726,
+      "pct": 31.25,
+      "ci95_pct": [
+       5.81,
+       60.5
+      ]
+     },
+     "int8": {
+      "errors": 6167,
+      "total": 19726,
+      "pct": 31.26,
+      "ci95_pct": [
+       5.8,
+       60.42
+      ]
+     },
+     "int8_minus_fp16_points": 0.01,
+     "int8_minus_fp16_ci95_points": [
+      -0.09,
+      0.14
+     ]
+    },
+    "der": {
+     "fp16": {
+      "errors": 598,
+      "total": 1623,
+      "pct": 36.85,
+      "ci95_pct": [
+       20.18,
+       56.94
+      ]
+     },
+     "int8": {
+      "errors": 593,
+      "total": 1612,
+      "pct": 36.79,
+      "ci95_pct": [
+       20.28,
+       57.18
+      ]
+     },
+     "int8_minus_fp16_points": -0.06,
+     "int8_minus_fp16_ci95_points": [
+      -0.48,
+      0.25
+     ]
+    },
+    "der_marked": {
+     "fp16": {
+      "errors": 401,
+      "total": 1426,
+      "pct": 28.12,
+      "ci95_pct": [
+       14.95,
+       46.09
+      ]
+     },
+     "int8": {
+      "errors": 397,
+      "total": 1416,
+      "pct": 28.04,
+      "ci95_pct": [
+       15.05,
+       46.17
+      ]
+     },
+     "int8_minus_fp16_points": -0.08,
+     "int8_minus_fp16_ci95_points": [
+      -0.4,
+      0.21
+     ]
+    }
+   },
+   "output_difference": {
+    "letter_edits": 79,
+    "strict_edits": 125,
+    "letters_with_diacritics_either": 1906,
+    "letters_with_diacritics_differing": 46,
+    "fp16_letters": 13129,
+    "pages_identical": 0
+   }
+  },
+  "print_1988_2016": {
+   "pages": 19,
+   "books": 6,
+   "measures": {
+    "base_cer_theirs": {
+     "fp16": {
+      "errors": 719,
+      "total": 19557,
+      "pct": 3.68,
+      "ci95_pct": [
+       1.07,
+       7.32
+      ]
+     },
+     "int8": {
+      "errors": 722,
+      "total": 19557,
+      "pct": 3.69,
+      "ci95_pct": [
+       1.07,
+       7.36
+      ]
+     },
+     "int8_minus_fp16_points": 0.02,
+     "int8_minus_fp16_ci95_points": [
+      -0.02,
+      0.04
+     ]
+    },
+    "letter_cer": {
+     "fp16": {
+      "errors": 871,
+      "total": 20103,
+      "pct": 4.33,
+      "ci95_pct": [
+       1.27,
+       8.5
+      ]
+     },
+     "int8": {
+      "errors": 872,
+      "total": 20103,
+      "pct": 4.34,
+      "ci95_pct": [
+       1.27,
+       8.51
+      ]
+     },
+     "int8_minus_fp16_points": 0.0,
+     "int8_minus_fp16_ci95_points": [
+      -0.02,
+      0.02
+     ]
+    },
+    "strict_cer_theirs": {
+     "fp16": {
+      "errors": 1045,
+      "total": 20632,
+      "pct": 5.06,
+      "ci95_pct": [
+       1.99,
+       9.31
+      ]
+     },
+     "int8": {
+      "errors": 1043,
+      "total": 20632,
+      "pct": 5.06,
+      "ci95_pct": [
+       1.98,
+       9.29
+      ]
+     },
+     "int8_minus_fp16_points": -0.01,
+     "int8_minus_fp16_ci95_points": [
+      -0.05,
+      0.01
+     ]
+    },
+    "der": {
+     "fp16": {
+      "errors": 128,
+      "total": 390,
+      "pct": 32.82,
+      "ci95_pct": [
+       22.22,
+       43.28
+      ]
+     },
+     "int8": {
+      "errors": 124,
+      "total": 388,
+      "pct": 31.96,
+      "ci95_pct": [
+       21.59,
+       42.27
+      ]
+     },
+     "int8_minus_fp16_points": -0.86,
+     "int8_minus_fp16_ci95_points": [
+      -1.67,
+      0.0
+     ]
+    },
+    "der_marked": {
+     "fp16": {
+      "errors": 103,
+      "total": 365,
+      "pct": 28.22,
+      "ci95_pct": [
+       20.14,
+       36.82
+      ]
+     },
+     "int8": {
+      "errors": 100,
+      "total": 364,
+      "pct": 27.47,
+      "ci95_pct": [
+       19.43,
+       36.08
+      ]
+     },
+     "int8_minus_fp16_points": -0.75,
+     "int8_minus_fp16_ci95_points": [
+      -1.52,
+      0.0
+     ]
+    }
+   },
+   "output_difference": {
+    "letter_edits": 50,
+    "strict_edits": 52,
+    "letters_with_diacritics_either": 351,
+    "letters_with_diacritics_differing": 6,
+    "fp16_letters": 16446,
+    "pages_identical": 11
+   }
+  }
+ },
+ "layouts": {
+  "dictionary": {
+   "pages": 4,
+   "books": 2,
+   "measures": {
+    "base_cer_theirs": {
+     "fp16": {
+      "errors": 3509,
+      "total": 9086,
+      "pct": 38.62,
+      "ci95_pct": [
+       7.22,
+       67.24
+      ]
+     },
+     "int8": {
+      "errors": 3509,
+      "total": 9086,
+      "pct": 38.62,
+      "ci95_pct": [
+       7.34,
+       67.14
+      ]
+     },
+     "int8_minus_fp16_points": 0.0,
+     "int8_minus_fp16_ci95_points": [
+      -0.11,
+      0.12
+     ]
+    },
+    "letter_cer": {
+     "fp16": {
+      "errors": 4232,
+      "total": 10547,
+      "pct": 40.13,
+      "ci95_pct": [
+       8.43,
+       69.14
+      ]
+     },
+     "int8": {
+      "errors": 4233,
+      "total": 10547,
+      "pct": 40.13,
+      "ci95_pct": [
+       8.53,
+       69.07
+      ]
+     },
+     "int8_minus_fp16_points": 0.01,
+     "int8_minus_fp16_ci95_points": [
+      -0.07,
+      0.1
+     ]
+    },
+    "strict_cer_theirs": {
+     "fp16": {
+      "errors": 5734,
+      "total": 12308,
+      "pct": 46.59,
+      "ci95_pct": [
+       16.7,
+       72.41
+      ]
+     },
+     "int8": {
+      "errors": 5737,
+      "total": 12308,
+      "pct": 46.61,
+      "ci95_pct": [
+       16.84,
+       72.33
+      ]
+     },
+     "int8_minus_fp16_points": 0.02,
+     "int8_minus_fp16_ci95_points": [
+      -0.08,
+      0.14
+     ]
+    },
+    "der": {
+     "fp16": {
+      "errors": 451,
+      "total": 919,
+      "pct": 49.08,
+      "ci95_pct": [
+       37.61,
+       67.04
+      ]
+     },
+     "int8": {
+      "errors": 448,
+      "total": 909,
+      "pct": 49.28,
+      "ci95_pct": [
+       37.92,
+       67.43
+      ]
+     },
+     "int8_minus_fp16_points": 0.21,
+     "int8_minus_fp16_ci95_points": [
+      0.21,
+      0.39
+     ]
+    },
+    "der_marked": {
+     "fp16": {
+      "errors": 296,
+      "total": 764,
+      "pct": 38.74,
+      "ci95_pct": [
+       29.01,
+       56.46
+      ]
+     },
+     "int8": {
+      "errors": 293,
+      "total": 754,
+      "pct": 38.86,
+      "ci95_pct": [
+       29.33,
+       56.65
+      ]
+     },
+     "int8_minus_fp16_points": 0.12,
+     "int8_minus_fp16_ci95_points": [
+      0.12,
+      0.32
+     ]
+    }
+   },
+   "output_difference": {
+    "letter_edits": 65,
+    "strict_edits": 100,
+    "letters_with_diacritics_either": 1253,
+    "letters_with_diacritics_differing": 38,
+    "fp16_letters": 7802,
+    "pages_identical": 0
+   }
+  },
+  "prose": {
+   "pages": 18,
+   "books": 6,
+   "measures": {
+    "base_cer_theirs": {
+     "fp16": {
+      "errors": 686,
+      "total": 23290,
+      "pct": 2.95,
+      "ci95_pct": [
+       0.76,
+       5.8
+      ]
+     },
+     "int8": {
+      "errors": 686,
+      "total": 23290,
+      "pct": 2.95,
+      "ci95_pct": [
+       0.77,
+       5.81
+      ]
+     },
+     "int8_minus_fp16_points": 0.0,
+     "int8_minus_fp16_ci95_points": [
+      -0.07,
+      0.05
+     ]
+    },
+    "letter_cer": {
+     "fp16": {
+      "errors": 850,
+      "total": 23917,
+      "pct": 3.55,
+      "ci95_pct": [
+       1.05,
+       6.87
+      ]
+     },
+     "int8": {
+      "errors": 850,
+      "total": 23917,
+      "pct": 3.55,
+      "ci95_pct": [
+       1.06,
+       6.89
+      ]
+     },
+     "int8_minus_fp16_points": 0.0,
+     "int8_minus_fp16_ci95_points": [
+      -0.03,
+      0.02
+     ]
+    },
+    "strict_cer_theirs": {
+     "fp16": {
+      "errors": 1183,
+      "total": 24937,
+      "pct": 4.74,
+      "ci95_pct": [
+       2.05,
+       8.1
+      ]
+     },
+     "int8": {
+      "errors": 1182,
+      "total": 24937,
+      "pct": 4.74,
+      "ci95_pct": [
+       2.07,
+       8.12
+      ]
+     },
+     "int8_minus_fp16_points": -0.0,
+     "int8_minus_fp16_ci95_points": [
+      -0.06,
+      0.05
+     ]
+    },
+    "der": {
+     "fp16": {
+      "errors": 215,
+      "total": 866,
+      "pct": 24.83,
+      "ci95_pct": [
+       15.62,
+       45.15
+      ]
+     },
+     "int8": {
+      "errors": 209,
+      "total": 862,
+      "pct": 24.25,
+      "ci95_pct": [
+       15.66,
+       43.36
+      ]
+     },
+     "int8_minus_fp16_points": -0.58,
+     "int8_minus_fp16_ci95_points": [
+      -1.75,
+      0.03
+     ]
+    },
+    "der_marked": {
+     "fp16": {
+      "errors": 160,
+      "total": 811,
+      "pct": 19.73,
+      "ci95_pct": [
+       11.91,
+       37.21
+      ]
+     },
+     "int8": {
+      "errors": 157,
+      "total": 810,
+      "pct": 19.38,
+      "ci95_pct": [
+       11.93,
+       36.08
+      ]
+     },
+     "int8_minus_fp16_points": -0.35,
+     "int8_minus_fp16_ci95_points": [
+      -1.27,
+      0.02
+     ]
+    }
+   },
+   "output_difference": {
+    "letter_edits": 61,
+    "strict_edits": 72,
+    "letters_with_diacritics_either": 789,
+    "letters_with_diacritics_differing": 12,
+    "fp16_letters": 19462,
+    "pages_identical": 6
+   }
+  },
+  "verse": {
+   "pages": 8,
+   "books": 3,
+   "measures": {
+    "base_cer_theirs": {
+     "fp16": {
+      "errors": 183,
+      "total": 2692,
+      "pct": 6.8,
+      "ci95_pct": [
+       4.14,
+       9.0
+      ]
+     },
+     "int8": {
+      "errors": 180,
+      "total": 2692,
+      "pct": 6.69,
+      "ci95_pct": [
+       3.75,
+       8.86
+      ]
+     },
+     "int8_minus_fp16_points": -0.11,
+     "int8_minus_fp16_ci95_points": [
+      -0.39,
+      0.0
+     ]
+    },
+    "letter_cer": {
+     "fp16": {
+      "errors": 204,
+      "total": 2785,
+      "pct": 7.32,
+      "ci95_pct": [
+       4.29,
+       8.69
+      ]
+     },
+     "int8": {
+      "errors": 201,
+      "total": 2785,
+      "pct": 7.22,
+      "ci95_pct": [
+       3.92,
+       8.55
+      ]
+     },
+     "int8_minus_fp16_points": -0.11,
+     "int8_minus_fp16_ci95_points": [
+      -0.37,
+      0.0
+     ]
+    },
+    "strict_cer_theirs": {
+     "fp16": {
+      "errors": 293,
+      "total": 3113,
+      "pct": 9.41,
+      "ci95_pct": [
+       7.77,
+       11.28
+      ]
+     },
+     "int8": {
+      "errors": 291,
+      "total": 3113,
+      "pct": 9.35,
+      "ci95_pct": [
+       7.52,
+       11.28
+      ]
+     },
+     "int8_minus_fp16_points": -0.06,
+     "int8_minus_fp16_ci95_points": [
+      -0.24,
+      0.0
+     ]
+    },
+    "der": {
+     "fp16": {
+      "errors": 60,
+      "total": 228,
+      "pct": 26.32,
+      "ci95_pct": [
+       13.73,
+       44.23
+      ]
+     },
+     "int8": {
+      "errors": 60,
+      "total": 229,
+      "pct": 26.2,
+      "ci95_pct": [
+       11.76,
+       44.23
+      ]
+     },
+     "int8_minus_fp16_points": -0.11,
+     "int8_minus_fp16_ci95_points": [
+      -1.96,
+      0.6
+     ]
+    },
+    "der_marked": {
+     "fp16": {
+      "errors": 48,
+      "total": 216,
+      "pct": 22.22,
+      "ci95_pct": [
+       13.73,
+       42.0
+      ]
+     },
+     "int8": {
+      "errors": 47,
+      "total": 216,
+      "pct": 21.76,
+      "ci95_pct": [
+       11.76,
+       42.0
+      ]
+     },
+     "int8_minus_fp16_points": -0.46,
+     "int8_minus_fp16_ci95_points": [
+      -1.96,
+      0.0
+     ]
+    }
+   },
+   "output_difference": {
+    "letter_edits": 3,
+    "strict_edits": 5,
+    "letters_with_diacritics_either": 215,
+    "letters_with_diacritics_differing": 2,
+    "fp16_letters": 2311,
+    "pages_identical": 5
+   }
+  }
+ },
+ "pages": [
+  {
+   "page_id": "b02_p53",
+   "book_id": "b02",
+   "set": "print_1960_1975",
+   "layout": "prose",
+   "fp16": {
+    "base_cer_theirs": [
+     22,
+     1248
+    ],
+    "letter_cer": [
+     23,
+     1283
+    ],
+    "strict_cer_theirs": [
+     64,
+     1329
+    ],
+    "der": [
+     15,
+     47
+    ],
+    "der_marked": [
+     7,
+     39
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     21,
+     1248
+    ],
+    "letter_cer": [
+     23,
+     1283
+    ],
+    "strict_cer_theirs": [
+     63,
+     1329
+    ],
+    "der": [
+     14,
+     47
+    ],
+    "der_marked": [
+     7,
+     40
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 2,
+    "strict_edits": 5,
+    "letters_with_diacritics_either": 45,
+    "letters_with_diacritics_differing": 2,
+    "fp16_letters": 1037
+   },
+   "identical": false
+  },
+  {
+   "page_id": "b02_p105",
+   "book_id": "b02",
+   "set": "print_1960_1975",
+   "layout": "prose",
+   "fp16": {
+    "base_cer_theirs": [
+     32,
+     1229
+    ],
+    "letter_cer": [
+     38,
+     1254
+    ],
+    "strict_cer_theirs": [
+     94,
+     1314
+    ],
+    "der": [
+     34,
+     59
+    ],
+    "der_marked": [
+     28,
+     53
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     30,
+     1229
+    ],
+    "letter_cer": [
+     38,
+     1254
+    ],
+    "strict_cer_theirs": [
+     93,
+     1314
+    ],
+    "der": [
+     32,
+     58
+    ],
+    "der_marked": [
+     27,
+     53
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 4,
+    "strict_edits": 6,
+    "letters_with_diacritics_either": 34,
+    "letters_with_diacritics_differing": 3,
+    "fp16_letters": 1019
+   },
+   "identical": false
+  },
+  {
+   "page_id": "b02_p162",
+   "book_id": "b02",
+   "set": "print_1960_1975",
+   "layout": "prose",
+   "fp16": {
+    "base_cer_theirs": [
+     56,
+     1028
+    ],
+    "letter_cer": [
+     61,
+     1056
+    ],
+    "strict_cer_theirs": [
+     75,
+     1093
+    ],
+    "der": [
+     8,
+     14
+    ],
+    "der_marked": [
+     7,
+     13
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     53,
+     1028
+    ],
+    "letter_cer": [
+     58,
+     1056
+    ],
+    "strict_cer_theirs": [
+     72,
+     1093
+    ],
+    "der": [
+     8,
+     14
+    ],
+    "der_marked": [
+     7,
+     13
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 4,
+    "strict_edits": 4,
+    "letters_with_diacritics_either": 12,
+    "letters_with_diacritics_differing": 0,
+    "fp16_letters": 844
+   },
+   "identical": false
+  },
+  {
+   "page_id": "b02_p210",
+   "book_id": "b02",
+   "set": "print_1960_1975",
+   "layout": "verse",
+   "fp16": {
+    "base_cer_theirs": [
+     21,
+     507
+    ],
+    "letter_cer": [
+     23,
+     536
+    ],
+    "strict_cer_theirs": [
+     76,
+     674
+    ],
+    "der": [
+     30,
+     125
+    ],
+    "der_marked": [
+     20,
+     115
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     19,
+     507
+    ],
+    "letter_cer": [
+     21,
+     536
+    ],
+    "strict_cer_theirs": [
+     76,
+     674
+    ],
+    "der": [
+     31,
+     126
+    ],
+    "der_marked": [
+     20,
+     115
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 2,
+    "strict_edits": 3,
+    "letters_with_diacritics_either": 116,
+    "letters_with_diacritics_differing": 1,
+    "fp16_letters": 435
+   },
+   "identical": false
+  },
+  {
+   "page_id": "b03_p546",
+   "book_id": "b03",
+   "set": "print_1960_1975",
+   "layout": "dictionary",
+   "fp16": {
+    "base_cer_theirs": [
+     197,
+     2225
+    ],
+    "letter_cer": [
+     251,
+     2592
+    ],
+    "strict_cer_theirs": [
+     485,
+     2932
+    ],
+    "der": [
+     74,
+     279
+    ],
+    "der_marked": [
+     56,
+     261
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     197,
+     2225
+    ],
+    "letter_cer": [
+     254,
+     2592
+    ],
+    "strict_cer_theirs": [
+     488,
+     2932
+    ],
+    "der": [
+     76,
+     280
+    ],
+    "der_marked": [
+     58,
+     262
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 7,
+    "strict_edits": 15,
+    "letters_with_diacritics_either": 259,
+    "letters_with_diacritics_differing": 10,
+    "fp16_letters": 1915
+   },
+   "identical": false
+  },
+  {
+   "page_id": "b03_p1092",
+   "book_id": "b03",
+   "set": "print_1960_1975",
+   "layout": "dictionary",
+   "fp16": {
+    "base_cer_theirs": [
+     116,
+     2108
+    ],
+    "letter_cer": [
+     174,
+     2449
+    ],
+    "strict_cer_theirs": [
+     468,
+     2773
+    ],
+    "der": [
+     137,
+     282
+    ],
+    "der_marked": [
+     87,
+     232
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     121,
+     2108
+    ],
+    "letter_cer": [
+     176,
+     2449
+    ],
+    "strict_cer_theirs": [
+     473,
+     2773
+    ],
+    "der": [
+     136,
+     279
+    ],
+    "der_marked": [
+     86,
+     229
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 18,
+    "strict_edits": 28,
+    "letters_with_diacritics_either": 260,
+    "letters_with_diacritics_differing": 11,
+    "fp16_letters": 1936
+   },
+   "identical": false
+  },
+  {
+   "page_id": "b04_p394",
+   "book_id": "b04",
+   "set": "print_1960_1975",
+   "layout": "dictionary",
+   "fp16": {
+    "base_cer_theirs": [
+     1539,
+     2334
+    ],
+    "letter_cer": [
+     1832,
+     2711
+    ],
+    "strict_cer_theirs": [
+     2294,
+     3155
+    ],
+    "der": [
+     102,
+     173
+    ],
+    "der_marked": [
+     62,
+     133
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     1539,
+     2334
+    ],
+    "letter_cer": [
+     1833,
+     2711
+    ],
+    "strict_cer_theirs": [
+     2289,
+     3155
+    ],
+    "der": [
+     98,
+     169
+    ],
+    "der_marked": [
+     59,
+     130
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 19,
+    "strict_edits": 32,
+    "letters_with_diacritics_either": 354,
+    "letters_with_diacritics_differing": 11,
+    "fp16_letters": 1992
+   },
+   "identical": false
+  },
+  {
+   "page_id": "b04_p783",
+   "book_id": "b04",
+   "set": "print_1960_1975",
+   "layout": "dictionary",
+   "fp16": {
+    "base_cer_theirs": [
+     1657,
+     2419
+    ],
+    "letter_cer": [
+     1975,
+     2795
+    ],
+    "strict_cer_theirs": [
+     2487,
+     3448
+    ],
+    "der": [
+     138,
+     185
+    ],
+    "der_marked": [
+     91,
+     138
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     1652,
+     2419
+    ],
+    "letter_cer": [
+     1970,
+     2795
+    ],
+    "strict_cer_theirs": [
+     2487,
+     3448
+    ],
+    "der": [
+     138,
+     181
+    ],
+    "der_marked": [
+     90,
+     133
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 21,
+    "strict_edits": 25,
+    "letters_with_diacritics_either": 380,
+    "letters_with_diacritics_differing": 6,
+    "fp16_letters": 1959
+   },
+   "identical": false
+  },
+  {
+   "page_id": "b05_p174",
+   "book_id": "b05",
+   "set": "print_1960_1975",
+   "layout": "prose",
+   "fp16": {
+    "base_cer_theirs": [
+     0,
+     816
+    ],
+    "letter_cer": [
+     1,
+     841
+    ],
+    "strict_cer_theirs": [
+     29,
+     1004
+    ],
+    "der": [
+     22,
+     129
+    ],
+    "der_marked": [
+     17,
+     124
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     1,
+     816
+    ],
+    "letter_cer": [
+     2,
+     841
+    ],
+    "strict_cer_theirs": [
+     31,
+     1004
+    ],
+    "der": [
+     21,
+     128
+    ],
+    "der_marked": [
+     16,
+     123
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 1,
+    "strict_edits": 2,
+    "letters_with_diacritics_either": 117,
+    "letters_with_diacritics_differing": 0,
+    "fp16_letters": 679
+   },
+   "identical": false
+  },
+  {
+   "page_id": "b05_p347",
+   "book_id": "b05",
+   "set": "print_1960_1975",
+   "layout": "prose",
+   "fp16": {
+    "base_cer_theirs": [
+     14,
+     750
+    ],
+    "letter_cer": [
+     30,
+     764
+    ],
+    "strict_cer_theirs": [
+     53,
+     939
+    ],
+    "der": [
+     20,
+     139
+    ],
+    "der_marked": [
+     10,
+     129
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     15,
+     750
+    ],
+    "letter_cer": [
+     30,
+     764
+    ],
+    "strict_cer_theirs": [
+     53,
+     939
+    ],
+    "der": [
+     20,
+     139
+    ],
+    "der_marked": [
+     10,
+     129
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 1,
+    "strict_edits": 3,
+    "letters_with_diacritics_either": 145,
+    "letters_with_diacritics_differing": 1,
+    "fp16_letters": 614
+   },
+   "identical": false
+  },
+  {
+   "page_id": "b05_p434",
+   "book_id": "b05",
+   "set": "print_1960_1975",
+   "layout": "prose",
+   "fp16": {
+    "base_cer_theirs": [
+     5,
+     847
+    ],
+    "letter_cer": [
+     7,
+     865
+    ],
+    "strict_cer_theirs": [
+     40,
+     1065
+    ],
+    "der": [
+     18,
+     191
+    ],
+    "der_marked": [
+     16,
+     189
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     5,
+     847
+    ],
+    "letter_cer": [
+     7,
+     865
+    ],
+    "strict_cer_theirs": [
+     42,
+     1065
+    ],
+    "der": [
+     19,
+     191
+    ],
+    "der_marked": [
+     17,
+     189
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 0,
+    "strict_edits": 2,
+    "letters_with_diacritics_either": 184,
+    "letters_with_diacritics_differing": 1,
+    "fp16_letters": 699
+   },
+   "identical": false
+  },
+  {
+   "page_id": "b06_p46",
+   "book_id": "b06",
+   "set": "print_1988_2016",
+   "layout": "prose",
+   "fp16": {
+    "base_cer_theirs": [
+     3,
+     1495
+    ],
+    "letter_cer": [
+     5,
+     1542
+    ],
+    "strict_cer_theirs": [
+     17,
+     1566
+    ],
+    "der": [
+     3,
+     9
+    ],
+    "der_marked": [
+     2,
+     8
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     3,
+     1495
+    ],
+    "letter_cer": [
+     5,
+     1542
+    ],
+    "strict_cer_theirs": [
+     17,
+     1566
+    ],
+    "der": [
+     3,
+     9
+    ],
+    "der_marked": [
+     2,
+     8
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 0,
+    "strict_edits": 0,
+    "letters_with_diacritics_either": 8,
+    "letters_with_diacritics_differing": 0,
+    "fp16_letters": 1274
+   },
+   "identical": true
+  },
+  {
+   "page_id": "b06_p92",
+   "book_id": "b06",
+   "set": "print_1988_2016",
+   "layout": "prose",
+   "fp16": {
+    "base_cer_theirs": [
+     2,
+     1438
+    ],
+    "letter_cer": [
+     3,
+     1478
+    ],
+    "strict_cer_theirs": [
+     13,
+     1498
+    ],
+    "der": [
+     2,
+     7
+    ],
+    "der_marked": [
+     0,
+     5
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     2,
+     1438
+    ],
+    "letter_cer": [
+     3,
+     1478
+    ],
+    "strict_cer_theirs": [
+     13,
+     1498
+    ],
+    "der": [
+     2,
+     7
+    ],
+    "der_marked": [
+     0,
+     5
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 0,
+    "strict_edits": 0,
+    "letters_with_diacritics_either": 7,
+    "letters_with_diacritics_differing": 0,
+    "fp16_letters": 1220
+   },
+   "identical": true
+  },
+  {
+   "page_id": "b06_p70",
+   "book_id": "b06",
+   "set": "print_1988_2016",
+   "layout": "prose",
+   "fp16": {
+    "base_cer_theirs": [
+     24,
+     1378
+    ],
+    "letter_cer": [
+     34,
+     1434
+    ],
+    "strict_cer_theirs": [
+     50,
+     1439
+    ],
+    "der": [
+     3,
+     6
+    ],
+    "der_marked": [
+     2,
+     5
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     25,
+     1378
+    ],
+    "letter_cer": [
+     35,
+     1434
+    ],
+    "strict_cer_theirs": [
+     51,
+     1439
+    ],
+    "der": [
+     3,
+     6
+    ],
+    "der_marked": [
+     2,
+     5
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 3,
+    "strict_edits": 3,
+    "letters_with_diacritics_either": 4,
+    "letters_with_diacritics_differing": 0,
+    "fp16_letters": 1177
+   },
+   "identical": false
+  },
+  {
+   "page_id": "b07_p27",
+   "book_id": "b07",
+   "set": "print_1988_2016",
+   "layout": "verse",
+   "fp16": {
+    "base_cer_theirs": [
+     91,
+     392
+    ],
+    "letter_cer": [
+     91,
+     396
+    ],
+    "strict_cer_theirs": [
+     109,
+     423
+    ],
+    "der": [
+     6,
+     13
+    ],
+    "der_marked": [
+     5,
+     12
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     91,
+     392
+    ],
+    "letter_cer": [
+     91,
+     396
+    ],
+    "strict_cer_theirs": [
+     109,
+     423
+    ],
+    "der": [
+     6,
+     13
+    ],
+    "der_marked": [
+     5,
+     12
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 0,
+    "strict_edits": 0,
+    "letters_with_diacritics_either": 17,
+    "letters_with_diacritics_differing": 0,
+    "fp16_letters": 328
+   },
+   "identical": true
+  },
+  {
+   "page_id": "b07_p39",
+   "book_id": "b07",
+   "set": "print_1988_2016",
+   "layout": "verse",
+   "fp16": {
+    "base_cer_theirs": [
+     8,
+     238
+    ],
+    "letter_cer": [
+     26,
+     256
+    ],
+    "strict_cer_theirs": [
+     27,
+     262
+    ],
+    "der": [
+     2,
+     6
+    ],
+    "der_marked": [
+     2,
+     6
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     8,
+     238
+    ],
+    "letter_cer": [
+     26,
+     256
+    ],
+    "strict_cer_theirs": [
+     27,
+     262
+    ],
+    "der": [
+     2,
+     6
+    ],
+    "der_marked": [
+     2,
+     6
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 0,
+    "strict_edits": 0,
+    "letters_with_diacritics_either": 5,
+    "letters_with_diacritics_differing": 0,
+    "fp16_letters": 192
+   },
+   "identical": true
+  },
+  {
+   "page_id": "b07_p60",
+   "book_id": "b07",
+   "set": "print_1988_2016",
+   "layout": "verse",
+   "fp16": {
+    "base_cer_theirs": [
+     0,
+     352
+    ],
+    "letter_cer": [
+     1,
+     361
+    ],
+    "strict_cer_theirs": [
+     8,
+     399
+    ],
+    "der": [
+     6,
+     18
+    ],
+    "der_marked": [
+     6,
+     18
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     0,
+     352
+    ],
+    "letter_cer": [
+     1,
+     361
+    ],
+    "strict_cer_theirs": [
+     8,
+     399
+    ],
+    "der": [
+     6,
+     18
+    ],
+    "der_marked": [
+     6,
+     18
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 0,
+    "strict_edits": 0,
+    "letters_with_diacritics_either": 16,
+    "letters_with_diacritics_differing": 0,
+    "fp16_letters": 295
+   },
+   "identical": true
+  },
+  {
+   "page_id": "b07_p78",
+   "book_id": "b07",
+   "set": "print_1988_2016",
+   "layout": "verse",
+   "fp16": {
+    "base_cer_theirs": [
+     0,
+     503
+    ],
+    "letter_cer": [
+     0,
+     511
+    ],
+    "strict_cer_theirs": [
+     9,
+     531
+    ],
+    "der": [
+     9,
+     15
+    ],
+    "der_marked": [
+     8,
+     14
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     0,
+     503
+    ],
+    "letter_cer": [
+     0,
+     511
+    ],
+    "strict_cer_theirs": [
+     9,
+     531
+    ],
+    "der": [
+     9,
+     15
+    ],
+    "der_marked": [
+     8,
+     14
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 0,
+    "strict_edits": 0,
+    "letters_with_diacritics_either": 10,
+    "letters_with_diacritics_differing": 0,
+    "fp16_letters": 418
+   },
+   "identical": true
+  },
+  {
+   "page_id": "b08_p40",
+   "book_id": "b08",
+   "set": "print_1988_2016",
+   "layout": "prose",
+   "fp16": {
+    "base_cer_theirs": [
+     2,
+     1580
+    ],
+    "letter_cer": [
+     9,
+     1602
+    ],
+    "strict_cer_theirs": [
+     15,
+     1626
+    ],
+    "der": [
+     6,
+     19
+    ],
+    "der_marked": [
+     5,
+     18
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     2,
+     1580
+    ],
+    "letter_cer": [
+     9,
+     1602
+    ],
+    "strict_cer_theirs": [
+     15,
+     1626
+    ],
+    "der": [
+     6,
+     19
+    ],
+    "der_marked": [
+     5,
+     18
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 0,
+    "strict_edits": 0,
+    "letters_with_diacritics_either": 16,
+    "letters_with_diacritics_differing": 0,
+    "fp16_letters": 1339
+   },
+   "identical": true
+  },
+  {
+   "page_id": "b08_p80",
+   "book_id": "b08",
+   "set": "print_1988_2016",
+   "layout": "prose",
+   "fp16": {
+    "base_cer_theirs": [
+     67,
+     1600
+    ],
+    "letter_cer": [
+     74,
+     1622
+    ],
+    "strict_cer_theirs": [
+     78,
+     1630
+    ],
+    "der": [
+     5,
+     9
+    ],
+    "der_marked": [
+     4,
+     8
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     68,
+     1600
+    ],
+    "letter_cer": [
+     75,
+     1622
+    ],
+    "strict_cer_theirs": [
+     79,
+     1630
+    ],
+    "der": [
+     5,
+     9
+    ],
+    "der_marked": [
+     4,
+     8
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 9,
+    "strict_edits": 9,
+    "letters_with_diacritics_either": 6,
+    "letters_with_diacritics_differing": 0,
+    "fp16_letters": 1341
+   },
+   "identical": false
+  },
+  {
+   "page_id": "b08_p120",
+   "book_id": "b08",
+   "set": "print_1988_2016",
+   "layout": "prose",
+   "fp16": {
+    "base_cer_theirs": [
+     7,
+     1659
+    ],
+    "letter_cer": [
+     12,
+     1682
+    ],
+    "strict_cer_theirs": [
+     13,
+     1686
+    ],
+    "der": [
+     1,
+     3
+    ],
+    "der_marked": [
+     1,
+     3
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     6,
+     1659
+    ],
+    "letter_cer": [
+     11,
+     1682
+    ],
+    "strict_cer_theirs": [
+     12,
+     1686
+    ],
+    "der": [
+     1,
+     3
+    ],
+    "der_marked": [
+     1,
+     3
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 1,
+    "strict_edits": 1,
+    "letters_with_diacritics_either": 3,
+    "letters_with_diacritics_differing": 0,
+    "fp16_letters": 1409
+   },
+   "identical": false
+  },
+  {
+   "page_id": "b09_p24",
+   "book_id": "b09",
+   "set": "print_1988_2016",
+   "layout": "prose",
+   "fp16": {
+    "base_cer_theirs": [
+     164,
+     1383
+    ],
+    "letter_cer": [
+     192,
+     1446
+    ],
+    "strict_cer_theirs": [
+     218,
+     1488
+    ],
+    "der": [
+     24,
+     41
+    ],
+    "der_marked": [
+     16,
+     33
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     168,
+     1383
+    ],
+    "letter_cer": [
+     195,
+     1446
+    ],
+    "strict_cer_theirs": [
+     218,
+     1488
+    ],
+    "der": [
+     22,
+     40
+    ],
+    "der_marked": [
+     14,
+     32
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 15,
+    "strict_edits": 16,
+    "letters_with_diacritics_either": 36,
+    "letters_with_diacritics_differing": 4,
+    "fp16_letters": 1102
+   },
+   "identical": false
+  },
+  {
+   "page_id": "b09_p47",
+   "book_id": "b09",
+   "set": "print_1988_2016",
+   "layout": "prose",
+   "fp16": {
+    "base_cer_theirs": [
+     20,
+     1624
+    ],
+    "letter_cer": [
+     52,
+     1682
+    ],
+    "strict_cer_theirs": [
+     70,
+     1725
+    ],
+    "der": [
+     14,
+     39
+    ],
+    "der_marked": [
+     10,
+     35
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     20,
+     1624
+    ],
+    "letter_cer": [
+     52,
+     1682
+    ],
+    "strict_cer_theirs": [
+     70,
+     1725
+    ],
+    "der": [
+     14,
+     39
+    ],
+    "der_marked": [
+     10,
+     35
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 3,
+    "strict_edits": 3,
+    "letters_with_diacritics_either": 35,
+    "letters_with_diacritics_differing": 0,
+    "fp16_letters": 1386
+   },
+   "identical": false
+  },
+  {
+   "page_id": "b09_p72",
+   "book_id": "b09",
+   "set": "print_1988_2016",
+   "layout": "prose",
+   "fp16": {
+    "base_cer_theirs": [
+     259,
+     1850
+    ],
+    "letter_cer": [
+     296,
+     1915
+    ],
+    "strict_cer_theirs": [
+     310,
+     1960
+    ],
+    "der": [
+     14,
+     37
+    ],
+    "der_marked": [
+     10,
+     33
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     258,
+     1850
+    ],
+    "letter_cer": [
+     294,
+     1915
+    ],
+    "strict_cer_theirs": [
+     309,
+     1960
+    ],
+    "der": [
+     13,
+     36
+    ],
+    "der_marked": [
+     10,
+     33
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 18,
+    "strict_edits": 18,
+    "letters_with_diacritics_either": 33,
+    "letters_with_diacritics_differing": 1,
+    "fp16_letters": 1460
+   },
+   "identical": false
+  },
+  {
+   "page_id": "b10_p31",
+   "book_id": "b10",
+   "set": "print_1988_2016",
+   "layout": "prose",
+   "fp16": {
+    "base_cer_theirs": [
+     0,
+     1084
+    ],
+    "letter_cer": [
+     0,
+     1107
+    ],
+    "strict_cer_theirs": [
+     5,
+     1145
+    ],
+    "der": [
+     4,
+     36
+    ],
+    "der_marked": [
+     4,
+     36
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     0,
+     1084
+    ],
+    "letter_cer": [
+     0,
+     1107
+    ],
+    "strict_cer_theirs": [
+     5,
+     1145
+    ],
+    "der": [
+     4,
+     36
+    ],
+    "der_marked": [
+     4,
+     36
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 0,
+    "strict_edits": 0,
+    "letters_with_diacritics_either": 34,
+    "letters_with_diacritics_differing": 0,
+    "fp16_letters": 909
+   },
+   "identical": true
+  },
+  {
+   "page_id": "b10_p62",
+   "book_id": "b10",
+   "set": "print_1988_2016",
+   "layout": "prose",
+   "fp16": {
+    "base_cer_theirs": [
+     5,
+     1172
+    ],
+    "letter_cer": [
+     6,
+     1195
+    ],
+    "strict_cer_theirs": [
+     18,
+     1232
+    ],
+    "der": [
+     10,
+     35
+    ],
+    "der_marked": [
+     9,
+     34
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     5,
+     1172
+    ],
+    "letter_cer": [
+     6,
+     1195
+    ],
+    "strict_cer_theirs": [
+     18,
+     1232
+    ],
+    "der": [
+     10,
+     35
+    ],
+    "der_marked": [
+     9,
+     34
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 0,
+    "strict_edits": 0,
+    "letters_with_diacritics_either": 30,
+    "letters_with_diacritics_differing": 0,
+    "fp16_letters": 990
+   },
+   "identical": true
+  },
+  {
+   "page_id": "b10_p92",
+   "book_id": "b10",
+   "set": "print_1988_2016",
+   "layout": "prose",
+   "fp16": {
+    "base_cer_theirs": [
+     4,
+     1109
+    ],
+    "letter_cer": [
+     7,
+     1149
+    ],
+    "strict_cer_theirs": [
+     21,
+     1198
+    ],
+    "der": [
+     12,
+     46
+    ],
+    "der_marked": [
+     12,
+     46
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     4,
+     1109
+    ],
+    "letter_cer": [
+     7,
+     1149
+    ],
+    "strict_cer_theirs": [
+     21,
+     1198
+    ],
+    "der": [
+     12,
+     46
+    ],
+    "der_marked": [
+     12,
+     46
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 0,
+    "strict_edits": 0,
+    "letters_with_diacritics_either": 40,
+    "letters_with_diacritics_differing": 0,
+    "fp16_letters": 963
+   },
+   "identical": true
+  },
+  {
+   "page_id": "b11_p30",
+   "book_id": "b11",
+   "set": "print_1988_2016",
+   "layout": "verse",
+   "fp16": {
+    "base_cer_theirs": [
+     23,
+     194
+    ],
+    "letter_cer": [
+     23,
+     203
+    ],
+    "strict_cer_theirs": [
+     23,
+     235
+    ],
+    "der": [
+     3,
+     13
+    ],
+    "der_marked": [
+     3,
+     13
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     23,
+     194
+    ],
+    "letter_cer": [
+     23,
+     203
+    ],
+    "strict_cer_theirs": [
+     23,
+     235
+    ],
+    "der": [
+     3,
+     13
+    ],
+    "der_marked": [
+     3,
+     13
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 0,
+    "strict_edits": 0,
+    "letters_with_diacritics_either": 13,
+    "letters_with_diacritics_differing": 0,
+    "fp16_letters": 182
+   },
+   "identical": true
+  },
+  {
+   "page_id": "b11_p60",
+   "book_id": "b11",
+   "set": "print_1988_2016",
+   "layout": "verse",
+   "fp16": {
+    "base_cer_theirs": [
+     34,
+     215
+    ],
+    "letter_cer": [
+     34,
+     225
+    ],
+    "strict_cer_theirs": [
+     26,
+     263
+    ],
+    "der": [
+     1,
+     9
+    ],
+    "der_marked": [
+     1,
+     9
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     33,
+     215
+    ],
+    "letter_cer": [
+     33,
+     225
+    ],
+    "strict_cer_theirs": [
+     25,
+     263
+    ],
+    "der": [
+     1,
+     9
+    ],
+    "der_marked": [
+     1,
+     9
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 1,
+    "strict_edits": 1,
+    "letters_with_diacritics_either": 9,
+    "letters_with_diacritics_differing": 0,
+    "fp16_letters": 214
+   },
+   "identical": false
+  },
+  {
+   "page_id": "b11_p92",
+   "book_id": "b11",
+   "set": "print_1988_2016",
+   "layout": "verse",
+   "fp16": {
+    "base_cer_theirs": [
+     6,
+     291
+    ],
+    "letter_cer": [
+     6,
+     297
+    ],
+    "strict_cer_theirs": [
+     15,
+     326
+    ],
+    "der": [
+     3,
+     29
+    ],
+    "der_marked": [
+     3,
+     29
+    ]
+   },
+   "int8": {
+    "base_cer_theirs": [
+     6,
+     291
+    ],
+    "letter_cer": [
+     6,
+     297
+    ],
+    "strict_cer_theirs": [
+     14,
+     326
+    ],
+    "der": [
+     2,
+     29
+    ],
+    "der_marked": [
+     2,
+     29
+    ]
+   },
+   "output_difference": {
+    "letter_edits": 0,
+    "strict_edits": 1,
+    "letters_with_diacritics_either": 29,
+    "letters_with_diacritics_differing": 1,
+    "fp16_letters": 247
+   },
+   "identical": false
+  }
+ ]
+}

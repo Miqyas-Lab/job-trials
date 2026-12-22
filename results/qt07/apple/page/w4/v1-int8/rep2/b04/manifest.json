@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "pages": [
+    {
+      "id": "p0001",
+      "source_name": "b04_p394"
+    },
+    {
+      "id": "p0002",
+      "source_name": "b04_p783"
+    }
+  ],
+  "artifact_digests": {
+    "book.docx": "dbcb3a3dfb04f3cef0c873b0c3ffa64cb53ad48b3c2f3d971c015e551939748f",
+    "book.epub": "4ffef6371108b75765e5d840796db385b3e4648a023906c36b5788a8f412fabe",
+    "book.html": "6c06cea5252b4b9b3529d1ee51b352f42b72efe40d168edc1e2775674348df11",
+    "book.jsonl": "9a54c58db0b12738b290c1fd3035f7ffabc87df59164e0af4676f412b22af536",
+    "book.md": "d6bed4fecf5bbfca5b01057b4ec560940f64ca64ef29643229bd0c9cf6aad087",
+    "book.txt": "09e98b65a5dbe782b859104ab12cca6b305a8b11473063d5d6b1f4479f608dcd",
+    "pages/p0001.json": "96c06add33438f2b3e0cee9f29282b7b8b9164ceadb14a836125d913a1c97ae1",
+    "pages/p0002.json": "e97f546894480199fbd29472164f5667c4ddc00099c023dc2b2bedd883361c73"
+  },
+  "manifest_sha256": "2e4c35379f7cdcd590f62b4224b80fde397ffaaebeccc59387596ba6c91d422b"
+}

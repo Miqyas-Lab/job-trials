@@ -1,0 +1,32 @@
+[
+ {
+  "repeat": 1,
+  "version": "v1",
+  "load_s": 0.309
+ },
+ {
+  "repeat": 1,
+  "version": "v1-int8",
+  "load_s": 0.299
+ },
+ {
+  "repeat": 2,
+  "version": "v1",
+  "load_s": 0.309
+ },
+ {
+  "repeat": 2,
+  "version": "v1-int8",
+  "load_s": 0.307
+ },
+ {
+  "repeat": 3,
+  "version": "v1",
+  "load_s": 0.304
+ },
+ {
+  "repeat": 3,
+  "version": "v1-int8",
+  "load_s": 0.301
+ }
+]
