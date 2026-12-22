@@ -1,11 +1,10 @@
-# Quick Trial 7 (qt-07). DRAFT: not yet registered. It is registered (status: registered, with the commit) before any
-# page is run. Numbers only, no verdict.
+# Quick Trial 7 (qt-07). Pre-registered before any page of the set was run. Numbers only, no verdict.
 id: qt-07-waraqa-fp16-int8
 type: quick-trial            # numbers only: no verdict word, no verdict label, no verdict colour (standard v1.3, Quick Trials)
-status: draft
-date_registered: null
-approved_by: null
-approved_on: null
+status: registered
+date_registered: 2026-12-22
+approved_by: Miqyas Lab
+approved_on: 2026-12-22
 standard: Job Trial Standard v1.3
 label: "تجربة سريعة · استكشافية / Quick Trial · exploratory"   # on every artefact
 question_ar: هل يغيّر تكميم «ورقة» إلى INT8 دقّة الحروف والتشكيل وسرعة القراءة مقارنةً بـ FP16، على صفحات لم يُدرَّب عليها؟
@@ -279,7 +278,7 @@ disclosure: >
   Tested because Miqyas promised to. Miqyas receives no money from the developer. The developer did not review the
   configuration or the results before publication; the method is Miqyas's alone.
 
-preregistration_commit: null
+preregistration_commit: null  # the commit that sets status: registered
 amendments:
   - {date: "2026-12-18", what: "pages: the Founder's eleven books in two sets by printing era; turath dropped with the developer's agreement; publisher permission; layout tags; title rule whatever the edition; draft model named in the method section", why: "CSO-ADR-008 (A189); A187", before_registration: true}
   - {date: "2026-12-18", what: "training-data check, part 1 (scripts/qt07_corpus_check.py): b01 ملوك العرب dropped (title in Hindawi shard 0); b05 الأيام clear (only الأيام الخضراء, another book); the other nine clear. Where its pages go is decided before registration", why: "CSO-ADR-008 D5", before_registration: true}
