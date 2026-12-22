@@ -56,7 +56,7 @@ model:
   shared_models: >
     The line finder, layout, table, couplet and Latin-fallback models are the same files in both arms.
   pins: >
-    The model files of ieasybooks-org/waraqa at Hugging Face revision e4832897906b6de6fdbe4245653031ddc70ede33 (the
+    The model files of ieasybooks-org/waraqa at revision e4832897906b6de6fdbe4245653031ddc70ede33 on Hugging Face (the
     files are unchanged since their upload of 12 Dec, 6b7b57c; later commits change only the README), downloaded by
     scripts/qt07_run.py fetch. sha256: models/v1.onnx 4b365feb518204c465543c94174d839234c07d3f00444d1ed9b7d963ee3b65d5;
     models/v1-int8.onnx 37acb6288f5d557b0dbf16cbd864baa7aedd6cd10e630fbf8f4f2b5ce5b9f8a6; book/lines.onnx
@@ -213,8 +213,21 @@ paths:
   line: "both checkpoints read byte-identical line crops, assembled in the FP16 page run's order; isolates the quantised reader"
   page: "the full book pipeline, end to end, as a user runs it"
 statistics: >
-  95% bootstrap over books, 4,000 draws, seed 7, for each checkpoint and for the paired difference. A difference is
+  95% confidence interval by bootstrap over books, 4,000 draws, seed 7, for each checkpoint and for the paired difference. A difference is
   reported with its interval; "no loss" is never written when the interval is wide.
+
+sampling: >
+  None to set: Waraqa reads by greedy CTC decoding (src/waraqa/ocr.py in 0.1.2, as released), with no temperature or
+  sampling option, so both checkpoints run as the maker ships them; every run is repeated 3 times and must give
+  identical text.
+split: "test only: all 30 pages, a public set (the page images and their truth are published with the results); no private held-out set (CSO-ADR-004 D2)"
+stop_rules:
+  - "a model file, revision or package version that differs from trials/qt-07/pins_expected.json stops that machine before any page"
+  - "the harness check page (b06_p115s) fails to run: stop"
+  - "a repeat whose text differs from the first repeat stops the run"
+  - "line crops that differ between the two checkpoints stop the run"
+  - "the older x86 pod's CPU is not a first-generation EPYC with AVX2 and no AVX-512 or VNNI: that pod is not used; if none can be had, the machine is dropped and the developer told before any run"
+  - "the projected cost passing the cap (CSO-ADR-004 D1): halt and report"
 
 machines:
   apple:
@@ -251,8 +264,8 @@ pilot: >
   b02_p105. The two corrected versions of each page are compared and every difference settled against the scan; that is
   the pilot pages' truth. The model whose drafts are closer to it, by letters plus diacritics changed summed over the
   three pages, drafts the other 27; a tie goes to the cheaper. The time per page is the mean time of correcting the
-  chosen model's drafts. If the projected cost of all the proofreading and the blind audit passes the USD 600 cap,
-  the work halts and is reported (CSO-ADR-004 D1). The full proofreading starts only after the pilot.
+  chosen model's drafts. If the projected cost of all the proofreading and the blind audit passes the cap
+  CSO-ADR-004 D1 set, the work halts and is reported. The full proofreading starts only after the pilot.
 
 publish: >
   A findings page and scorecard in this repository, numbers only, with the Quick Trial label; raw outputs per page,
@@ -288,4 +301,5 @@ amendments:
   - {date: "2026-12-22", what: "final text of all 30 pages checked: no 5-gram match with the rebuilt corpus; against the text of the real-line label sources (the labels are not published), b04_p394 and b04_p783 share one stock phrase each with seemorg/books-ocr and are kept, the matches reported; the four freococo books clear; the optional modern x86 machine not run", why: "the founder's decision, 22 Dec: the sources are a superset of the labels, and the matches are stock phrases", before_registration: true}
   - {date: "2026-12-22", what: "the truth of all 30 pages fixed before registration: each file's sha256 in trials/qt-07/truth_sha256.csv", why: "so that no truth file can move after the outputs are seen", before_registration: true}
   - {date: "2026-12-22", what: "the run script and its checks: scripts/run_qt07.sh on every machine; Python 3.13.18 through uv; pins checked against trials/qt-07/pins_expected.json; the harness check page named (b06_p115s); the older x86 limit by taskset -c 0-3", why: "tested end to end in Miqyas's workspace on three spare pages outside the set, 22 Dec; that test found Waraqa's benchmark given a relative folder, fixed in scripts/qt07_run.py", before_registration: true}
+  - {date: "2026-12-22", what: "sampling, split and stop rules stated in their own fields; a spending figure taken out of the pilot rule (it now points to CSO-ADR-004 D1)", why: "the pre-registration checklist, run before registration: internal finances stay out of public files", before_registration: true}
 results: null

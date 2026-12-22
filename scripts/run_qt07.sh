@@ -12,7 +12,8 @@
 #                                                     CHECK lines; any STOP line stops here)
 #   apple:     caffeinate -i nohup bash scripts/run_qt07.sh run apple > qt07_run_apple.log 2>&1 &
 #   older_x86: setsid nohup bash scripts/run_qt07.sh run older_x86 > qt07_run_older_x86.log 2>&1 < /dev/null &
-#              (progress: tail -3 on the log; RUN DONE at the end; a STOP line ends it)
+#              (progress: tail -3 on the log; RUN DONE at the end; a STOP line ends it; alive while
+#              ps aux | grep -c "[q]t07_run.py" prints 1 or more, so a still log line alone is not a stop)
 #   bash scripts/run_qt07.sh pack MACHINE             writes qt07_MACHINE_results.tar.gz and prints its sha256
 #
 # Results go to results/qt07/MACHINE. Nothing is sent anywhere and nothing is spent; setup is the only step that uses
@@ -169,7 +170,7 @@ pack)
   ;;
 
 *)
-  sed -n '2,22p' "$0"
+  awk 'NR > 1 && /^set -e/ {exit} NR > 1' "$0"
   exit 2
   ;;
 esac
