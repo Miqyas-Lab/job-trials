@@ -64,8 +64,8 @@
   "sha": "0532e66639264f0e"
  },
  "/en/findings/qt07-waraqa-fp16-int8/": {
-  "date": "2026-12-22",
-  "sha": "6fd620a02fa5996b"
+  "date": "2026-12-23",
+  "sha": "32d7f5d0aaea1a06"
  },
  "/en/independence/": {
   "date": "2026-12-17",
@@ -128,8 +128,8 @@
   "sha": "853ddd23e0448654"
  },
  "/findings/qt07-waraqa-fp16-int8/": {
-  "date": "2026-12-22",
-  "sha": "042f2437e0c6c49c"
+  "date": "2026-12-23",
+  "sha": "d2b437d9bd6b7084"
  },
  "/findings/token-tax/": {
   "date": "2026-12-22",

@@ -186,7 +186,9 @@ trials:
       read thirty photographed pages from ten printed Arabic books (1960 to 2016) on two machines: a Mac mini M4 and an
       AWS m5a.xlarge on a first-generation AMD EPYC 7571, limited to 4 threads. Each page's text was typed from the photo
       by a proofreader starting from a model's draft, and its fingerprint registered before any run. The Arabic page has
-      every table: accuracy per machine, layout and book, speed, the blind audit and its check, and the files.
+      every table: accuracy per machine, layout and book, speed, the blind audit and its check, and the files. The
+      photographs, the proofread text, both checkpoints' readings and the audit are also on Hugging Face:
+      [Miqyas-Lab/miqyas-quick-trials](https://huggingface.co/datasets/Miqyas-Lab/miqyas-quick-trials).
 
       ## Limits
 

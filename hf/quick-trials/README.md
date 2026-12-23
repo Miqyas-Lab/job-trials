@@ -19,6 +19,7 @@ size_categories:
 - n<1K
 configs:
 - config_name: qt07_pages
+  default: true
   data_files:
   - split: test
     path: qt07/pages/*.parquet

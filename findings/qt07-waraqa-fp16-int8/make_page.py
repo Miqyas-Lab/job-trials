@@ -16,6 +16,7 @@ ROOT = HERE.parents[1]
 R = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
 TRIAL = yaml.safe_load((ROOT / "trials" / "qt-07-waraqa-fp16-int8.yaml").read_text(encoding="utf-8"))
 GH = "https://github.com/Miqyas-Lab/job-trials"
+HF = "huggingface.co/datasets/Miqyas-Lab/miqyas-quick-trials"
 M = {"apple": "Mac mini M4", "older_x86": "AMD EPYC 7571"}
 SETS = {"print_1960_1975": "طبعات 1960–1975", "print_1988_2016": "طبعات 1988–2016"}
 LAYOUTS = {"prose": "نثر", "dictionary": "معجم", "verse": "شعر"}
@@ -188,7 +189,9 @@ def main():
              ("scripts/qt07_score.py", "blob", "المقياس"), ("scripts/qt07_run.py", "blob", "أداة التشغيل"),
              ("scripts/run_qt07.sh", "blob", "خطوات التشغيل على كل جهاز")]
     s = ["<h2>الملفات</h2>", '<div class="mq-files">'] + [
-        f'  <a class="mq-file" href="{GH}/{kind}/main/{p}"><span>{lab}</span><span class="mq-file-path" dir="ltr">{p}</span></a>' for p, kind, lab in files] + ["</div>"]
+        f'  <a class="mq-file" href="{GH}/{kind}/main/{p}"><span>{lab}</span><span class="mq-file-path" dir="ltr">{p}</span></a>' for p, kind, lab in files] + [
+        f'  <a class="mq-file" href="https://{HF}"><span>الصور والنصوص والقراءات والتدقيق على Hugging Face</span><span class="mq-file-path" dir="ltr">{HF}</span></a>',
+        "</div>"]
     sec.append("\n".join(s))
 
     s = ["<h2>إفصاح</h2>", "<p>اختبرنا «ورقة» لأننا وعدنا بذلك. لا نتلقّى مالًا من مطوّرها، ولم يراجع الإعداد ولا النتائج قبل النشر؛ المنهجية لمقياس وحده.</p>"]
