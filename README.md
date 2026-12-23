@@ -21,7 +21,7 @@
 - الأرشيف: الإصدار jt-02-v1.0 على Zenodo، DOI [10.5281/zenodo.25299282](https://doi.org/10.5281/zenodo.25299282)
 - البيانات على Hugging Face: https://huggingface.co/Miqyas-Lab
 
-لا صلة لمختبر مقياس بـ«مقياس الضاد» ولا بشركة Miqyas السعودية لقياس مقاسات الملابس.
+لا صلة لمختبر مقياس بـ«مقياس الضاد» (miqyasaldhad.com) ولا بـ Miqyas AI (miqyashq.com) ولا بـ Miqyas (miqyas.ai).
 
 ## البنية
 
@@ -86,7 +86,7 @@ holds Miqyas Job Trials: protocols registered before any run, raw conversations,
 - Archive: release jt-02-v1.0 on Zenodo, DOI [10.5281/zenodo.25299282](https://doi.org/10.5281/zenodo.25299282) ·
   datasets: https://huggingface.co/Miqyas-Lab
 
-Miqyas Lab is not affiliated with Miqyas Al Dhad or with Miqyas, the Saudi clothing-sizing company.
+Miqyas Lab is not affiliated with Miqyas Al Dhad (miqyasaldhad.com), Miqyas AI (miqyashq.com) or Miqyas (miqyas.ai).
 
 - **Free and open**: no signup, no ads, no tracking.
 - **No invented measurements**: anything not yet measured shows as "لم يُقَس بعد" (not measured yet), never a

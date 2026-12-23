@@ -14,8 +14,8 @@ tags:
 
 # Miqyas Lab — Miqyas Job Trials (jt-02)
 
-Job Trial #2 from [Miqyas Lab](https://miqyaslab.com/en/) (مختبر مقياس), an independent lab in the United Arab Emirates
-that tests AI models on real work in Arabic and publishes every conversation: open Arabic models as the WhatsApp front
+Job Trial #2 from [Miqyas Lab](https://miqyaslab.com/en/) (مختبر مقياس), an independent lab that tests AI
+models on real work in Arabic and publishes every conversation: open Arabic models as the WhatsApp front
 desk of a dental clinic in Riyadh, with patients writing in Najdi Arabic. Numbers only, no verdict.
 
 - Stage 1: We ran eight open Arabic models as the WhatsApp front desk of a Riyadh dental clinic, with patients writing in Najdi Arabic, through both tool-calling paths where a model has both. On the private scenarios with the date tool, Jais 3 7B came first at 77% and Fanar 2 27B second at 71.4%, so both moved to stage 2 by a rule registered before any result. This is a Quick Trial: numbers only, no verdict.
@@ -57,4 +57,4 @@ Release jt-02-v1.0, archived on Zenodo: https://doi.org/10.5281/zenodo.25299282
 }
 ```
 
-Miqyas Lab is not affiliated with Miqyas Al Dhad or with Miqyas, the Saudi clothing-sizing company.
+Miqyas Lab is not affiliated with Miqyas Al Dhad (miqyasaldhad.com), Miqyas AI (miqyashq.com) or Miqyas (miqyas.ai).

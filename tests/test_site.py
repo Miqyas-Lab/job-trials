@@ -279,3 +279,25 @@ def test_the_newest_trial_leads_the_lists_and_the_home_page():
         table = text.split('class="mq-tbl"', 1)[1].split("</table>", 1)[0]
         first = re.search(r'href="(?:/en)?/findings/([^/"]+)/"', table).group(1)
         assert first == newest, f"{page}: the latest-trials table starts with {first}, not {newest}"
+
+
+def test_no_country_line_and_three_entity_non_affiliation():
+    """CSO-ADR-011: no "United Arab Emirates" line about the lab anywhere on the site, its JSON-LD or the dataset cards
+    until incorporation; the non-affiliation sentence names Miqyas Al Dhad, Miqyas AI and Miqyas (miqyas.ai)."""
+    import yaml
+    na = yaml.safe_load((ROOT / "site/pages.yaml").read_text(encoding="utf-8"))["non_affiliation"]
+    for lang in ("ar", "en"):
+        for name in ("miqyasaldhad.com", "miqyashq.com", "miqyas.ai"):
+            assert name in na[lang], f"{lang}: {name} missing"
+    checked = 0
+    for p in list(ROOT.glob("**/*.html")) + [ROOT / "llms.txt", ROOT / "README.md", ROOT / "docs/huggingface/jt02_dataset_card.md",
+                                             ROOT / "hf/quick-trials/README.md"]:
+        rel = p.relative_to(ROOT).as_posix()
+        if rel.startswith(("results/", "runs/", "corpus/", "bench/", "methodology/")):
+            continue                                  # trial content (an exam question about the UAE) is not a lab line
+        text = p.read_text(encoding="utf-8")
+        for bad in ("United Arab Emirates", "مستقل في الإمارات", "في الإمارات العربية المتحدة، ولا صلة", "addressCountry",
+                    "clothing-sizing", "لقياس مقاسات الملابس"):
+            assert bad not in text, f"{rel}: {bad}"
+        checked += 1
+    assert checked > 50

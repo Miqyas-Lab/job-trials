@@ -252,7 +252,7 @@ Everything is in [github.com/Miqyas-Lab/job-trials](https://github.com/Miqyas-La
 }}
 ```
 
-Miqyas Lab is not affiliated with Miqyas Al Dhad or with Miqyas, the Saudi clothing-sizing company.
+Miqyas Lab is not affiliated with Miqyas Al Dhad (miqyasaldhad.com), Miqyas AI (miqyashq.com) or Miqyas (miqyas.ai).
 """
 
 
