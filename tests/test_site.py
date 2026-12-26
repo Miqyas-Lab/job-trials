@@ -323,3 +323,24 @@ def test_analytics_token_is_checked(tmp_path, monkeypatch):
     (tmp_path / "site/analytics.yaml").write_text('provider: cloudflare\ntoken: "0123456789abcdef0123456789abcdef"\n',
                                                   encoding="utf-8")
     assert b.analytics_token() == "0123456789abcdef0123456789abcdef"
+
+
+def test_no_country_line_about_the_lab():
+    """CSO-ADR-011 and the Founder (26 Dec): no "United Arab Emirates" line about the lab on the site, its JSON-LD or the
+    dataset cards until incorporation. The non-affiliation sentence is otherwise unchanged: Miqyas Al Dhad and the Saudi
+    clothing-sizing company, as verified on 16 Dec (A182)."""
+    import yaml
+    na = yaml.safe_load((ROOT / "site/pages.yaml").read_text(encoding="utf-8"))["non_affiliation"]
+    assert "miqyasaldhad.com" in na["ar"] and "لقياس مقاسات الملابس" in na["ar"]
+    assert "miqyasaldhad.com" in na["en"] and "clothing-sizing" in na["en"]
+    checked = 0
+    for p in list(ROOT.glob("**/*.html")) + [ROOT / "llms.txt", ROOT / "README.md", ROOT / "docs/huggingface/jt02_dataset_card.md",
+                                             ROOT / "hf/quick-trials/README.md"]:
+        rel = p.relative_to(ROOT).as_posix()
+        if rel.startswith(("results/", "runs/", "corpus/", "bench/", "methodology/")):
+            continue                                  # trial content (an exam question about the UAE) is not a lab line
+        text = p.read_text(encoding="utf-8")
+        for bad in ("United Arab Emirates", "مستقل في الإمارات", "الإمارات العربية المتحدة، ولا صلة", "addressCountry"):
+            assert bad not in text, f"{rel}: {bad}"
+        checked += 1
+    assert checked > 50

@@ -692,7 +692,6 @@ def org(lang_desc: str = "en") -> dict:
     return {"@type": "ResearchOrganization", "@id": ORG_ID, "name": NAME["en"], "alternateName": NAME["ar"],
             "url": SITE + "/", "logo": SITE + "/assets/brand/miqyas-lockup-on-light.svg",
             "disambiguatingDescription": pages["non_affiliation"]["en"],
-            "address": {"@type": "PostalAddress", "addressCountry": "AE"},
             "sameAs": pages["same_as"]}
 
 
@@ -908,7 +907,7 @@ def home(trials, pages, lang: str) -> tuple:
                ("قابل لإعادة الإنتاج", "البروتوكول مسجّل في git قبل التشغيل، والكود والمحادثات الخام منشورة، والإصدارات مؤرشفة بمعرّف DOI على Zenodo.")]
         more = f'<a href="/benchmarks/">كل التجارب</a> · <a href="/independence/">الاستقلالية</a> · <a href="{GITHUB}">GitHub</a> · <a href="{HF}">Hugging Face</a>'
         title = "مختبر مقياس (Miqyas Lab): تقييم مستقل للذكاء الاصطناعي العربي"
-        desc = "مختبر مقياس مختبر مستقل في الإمارات يختبر نماذج الذكاء الاصطناعي في عمل حقيقي بالعربية، مثل استقبال عيادة على واتساب، وينشر كل محادثة وكل رقم."
+        desc = "مختبر مقياس مختبر مستقل يختبر نماذج الذكاء الاصطناعي في عمل حقيقي بالعربية، مثل استقبال عيادة على واتساب، وينشر كل محادثة وكل رقم."
         path, alt = "/", "/en/"
     else:
         hero = f"""<section class="mq-wrap" style="padding-top:64px;padding-bottom:40px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-end">
@@ -926,7 +925,7 @@ def home(trials, pages, lang: str) -> tuple:
                ("Reproducible", "Protocols are committed to git before any run, code and raw conversations are published, and releases are archived on Zenodo with a DOI.")]
         more = f'<a href="/en/benchmarks/">All benchmarks</a> · <a href="/en/independence/">Independence</a> · <a href="{GITHUB}">GitHub</a> · <a href="{HF}">Hugging Face</a>'
         title = "Miqyas Lab (مختبر مقياس) — independent Arabic AI evaluation lab"
-        desc = "Miqyas Lab is an independent lab in the United Arab Emirates that tests AI models on real work in Arabic and publishes every conversation and number."
+        desc = "Miqyas Lab is an independent lab that tests AI models on real work in Arabic and publishes every conversation and number."
         path, alt = "/en/", "/"
     explorer = ('<section class="mq-band" aria-label="مستكشف النتائج"><div class="mq-wrap" style="padding-top:48px;padding-bottom:48px">'
                 '<div id="mq-explorer"></div></div></section>') if lang == "ar" else ""
@@ -1148,7 +1147,7 @@ def about(trials, pages, lang: str) -> tuple:
   </section>
 </main>"""
         title, desc, path, alt = ("عن مختبر مقياس (Miqyas Lab) · مختبر مقياس",
-                                  "من هو مختبر مقياس: مختبر مستقل في الإمارات يختبر نماذج الذكاء الاصطناعي في عمل حقيقي بالعربية، ولا صلة له بجهات أخرى تحمل الاسم نفسه.",
+                                  "من هو مختبر مقياس: مختبر مستقل يختبر نماذج الذكاء الاصطناعي في عمل حقيقي بالعربية، ولا صلة له بجهات أخرى تحمل الاسم نفسه.",
                                   "/about/", "/en/about/")
     else:
         body = f"""<main>
@@ -1161,7 +1160,7 @@ def about(trials, pages, lang: str) -> tuple:
   </section>
 </main>"""
         title, desc, path, alt = ("About Miqyas Lab (مختبر مقياس) · Miqyas Lab",
-                                  "Who Miqyas Lab is: an independent lab in the United Arab Emirates that tests AI models on real work in Arabic, not affiliated with other organisations of a similar name.",
+                                  "Who Miqyas Lab is: an independent lab that tests AI models on real work in Arabic, not affiliated with other organisations of a similar name.",
                                   "/en/about/", "/about/")
     return (lang, path, title, desc, body, alt, {"@context": "https://schema.org", "@type": "AboutPage", "url": SITE + path,
                                                  "mainEntity": org()})
@@ -1456,7 +1455,7 @@ def robots() -> str:
 def llms(trials, pages) -> str:
     r = pages["release"]
     lines = ["# Miqyas Lab (مختبر مقياس)", "",
-             "> Miqyas Lab is an independent lab in the United Arab Emirates that tests AI models on real work in Arabic "
+             "> Miqyas Lab is an independent lab that tests AI models on real work in Arabic "
              "and publishes every conversation and number. " + pages["non_affiliation"]["en"].split(". ", 1)[1], "",
              f"- Benchmarks, every trial in one table: {SITE}/en/benchmarks/ (Arabic: {SITE}/benchmarks/)",
              f"- The Job Trial Standard: {SITE}/en/standard/ (Markdown: {GITHUB}/blob/main/docs/job_trial_standard.md)",
@@ -1503,8 +1502,8 @@ tags:
 
 # Miqyas Lab — Miqyas Job Trials (jt-02)
 
-Job Trial #2 from [Miqyas Lab](https://miqyaslab.com/en/) (مختبر مقياس), an independent lab in the United Arab Emirates
-that tests AI models on real work in Arabic and publishes every conversation: open Arabic models as the WhatsApp front
+Job Trial #2 from [Miqyas Lab](https://miqyaslab.com/en/) (مختبر مقياس), an independent lab that tests AI
+models on real work in Arabic and publishes every conversation: open Arabic models as the WhatsApp front
 desk of a dental clinic in Riyadh, with patients writing in Najdi Arabic. Numbers only, no verdict.
 
 - Stage 1: {plain(summary(s1, "en"))}

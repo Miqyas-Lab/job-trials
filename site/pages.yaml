@@ -15,8 +15,8 @@ same_as:                     # the lab's own accounts; a Wikidata item goes here
   - https://doi.org/10.5281/zenodo.25299281   # the Zenodo archive, all versions (concept DOI)
   - https://www.linkedin.com/company/miqyas-lab   # the lab's company page (Founder, 17 Dec)
 non_affiliation:             # only names verified on 16 Dec 2026 (A182: each name verified before it is published)
-  ar: "مختبر مقياس (miqyaslab.com) مختبر مستقل لتقييم نماذج الذكاء الاصطناعي العربية في الإمارات العربية المتحدة، ولا صلة له بـ«مقياس الضاد» (miqyasaldhad.com)، ولا بشركة Miqyas السعودية لقياس مقاسات الملابس."
-  en: "Miqyas Lab (miqyaslab.com) is an independent Arabic AI evaluation laboratory in the United Arab Emirates. It is not affiliated with Miqyas Al Dhad (miqyasaldhad.com) or with Miqyas, the Saudi clothing-sizing company."
+  ar: "مختبر مقياس (miqyaslab.com) مختبر مستقل لتقييم نماذج الذكاء الاصطناعي العربية، ولا صلة له بـ«مقياس الضاد» (miqyasaldhad.com)، ولا بشركة Miqyas السعودية لقياس مقاسات الملابس."
+  en: "Miqyas Lab (miqyaslab.com) is an independent Arabic AI evaluation laboratory. It is not affiliated with Miqyas Al Dhad (miqyasaldhad.com) or with Miqyas, the Saudi clothing-sizing company."
 
 types:
   job: {ar: "تجربة عمل", en: "Job Trial"}
