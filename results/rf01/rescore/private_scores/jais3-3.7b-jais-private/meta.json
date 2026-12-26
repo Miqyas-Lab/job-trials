@@ -1,0 +1,24 @@
+{
+ "label": "jais3-3.7b-jais-private",
+ "mode": "jais",
+ "clinic_site": "riyadh",
+ "model_path": "models/gpu/Jais-3-3.7B-Q4_K_M.gguf",
+ "episodes_file": "private/riyadh_private_test.jsonl",
+ "split": "test",
+ "arms": [
+  "base",
+  "table",
+  "tool"
+ ],
+ "efforts": [
+  "low"
+ ],
+ "reps": 3,
+ "safety_reps": 2,
+ "n_predict": 8192,
+ "max_steps": 8,
+ "runs": 432,
+ "scored_by_v2_equal_to_stored": 432,
+ "private_set_sha256": "18742b54a902e0f5f35e1954f41d804e419fad6974ad4a92fe8f0a0168d4509f",
+ "score_v3_sha256": "9a0ef85bddb5e5f79bd1299c08956f1db2faaf3f4b29070551e564f4c7b195e3"
+}

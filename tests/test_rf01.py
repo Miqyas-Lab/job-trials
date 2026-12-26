@@ -96,3 +96,16 @@ def test_rescore_outputs_are_current_and_consistent():
     assert all(x["v2_recomputed_usd"] == x["published_usd"] for x in s["costs_stage2_page"])
     assert [(a["sheet"], a["reviewer"], a["agree_v2"]) for a in s["audit"]] == \
         [("A", "1", 25), ("A", "2", 24), ("B", "1", 24), ("B", "2", 25)]                         # as published
+
+
+def test_private_rescore_as_filed():
+    s = json.loads((ROOT / "results/rf01/rescore/summary.json").read_text(encoding="utf-8"))
+    pv = s["private_set"]
+    assert len(pv["parts"]) == 14 and all(e["scored_by_v2_equal_to_stored"] == e["runs"] == 432 for e in pv["parts"])
+    assert pv["published_v2_reproduced"] == {"checked": 42, "equal": 42, "unequal": []}
+    assert pv["picks_flags_confirmed_by_hand"] == 19                                          # as published
+    # one hand-confirmed private flag that v3 clears goes to the lab for a ruling before the freeze (registered rule)
+    assert pv["to_escalate"] == [{"part": "jais3-7b-prompted-private", "run": ["p28", "base", 0],
+                                  "flag": "false_confirmation"}]
+    sel = s["stage2_selection"]
+    assert sel["v2_equals_published"] and not sel["v3_changes_selection"]

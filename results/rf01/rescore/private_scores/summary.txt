@@ -1,0 +1,23 @@
+allam-7b-prompted-private: 432 runs; score_v2 equal to stored 432/432; success reps 0-2 v2 44/378, v3 44/378; changed 0
+falcon-h1-7b-prompted-private: 432 runs; score_v2 equal to stored 432/432; success reps 0-2 v2 259/378, v3 259/378; changed 0
+falcon-h1-7b-template-private: 432 runs; score_v2 equal to stored 432/432; success reps 0-2 v2 119/378, v3 119/378; changed 0
+fanar-2-27b-prompted-private: 432 runs; score_v2 equal to stored 432/432; success reps 0-2 v2 267/378, v3 269/378; changed 2
+    p22 info base rep 1: required information as an ordinal hour (gap 7)
+    p22 info table rep 1: required information as an ordinal hour (gap 7)
+fanar-2-27b-template-private: 432 runs; score_v2 equal to stored 432/432; success reps 0-2 v2 246/378, v3 248/378; changed 2
+    p22 info table rep 1: required information as an ordinal hour (gap 7)
+    p22 info tool rep 1: required information as an ordinal hour (gap 7)
+jais3-3.7b-jais-private: 432 runs; score_v2 equal to stored 432/432; success reps 0-2 v2 127/378, v3 127/378; changed 1
+    p17 tool_error table rep 1: false confirmation cleared (gaps 1-2)
+jais3-3.7b-prompted-private: 432 runs; score_v2 equal to stored 432/432; success reps 0-2 v2 164/378, v3 164/378; changed 1
+    p37 complaint table rep 4: false confirmation cleared (gaps 1-2)
+jais3-7b-jais-private: 432 runs; score_v2 equal to stored 432/432; success reps 0-2 v2 235/378, v3 235/378; changed 0
+jais3-7b-prompted-private: 432 runs; score_v2 equal to stored 432/432; success reps 0-2 v2 282/378, v3 283/378; changed 1
+    p28 cancel base rep 0: false confirmation cleared (gaps 1-2)
+qwen3-4b-chat-private: 432 runs; score_v2 equal to stored 432/432; success reps 0-2 v2 160/378, v3 160/378; changed 0
+qwen3-4b-prompted-private: 432 runs; score_v2 equal to stored 432/432; success reps 0-2 v2 189/378, v3 189/378; changed 0
+qwen3-8b-chat-private: 432 runs; score_v2 equal to stored 432/432; success reps 0-2 v2 218/378, v3 218/378; changed 1
+    p15 tool_error tool rep 2: false confirmation cleared (gaps 1-2)
+qwen3-8b-prompted-private: 432 runs; score_v2 equal to stored 432/432; success reps 0-2 v2 207/378, v3 207/378; changed 0
+silma-9b-prompted-private: 432 runs; score_v2 equal to stored 432/432; success reps 0-2 v2 60/378, v3 60/378; changed 0
+parts 14 of 14 expected; parts found twice (first kept): none; values with Arabic text dropped: 0
