@@ -1,0 +1,6 @@
+# Cookie-free visitor counts on miqyaslab.com (CSO-ADR-012: measured before the first YouTube upload).
+# Cloudflare Web Analytics, chosen 26 Dec 2026: free, no cookies or local storage, no change to DNS or hosting; it
+# reports pages and referring hosts, not query strings (the YouTube links' UTM tags are kept for the record but not
+# read by it). The token is public: it is written into every page. Empty token: no script and no CSP change.
+provider: cloudflare
+token: "1d26bc386e0945f0af3991b11ce163fb"   # miqyaslab.com, added 26 Dec 2026

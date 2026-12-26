@@ -279,3 +279,47 @@ def test_the_newest_trial_leads_the_lists_and_the_home_page():
         table = text.split('class="mq-tbl"', 1)[1].split("</table>", 1)[0]
         first = re.search(r'href="(?:/en)?/findings/([^/"]+)/"', table).group(1)
         assert first == newest, f"{page}: the latest-trials table starts with {first}, not {newest}"
+
+
+def test_cookie_free_analytics_goes_on_every_page_with_a_csp_and_comes_off_cleanly():
+    """CSO-ADR-012: Cloudflare Web Analytics on every page that has a Content-Security-Policy, with its two hosts added
+    to script-src and connect-src; idempotent, and an empty token (site/analytics.yaml) leaves no trace."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("bsp", ROOT / "scripts/build_site_pages.py")
+    b = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(b)
+    pages = [p for p in b.targets() if p.suffix == ".html" and 'http-equiv="refresh"' not in p.read_text(encoding="utf-8")]
+    assert len(pages) >= 42 and ROOT / "findings/qt07-waraqa-fp16-int8/index.html" in pages     # qt-07 has no CSP
+    tok = "0123456789abcdef0123456789abcdef"
+    for p in pages:
+        before = b.with_analytics(p.read_text(encoding="utf-8"), "")      # the page without the counter
+        assert "cloudflareinsights" not in before, p
+        on = b.with_analytics(before, tok)
+        m = re.search(r'Content-Security-Policy" content="([^"]*)"', on)
+        if m:
+            script = re.search(r"script-src ([^;]*)", m.group(1)).group(1).split()
+            connect = re.search(r"connect-src ([^;]*)", m.group(1)).group(1).split()
+            assert script.count(b.CF_SCRIPT) == 1 and connect.count(b.CF_CONNECT) == 1, p
+        assert on.count("<!-- mq:analytics -->") == 1 and on.index("<!-- mq:analytics -->") < on.index("</head>"), p
+        assert f'"token": "{tok}"' in on
+        assert b.with_analytics(on, tok) == on, p                       # idempotent
+        assert b.with_analytics(on, "") == before, p                    # removed without a trace
+    tz = (ROOT / "tokenizer/index.html").read_text(encoding="utf-8")
+    assert "https://huggingface.co" in b.with_analytics(tz, tok)        # a page's own CSP entries stay
+    live = b.analytics_token()                                         # the committed token is on every such page
+    assert live and all(f'"token": "{live}"' in p.read_text(encoding="utf-8") for p in pages)
+
+
+def test_analytics_token_is_checked(tmp_path, monkeypatch):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("bsp2", ROOT / "scripts/build_site_pages.py")
+    b = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(b)
+    (tmp_path / "site").mkdir()
+    monkeypatch.setattr(b, "ROOT", tmp_path)
+    (tmp_path / "site/analytics.yaml").write_text('provider: cloudflare\ntoken: "<script>"\n', encoding="utf-8")
+    with pytest.raises(ValueError, match="not a Cloudflare"):
+        b.analytics_token()
+    (tmp_path / "site/analytics.yaml").write_text('provider: cloudflare\ntoken: "0123456789abcdef0123456789abcdef"\n',
+                                                  encoding="utf-8")
+    assert b.analytics_token() == "0123456789abcdef0123456789abcdef"
