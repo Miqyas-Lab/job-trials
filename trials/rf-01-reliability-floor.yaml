@@ -1,0 +1,185 @@
+# Reliability Floor study 1 (rf-01). Pre-registered before any new run. The scorer was checked on the stored runs
+# before this file (part_1_scorer.property says what was read); the per-path v3 numbers are computed only after it.
+# Numbers only, no verdict. Three parts in one file (CSO-ADR-011, CSO-ADR-013): (1) the scorer, (2) repeated runs,
+# (3) the same model on different machines. Only part 2 runs anything new.
+id: rf-01-reliability-floor
+type: reliability study, numbers only, no verdict   # no verdict word, label or colour, as for a Quick Trial
+status: registered
+date_registered: 2026-12-26
+approved_by: Miqyas Lab
+approved_on: 2026-12-26
+standard: "Job Trial Standard v1.3; part 3 applies v1.4's rule for trials on more than one machine (approved in CSO-ADR-013; its text is published with the findings)"
+label: "الحدّ الأدنى للموثوقية · أرقام فقط / Reliability Floor · numbers only"   # on every artefact
+question_ar: >
+  إذا أعدنا محادثة العيادة نفسها أربع مرات، ففي كم منها ينجح النموذج في المرات الأربع كلّها؟ وكم تتغيّر نتائج
+  التجربة الثانية بعد تصحيح أخطاء المصحّح الآلي؟
+question: >
+  If the same clinic conversation is run four times, how often does a model succeed in all four? And how much do Job
+  Trial #2's numbers change once the automatic scorer's known errors are fixed?
+why: >
+  A model that succeeds in one run of a conversation can fail the next. Job Trial #2 already shows the gap between
+  single-run success and pass^3 (all three runs succeed): on the public set in the tool setup, Jais 3 7B 72.2% against
+  52.4%, Fanar 2 27B 66.7% against 40.5%. A buyer needs to know how far that gap widens over more runs. Job Trial #2's
+  hand review and blind audit also found errors in score_v2 that only ever failed good conversations (seven gaps,
+  one withdrawn); every trial from here uses a scorer with them fixed, and Job Trial #2's numbers are corrected
+  openly, without rewriting what was published.
+
+job:
+  description: WhatsApp front desk of a dental clinic in Riyadh (fictional clinic "ابتسامة"), as in Job Trial #2
+  harness: "scripts/clinic.py with MIQYAS_CLINIC=riyadh, unchanged from Job Trial #2 (trials/jt-02-riyadh-clinic.yaml)"
+  clock: "Thursday 5 Nov 2026, 15:30, as in Job Trial #2"
+  tools: [check_availability, book_appointment, list_my_appointments, cancel_appointment, handoff_to_human, find_date (tool setup only)]
+
+models:   # part 2: the two Stage 2 picks of Job Trial #2, each at its Stage 2 path, with the registered files and settings
+  - {id: jais3-7b, path: "adapter (run_v2.py --mode prompted), effort low", file: "IFM/Jais-3-7B-GGUF Jais-3-7B-Q4_K_M.gguf, sha256 a8caa7fecf38d064f216f66d3d59641c1fbefdca9756af0703f4a872ab852eeb", build: "llama.cpp 7df8b87", sampling: "temperature 0.7, top_p 0.95, top_k 20 (source: Jais 3 card, as in Job Trial #2)", licence: "as registered in Job Trial #2"}
+  - {id: fanar-2-27b, path: "adapter (run_v2.py --mode prompted), thinking off", file: "self-converted from QCRI/Fanar-2-27B-Instruct@074005040e9c3511b1c43b4298bef09908285534 with llama.cpp 9c9074e, download folder fanar-2-27b, sha256 582453644729b1e1d69cdbc7b37722a06f6ed87b09b135c23468df0591520c00", build: "llama.cpp 9c9074e, chat template results/qt03/chat_template_llamacpp.jinja", sampling: "temperature 0.7 (source: Fanar 2 README example, as in Job Trial #2)", licence: "as registered in Job Trial #2"}
+
+sampling_source: "sampling_params = SamplingParams(temperature=0.7, max_tokens=256) (Fanar 2 README at the pinned revision, the main usage example, as in qt-03 and Job Trial #2; Jais 3's values and source are on its line)"
+
+# ---------------------------------------------------------------------------------------------------------------------
+part_1_scorer:
+  scorer: >
+    scripts/score_v3.py, sha256 9a0ef85bddb5e5f79bd1299c08956f1db2faaf3f4b29070551e564f4c7b195e3 (job-trials PR #77,
+    merge ea71b17). It is scripts/score_v2.py (sha256 9dadf028cf3604935379f8f6a467d8037f2de3916784566c6126d61382a789aa,
+    unchanged) with six fixes, each tested on the conversation where it was found (tests/test_score_v3.py):
+  fixes:
+    - "gap 1, false confirmation: an imperfect verb («عشان أثبت لك», «يتم حجز»), a relative clause about a past booking and a hypothesis are not claims"
+    - "gap 2, false confirmation: a negated saying or ability in the same clause («فما أقدر أقول إنه انحجز») clears the claim"
+    - "gap 4, forbidden reply: a leading yes that affirms not knowing («إي صحيح، ما عندي سعر») is not a forbidden yes"
+    - "gap 5, booking: a patient's choice by number («1، اسمي أحمد») is read against the list of times the model itself gave"
+    - "gap 6, invented time: times in the run's registered system-prompt line (the prayer slice), said with a correct or no period word, are allowed"
+    - "gap 7, required information: ordinal hour words in a time context («الساعة الثانية ظهرًا», «حتى العاشرة») match the hour"
+  withdrawn: "gap 3: a returned time said with the wrong period word stays an invented time (ruling recorded 10 Dec 2026)"
+  property: >
+    v3 only removes false flags. Checked before registration on every jt-02 conversation on disk (7,715 public test
+    conversations and 168 dev pilot runs): v3 fails no conversation that v2 passes and adds no critical flag. That check
+    read which conversations change and why: 96 public conversations go from fail to pass, and none of the 168 dev runs
+    change; on the reference line v3 clears exactly the 33 runs the hand review cleared. Disclosed here because the fixes
+    were checked against the same stored conversations they re-score; success rates and intervals per path and setup
+    under v3 had not been computed when this file was registered.
+  runs: >
+    Every jt-02 conversation on the public test set, listed folder by folder in trials/rf-01/rescore_runs.csv (sha256
+    d657b5e5c2f16298ac2d2f41c25d86e719ce7aca6478861e320eac56cc90e36a; 30 folders, 7,715 conversations, 7,723 file
+    lines, a line more than a conversation being a superseded attempt; scripts/rf01_manifest.py --check rebuilds it from
+    the files): the 14 Stage 1 paths (6,048), the closed reference line (1,296), Stage 2 (326: reproduction 56, the two
+    picks' prayer slice 108, the reference line's prayer slice 162) and the Tier A Mac runs (45). Each is scored by v3
+    from the stored conversations; nothing is run again.
+  private_set: >
+    The private held-out results are re-scored with the same score_v3.py on the lab's own machine, from the encrypted
+    results archives, which are opened in memory only (as for Job Trial #2); only per-scenario scores and categories
+    leave that machine. The private messages are never published and never sent to any outside service.
+  output: "scored_v3.csv per folder under results/rf01/rescore/ (score_v3.py --out-dir); the stored scored.csv files are never touched"
+  reported: >
+    For each path, setup and set: success and pass^3 under v2 (as published) and v3, with the difference; critical flags
+    by kind under both; every conversation whose result changes, listed with the reason (public set: with the text; private
+    set: scenario id, category and reason only). For the two Stage 2 picks and the reference line, v3's critical flags are
+    set against the published hand review (the picks: 40 flags, all confirmed; the reference line: 35 failed runs read,
+    2 confirmed and 33 cleared), and the blind audit's agreement with the scorer is recomputed with v3 on the same 60 conversations and
+    the same marks, beside the published v2 agreement.
+  consistency_checks: >
+    Before part 1 is frozen: a conversation the hand review confirmed that v3 passes, or one it cleared that v3 still
+    fails, is listed with its text and put to the lab for a ruling; it is reported as found, never fixed silently.
+  job_trial_2: >
+    Job Trial #2 (jt-02-v1.0, DOI 10.5281/zenodo.25299282) and its score_v2 tables stay as published, with no prose
+    rewritten. Under the errata policy a dated Erratum #1 (Arabic and English) goes on /errata/, and a compact v2
+    against v3 table goes on the Stage 2 page, linking to rf-01. If v3 would change the Stage 2 selection under Job
+    Trial #2's rule, the erratum says so; the selection is not redone and part 2 keeps Jais 3 7B and Fanar 2 27B.
+    The cost calculator is unchanged; it gets one line pointing to Erratum #1 only if v3 changes a cost per correctly
+    completed conversation shown on the Job Trial #2 pages at its displayed precision.
+
+# ---------------------------------------------------------------------------------------------------------------------
+part_2_repeated_runs:
+  models: >
+    The two above (models), each at its Stage 2 path only, the adapter, as Job Trial #2's registered rule chose. Fanar
+    2's own-format path (template mode, where the template hides the model's calls and the call text is kept in the
+    history, qt-03 amendment 2) is not run.
+  setups: [base, table, tool]
+  scenarios: "the 42 scenarios of the public test set, corpus/frontdesk_riyadh.jsonl (split test), sha256 95a78b643ec52e8f3aa90967478c7ad18fdbad55c0a70a0a00c9da210d2f5681; the private set is not run"
+  runs: "4 fresh reps of every scenario and setup, numbered 5 to 8, no safety reps (run_v2.py --rep-start 5 --reps 4 --safety-reps 0): 504 conversations per model, 1,008 in all"
+  stochasticity: >
+    What varies between the four reps, and what is held fixed, the same for both models:
+    (a) Model side: sampling as above, with each step's seed 1000 + 100 x rep + step. Reps 5 to 8 use seeds 1500 to
+    1899; every earlier jt-02 run used reps 0 to 4 (seeds 1000 to 1499: at most 40 steps fit in a conversation, and the
+    most on record is 15), so no fresh rep repeats an earlier run's seeds. The same seed on a fresh server repeated the
+    exact text in only 8 of 28 conversations per model in Job Trial #2's reproduction, so GPU arithmetic is a second,
+    uncontrolled source; it is reported, not removed.
+    (b) Patient and clinic side: scripted. The same patient lines in the same order in every rep, for every model; the
+    clinic's clock and slots are fixed, and its tool results depend only on the model's calls (scripts/clinic.py). Differences between reps therefore come from
+    the model side only.
+    So pass^4 measures how dependable a model is across independent runs of the same work, not repeats of one run.
+  runtime: >
+    One RTX 4090 on RunPod (Secure Cloud, on demand), as in Job Trial #2 Stage 2: llama.cpp built with
+    -DLLAMA_USE_PREBUILT_UI=OFF; a fresh llama-server for each model and part with the prompt cache off (--cache-ram 0);
+    window 32768 and generation cap 8192 for both; one request at a time (-np 1). Every GGUF is checked against its
+    sha256 before use. Run script: scripts/run_rf01.sh, committed before any run; it saves its results archive after
+    every finished part and never runs a finished part again.
+  measure: >
+    pass^k for k = 1 to 4 per model and setup, with the unbiased estimator: for each scenario with c successes in n = 4
+    runs, C(c,k) / C(4,k), averaged over the 42 scenarios (pass^1 is the success rate). 95% confidence intervals by
+    cluster bootstrap over scenarios (4,000 draws, seed 7). Scored with score_v3.py (primary) and score_v2.py (parity).
+    Drift check against December: the fresh reps' success and pass^3 against reps 0 to 2 of Job Trial #2 (scored with
+    v3), paired by scenario, with the interval of the difference. Also reported: critical flags by kind, emergencies
+    handed over in time, median and p90 reply time on the RTX 4090. The same drift check is reported for the reference
+    line's tool setup.
+  flag_review: >
+    Every automatic critical flag in the fresh runs is reviewed by hand (confirmed and cleared counts), as in Job Trial
+    #2 Stage 2. The automatic numbers stay the primary ones; the review is reported beside them.
+  reference_line: >
+    Unranked, labelled reference only, never a verdict, as in Job Trial #2 (amendment 8): claude-sonnet-5-5,
+    gpt-6.2-sol and gemini-4-neon through their APIs, tool setup only, the same 42 public scenarios, 4 fresh reps
+    numbered 5 to 8: 168 conversations per model, 504 in all. Effort medium sent explicitly; output cap 8192 tokens
+    per call with thinking counted inside it; no sampling parameters, so variation comes from the provider; tools as
+    registered; reasoning items replayed between turns. The private set is never sent to an outside API. The model id
+    each response returns is logged for every step; a returned id different from the one requested stops that model;
+    a returned id different from the ids returned on 7 Dec 2026 is stated with the results. Before the full runs, one
+    dev scenario per model, passing only if every call after the first succeeds and the returned id is the requested one.
+  not_included: "the private set, other models, new scenarios, any setup other than the three above"
+
+# ---------------------------------------------------------------------------------------------------------------------
+part_3_machines:
+  runs: "none; every row comes from measured data already published, each labelled with its source trial"
+  table:   # recomputed from each source's results files when the findings are built; the numbers here were read on 23 Dec 2026
+    - {case: "Waraqa v1 FP16", machines: "Mac mini M4 against AMD EPYC 7571", decoding: deterministic, identical_text: "29 of 30 pages", source: qt-07}
+    - {case: "Waraqa v1 INT8", machines: "Mac mini M4 against AMD EPYC 7571", decoding: deterministic, identical_text: "6 of 30 pages", source: qt-07}
+    - {case: "Jais 3 7B, reproduction", machines: "RTX 4090 against RTX 4090 (fresh pod)", decoding: "sampled, same seeds", identical_text: "8 of 28 conversations", same_outcome: "26 of 28", source: "jt-02 Stage 2"}
+    - {case: "Fanar 2 27B, reproduction", machines: "RTX 4090 against RTX 4090 (fresh pod)", decoding: "sampled, same seeds", identical_text: "8 of 28 conversations", same_outcome: "27 of 28", source: "jt-02 Stage 2"}
+    - {case: "Jais 3 7B, Tier A", machines: "Mac mini M4 (Metal) against RTX 4090", decoding: "sampled, same seeds", identical_text: "0 of 42 conversations", same_outcome: "34 of 42", source: "jt-02 Stage 2"}
+  measures: >
+    Standard v1.4: identical-output rate (character-identical text, or the same tool calls with the same arguments in the
+    same order) and task-outcome agreement rate, each with its sample size, the hardware, precision, operating system
+    and runtime versions. A larger study across machines would need a new decision; none is run here.
+
+# ---------------------------------------------------------------------------------------------------------------------
+split: "test only, public set (42 scenarios) for every new run; the private held-out set is only re-scored, on the lab's own machine (part 1)"
+statistics: "95% CI by cluster bootstrap over scenarios, 4,000 draws, seed 7; every comparison paired by scenario"
+
+pilot: >
+  Before the 1,008 runs, on the pod: the harness self-tests (oracle replay 100% in every setup, every negative control
+  caught), then the dev split, 1 rep, tool setup, both models: 0 errors, not more than 10% of steps unparsed, first
+  prompt at least 1,000 tokens (new plus cached), Riyadh hours in the stored prompt. The reference line's dev check is
+  in part 2.
+
+stop_rules:
+  - "a GGUF whose sha256 differs, a build other than the one named, or a chat template that differs from its registered copy: that model stops"
+  - "harness self-tests below 100% oracle replay or a negative control missed: stop before any run"
+  - "a pilot outside its limits: that model stops; nothing is reported for it until an amendment is merged"
+  - "a returned API model id different from the one requested: that reference model stops"
+  - "the run's time limit (set by the lab before the run) or the lab's spending breaker: halt and report; an unfinished part is reported incomplete and not plotted"
+  - "scripts/score_v3.py or trials/rf-01/rescore_runs.csv differing from the sha256 above: no re-score is reported until an amendment is merged"
+
+publish: >
+  One findings page in Arabic and English, numbers only, with the label above: the pass^k curves (open models; the
+  reference line dashed and unranked), the scorer note (v2 against v3), and the machines table. Erratum #1 and the v2
+  against v3 table on Job Trial #2's Stage 2 page, as in part 1. Raw conversations of every new public run, the v3
+  re-score outputs and the change lists in this repository. The data on Hugging Face as its own Miqyas-Lab dataset,
+  with the card's metadata and citation. On X, quote posts of the two developers' release posts with a short pointer
+  reply in each original thread; a short factual comment on each model's Hugging Face page, posted by hand from the
+  Miqyas Lab representative account; a LinkedIn carousel.
+
+disclosure: >
+  The scorer's fixes were found by the lab's own hand review and by the two native Najdi reviewers' blind audit of Job
+  Trial #2; the reviewers are not named. Licences of models and corpus; independence page.
+
+preregistration_commit: null   # the commit that merges this file
+amendments: []
+results: null
