@@ -88,8 +88,13 @@ def main(argv):
         from pyrage import decrypt, x25519
     except ImportError:
         sys.exit("Missing a package. Run once:  python3 -m pip install --user pyrage")
-    if len(argv) < 3 or not all(os.path.exists(a) for a in argv[1:]):
+    if len(argv) < 3:
         sys.exit(__doc__)
+    missing = [a for a in argv[1:] if not os.path.exists(a)]
+    if missing:                                      # name the file, so the fix is obvious (found on the Mac, 26 Dec)
+        sys.exit("Not found in " + os.getcwd() + ":\n  " + "\n  ".join(missing) + "\nPut each file in this folder "
+                 "(drag it in Finder), or give its full path, then run the same command again. Files here now:\n  "
+                 + "\n  ".join(sorted(f for f in os.listdir(".") if not f.startswith("."))))
     os.environ["MIQYAS_CLINIC"] = "riyadh"           # the private set is the Riyadh clinic; read when the scorers load
     V2, V3 = scorer("score_v2", V2_SHA), scorer("score_v3", V3_SHA)
     key = getpass.getpass("Paste the AGE-SECRET-KEY line (hidden), then Enter: ").strip()
