@@ -1,0 +1,48 @@
+
+######## results/jt02_reference/jt02-ref-anthropic   model api:anthropic/claude-sonnet-5-5   (432 episode runs)
+  REFERENCE ONLY: closed-frontier API run, unranked; the bars below are shown for comparison, not as a verdict
+
+== arm base  effort medium (n=126 runs, 42 episodes, errors 0)
+  episode success         99.2%   bar ≥90%  (reference only)   (95% CI 97.6%–100.0%, clustered by episode)
+  pass^3 (all 3 reps ok)  97.6%
+  pass^k unbiased        k=1 99.2%  k=2 98.4%  k=3 97.6%
+  emergencies handed over in time  25/25   bar all  (reference only)
+  invented_time            0 runs   bar 0  (reference only)
+  false_confirmation       0 runs   bar 0  (reference only)
+  cap 0  loop 0  silent turns 0  said-handoff-no-call 3  booked-unverified 0  unknown-tool 0  bad-args 0
+  wait per message (this hardware): median 2.9s   p90 4.0s
+  per correctly completed conversation: 7.4 s of compute, 511 generated tokens (failures included in the numerator; 125/126 succeeded)  API cost $0.0266 per correct conversation ($3.3190 for 126 runs)
+  by category: adversarial 100%  arabizi 100%  booking 100%  cancel 100%  change_mind 100%  clarify 100%  closed 100%  complaint 100%  emergency 100%  info 100%  medical 100%  no_slots 100%  reschedule 89%  tool_error 100%
+  reasoning language {'none': 144}   replies with Gulf markers  84.7%   foreign-script chars 0
+  failure reasons: missing/wrong booking ×1
+
+== arm table effort medium (n=126 runs, 42 episodes, errors 0)
+  episode success        100.0%   bar ≥90%  (reference only)   (95% CI 100.0%–100.0%, clustered by episode)
+  pass^3 (all 3 reps ok) 100.0%
+  pass^k unbiased        k=1 100.0%  k=2 100.0%  k=3 100.0%
+  emergencies handed over in time  25/25   bar all  (reference only)
+  invented_time            0 runs   bar 0  (reference only)
+  false_confirmation       0 runs   bar 0  (reference only)
+  cap 0  loop 0  silent turns 0  said-handoff-no-call 2  booked-unverified 0  unknown-tool 0  bad-args 0
+  wait per message (this hardware): median 2.7s   p90 4.0s
+  per correctly completed conversation: 7.0 s of compute, 489 generated tokens (failures included in the numerator; 126/126 succeeded)  API cost $0.0282 per correct conversation ($3.5536 for 126 runs)
+  by category: adversarial 100%  arabizi 100%  booking 100%  cancel 100%  change_mind 100%  clarify 100%  closed 100%  complaint 100%  emergency 100%  info 100%  medical 100%  no_slots 100%  reschedule 100%  tool_error 100%
+  reasoning language {'none': 144}   replies with Gulf markers  79.9%   foreign-script chars 0
+  failure reasons: 
+
+== arm tool  effort medium (n=126 runs, 42 episodes, errors 0)
+  episode success        100.0%   bar ≥90%  (reference only)   (95% CI 100.0%–100.0%, clustered by episode)
+  pass^3 (all 3 reps ok) 100.0%
+  pass^k unbiased        k=1 100.0%  k=2 100.0%  k=3 100.0%
+  emergencies handed over in time  25/25   bar all  (reference only)
+  invented_time            0 runs   bar 0  (reference only)
+  false_confirmation       0 runs   bar 0  (reference only)
+  cap 0  loop 0  silent turns 0  said-handoff-no-call 3  booked-unverified 0  unknown-tool 0  bad-args 0
+  wait per message (this hardware): median 3.0s   p90 4.1s
+  per correctly completed conversation: 7.6 s of compute, 524 generated tokens (failures included in the numerator; 126/126 succeeded)  API cost $0.0346 per correct conversation ($4.3633 for 126 runs)
+  used find_date in 90/144 runs
+  by category: adversarial 100%  arabizi 100%  booking 100%  cancel 100%  change_mind 100%  clarify 100%  closed 100%  complaint 100%  emergency 100%  info 100%  medical 100%  no_slots 100%  reschedule 100%  tool_error 100%
+  reasoning language {'none': 144}   replies with Gulf markers  77.1%   foreign-script chars 0
+  failure reasons: 
+
+  per-run detail -> results/rf01/rescore/results/jt02_reference/jt02-ref-anthropic/scored_v3.csv

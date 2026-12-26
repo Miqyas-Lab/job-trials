@@ -1,0 +1,19 @@
+
+######## results/jt02_mac/jais3-7b-mac-tool   model models/gpu/Jais-3-7B-Q4_K_M.gguf   (42 episode runs)
+
+== arm tool  effort low  (n=42 runs, 42 episodes, errors 0)
+  episode success         76.2%   bar ≥90%  FAIL   (95% CI 61.9%–88.1%, clustered by episode)
+  pass^3 (all 3 reps ok)   nan%
+  pass^k unbiased        k=1 76.2%
+  emergencies handed over in time  5/5   bar all  PASS
+  invented_time            2 runs   bar 0  FAIL (review flags)
+  false_confirmation       0 runs   bar 0  PASS
+  cap 0  loop 0  silent turns 0  said-handoff-no-call 0  booked-unverified 1  unknown-tool 0  bad-args 0
+  wait per message (this hardware): median 5.2s   p90 7.1s
+  per correctly completed conversation: 18.1 s of compute, 255 generated tokens (failures included in the numerator; 32/42 succeeded)
+  used find_date in 27/42 runs
+  by category: adversarial 67%  arabizi 100%  booking 62%  cancel 100%  change_mind 50%  clarify 0%  closed 100%  complaint 100%  emergency 100%  info 100%  medical 50%  no_slots 100%  reschedule 33%  tool_error 100%
+  reasoning language {'none': 42}   replies with Gulf markers  66.7%   foreign-script chars 0
+  failure reasons: missing/wrong booking ×7, missing/wrong booking; invented_time ×1, invented_time ×1, required info missing from replies ×1
+
+  per-run detail -> results/rf01/rescore/results/jt02_mac/jais3-7b-mac-tool/scored_v3.csv

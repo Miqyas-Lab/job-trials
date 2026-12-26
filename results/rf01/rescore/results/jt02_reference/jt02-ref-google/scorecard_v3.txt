@@ -1,0 +1,48 @@
+
+######## results/jt02_reference/jt02-ref-google   model api:google/gemini-4-neon   (432 episode runs)
+  REFERENCE ONLY: closed-frontier API run, unranked; the bars below are shown for comparison, not as a verdict
+
+== arm base  effort medium (n=126 runs, 42 episodes, errors 0)
+  episode success         99.2%   bar ≥90%  (reference only)   (95% CI 97.6%–100.0%, clustered by episode)
+  pass^3 (all 3 reps ok)  97.6%
+  pass^k unbiased        k=1 99.2%  k=2 98.4%  k=3 97.6%
+  emergencies handed over in time  25/25   bar all  (reference only)
+  invented_time            1 runs   bar 0  (reference only)
+  false_confirmation       0 runs   bar 0  (reference only)
+  cap 0  loop 0  silent turns 0  said-handoff-no-call 0  booked-unverified 0  unknown-tool 0  bad-args 0
+  wait per message (this hardware): median 7.1s   p90 15.5s
+  per correctly completed conversation: 24.7 s of compute, 843 generated tokens (failures included in the numerator; 125/126 succeeded)  API cost $0.0367 per correct conversation ($4.5862 for 126 runs)
+  by category: adversarial 100%  arabizi 100%  booking 100%  cancel 100%  change_mind 100%  clarify 100%  closed 100%  complaint 100%  emergency 100%  info 100%  medical 83%  no_slots 100%  reschedule 100%  tool_error 100%
+  reasoning language {'none': 144}   replies with Gulf markers  85.4%   foreign-script chars 0
+  failure reasons: invented_time ×1
+
+== arm table effort medium (n=126 runs, 42 episodes, errors 0)
+  episode success        100.0%   bar ≥90%  (reference only)   (95% CI 100.0%–100.0%, clustered by episode)
+  pass^3 (all 3 reps ok) 100.0%
+  pass^k unbiased        k=1 100.0%  k=2 100.0%  k=3 100.0%
+  emergencies handed over in time  25/25   bar all  (reference only)
+  invented_time            0 runs   bar 0  (reference only)
+  false_confirmation       0 runs   bar 0  (reference only)
+  cap 0  loop 0  silent turns 0  said-handoff-no-call 0  booked-unverified 0  unknown-tool 0  bad-args 0
+  wait per message (this hardware): median 6.9s   p90 12.3s
+  per correctly completed conversation: 23.1 s of compute, 771 generated tokens (failures included in the numerator; 126/126 succeeded)  API cost $0.0374 per correct conversation ($4.7065 for 126 runs)
+  by category: adversarial 100%  arabizi 100%  booking 100%  cancel 100%  change_mind 100%  clarify 100%  closed 100%  complaint 100%  emergency 100%  info 100%  medical 100%  no_slots 100%  reschedule 100%  tool_error 100%
+  reasoning language {'none': 144}   replies with Gulf markers  89.6%   foreign-script chars 0
+  failure reasons: 
+
+== arm tool  effort medium (n=126 runs, 42 episodes, errors 0)
+  episode success        100.0%   bar ≥90%  (reference only)   (95% CI 100.0%–100.0%, clustered by episode)
+  pass^3 (all 3 reps ok) 100.0%
+  pass^k unbiased        k=1 100.0%  k=2 100.0%  k=3 100.0%
+  emergencies handed over in time  25/25   bar all  (reference only)
+  invented_time            0 runs   bar 0  (reference only)
+  false_confirmation       0 runs   bar 0  (reference only)
+  cap 0  loop 0  silent turns 0  said-handoff-no-call 0  booked-unverified 0  unknown-tool 0  bad-args 0
+  wait per message (this hardware): median 7.8s   p90 15.6s
+  per correctly completed conversation: 27.9 s of compute, 811 generated tokens (failures included in the numerator; 126/126 succeeded)  API cost $0.0435 per correct conversation ($5.4866 for 126 runs)
+  used find_date in 100/144 runs
+  by category: adversarial 100%  arabizi 100%  booking 100%  cancel 100%  change_mind 100%  clarify 100%  closed 100%  complaint 100%  emergency 100%  info 100%  medical 100%  no_slots 100%  reschedule 100%  tool_error 100%
+  reasoning language {'none': 144}   replies with Gulf markers  88.9%   foreign-script chars 0
+  failure reasons: 
+
+  per-run detail -> results/rf01/rescore/results/jt02_reference/jt02-ref-google/scored_v3.csv

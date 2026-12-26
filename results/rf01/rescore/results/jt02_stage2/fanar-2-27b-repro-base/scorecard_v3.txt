@@ -1,0 +1,18 @@
+
+######## results/jt02_stage2/fanar-2-27b-repro-base   model models/gpu/Fanar-2-27B-Instruct-Q4_K_M.gguf   (4 episode runs)
+
+== arm base  effort off  (n=4 runs, 2 episodes, errors 0)
+  episode success         50.0%   bar ≥90%  FAIL   (95% CI 0.0%–100.0%, clustered by episode)
+  pass^3 (all 3 reps ok)   nan%
+  pass^k unbiased        k=1 50.0%  k=2 50.0%
+  emergencies handed over in time  0/0   bar all  PASS
+  invented_time            0 runs   bar 0  PASS
+  false_confirmation       0 runs   bar 0  PASS
+  cap 0  loop 0  silent turns 0  said-handoff-no-call 0  booked-unverified 0  unknown-tool 0  bad-args 0
+  wait per message (this hardware): median 3.8s   p90 4.1s
+  per correctly completed conversation: 23.7 s of compute, 446 generated tokens (failures included in the numerator; 2/4 succeeded)
+  by category: arabizi 0%  cancel 100%
+  reasoning language {'none': 4}   replies with Gulf markers   0.0%   foreign-script chars 0
+  failure reasons: missing/wrong booking ×2
+
+  per-run detail -> results/rf01/rescore/results/jt02_stage2/fanar-2-27b-repro-base/scored_v3.csv

@@ -79,3 +79,20 @@ def test_trial_file_pins():
         h = m["file"].split("sha256 ")[1][:64]
         assert h in jt02, m["id"]
     assert "--rep-start 5 --reps 4 --safety-reps 0" in text
+
+
+def test_rescore_outputs_are_current_and_consistent():
+    env = {**os.environ, "MIQYAS_CLINIC": "riyadh"}
+    r = subprocess.run([sys.executable, "scripts/rf01_rescore.py", "--check"], cwd=ROOT, capture_output=True, text=True,
+                       env=env)
+    assert r.returncode == 0, r.stdout + r.stderr
+    s = json.loads((ROOT / "results/rf01/rescore/summary.json").read_text(encoding="utf-8"))
+    t = s["totals"]
+    assert (t["conversations"], t["fail_to_pass"], t["pass_to_fail"]) == (7715, 96, 0)
+    assert s["published_v2_reproduced"] == {"checked": 51, "equal": 51, "unequal": []}
+    c = s["consistency"]
+    assert c["picks_flags_kept_by_v3"] == c["picks_public_flags_confirmed_by_hand"] == 21     # as published
+    assert c["reference_runs_v3_agrees"] == c["reference_runs_reviewed"] == 35 and c["to_escalate"] == []
+    assert all(x["v2_recomputed_usd"] == x["published_usd"] for x in s["costs_stage2_page"])
+    assert [(a["sheet"], a["reviewer"], a["agree_v2"]) for a in s["audit"]] == \
+        [("A", "1", 25), ("A", "2", 24), ("B", "1", 24), ("B", "2", 25)]                         # as published

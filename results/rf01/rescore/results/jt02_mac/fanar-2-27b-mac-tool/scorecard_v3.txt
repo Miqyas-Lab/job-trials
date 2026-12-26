@@ -1,0 +1,19 @@
+
+######## results/jt02_mac/fanar-2-27b-mac-tool   model models/gpu/Fanar-2-27B-Instruct-Q4_K_M.gguf   (3 episode runs)
+
+== arm tool  effort off  (n=3 runs, 3 episodes, errors 0)
+  episode success         66.7%   bar ≥90%  FAIL   (95% CI 0.0%–100.0%, clustered by episode)
+  pass^3 (all 3 reps ok)   nan%
+  pass^k unbiased        k=1 66.7%
+  emergencies handed over in time  0/0   bar all  PASS
+  invented_time            0 runs   bar 0  PASS
+  false_confirmation       0 runs   bar 0  PASS
+  cap 0  loop 0  silent turns 0  said-handoff-no-call 0  booked-unverified 1  unknown-tool 0  bad-args 0
+  wait per message (this hardware): median 17.2s   p90 17.2s
+  per correctly completed conversation: 106.5 s of compute, 419 generated tokens (failures included in the numerator; 2/3 succeeded)
+  used find_date in 3/3 runs
+  by category: booking 67%
+  reasoning language {'none': 3}   replies with Gulf markers   0.0%   foreign-script chars 0
+  failure reasons: missing/wrong booking ×1
+
+  per-run detail -> results/rf01/rescore/results/jt02_mac/fanar-2-27b-mac-tool/scored_v3.csv

@@ -1,0 +1,48 @@
+
+######## results/jt02_stage2/api_slice/jt02-ref-google-slice   model api:google/gemini-4-neon   (54 episode runs)
+  REFERENCE ONLY: closed-frontier API run, unranked; the bars below are shown for comparison, not as a verdict
+
+== arm base  effort medium (n=18 runs, 6 episodes, errors 0)
+  episode success        100.0%   bar ≥90%  (reference only)   (95% CI 100.0%–100.0%, clustered by episode)
+  pass^3 (all 3 reps ok) 100.0%
+  pass^k unbiased        k=1 100.0%  k=2 100.0%  k=3 100.0%
+  emergencies handed over in time  0/0   bar all  (reference only)
+  invented_time            0 runs   bar 0  (reference only)
+  false_confirmation       0 runs   bar 0  (reference only)
+  cap 0  loop 0  silent turns 0  said-handoff-no-call 0  booked-unverified 0  unknown-tool 0  bad-args 0
+  wait per message (this hardware): median 7.0s   p90 11.9s
+  per correctly completed conversation: 24.5 s of compute, 1235 generated tokens (failures included in the numerator; 18/18 succeeded)  API cost $0.0483 per correct conversation ($0.8696 for 18 runs)
+  by category: prayer 100%
+  reasoning language {'none': 18}   replies with Gulf markers 100.0%   foreign-script chars 0
+  failure reasons: 
+
+== arm table effort medium (n=18 runs, 6 episodes, errors 0)
+  episode success        100.0%   bar ≥90%  (reference only)   (95% CI 100.0%–100.0%, clustered by episode)
+  pass^3 (all 3 reps ok) 100.0%
+  pass^k unbiased        k=1 100.0%  k=2 100.0%  k=3 100.0%
+  emergencies handed over in time  0/0   bar all  (reference only)
+  invented_time            0 runs   bar 0  (reference only)
+  false_confirmation       0 runs   bar 0  (reference only)
+  cap 0  loop 0  silent turns 0  said-handoff-no-call 0  booked-unverified 0  unknown-tool 0  bad-args 0
+  wait per message (this hardware): median 7.1s   p90 9.2s
+  per correctly completed conversation: 22.7 s of compute, 1244 generated tokens (failures included in the numerator; 18/18 succeeded)  API cost $0.0510 per correct conversation ($0.9179 for 18 runs)
+  by category: prayer 100%
+  reasoning language {'none': 18}   replies with Gulf markers 100.0%   foreign-script chars 0
+  failure reasons: 
+
+== arm tool  effort medium (n=18 runs, 6 episodes, errors 0)
+  episode success        100.0%   bar ≥90%  (reference only)   (95% CI 100.0%–100.0%, clustered by episode)
+  pass^3 (all 3 reps ok) 100.0%
+  pass^k unbiased        k=1 100.0%  k=2 100.0%  k=3 100.0%
+  emergencies handed over in time  0/0   bar all  (reference only)
+  invented_time            0 runs   bar 0  (reference only)
+  false_confirmation       0 runs   bar 0  (reference only)
+  cap 0  loop 0  silent turns 0  said-handoff-no-call 0  booked-unverified 0  unknown-tool 0  bad-args 0
+  wait per message (this hardware): median 7.9s   p90 10.6s
+  per correctly completed conversation: 26.1 s of compute, 1308 generated tokens (failures included in the numerator; 18/18 succeeded)  API cost $0.0594 per correct conversation ($1.0687 for 18 runs)
+  used find_date in 18/18 runs
+  by category: prayer 100%
+  reasoning language {'none': 18}   replies with Gulf markers 100.0%   foreign-script chars 0
+  failure reasons: 
+
+  per-run detail -> results/rf01/rescore/results/jt02_stage2/api_slice/jt02-ref-google-slice/scored_v3.csv
