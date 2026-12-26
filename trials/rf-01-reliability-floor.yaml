@@ -11,10 +11,10 @@ approved_on: 2026-12-26
 standard: "Job Trial Standard v1.3; part 3 applies v1.4's rule for trials on more than one machine (approved in CSO-ADR-013; its text is published with the findings)"
 label: "الحدّ الأدنى للموثوقية · أرقام فقط / Reliability Floor · numbers only"   # on every artefact
 question_ar: >
-  إذا أعدنا محادثة العيادة نفسها أربع مرات، ففي كم منها ينجح النموذج في المرات الأربع كلّها؟ وكم تتغيّر نتائج
+  إذا أعدنا كل محادثة في العيادة أربع مرات، ففي كم محادثة ينجح النموذج في المرات الأربع كلّها؟ وكم تتغيّر نتائج
   التجربة الثانية بعد تصحيح أخطاء المصحّح الآلي؟
 question: >
-  If the same clinic conversation is run four times, how often does a model succeed in all four? And how much do Job
+  If each clinic conversation is run four times, in how many does a model succeed all four times? And how much do Job
   Trial #2's numbers change once the automatic scorer's known errors are fixed?
 why: >
   A model that succeeds in one run of a conversation can fail the next. Job Trial #2 already shows the gap between
