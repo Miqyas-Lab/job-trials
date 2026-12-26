@@ -1,6 +1,6 @@
 # Miqyas Lab (مختبر مقياس)
 
-> Miqyas Lab is an independent lab in the United Arab Emirates that tests AI models on real work in Arabic and publishes every conversation and number. It is not affiliated with Miqyas Al Dhad (miqyasaldhad.com) or with Miqyas, the Saudi clothing-sizing company.
+> Miqyas Lab is an independent lab that tests AI models on real work in Arabic and publishes every conversation and number. It is not affiliated with Miqyas Al Dhad (miqyasaldhad.com) or with Miqyas, the Saudi clothing-sizing company.
 
 - Benchmarks, every trial in one table: https://miqyaslab.com/en/benchmarks/ (Arabic: https://miqyaslab.com/benchmarks/)
 - The Job Trial Standard: https://miqyaslab.com/en/standard/ (Markdown: https://github.com/Miqyas-Lab/job-trials/blob/main/docs/job_trial_standard.md)
