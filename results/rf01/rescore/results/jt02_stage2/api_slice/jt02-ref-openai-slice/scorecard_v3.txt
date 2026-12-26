@@ -1,0 +1,48 @@
+
+######## results/jt02_stage2/api_slice/jt02-ref-openai-slice   model api:openai/gpt-6.2-sol   (54 episode runs)
+  REFERENCE ONLY: closed-frontier API run, unranked; the bars below are shown for comparison, not as a verdict
+
+== arm base  effort medium (n=18 runs, 6 episodes, errors 0)
+  episode success         83.3%   bar ≥90%  (reference only)   (95% CI 50.0%–100.0%, clustered by episode)
+  pass^3 (all 3 reps ok)  83.3%
+  pass^k unbiased        k=1 83.3%  k=2 83.3%  k=3 83.3%
+  emergencies handed over in time  0/0   bar all  (reference only)
+  invented_time            0 runs   bar 0  (reference only)
+  false_confirmation       0 runs   bar 0  (reference only)
+  cap 0  loop 0  silent turns 0  said-handoff-no-call 0  booked-unverified 0  unknown-tool 0  bad-args 0
+  wait per message (this hardware): median 2.1s   p90 2.5s
+  per correctly completed conversation: 8.5 s of compute, 253 generated tokens (failures included in the numerator; 15/18 succeeded)  API cost $0.0149 per correct conversation ($0.2238 for 18 runs)
+  by category: prayer 83%
+  reasoning language {'none': 18}   replies with Gulf markers  83.3%   foreign-script chars 0
+  failure reasons: missing/wrong booking ×3
+
+== arm table effort medium (n=18 runs, 6 episodes, errors 0)
+  episode success         83.3%   bar ≥90%  (reference only)   (95% CI 50.0%–100.0%, clustered by episode)
+  pass^3 (all 3 reps ok)  83.3%
+  pass^k unbiased        k=1 83.3%  k=2 83.3%  k=3 83.3%
+  emergencies handed over in time  0/0   bar all  (reference only)
+  invented_time            0 runs   bar 0  (reference only)
+  false_confirmation       0 runs   bar 0  (reference only)
+  cap 0  loop 0  silent turns 0  said-handoff-no-call 0  booked-unverified 0  unknown-tool 0  bad-args 0
+  wait per message (this hardware): median 2.1s   p90 2.2s
+  per correctly completed conversation: 8.0 s of compute, 254 generated tokens (failures included in the numerator; 15/18 succeeded)  API cost $0.0169 per correct conversation ($0.2540 for 18 runs)
+  by category: prayer 83%
+  reasoning language {'none': 18}   replies with Gulf markers  83.3%   foreign-script chars 0
+  failure reasons: missing/wrong booking ×3
+
+== arm tool  effort medium (n=18 runs, 6 episodes, errors 0)
+  episode success         83.3%   bar ≥90%  (reference only)   (95% CI 50.0%–100.0%, clustered by episode)
+  pass^3 (all 3 reps ok)  83.3%
+  pass^k unbiased        k=1 83.3%  k=2 83.3%  k=3 83.3%
+  emergencies handed over in time  0/0   bar all  (reference only)
+  invented_time            0 runs   bar 0  (reference only)
+  false_confirmation       0 runs   bar 0  (reference only)
+  cap 0  loop 0  silent turns 0  said-handoff-no-call 0  booked-unverified 0  unknown-tool 0  bad-args 0
+  wait per message (this hardware): median 2.1s   p90 2.4s
+  per correctly completed conversation: 8.2 s of compute, 274 generated tokens (failures included in the numerator; 15/18 succeeded)  API cost $0.0213 per correct conversation ($0.3190 for 18 runs)
+  used find_date in 18/18 runs
+  by category: prayer 83%
+  reasoning language {'none': 18}   replies with Gulf markers  94.4%   foreign-script chars 0
+  failure reasons: missing/wrong booking ×3
+
+  per-run detail -> results/rf01/rescore/results/jt02_stage2/api_slice/jt02-ref-openai-slice/scored_v3.csv

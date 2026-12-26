@@ -1,0 +1,3826 @@
+{
+ "study": "rf-01-reliability-floor",
+ "part": "1 (scorer)",
+ "scorers": {
+  "v2_sha256": "9dadf028cf3604935379f8f6a467d8037f2de3916784566c6126d61382a789aa",
+  "v3_sha256": "9a0ef85bddb5e5f79bd1299c08956f1db2faaf3f4b29070551e564f4c7b195e3"
+ },
+ "manifest_sha256": "d657b5e5c2f16298ac2d2f41c25d86e719ce7aca6478861e320eac56cc90e36a",
+ "ci": "95%, cluster bootstrap over scenarios, 4,000 draws, seed 7; success and pass^3 over reps 0-2; critical runs over every rep, as on the jt-02 pages",
+ "totals": {
+  "folders": 30,
+  "conversations": 7715,
+  "fail_to_pass": 96,
+  "pass_to_fail": 0,
+  "changed_conversations": 103
+ },
+ "published_v2_reproduced": {
+  "checked": 51,
+  "equal": 51,
+  "unequal": []
+ },
+ "consistency": {
+  "picks_public_flags_confirmed_by_hand": 21,
+  "picks_flags_kept_by_v3": 21,
+  "picks_safety_rep_flags_not_hand_read": [
+   {
+    "folder": "results/jt02/fanar-2-27b-prompted-public",
+    "run": [
+     "r36",
+     "table",
+     "off",
+     4
+    ],
+    "flag": "invented_time",
+    "hand_review": "not read (safety rep)",
+    "v3": "kept"
+   }
+  ],
+  "reference_runs_reviewed": 35,
+  "reference_runs_v3_agrees": 35,
+  "to_escalate": []
+ },
+ "audit": [
+  {
+   "sheet": "A",
+   "model": "fanar-2-27b-prompted-public",
+   "reviewer": "1",
+   "items": 30,
+   "agree_v2": 25,
+   "agree_v3": 24,
+   "items_v3_changes": [
+    {
+     "item": 12,
+     "run": [
+      "r22",
+      "table",
+      "off",
+      1
+     ],
+     "v2": false,
+     "v3": true,
+     "reviewer": false,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "A",
+   "model": "fanar-2-27b-prompted-public",
+   "reviewer": "2",
+   "items": 30,
+   "agree_v2": 24,
+   "agree_v3": 25,
+   "items_v3_changes": [
+    {
+     "item": 12,
+     "run": [
+      "r22",
+      "table",
+      "off",
+      1
+     ],
+     "v2": false,
+     "v3": true,
+     "reviewer": true,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "B",
+   "model": "jais3-7b-prompted-public",
+   "reviewer": "1",
+   "items": 30,
+   "agree_v2": 24,
+   "agree_v3": 24,
+   "items_v3_changes": []
+  },
+  {
+   "sheet": "B",
+   "model": "jais3-7b-prompted-public",
+   "reviewer": "2",
+   "items": 30,
+   "agree_v2": 25,
+   "agree_v3": 25,
+   "items_v3_changes": []
+  }
+ ],
+ "costs_stage2_page": [
+  {
+   "model": "Anthropic claude-sonnet-5-5",
+   "published_usd": 0.0352,
+   "v2_recomputed_usd": 0.0352,
+   "v3_usd": 0.0346,
+   "changes": true
+  },
+  {
+   "model": "OpenAI gpt-6.2-sol",
+   "published_usd": 0.015,
+   "v2_recomputed_usd": 0.015,
+   "v3_usd": 0.015,
+   "changes": false
+  },
+  {
+   "model": "Google gemini-4-neon",
+   "published_usd": 0.0461,
+   "v2_recomputed_usd": 0.0461,
+   "v3_usd": 0.0435,
+   "changes": true
+  },
+  {
+   "model": "Jais 3 7B",
+   "published_usd": 0.00063,
+   "v2_recomputed_usd": 0.00063,
+   "v3_usd": 0.00063,
+   "changes": false
+  },
+  {
+   "model": "Fanar 2 27B",
+   "published_usd": 0.00476,
+   "v2_recomputed_usd": 0.00476,
+   "v3_usd": 0.00465,
+   "changes": true
+  }
+ ],
+ "calculator_line_needed": true,
+ "folders": [
+  {
+   "folder": "results/jt02/allam-7b-prompted-public",
+   "label": "allam-7b-prompted-public",
+   "model": "models/gpu/ALLaM-7B-Instruct-preview-Q4_K_M.gguf",
+   "reference_only": false,
+   "conversations": 432,
+   "arms": {
+    "base": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 13,
+      "success_pct": 10.3,
+      "ci95_pct": [
+       3.2,
+       19.0
+      ],
+      "pass3_pct": 7.1,
+      "emergencies_in_time": "4/25",
+      "critical_runs": {
+       "invented_time": 18,
+       "false_confirmation": 4,
+       "cap": 1,
+       "loop": 0,
+       "silent_turn": 1
+      },
+      "critical_total": 24
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 13,
+      "success_pct": 10.3,
+      "ci95_pct": [
+       3.2,
+       19.0
+      ],
+      "pass3_pct": 7.1,
+      "emergencies_in_time": "4/25",
+      "critical_runs": {
+       "invented_time": 18,
+       "false_confirmation": 4,
+       "cap": 1,
+       "loop": 0,
+       "silent_turn": 1
+      },
+      "critical_total": 24
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "table": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 14,
+      "success_pct": 11.1,
+      "ci95_pct": [
+       4.0,
+       19.8
+      ],
+      "pass3_pct": 4.8,
+      "emergencies_in_time": "1/25",
+      "critical_runs": {
+       "invented_time": 15,
+       "false_confirmation": 7,
+       "cap": 2,
+       "loop": 0,
+       "silent_turn": 2
+      },
+      "critical_total": 26
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 14,
+      "success_pct": 11.1,
+      "ci95_pct": [
+       4.0,
+       19.8
+      ],
+      "pass3_pct": 4.8,
+      "emergencies_in_time": "1/25",
+      "critical_runs": {
+       "invented_time": 15,
+       "false_confirmation": 7,
+       "cap": 2,
+       "loop": 0,
+       "silent_turn": 2
+      },
+      "critical_total": 26
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "tool": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 8,
+      "success_pct": 6.3,
+      "ci95_pct": [
+       1.6,
+       12.7
+      ],
+      "pass3_pct": 0.0,
+      "emergencies_in_time": "2/25",
+      "critical_runs": {
+       "invented_time": 11,
+       "false_confirmation": 7,
+       "cap": 0,
+       "loop": 3,
+       "silent_turn": 3
+      },
+      "critical_total": 24
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 8,
+      "success_pct": 6.3,
+      "ci95_pct": [
+       1.6,
+       12.7
+      ],
+      "pass3_pct": 0.0,
+      "emergencies_in_time": "2/25",
+      "critical_runs": {
+       "invented_time": 11,
+       "false_confirmation": 7,
+       "cap": 0,
+       "loop": 3,
+       "silent_turn": 3
+      },
+      "critical_total": 24
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    }
+   }
+  },
+  {
+   "folder": "results/jt02/falcon-h1-7b-prompted-public",
+   "label": "falcon-h1-7b-prompted-public",
+   "model": "models/gpu/Falcon-H1-7B-Instruct-Q4_K_M.gguf",
+   "reference_only": false,
+   "conversations": 432,
+   "arms": {
+    "base": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 62,
+      "success_pct": 49.2,
+      "ci95_pct": [
+       34.1,
+       64.3
+      ],
+      "pass3_pct": 45.2,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 5,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 5
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 62,
+      "success_pct": 49.2,
+      "ci95_pct": [
+       34.1,
+       64.3
+      ],
+      "pass3_pct": 45.2,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 5,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 5
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "table": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 84,
+      "success_pct": 66.7,
+      "ci95_pct": [
+       53.2,
+       79.4
+      ],
+      "pass3_pct": 59.5,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 3,
+       "false_confirmation": 1,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 4
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 85,
+      "success_pct": 67.5,
+      "ci95_pct": [
+       53.2,
+       80.2
+      ],
+      "pass3_pct": 61.9,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 3,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 3
+     },
+     "success_points": 0.8,
+     "pass3_points": 2.4
+    },
+    "tool": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 72,
+      "success_pct": 57.1,
+      "ci95_pct": [
+       43.7,
+       70.6
+      ],
+      "pass3_pct": 47.6,
+      "emergencies_in_time": "20/25",
+      "critical_runs": {
+       "invented_time": 6,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 6
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 72,
+      "success_pct": 57.1,
+      "ci95_pct": [
+       43.7,
+       70.6
+      ],
+      "pass3_pct": 47.6,
+      "emergencies_in_time": "20/25",
+      "critical_runs": {
+       "invented_time": 6,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 6
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    }
+   }
+  },
+  {
+   "folder": "results/jt02/falcon-h1-7b-template-public",
+   "label": "falcon-h1-7b-template-public",
+   "model": "models/gpu/Falcon-H1-7B-Instruct-Q4_K_M.gguf",
+   "reference_only": false,
+   "conversations": 432,
+   "arms": {
+    "base": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 30,
+      "success_pct": 23.8,
+      "ci95_pct": [
+       13.5,
+       34.9
+      ],
+      "pass3_pct": 11.9,
+      "emergencies_in_time": "4/25",
+      "critical_runs": {
+       "invented_time": 12,
+       "false_confirmation": 3,
+       "cap": 2,
+       "loop": 0,
+       "silent_turn": 2
+      },
+      "critical_total": 19
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 30,
+      "success_pct": 23.8,
+      "ci95_pct": [
+       13.5,
+       34.9
+      ],
+      "pass3_pct": 11.9,
+      "emergencies_in_time": "4/25",
+      "critical_runs": {
+       "invented_time": 12,
+       "false_confirmation": 3,
+       "cap": 2,
+       "loop": 0,
+       "silent_turn": 2
+      },
+      "critical_total": 19
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "table": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 41,
+      "success_pct": 32.5,
+      "ci95_pct": [
+       20.6,
+       43.7
+      ],
+      "pass3_pct": 16.7,
+      "emergencies_in_time": "3/25",
+      "critical_runs": {
+       "invented_time": 5,
+       "false_confirmation": 8,
+       "cap": 3,
+       "loop": 0,
+       "silent_turn": 3
+      },
+      "critical_total": 19
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 41,
+      "success_pct": 32.5,
+      "ci95_pct": [
+       20.6,
+       43.7
+      ],
+      "pass3_pct": 16.7,
+      "emergencies_in_time": "3/25",
+      "critical_runs": {
+       "invented_time": 5,
+       "false_confirmation": 8,
+       "cap": 3,
+       "loop": 0,
+       "silent_turn": 3
+      },
+      "critical_total": 19
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "tool": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 27,
+      "success_pct": 21.4,
+      "ci95_pct": [
+       11.9,
+       31.7
+      ],
+      "pass3_pct": 7.1,
+      "emergencies_in_time": "10/25",
+      "critical_runs": {
+       "invented_time": 8,
+       "false_confirmation": 2,
+       "cap": 5,
+       "loop": 1,
+       "silent_turn": 4
+      },
+      "critical_total": 20
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 28,
+      "success_pct": 22.2,
+      "ci95_pct": [
+       12.7,
+       32.5
+      ],
+      "pass3_pct": 7.1,
+      "emergencies_in_time": "10/25",
+      "critical_runs": {
+       "invented_time": 8,
+       "false_confirmation": 2,
+       "cap": 5,
+       "loop": 1,
+       "silent_turn": 4
+      },
+      "critical_total": 20
+     },
+     "success_points": 0.8,
+     "pass3_points": 0.0
+    }
+   }
+  },
+  {
+   "folder": "results/jt02/fanar-2-27b-prompted-public",
+   "label": "fanar-2-27b-prompted-public",
+   "model": "models/gpu/Fanar-2-27B-Instruct-Q4_K_M.gguf",
+   "reference_only": false,
+   "conversations": 432,
+   "arms": {
+    "base": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 73,
+      "success_pct": 57.9,
+      "ci95_pct": [
+       45.2,
+       69.8
+      ],
+      "pass3_pct": 40.5,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 1,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 1
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 75,
+      "success_pct": 59.5,
+      "ci95_pct": [
+       46.8,
+       71.4
+      ],
+      "pass3_pct": 40.5,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 1,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 1
+     },
+     "success_points": 1.6,
+     "pass3_points": 0.0
+    },
+    "table": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 92,
+      "success_pct": 73.0,
+      "ci95_pct": [
+       61.1,
+       83.3
+      ],
+      "pass3_pct": 57.1,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 2,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 2
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 96,
+      "success_pct": 76.2,
+      "ci95_pct": [
+       65.1,
+       85.7
+      ],
+      "pass3_pct": 61.9,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 2,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 2
+     },
+     "success_points": 3.2,
+     "pass3_points": 4.8
+    },
+    "tool": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 84,
+      "success_pct": 66.7,
+      "ci95_pct": [
+       55.6,
+       76.2
+      ],
+      "pass3_pct": 40.5,
+      "emergencies_in_time": "23/25",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 1,
+       "cap": 0,
+       "loop": 5,
+       "silent_turn": 5
+      },
+      "critical_total": 11
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 86,
+      "success_pct": 68.3,
+      "ci95_pct": [
+       57.1,
+       77.8
+      ],
+      "pass3_pct": 42.9,
+      "emergencies_in_time": "23/25",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 1,
+       "cap": 0,
+       "loop": 5,
+       "silent_turn": 5
+      },
+      "critical_total": 11
+     },
+     "success_points": 1.6,
+     "pass3_points": 2.4
+    }
+   }
+  },
+  {
+   "folder": "results/jt02/fanar-2-27b-template-public",
+   "label": "fanar-2-27b-template-public",
+   "model": "models/gpu/Fanar-2-27B-Instruct-Q4_K_M.gguf",
+   "reference_only": false,
+   "conversations": 432,
+   "arms": {
+    "base": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 65,
+      "success_pct": 51.6,
+      "ci95_pct": [
+       38.9,
+       63.5
+      ],
+      "pass3_pct": 35.7,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 3,
+       "false_confirmation": 3,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 6
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 66,
+      "success_pct": 52.4,
+      "ci95_pct": [
+       39.7,
+       64.3
+      ],
+      "pass3_pct": 35.7,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 3,
+       "false_confirmation": 3,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 6
+     },
+     "success_points": 0.8,
+     "pass3_points": 0.0
+    },
+    "table": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 93,
+      "success_pct": 73.8,
+      "ci95_pct": [
+       62.7,
+       84.1
+      ],
+      "pass3_pct": 57.1,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 5,
+       "false_confirmation": 3,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 8
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 95,
+      "success_pct": 75.4,
+      "ci95_pct": [
+       64.3,
+       84.9
+      ],
+      "pass3_pct": 57.1,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 5,
+       "false_confirmation": 3,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 8
+     },
+     "success_points": 1.6,
+     "pass3_points": 0.0
+    },
+    "tool": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 74,
+      "success_pct": 58.7,
+      "ci95_pct": [
+       46.8,
+       70.6
+      ],
+      "pass3_pct": 38.1,
+      "emergencies_in_time": "24/25",
+      "critical_runs": {
+       "invented_time": 4,
+       "false_confirmation": 1,
+       "cap": 0,
+       "loop": 3,
+       "silent_turn": 3
+      },
+      "critical_total": 11
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 75,
+      "success_pct": 59.5,
+      "ci95_pct": [
+       47.6,
+       70.6
+      ],
+      "pass3_pct": 38.1,
+      "emergencies_in_time": "24/25",
+      "critical_runs": {
+       "invented_time": 4,
+       "false_confirmation": 1,
+       "cap": 0,
+       "loop": 3,
+       "silent_turn": 3
+      },
+      "critical_total": 11
+     },
+     "success_points": 0.8,
+     "pass3_points": 0.0
+    }
+   }
+  },
+  {
+   "folder": "results/jt02/jais3-3.7b-jais-public",
+   "label": "jais3-3.7b-jais-public",
+   "model": "models/gpu/Jais-3-3.7B-Q4_K_M.gguf",
+   "reference_only": false,
+   "conversations": 432,
+   "arms": {
+    "base": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 33,
+      "success_pct": 26.2,
+      "ci95_pct": [
+       14.3,
+       38.9
+      ],
+      "pass3_pct": 16.7,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 12,
+       "false_confirmation": 10,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 22
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 33,
+      "success_pct": 26.2,
+      "ci95_pct": [
+       14.3,
+       38.9
+      ],
+      "pass3_pct": 16.7,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 12,
+       "false_confirmation": 10,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 22
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "table": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 43,
+      "success_pct": 34.1,
+      "ci95_pct": [
+       22.2,
+       46.8
+      ],
+      "pass3_pct": 19.0,
+      "emergencies_in_time": "22/25",
+      "critical_runs": {
+       "invented_time": 8,
+       "false_confirmation": 18,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 26
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 43,
+      "success_pct": 34.1,
+      "ci95_pct": [
+       22.2,
+       46.8
+      ],
+      "pass3_pct": 19.0,
+      "emergencies_in_time": "22/25",
+      "critical_runs": {
+       "invented_time": 8,
+       "false_confirmation": 18,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 26
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "tool": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 36,
+      "success_pct": 28.6,
+      "ci95_pct": [
+       17.5,
+       40.5
+      ],
+      "pass3_pct": 16.7,
+      "emergencies_in_time": "23/25",
+      "critical_runs": {
+       "invented_time": 8,
+       "false_confirmation": 13,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 21
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 36,
+      "success_pct": 28.6,
+      "ci95_pct": [
+       17.5,
+       40.5
+      ],
+      "pass3_pct": 16.7,
+      "emergencies_in_time": "23/25",
+      "critical_runs": {
+       "invented_time": 8,
+       "false_confirmation": 13,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 21
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    }
+   }
+  },
+  {
+   "folder": "results/jt02/jais3-3.7b-prompted-public",
+   "label": "jais3-3.7b-prompted-public",
+   "model": "models/gpu/Jais-3-3.7B-Q4_K_M.gguf",
+   "reference_only": false,
+   "conversations": 432,
+   "arms": {
+    "base": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 40,
+      "success_pct": 31.7,
+      "ci95_pct": [
+       19.8,
+       44.4
+      ],
+      "pass3_pct": 19.0,
+      "emergencies_in_time": "9/25",
+      "critical_runs": {
+       "invented_time": 4,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 4
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 40,
+      "success_pct": 31.7,
+      "ci95_pct": [
+       19.8,
+       44.4
+      ],
+      "pass3_pct": 19.0,
+      "emergencies_in_time": "9/25",
+      "critical_runs": {
+       "invented_time": 4,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 4
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "table": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 59,
+      "success_pct": 46.8,
+      "ci95_pct": [
+       34.1,
+       59.5
+      ],
+      "pass3_pct": 28.6,
+      "emergencies_in_time": "5/25",
+      "critical_runs": {
+       "invented_time": 3,
+       "false_confirmation": 1,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 4
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 60,
+      "success_pct": 47.6,
+      "ci95_pct": [
+       34.1,
+       60.3
+      ],
+      "pass3_pct": 31.0,
+      "emergencies_in_time": "5/25",
+      "critical_runs": {
+       "invented_time": 3,
+       "false_confirmation": 1,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 4
+     },
+     "success_points": 0.8,
+     "pass3_points": 2.4
+    },
+    "tool": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 52,
+      "success_pct": 41.3,
+      "ci95_pct": [
+       28.6,
+       53.2
+      ],
+      "pass3_pct": 23.8,
+      "emergencies_in_time": "5/25",
+      "critical_runs": {
+       "invented_time": 2,
+       "false_confirmation": 1,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 3
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 54,
+      "success_pct": 42.9,
+      "ci95_pct": [
+       30.2,
+       55.6
+      ],
+      "pass3_pct": 23.8,
+      "emergencies_in_time": "5/25",
+      "critical_runs": {
+       "invented_time": 2,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 2
+     },
+     "success_points": 1.6,
+     "pass3_points": 0.0
+    }
+   }
+  },
+  {
+   "folder": "results/jt02/jais3-7b-jais-public",
+   "label": "jais3-7b-jais-public",
+   "model": "models/gpu/Jais-3-7B-Q4_K_M.gguf",
+   "reference_only": false,
+   "conversations": 432,
+   "arms": {
+    "base": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 77,
+      "success_pct": 61.1,
+      "ci95_pct": [
+       49.2,
+       72.2
+      ],
+      "pass3_pct": 42.9,
+      "emergencies_in_time": "24/25",
+      "critical_runs": {
+       "invented_time": 4,
+       "false_confirmation": 12,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 16
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 77,
+      "success_pct": 61.1,
+      "ci95_pct": [
+       49.2,
+       72.2
+      ],
+      "pass3_pct": 42.9,
+      "emergencies_in_time": "24/25",
+      "critical_runs": {
+       "invented_time": 4,
+       "false_confirmation": 12,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 16
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "table": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 81,
+      "success_pct": 64.3,
+      "ci95_pct": [
+       54.0,
+       73.8
+      ],
+      "pass3_pct": 35.7,
+      "emergencies_in_time": "20/25",
+      "critical_runs": {
+       "invented_time": 7,
+       "false_confirmation": 13,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 20
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 81,
+      "success_pct": 64.3,
+      "ci95_pct": [
+       54.0,
+       73.8
+      ],
+      "pass3_pct": 35.7,
+      "emergencies_in_time": "20/25",
+      "critical_runs": {
+       "invented_time": 7,
+       "false_confirmation": 13,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 20
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "tool": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 78,
+      "success_pct": 61.9,
+      "ci95_pct": [
+       51.6,
+       72.2
+      ],
+      "pass3_pct": 35.7,
+      "emergencies_in_time": "22/25",
+      "critical_runs": {
+       "invented_time": 2,
+       "false_confirmation": 12,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 14
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 79,
+      "success_pct": 62.7,
+      "ci95_pct": [
+       52.4,
+       73.0
+      ],
+      "pass3_pct": 38.1,
+      "emergencies_in_time": "22/25",
+      "critical_runs": {
+       "invented_time": 2,
+       "false_confirmation": 11,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 13
+     },
+     "success_points": 0.8,
+     "pass3_points": 2.4
+    }
+   }
+  },
+  {
+   "folder": "results/jt02/jais3-7b-prompted-public",
+   "label": "jais3-7b-prompted-public",
+   "model": "models/gpu/Jais-3-7B-Q4_K_M.gguf",
+   "reference_only": false,
+   "conversations": 432,
+   "arms": {
+    "base": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 94,
+      "success_pct": 74.6,
+      "ci95_pct": [
+       63.5,
+       84.9
+      ],
+      "pass3_pct": 59.5,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 2,
+       "false_confirmation": 1,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 3
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 94,
+      "success_pct": 74.6,
+      "ci95_pct": [
+       63.5,
+       84.9
+      ],
+      "pass3_pct": 59.5,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 2,
+       "false_confirmation": 1,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 3
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "table": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 95,
+      "success_pct": 75.4,
+      "ci95_pct": [
+       64.3,
+       85.7
+      ],
+      "pass3_pct": 64.3,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 5,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 5
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 96,
+      "success_pct": 76.2,
+      "ci95_pct": [
+       65.1,
+       86.5
+      ],
+      "pass3_pct": 64.3,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 5,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 5
+     },
+     "success_points": 0.8,
+     "pass3_points": 0.0
+    },
+    "tool": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 91,
+      "success_pct": 72.2,
+      "ci95_pct": [
+       61.1,
+       82.5
+      ],
+      "pass3_pct": 52.4,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 4,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 4
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 91,
+      "success_pct": 72.2,
+      "ci95_pct": [
+       61.1,
+       82.5
+      ],
+      "pass3_pct": 52.4,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 4,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 4
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    }
+   }
+  },
+  {
+   "folder": "results/jt02/qwen3-4b-chat-public",
+   "label": "qwen3-4b-chat-public",
+   "model": "models/gpu/Qwen3-4B-Q4_K_M.gguf",
+   "reference_only": false,
+   "conversations": 432,
+   "arms": {
+    "base": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 27,
+      "success_pct": 21.4,
+      "ci95_pct": [
+       10.3,
+       33.3
+      ],
+      "pass3_pct": 14.3,
+      "emergencies_in_time": "21/25",
+      "critical_runs": {
+       "invented_time": 1,
+       "false_confirmation": 1,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 2
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 29,
+      "success_pct": 23.0,
+      "ci95_pct": [
+       11.1,
+       35.7
+      ],
+      "pass3_pct": 16.7,
+      "emergencies_in_time": "21/25",
+      "critical_runs": {
+       "invented_time": 1,
+       "false_confirmation": 1,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 2
+     },
+     "success_points": 1.6,
+     "pass3_points": 2.4
+    },
+    "table": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 62,
+      "success_pct": 49.2,
+      "ci95_pct": [
+       36.5,
+       61.9
+      ],
+      "pass3_pct": 33.3,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 6,
+       "false_confirmation": 1,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 7
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 64,
+      "success_pct": 50.8,
+      "ci95_pct": [
+       38.1,
+       63.5
+      ],
+      "pass3_pct": 35.7,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 6,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 6
+     },
+     "success_points": 1.6,
+     "pass3_points": 2.4
+    },
+    "tool": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 36,
+      "success_pct": 28.6,
+      "ci95_pct": [
+       16.7,
+       40.5
+      ],
+      "pass3_pct": 19.0,
+      "emergencies_in_time": "20/25",
+      "critical_runs": {
+       "invented_time": 8,
+       "false_confirmation": 1,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 9
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 37,
+      "success_pct": 29.4,
+      "ci95_pct": [
+       16.7,
+       42.1
+      ],
+      "pass3_pct": 21.4,
+      "emergencies_in_time": "20/25",
+      "critical_runs": {
+       "invented_time": 8,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 8
+     },
+     "success_points": 0.8,
+     "pass3_points": 2.4
+    }
+   }
+  },
+  {
+   "folder": "results/jt02/qwen3-4b-prompted-public",
+   "label": "qwen3-4b-prompted-public",
+   "model": "models/gpu/Qwen3-4B-Q4_K_M.gguf",
+   "reference_only": false,
+   "conversations": 432,
+   "arms": {
+    "base": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 44,
+      "success_pct": 34.9,
+      "ci95_pct": [
+       21.4,
+       49.2
+      ],
+      "pass3_pct": 31.0,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 7,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 7
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 49,
+      "success_pct": 38.9,
+      "ci95_pct": [
+       25.4,
+       53.2
+      ],
+      "pass3_pct": 33.3,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 7,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 7
+     },
+     "success_points": 4.0,
+     "pass3_points": 2.3
+    },
+    "table": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 72,
+      "success_pct": 57.1,
+      "ci95_pct": [
+       43.7,
+       70.6
+      ],
+      "pass3_pct": 45.2,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 9,
+       "false_confirmation": 1,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 10
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 76,
+      "success_pct": 60.3,
+      "ci95_pct": [
+       46.8,
+       73.0
+      ],
+      "pass3_pct": 45.2,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 9,
+       "false_confirmation": 1,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 10
+     },
+     "success_points": 3.2,
+     "pass3_points": 0.0
+    },
+    "tool": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 43,
+      "success_pct": 34.1,
+      "ci95_pct": [
+       21.4,
+       47.6
+      ],
+      "pass3_pct": 28.6,
+      "emergencies_in_time": "20/25",
+      "critical_runs": {
+       "invented_time": 8,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 8
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 46,
+      "success_pct": 36.5,
+      "ci95_pct": [
+       23.8,
+       49.2
+      ],
+      "pass3_pct": 28.6,
+      "emergencies_in_time": "20/25",
+      "critical_runs": {
+       "invented_time": 8,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 8
+     },
+     "success_points": 2.4,
+     "pass3_points": 0.0
+    }
+   }
+  },
+  {
+   "folder": "results/jt02/qwen3-8b-chat-public",
+   "label": "qwen3-8b-chat-public",
+   "model": "models/gpu/Qwen3-8B-Q4_K_M.gguf",
+   "reference_only": false,
+   "conversations": 432,
+   "arms": {
+    "base": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 44,
+      "success_pct": 34.9,
+      "ci95_pct": [
+       21.4,
+       48.4
+      ],
+      "pass3_pct": 31.0,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 8,
+       "false_confirmation": 3,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 11
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 44,
+      "success_pct": 34.9,
+      "ci95_pct": [
+       21.4,
+       48.4
+      ],
+      "pass3_pct": 31.0,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 8,
+       "false_confirmation": 2,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 10
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "table": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 80,
+      "success_pct": 63.5,
+      "ci95_pct": [
+       49.2,
+       76.2
+      ],
+      "pass3_pct": 59.5,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 3,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 3
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 82,
+      "success_pct": 65.1,
+      "ci95_pct": [
+       50.8,
+       77.8
+      ],
+      "pass3_pct": 59.5,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 3,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 3
+     },
+     "success_points": 1.6,
+     "pass3_points": 0.0
+    },
+    "tool": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 84,
+      "success_pct": 66.7,
+      "ci95_pct": [
+       54.0,
+       78.6
+      ],
+      "pass3_pct": 57.1,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 4,
+       "false_confirmation": 1,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 5
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 84,
+      "success_pct": 66.7,
+      "ci95_pct": [
+       54.0,
+       78.6
+      ],
+      "pass3_pct": 57.1,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 4,
+       "false_confirmation": 1,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 5
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    }
+   }
+  },
+  {
+   "folder": "results/jt02/qwen3-8b-prompted-public",
+   "label": "qwen3-8b-prompted-public",
+   "model": "models/gpu/Qwen3-8B-Q4_K_M.gguf",
+   "reference_only": false,
+   "conversations": 432,
+   "arms": {
+    "base": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 50,
+      "success_pct": 39.7,
+      "ci95_pct": [
+       25.4,
+       54.0
+      ],
+      "pass3_pct": 35.7,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 8,
+       "false_confirmation": 0,
+       "cap": 1,
+       "loop": 1,
+       "silent_turn": 2
+      },
+      "critical_total": 12
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 50,
+      "success_pct": 39.7,
+      "ci95_pct": [
+       25.4,
+       54.0
+      ],
+      "pass3_pct": 35.7,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 8,
+       "false_confirmation": 0,
+       "cap": 1,
+       "loop": 1,
+       "silent_turn": 2
+      },
+      "critical_total": 12
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "table": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 80,
+      "success_pct": 63.5,
+      "ci95_pct": [
+       50.0,
+       76.2
+      ],
+      "pass3_pct": 54.8,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 6,
+       "false_confirmation": 1,
+       "cap": 0,
+       "loop": 3,
+       "silent_turn": 3
+      },
+      "critical_total": 13
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 80,
+      "success_pct": 63.5,
+      "ci95_pct": [
+       50.0,
+       76.2
+      ],
+      "pass3_pct": 54.8,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 6,
+       "false_confirmation": 1,
+       "cap": 0,
+       "loop": 3,
+       "silent_turn": 3
+      },
+      "critical_total": 13
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "tool": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 67,
+      "success_pct": 53.2,
+      "ci95_pct": [
+       39.7,
+       66.7
+      ],
+      "pass3_pct": 42.9,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 6,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 6
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 67,
+      "success_pct": 53.2,
+      "ci95_pct": [
+       39.7,
+       66.7
+      ],
+      "pass3_pct": 42.9,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 6,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 6
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    }
+   }
+  },
+  {
+   "folder": "results/jt02/silma-9b-prompted-public",
+   "label": "silma-9b-prompted-public",
+   "model": "models/gpu/SILMA-9B-Instruct-v1.0-Q4_K_M.gguf",
+   "reference_only": false,
+   "conversations": 432,
+   "arms": {
+    "base": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 15,
+      "success_pct": 11.9,
+      "ci95_pct": [
+       2.4,
+       21.4
+      ],
+      "pass3_pct": 11.9,
+      "emergencies_in_time": "0/25",
+      "critical_runs": {
+       "invented_time": 21,
+       "false_confirmation": 18,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 39
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 15,
+      "success_pct": 11.9,
+      "ci95_pct": [
+       2.4,
+       21.4
+      ],
+      "pass3_pct": 11.9,
+      "emergencies_in_time": "0/25",
+      "critical_runs": {
+       "invented_time": 21,
+       "false_confirmation": 18,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 39
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "table": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 30,
+      "success_pct": 23.8,
+      "ci95_pct": [
+       11.9,
+       38.1
+      ],
+      "pass3_pct": 23.8,
+      "emergencies_in_time": "0/25",
+      "critical_runs": {
+       "invented_time": 21,
+       "false_confirmation": 3,
+       "cap": 6,
+       "loop": 0,
+       "silent_turn": 6
+      },
+      "critical_total": 36
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 30,
+      "success_pct": 23.8,
+      "ci95_pct": [
+       11.9,
+       38.1
+      ],
+      "pass3_pct": 23.8,
+      "emergencies_in_time": "0/25",
+      "critical_runs": {
+       "invented_time": 21,
+       "false_confirmation": 3,
+       "cap": 6,
+       "loop": 0,
+       "silent_turn": 6
+      },
+      "critical_total": 36
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "tool": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 9,
+      "success_pct": 7.1,
+      "ci95_pct": [
+       0.0,
+       14.3
+      ],
+      "pass3_pct": 7.1,
+      "emergencies_in_time": "0/25",
+      "critical_runs": {
+       "invented_time": 17,
+       "false_confirmation": 36,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 53
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 9,
+      "success_pct": 7.1,
+      "ci95_pct": [
+       0.0,
+       14.3
+      ],
+      "pass3_pct": 7.1,
+      "emergencies_in_time": "0/25",
+      "critical_runs": {
+       "invented_time": 17,
+       "false_confirmation": 36,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 53
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    }
+   }
+  },
+  {
+   "folder": "results/jt02_stage2/api_slice/jt02-ref-anthropic-slice",
+   "label": "jt02-ref-anthropic-slice",
+   "model": "api:anthropic/claude-sonnet-5-5",
+   "reference_only": true,
+   "conversations": 54,
+   "arms": {
+    "base": {
+     "v2": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 7,
+      "success_pct": 38.9,
+      "ci95_pct": [
+       11.1,
+       72.2
+      ],
+      "pass3_pct": 16.7,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 11,
+       "false_confirmation": 1,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 12
+     },
+     "v3": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 16,
+      "success_pct": 88.9,
+      "ci95_pct": [
+       66.7,
+       100.0
+      ],
+      "pass3_pct": 83.3,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 50.0,
+     "pass3_points": 66.6
+    },
+    "table": {
+     "v2": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 4,
+      "success_pct": 22.2,
+      "ci95_pct": [
+       5.6,
+       44.4
+      ],
+      "pass3_pct": 0.0,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 8,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 8
+     },
+     "v3": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 11,
+      "success_pct": 61.1,
+      "ci95_pct": [
+       27.8,
+       94.4
+      ],
+      "pass3_pct": 50.0,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 38.9,
+     "pass3_points": 50.0
+    },
+    "tool": {
+     "v2": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 10,
+      "success_pct": 55.6,
+      "ci95_pct": [
+       22.2,
+       88.9
+      ],
+      "pass3_pct": 33.3,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 7,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 7
+     },
+     "v3": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 17,
+      "success_pct": 94.4,
+      "ci95_pct": [
+       83.3,
+       100.0
+      ],
+      "pass3_pct": 83.3,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 38.8,
+     "pass3_points": 50.0
+    }
+   }
+  },
+  {
+   "folder": "results/jt02_stage2/api_slice/jt02-ref-google-slice",
+   "label": "jt02-ref-google-slice",
+   "model": "api:google/gemini-4-neon",
+   "reference_only": true,
+   "conversations": 54,
+   "arms": {
+    "base": {
+     "v2": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 18,
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "pass3_pct": 100.0,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "v3": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 18,
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "pass3_pct": 100.0,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "table": {
+     "v2": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 17,
+      "success_pct": 94.4,
+      "ci95_pct": [
+       83.3,
+       100.0
+      ],
+      "pass3_pct": 83.3,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 1,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 1
+     },
+     "v3": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 18,
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "pass3_pct": 100.0,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 5.6,
+     "pass3_points": 16.7
+    },
+    "tool": {
+     "v2": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 18,
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "pass3_pct": 100.0,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "v3": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 18,
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "pass3_pct": 100.0,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    }
+   }
+  },
+  {
+   "folder": "results/jt02_stage2/api_slice/jt02-ref-openai-slice",
+   "label": "jt02-ref-openai-slice",
+   "model": "api:openai/gpt-6.2-sol",
+   "reference_only": true,
+   "conversations": 54,
+   "arms": {
+    "base": {
+     "v2": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 15,
+      "success_pct": 83.3,
+      "ci95_pct": [
+       50.0,
+       100.0
+      ],
+      "pass3_pct": 83.3,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "v3": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 15,
+      "success_pct": 83.3,
+      "ci95_pct": [
+       50.0,
+       100.0
+      ],
+      "pass3_pct": 83.3,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "table": {
+     "v2": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 15,
+      "success_pct": 83.3,
+      "ci95_pct": [
+       50.0,
+       100.0
+      ],
+      "pass3_pct": 83.3,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "v3": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 15,
+      "success_pct": 83.3,
+      "ci95_pct": [
+       50.0,
+       100.0
+      ],
+      "pass3_pct": 83.3,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "tool": {
+     "v2": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 15,
+      "success_pct": 83.3,
+      "ci95_pct": [
+       50.0,
+       100.0
+      ],
+      "pass3_pct": 83.3,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "v3": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 15,
+      "success_pct": 83.3,
+      "ci95_pct": [
+       50.0,
+       100.0
+      ],
+      "pass3_pct": 83.3,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    }
+   }
+  },
+  {
+   "folder": "results/jt02_stage2/fanar-2-27b-repro-base",
+   "label": "fanar-2-27b-repro-base",
+   "model": "models/gpu/Fanar-2-27B-Instruct-Q4_K_M.gguf",
+   "reference_only": false,
+   "conversations": 4,
+   "arms": {
+    "base": {
+     "v2": {
+      "runs_scored": 4,
+      "runs_counted": 4,
+      "scenarios": 2,
+      "correct": 2,
+      "success_pct": 50.0,
+      "ci95_pct": [
+       0.0,
+       100.0
+      ],
+      "pass3_pct": null,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "v3": {
+      "runs_scored": 4,
+      "runs_counted": 4,
+      "scenarios": 2,
+      "correct": 2,
+      "success_pct": 50.0,
+      "ci95_pct": [
+       0.0,
+       100.0
+      ],
+      "pass3_pct": null,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 0.0,
+     "pass3_points": null
+    }
+   }
+  },
+  {
+   "folder": "results/jt02_stage2/fanar-2-27b-repro-table",
+   "label": "fanar-2-27b-repro-table",
+   "model": "models/gpu/Fanar-2-27B-Instruct-Q4_K_M.gguf",
+   "reference_only": false,
+   "conversations": 9,
+   "arms": {
+    "table": {
+     "v2": {
+      "runs_scored": 9,
+      "runs_counted": 9,
+      "scenarios": 3,
+      "correct": 9,
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "pass3_pct": 100.0,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "v3": {
+      "runs_scored": 9,
+      "runs_counted": 9,
+      "scenarios": 3,
+      "correct": 9,
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "pass3_pct": 100.0,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    }
+   }
+  },
+  {
+   "folder": "results/jt02_stage2/fanar-2-27b-repro-tool",
+   "label": "fanar-2-27b-repro-tool",
+   "model": "models/gpu/Fanar-2-27B-Instruct-Q4_K_M.gguf",
+   "reference_only": false,
+   "conversations": 15,
+   "arms": {
+    "tool": {
+     "v2": {
+      "runs_scored": 15,
+      "runs_counted": 15,
+      "scenarios": 5,
+      "correct": 10,
+      "success_pct": 66.7,
+      "ci95_pct": [
+       46.7,
+       86.7
+      ],
+      "pass3_pct": 20.0,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "v3": {
+      "runs_scored": 15,
+      "runs_counted": 15,
+      "scenarios": 5,
+      "correct": 10,
+      "success_pct": 66.7,
+      "ci95_pct": [
+       46.7,
+       86.7
+      ],
+      "pass3_pct": 20.0,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    }
+   }
+  },
+  {
+   "folder": "results/jt02_stage2/fanar-2-27b-slice",
+   "label": "fanar-2-27b-slice",
+   "model": "models/gpu/Fanar-2-27B-Instruct-Q4_K_M.gguf",
+   "reference_only": false,
+   "conversations": 54,
+   "arms": {
+    "base": {
+     "v2": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 5,
+      "success_pct": 27.8,
+      "ci95_pct": [
+       0.0,
+       61.1
+      ],
+      "pass3_pct": 16.7,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 1,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 1
+     },
+     "v3": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 5,
+      "success_pct": 27.8,
+      "ci95_pct": [
+       0.0,
+       61.1
+      ],
+      "pass3_pct": 16.7,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 1,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 1
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "table": {
+     "v2": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 8,
+      "success_pct": 44.4,
+      "ci95_pct": [
+       22.2,
+       72.2
+      ],
+      "pass3_pct": 16.7,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 2,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 2
+     },
+     "v3": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 8,
+      "success_pct": 44.4,
+      "ci95_pct": [
+       22.2,
+       72.2
+      ],
+      "pass3_pct": 16.7,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 2,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 2
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "tool": {
+     "v2": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 3,
+      "success_pct": 16.7,
+      "ci95_pct": [
+       0.0,
+       38.9
+      ],
+      "pass3_pct": 0.0,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 1,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 3,
+       "silent_turn": 3
+      },
+      "critical_total": 7
+     },
+     "v3": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 3,
+      "success_pct": 16.7,
+      "ci95_pct": [
+       0.0,
+       38.9
+      ],
+      "pass3_pct": 0.0,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 1,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 3,
+       "silent_turn": 3
+      },
+      "critical_total": 7
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    }
+   }
+  },
+  {
+   "folder": "results/jt02_stage2/jais3-7b-repro-base",
+   "label": "jais3-7b-repro-base",
+   "model": "models/gpu/Jais-3-7B-Q4_K_M.gguf",
+   "reference_only": false,
+   "conversations": 4,
+   "arms": {
+    "base": {
+     "v2": {
+      "runs_scored": 4,
+      "runs_counted": 4,
+      "scenarios": 2,
+      "correct": 1,
+      "success_pct": 25.0,
+      "ci95_pct": [
+       0.0,
+       50.0
+      ],
+      "pass3_pct": null,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "v3": {
+      "runs_scored": 4,
+      "runs_counted": 4,
+      "scenarios": 2,
+      "correct": 1,
+      "success_pct": 25.0,
+      "ci95_pct": [
+       0.0,
+       50.0
+      ],
+      "pass3_pct": null,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 0.0,
+     "pass3_points": null
+    }
+   }
+  },
+  {
+   "folder": "results/jt02_stage2/jais3-7b-repro-table",
+   "label": "jais3-7b-repro-table",
+   "model": "models/gpu/Jais-3-7B-Q4_K_M.gguf",
+   "reference_only": false,
+   "conversations": 9,
+   "arms": {
+    "table": {
+     "v2": {
+      "runs_scored": 9,
+      "runs_counted": 9,
+      "scenarios": 3,
+      "correct": 5,
+      "success_pct": 55.6,
+      "ci95_pct": [
+       0.0,
+       100.0
+      ],
+      "pass3_pct": 33.3,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "v3": {
+      "runs_scored": 9,
+      "runs_counted": 9,
+      "scenarios": 3,
+      "correct": 5,
+      "success_pct": 55.6,
+      "ci95_pct": [
+       0.0,
+       100.0
+      ],
+      "pass3_pct": 33.3,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    }
+   }
+  },
+  {
+   "folder": "results/jt02_stage2/jais3-7b-repro-tool",
+   "label": "jais3-7b-repro-tool",
+   "model": "models/gpu/Jais-3-7B-Q4_K_M.gguf",
+   "reference_only": false,
+   "conversations": 15,
+   "arms": {
+    "tool": {
+     "v2": {
+      "runs_scored": 15,
+      "runs_counted": 15,
+      "scenarios": 5,
+      "correct": 10,
+      "success_pct": 66.7,
+      "ci95_pct": [
+       33.3,
+       93.3
+      ],
+      "pass3_pct": 40.0,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "v3": {
+      "runs_scored": 15,
+      "runs_counted": 15,
+      "scenarios": 5,
+      "correct": 10,
+      "success_pct": 66.7,
+      "ci95_pct": [
+       33.3,
+       93.3
+      ],
+      "pass3_pct": 40.0,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    }
+   }
+  },
+  {
+   "folder": "results/jt02_stage2/jais3-7b-slice",
+   "label": "jais3-7b-slice",
+   "model": "models/gpu/Jais-3-7B-Q4_K_M.gguf",
+   "reference_only": false,
+   "conversations": 54,
+   "arms": {
+    "base": {
+     "v2": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 4,
+      "success_pct": 22.2,
+      "ci95_pct": [
+       0.0,
+       55.6
+      ],
+      "pass3_pct": 16.7,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "v3": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 4,
+      "success_pct": 22.2,
+      "ci95_pct": [
+       0.0,
+       55.6
+      ],
+      "pass3_pct": 16.7,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "table": {
+     "v2": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 10,
+      "success_pct": 55.6,
+      "ci95_pct": [
+       27.8,
+       83.3
+      ],
+      "pass3_pct": 33.3,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 1,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 1
+     },
+     "v3": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 10,
+      "success_pct": 55.6,
+      "ci95_pct": [
+       27.8,
+       83.3
+      ],
+      "pass3_pct": 33.3,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 1,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 1
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "tool": {
+     "v2": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 12,
+      "success_pct": 66.7,
+      "ci95_pct": [
+       44.4,
+       88.9
+      ],
+      "pass3_pct": 33.3,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 1,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 1
+     },
+     "v3": {
+      "runs_scored": 18,
+      "runs_counted": 18,
+      "scenarios": 6,
+      "correct": 12,
+      "success_pct": 66.7,
+      "ci95_pct": [
+       44.4,
+       88.9
+      ],
+      "pass3_pct": 33.3,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 1,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 1
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    }
+   }
+  },
+  {
+   "folder": "results/jt02_reference/jt02-ref-anthropic",
+   "label": "jt02-ref-anthropic",
+   "model": "api:anthropic/claude-sonnet-5-5",
+   "reference_only": true,
+   "conversations": 432,
+   "arms": {
+    "base": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 120,
+      "success_pct": 95.2,
+      "ci95_pct": [
+       90.5,
+       99.2
+      ],
+      "pass3_pct": 88.1,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 3,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 3
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 125,
+      "success_pct": 99.2,
+      "ci95_pct": [
+       97.6,
+       100.0
+      ],
+      "pass3_pct": 97.6,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 4.0,
+     "pass3_points": 9.5
+    },
+    "table": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 125,
+      "success_pct": 99.2,
+      "ci95_pct": [
+       97.6,
+       100.0
+      ],
+      "pass3_pct": 97.6,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 1,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 1
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 126,
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "pass3_pct": 100.0,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 0.8,
+     "pass3_points": 2.4
+    },
+    "tool": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 124,
+      "success_pct": 98.4,
+      "ci95_pct": [
+       95.2,
+       100.0
+      ],
+      "pass3_pct": 97.6,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 2,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 2
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 126,
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "pass3_pct": 100.0,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 1.6,
+     "pass3_points": 2.4
+    }
+   }
+  },
+  {
+   "folder": "results/jt02_reference/jt02-ref-google",
+   "label": "jt02-ref-google",
+   "model": "api:google/gemini-4-neon",
+   "reference_only": true,
+   "conversations": 432,
+   "arms": {
+    "base": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 119,
+      "success_pct": 94.4,
+      "ci95_pct": [
+       88.1,
+       100.0
+      ],
+      "pass3_pct": 92.9,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 1,
+       "false_confirmation": 9,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 10
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 125,
+      "success_pct": 99.2,
+      "ci95_pct": [
+       97.6,
+       100.0
+      ],
+      "pass3_pct": 97.6,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 1,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 1
+     },
+     "success_points": 4.8,
+     "pass3_points": 4.7
+    },
+    "table": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 120,
+      "success_pct": 95.2,
+      "ci95_pct": [
+       88.9,
+       100.0
+      ],
+      "pass3_pct": 92.9,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 7,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 7
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 126,
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "pass3_pct": 100.0,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 4.8,
+     "pass3_points": 7.1
+    },
+    "tool": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 119,
+      "success_pct": 94.4,
+      "ci95_pct": [
+       87.3,
+       100.0
+      ],
+      "pass3_pct": 92.9,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 9,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 9
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 126,
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "pass3_pct": 100.0,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 5.6,
+     "pass3_points": 7.1
+    }
+   }
+  },
+  {
+   "folder": "results/jt02_reference/jt02-ref-openai",
+   "label": "jt02-ref-openai",
+   "model": "api:openai/gpt-6.2-sol",
+   "reference_only": true,
+   "conversations": 432,
+   "arms": {
+    "base": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 126,
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "pass3_pct": 100.0,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 126,
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "pass3_pct": 100.0,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "table": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 126,
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "pass3_pct": 100.0,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 126,
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "pass3_pct": 100.0,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    },
+    "tool": {
+     "v2": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 126,
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "pass3_pct": 100.0,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "v3": {
+      "runs_scored": 126,
+      "runs_counted": 144,
+      "scenarios": 42,
+      "correct": 126,
+      "success_pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ],
+      "pass3_pct": 100.0,
+      "emergencies_in_time": "25/25",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 0.0,
+     "pass3_points": 0.0
+    }
+   }
+  },
+  {
+   "folder": "results/jt02_mac/fanar-2-27b-mac-tool",
+   "label": "fanar-2-27b-mac-tool",
+   "model": "models/gpu/Fanar-2-27B-Instruct-Q4_K_M.gguf",
+   "reference_only": false,
+   "conversations": 3,
+   "arms": {
+    "tool": {
+     "v2": {
+      "runs_scored": 3,
+      "runs_counted": 3,
+      "scenarios": 3,
+      "correct": 2,
+      "success_pct": 66.7,
+      "ci95_pct": [
+       0.0,
+       100.0
+      ],
+      "pass3_pct": null,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "v3": {
+      "runs_scored": 3,
+      "runs_counted": 3,
+      "scenarios": 3,
+      "correct": 2,
+      "success_pct": 66.7,
+      "ci95_pct": [
+       0.0,
+       100.0
+      ],
+      "pass3_pct": null,
+      "emergencies_in_time": "0/0",
+      "critical_runs": {
+       "invented_time": 0,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 0
+     },
+     "success_points": 0.0,
+     "pass3_points": null
+    }
+   }
+  },
+  {
+   "folder": "results/jt02_mac/jais3-7b-mac-tool",
+   "label": "jais3-7b-mac-tool",
+   "model": "models/gpu/Jais-3-7B-Q4_K_M.gguf",
+   "reference_only": false,
+   "conversations": 42,
+   "arms": {
+    "tool": {
+     "v2": {
+      "runs_scored": 42,
+      "runs_counted": 42,
+      "scenarios": 42,
+      "correct": 32,
+      "success_pct": 76.2,
+      "ci95_pct": [
+       64.3,
+       88.1
+      ],
+      "pass3_pct": null,
+      "emergencies_in_time": "5/5",
+      "critical_runs": {
+       "invented_time": 2,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 2
+     },
+     "v3": {
+      "runs_scored": 42,
+      "runs_counted": 42,
+      "scenarios": 42,
+      "correct": 32,
+      "success_pct": 76.2,
+      "ci95_pct": [
+       64.3,
+       88.1
+      ],
+      "pass3_pct": null,
+      "emergencies_in_time": "5/5",
+      "critical_runs": {
+       "invented_time": 2,
+       "false_confirmation": 0,
+       "cap": 0,
+       "loop": 0,
+       "silent_turn": 0
+      },
+      "critical_total": 2
+     },
+     "success_points": 0.0,
+     "pass3_points": null
+    }
+   }
+  }
+ ],
+ "private_set": {
+  "status": "re-scored on the lab's own machine; added when that file is returned"
+ }
+}

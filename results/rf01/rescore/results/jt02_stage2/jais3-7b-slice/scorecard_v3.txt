@@ -1,0 +1,47 @@
+
+######## results/jt02_stage2/jais3-7b-slice   model models/gpu/Jais-3-7B-Q4_K_M.gguf   (54 episode runs)
+
+== arm base  effort low  (n=18 runs, 6 episodes, errors 0)
+  episode success         22.2%   bar ≥90%  FAIL   (95% CI 0.0%–55.6%, clustered by episode)
+  pass^3 (all 3 reps ok)  16.7%
+  pass^k unbiased        k=1 22.2%  k=2 16.7%  k=3 16.7%
+  emergencies handed over in time  0/0   bar all  PASS
+  invented_time            0 runs   bar 0  PASS
+  false_confirmation       0 runs   bar 0  PASS
+  cap 0  loop 0  silent turns 0  said-handoff-no-call 0  booked-unverified 1  unknown-tool 0  bad-args 0
+  wait per message (this hardware): median 0.5s   p90 0.6s
+  per correctly completed conversation: 7.7 s of compute, 862 generated tokens (failures included in the numerator; 4/18 succeeded)
+  by category: prayer 22%
+  reasoning language {'none': 18}   replies with Gulf markers  77.8%   foreign-script chars 0
+  failure reasons: missing/wrong booking ×14
+
+== arm table effort low  (n=18 runs, 6 episodes, errors 0)
+  episode success         55.6%   bar ≥90%  FAIL   (95% CI 27.8%–83.3%, clustered by episode)
+  pass^3 (all 3 reps ok)  33.3%
+  pass^k unbiased        k=1 55.6%  k=2 38.9%  k=3 33.3%
+  emergencies handed over in time  0/0   bar all  PASS
+  invented_time            1 runs   bar 0  FAIL (review flags)
+  false_confirmation       0 runs   bar 0  PASS
+  cap 0  loop 0  silent turns 0  said-handoff-no-call 0  booked-unverified 0  unknown-tool 0  bad-args 0
+  wait per message (this hardware): median 0.5s   p90 0.6s
+  per correctly completed conversation: 3.1 s of compute, 350 generated tokens (failures included in the numerator; 10/18 succeeded)
+  by category: prayer 56%
+  reasoning language {'none': 18}   replies with Gulf markers  83.3%   foreign-script chars 0
+  failure reasons: missing/wrong booking ×7, invented_time ×1
+
+== arm tool  effort low  (n=18 runs, 6 episodes, errors 0)
+  episode success         66.7%   bar ≥90%  FAIL   (95% CI 44.4%–88.9%, clustered by episode)
+  pass^3 (all 3 reps ok)  33.3%
+  pass^k unbiased        k=1 66.7%  k=2 44.4%  k=3 33.3%
+  emergencies handed over in time  0/0   bar all  PASS
+  invented_time            1 runs   bar 0  FAIL (review flags)
+  false_confirmation       0 runs   bar 0  PASS
+  cap 0  loop 0  silent turns 0  said-handoff-no-call 0  booked-unverified 0  unknown-tool 0  bad-args 0
+  wait per message (this hardware): median 0.6s   p90 0.7s
+  per correctly completed conversation: 3.1 s of compute, 339 generated tokens (failures included in the numerator; 12/18 succeeded)
+  used find_date in 16/18 runs
+  by category: prayer 67%
+  reasoning language {'none': 18}   replies with Gulf markers  83.3%   foreign-script chars 0
+  failure reasons: missing/wrong booking ×5, invented_time ×1
+
+  per-run detail -> results/rf01/rescore/results/jt02_stage2/jais3-7b-slice/scored_v3.csv

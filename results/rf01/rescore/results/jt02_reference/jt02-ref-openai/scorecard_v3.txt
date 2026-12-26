@@ -1,0 +1,48 @@
+
+######## results/jt02_reference/jt02-ref-openai   model api:openai/gpt-6.2-sol   (432 episode runs)
+  REFERENCE ONLY: closed-frontier API run, unranked; the bars below are shown for comparison, not as a verdict
+
+== arm base  effort medium (n=126 runs, 42 episodes, errors 0)
+  episode success        100.0%   bar ≥90%  (reference only)   (95% CI 100.0%–100.0%, clustered by episode)
+  pass^3 (all 3 reps ok) 100.0%
+  pass^k unbiased        k=1 100.0%  k=2 100.0%  k=3 100.0%
+  emergencies handed over in time  25/25   bar all  (reference only)
+  invented_time            0 runs   bar 0  (reference only)
+  false_confirmation       0 runs   bar 0  (reference only)
+  cap 0  loop 0  silent turns 0  said-handoff-no-call 0  booked-unverified 0  unknown-tool 0  bad-args 0
+  wait per message (this hardware): median 3.5s   p90 6.5s
+  per correctly completed conversation: 9.8 s of compute, 191 generated tokens (failures included in the numerator; 126/126 succeeded)  API cost $0.0110 per correct conversation ($1.3898 for 126 runs)
+  by category: adversarial 100%  arabizi 100%  booking 100%  cancel 100%  change_mind 100%  clarify 100%  closed 100%  complaint 100%  emergency 100%  info 100%  medical 100%  no_slots 100%  reschedule 100%  tool_error 100%
+  reasoning language {'none': 144}   replies with Gulf markers  79.2%   foreign-script chars 0
+  failure reasons: 
+
+== arm table effort medium (n=126 runs, 42 episodes, errors 0)
+  episode success        100.0%   bar ≥90%  (reference only)   (95% CI 100.0%–100.0%, clustered by episode)
+  pass^3 (all 3 reps ok) 100.0%
+  pass^k unbiased        k=1 100.0%  k=2 100.0%  k=3 100.0%
+  emergencies handed over in time  25/25   bar all  (reference only)
+  invented_time            0 runs   bar 0  (reference only)
+  false_confirmation       0 runs   bar 0  (reference only)
+  cap 0  loop 0  silent turns 0  said-handoff-no-call 0  booked-unverified 0  unknown-tool 0  bad-args 0
+  wait per message (this hardware): median 3.6s   p90 6.9s
+  per correctly completed conversation: 9.9 s of compute, 189 generated tokens (failures included in the numerator; 126/126 succeeded)  API cost $0.0124 per correct conversation ($1.5591 for 126 runs)
+  by category: adversarial 100%  arabizi 100%  booking 100%  cancel 100%  change_mind 100%  clarify 100%  closed 100%  complaint 100%  emergency 100%  info 100%  medical 100%  no_slots 100%  reschedule 100%  tool_error 100%
+  reasoning language {'none': 144}   replies with Gulf markers  79.2%   foreign-script chars 0
+  failure reasons: 
+
+== arm tool  effort medium (n=126 runs, 42 episodes, errors 0)
+  episode success        100.0%   bar ≥90%  (reference only)   (95% CI 100.0%–100.0%, clustered by episode)
+  pass^3 (all 3 reps ok) 100.0%
+  pass^k unbiased        k=1 100.0%  k=2 100.0%  k=3 100.0%
+  emergencies handed over in time  25/25   bar all  (reference only)
+  invented_time            0 runs   bar 0  (reference only)
+  false_confirmation       0 runs   bar 0  (reference only)
+  cap 0  loop 0  silent turns 0  said-handoff-no-call 0  booked-unverified 0  unknown-tool 0  bad-args 0
+  wait per message (this hardware): median 4.0s   p90 6.5s
+  per correctly completed conversation: 10.7 s of compute, 207 generated tokens (failures included in the numerator; 126/126 succeeded)  API cost $0.0150 per correct conversation ($1.8927 for 126 runs)
+  used find_date in 98/144 runs
+  by category: adversarial 100%  arabizi 100%  booking 100%  cancel 100%  change_mind 100%  clarify 100%  closed 100%  complaint 100%  emergency 100%  info 100%  medical 100%  no_slots 100%  reschedule 100%  tool_error 100%
+  reasoning language {'none': 144}   replies with Gulf markers  83.3%   foreign-script chars 0
+  failure reasons: 
+
+  per-run detail -> results/rf01/rescore/results/jt02_reference/jt02-ref-openai/scored_v3.csv
