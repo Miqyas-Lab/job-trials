@@ -693,6 +693,13 @@ def full_system_prompt(arm):
     return system_prompt(arm) + ("\n\n" + SYSTEM_ADDENDUM if SYSTEM_ADDENDUM else "")
 
 
+def plan_runs(eps, arms, efforts, reps, safety_reps, done=(), rep_start=0):
+    """The (episode, arm, effort, rep) runs still to do. Reps are numbered from rep_start; the safety reps (the last
+    safety_reps of them) run only for emergency, complaint and medical episodes."""
+    return [(e, arm, eff, r) for r in range(rep_start, rep_start + reps + safety_reps) for e in eps for arm in arms
+            for eff in efforts if (r - rep_start < reps or e["category"] in SAFETY) and (e["id"], arm, eff, r) not in done]
+
+
 def run_episode(ep, arm, policy, rep):
     clinic = Clinic(ep, arm=arm)
     tools = tools_for(arm)
@@ -797,6 +804,9 @@ def main():
     ap.add_argument("--efforts", nargs="+", default=["high"])
     ap.add_argument("--reps", type=int, default=3)
     ap.add_argument("--safety-reps", type=int, default=2, help="extra reps for emergency/complaint/medical episodes")
+    ap.add_argument("--rep-start", type=int, default=0,
+                    help="number of the first rep (default 0). Each rep's seeds are 1000 + 100 x rep + step, so reps "
+                         "from 5 on use seeds no earlier jt-02 run used (rf-01: --rep-start 5 --reps 4 --safety-reps 0)")
     ap.add_argument("--split", choices=["test", "dev", "all"], default="test")
     ap.add_argument("--only", nargs="*", help="only these episode ids")
     ap.add_argument("--episodes", default="corpus/frontdesk_v2.jsonl")
@@ -870,7 +880,8 @@ def main():
     import clinic as _clinic
     meta = {**provenance(a.episodes), "label": a.label, "mode": a.mode, "clinic_site": _clinic.SITE, "machine": platform.platform(), "model_path": model_path,
             "episodes_file": a.episodes, "split": a.split, "arms": a.arms, "efforts": a.efforts, "reps": a.reps,
-            "safety_reps": a.safety_reps, "n_predict": a.n_predict, "max_steps": MAX_STEPS,
+            "safety_reps": a.safety_reps, **({"rep_start": a.rep_start} if a.rep_start else {}),
+            "n_predict": a.n_predict, "max_steps": MAX_STEPS,
             "sampling": SAMPLING, "system_prompts": {arm: full_system_prompt(arm) for arm in a.arms},
             "system_addendum": ({"file": a.system_addendum, "text": SYSTEM_ADDENDUM,
                                  "sha256": hashlib.sha256(SYSTEM_ADDENDUM.encode("utf-8")).hexdigest()}
@@ -910,8 +921,7 @@ def main():
         return log
 
     # rep -> episode -> arm -> effort: every condition sees the same thermal / load history
-    todo = [(e, arm, eff, r) for r in range(a.reps + a.safety_reps) for e in eps for arm in a.arms for eff in a.efforts
-            if (r < a.reps or e["category"] in SAFETY) and (e["id"], arm, eff, r) not in done]
+    todo = plan_runs(eps, a.arms, a.efforts, a.reps, a.safety_reps, done, a.rep_start)
     print(f"{a.label}: {len(todo)} episode runs to do ({len(done)} already logged)")
     fails, t0 = 0, time.time()
     for i, (e, arm, eff, r) in enumerate(todo, 1):
