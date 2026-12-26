@@ -129,21 +129,37 @@ part_2_repeated_runs:
     gpt-6.2-sol and gemini-4-neon through their APIs, tool setup only, the same 42 public scenarios, 4 fresh reps
     numbered 5 to 8: 168 conversations per model, 504 in all. Effort medium sent explicitly; output cap 8192 tokens
     per call with thinking counted inside it; no sampling parameters, so variation comes from the provider; tools as
-    registered; reasoning items replayed between turns. The private set is never sent to an outside API. The model id
-    each response returns is logged for every step; a returned id different from the one requested stops that model;
-    a returned id different from the ids returned on 7 Dec 2026 is stated with the results. Before the full runs, one
-    dev scenario per model, passing only if every call after the first succeeds and the returned id is the requested one.
+    registered; reasoning items replayed between turns. The private set is never sent to an outside API.
+    Model ids: each model is requested by the exact id used on 7 Dec 2026 (claude-sonnet-5-5, gpt-6.2-sol,
+    gemini-4-neon), and the id each response returns is logged for every step. The same model means the returned id
+    equals the requested id, or is the requested id followed only by a date or version suffix (a dated snapshot, for
+    example "-20270105" or "-001"). A returned id of another family, size or tier stops that model. A returned id that
+    changes within a model's 168 conversations stops that model at the change; its finished conversations are kept and
+    it is reported incomplete and not plotted. If the provider has moved the id to a newer dated snapshot since 7 Dec
+    2026 (the first returned id differs from 7 Dec's but is the same model), the run continues and the change is logged
+    in meta.json and stated with the results. run_v2.py now stops on any difference from the requested id; its check
+    is brought to this rule, with a test, before any reference run. Before the full runs, one dev scenario per model,
+    passing only if every call after the first succeeds and the returned id is the same model by this rule.
   not_included: "the private set, other models, new scenarios, any setup other than the three above"
 
 # ---------------------------------------------------------------------------------------------------------------------
 part_3_machines:
   runs: "none; every row comes from measured data already published, each labelled with its source trial"
-  table:   # recomputed from each source's results files when the findings are built; the numbers here were read on 23 Dec 2026
-    - {case: "Waraqa v1 FP16", machines: "Mac mini M4 against AMD EPYC 7571", decoding: deterministic, identical_text: "29 of 30 pages", source: qt-07}
-    - {case: "Waraqa v1 INT8", machines: "Mac mini M4 against AMD EPYC 7571", decoding: deterministic, identical_text: "6 of 30 pages", source: qt-07}
+  table:   # recomputed from each source's results files when the findings are built; the numbers here were read on 23 Dec 2026, under score_v2
+    - {case: "Waraqa v1 FP16", machines: "Mac mini M4 against AMD EPYC 7571", decoding: deterministic, identical_text: "29 of 30 pages", same_outcome: "N/A (continuous error metric)", source: qt-07}
+    - {case: "Waraqa v1 INT8", machines: "Mac mini M4 against AMD EPYC 7571", decoding: deterministic, identical_text: "6 of 30 pages", same_outcome: "N/A (continuous error metric)", source: qt-07}
     - {case: "Jais 3 7B, reproduction", machines: "RTX 4090 against RTX 4090 (fresh pod)", decoding: "sampled, same seeds", identical_text: "8 of 28 conversations", same_outcome: "26 of 28", source: "jt-02 Stage 2"}
     - {case: "Fanar 2 27B, reproduction", machines: "RTX 4090 against RTX 4090 (fresh pod)", decoding: "sampled, same seeds", identical_text: "8 of 28 conversations", same_outcome: "27 of 28", source: "jt-02 Stage 2"}
     - {case: "Jais 3 7B, Tier A", machines: "Mac mini M4 (Metal) against RTX 4090", decoding: "sampled, same seeds", identical_text: "0 of 42 conversations", same_outcome: "34 of 42", source: "jt-02 Stage 2"}
+  same_outcome: >
+    For the three jt-02 Stage 2 rows, same_outcome (the same success or failure on both machines) is recomputed under
+    score_v3 from the stored conversations; where a count differs from score_v2's, both are shown. The two qt-07 rows have
+    no pass or fail outcome per page (the measure is a continuous error rate), so their same_outcome is N/A and only the
+    identical-output rate applies.
+  tier_a_count: >
+    The Tier A row compares 42 conversations: Jais 3 7B's tool setup on the 42 public scenarios, on the Mac and on the
+    RTX 4090. Part 1 re-scores 45 Tier A conversations: those 42 and the 3 Fanar 2 27B conversations run on the Mac
+    before swap use rose and the run stopped ("does not fit", as published); those 3 have no row here.
   measures: >
     Standard v1.4: identical-output rate (character-identical text, or the same tool calls with the same arguments in the
     same order) and task-outcome agreement rate, each with its sample size, the hardware, precision, operating system
@@ -163,7 +179,7 @@ stop_rules:
   - "a GGUF whose sha256 differs, a build other than the one named, or a chat template that differs from its registered copy: that model stops"
   - "harness self-tests below 100% oracle replay or a negative control missed: stop before any run"
   - "a pilot outside its limits: that model stops; nothing is reported for it until an amendment is merged"
-  - "a returned API model id different from the one requested: that reference model stops"
+  - "a returned API model id of another family, size or tier, or one that changes within a model's 168 conversations: that reference model stops (part_2_repeated_runs.reference_line); a newer dated snapshot of the same model is logged and disclosed, not a stop"
   - "the run's time limit (set by the lab before the run) or the lab's spending breaker: halt and report; an unfinished part is reported incomplete and not plotted"
   - "scripts/score_v3.py or trials/rf-01/rescore_runs.csv differing from the sha256 above: no re-score is reported until an amendment is merged"
 
@@ -172,9 +188,12 @@ publish: >
   reference line dashed and unranked), the scorer note (v2 against v3), and the machines table. Erratum #1 and the v2
   against v3 table on Job Trial #2's Stage 2 page, as in part 1. Raw conversations of every new public run, the v3
   re-score outputs and the change lists in this repository. The data on Hugging Face as its own Miqyas-Lab dataset,
-  with the card's metadata and citation. On X, quote posts of the two developers' release posts with a short pointer
-  reply in each original thread; a short factual comment on each model's Hugging Face page, posted by hand from the
-  Miqyas Lab representative account; a LinkedIn carousel.
+  with the card's metadata and citation. On X, one canonical rf-01 thread from the Miqyas Lab account, plus a short
+  factual pointer reply in each developer's original release thread (IFM for Jais 3, QCRI for Fanar 2); no quote-post
+  threads (the quote-post default is for single-model Quick Trials). A short factual comment on each model's Hugging
+  Face page, posted by hand from the Miqyas Lab representative account; a LinkedIn carousel. The findings carry one
+  line on sampling: Fanar 2's configuration decodes greedily by default, while Job Trial #2 and rf-01 use the README
+  example's temperature 0.7.
 
 disclosure: >
   The scorer's fixes were found by the lab's own hand review and by the two native Najdi reviewers' blind audit of Job
