@@ -46,6 +46,8 @@ HF = "https://huggingface.co/Miqyas-Lab"
 X = "https://x.com/miqyaslab"
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
        "font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'")
+CF_SCRIPT = "https://static.cloudflareinsights.com/beacon.min.js"   # Cloudflare Web Analytics, manual beacon
+CF_CONNECT = "https://cloudflareinsights.com"                         # (its FAQ: these two CSP entries)
 NAME = {"ar": "مختبر مقياس", "en": "Miqyas Lab"}
 ORG_ID = SITE + "/#org"
 esc = html.escape
@@ -279,6 +281,42 @@ FOOTER = footer()
 SKIN = """<!-- mq:skin -->
 <link rel="stylesheet" href="/assets/findings.css">
 <!-- /mq:skin -->"""
+
+
+def analytics_token() -> str:
+    f = ROOT / "site" / "analytics.yaml"
+    conf = yaml.safe_load(f.read_text(encoding="utf-8")) if f.is_file() else {}
+    tok = str((conf or {}).get("token") or "").strip()
+    if tok and not re.fullmatch(r"[A-Za-z0-9]{16,64}", tok):
+        raise ValueError("site/analytics.yaml: the token is not a Cloudflare Web Analytics site token")
+    if tok and (conf or {}).get("provider") != "cloudflare":
+        raise ValueError("site/analytics.yaml: only provider cloudflare is wired")
+    return tok
+
+
+def with_analytics(text: str, token: str) -> str:
+    """The cookie-free counter on a page that has a Content-Security-Policy: the beacon before </head> and its two hosts
+    in script-src and connect-src. Idempotent; an empty token removes both."""
+    text = re.sub(r"\n?<!-- mq:analytics -->.*?<!-- /mq:analytics -->", "", text, flags=re.S)
+    m = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)"', text)
+    if not m:
+        return text
+    csp = m.group(1).replace(" " + CF_SCRIPT, "").replace(" " + CF_CONNECT, "")
+    if token:
+        for d, host in (("script-src", CF_SCRIPT), ("connect-src", CF_CONNECT)):
+            if re.search(rf"(^|; ){d} ", csp):
+                csp = re.sub(rf"((?:^|; ){d} [^;]*)", lambda x: x.group(1) + " " + host, csp, count=1)
+            else:
+                csp += f"; {d} 'self' {host}"
+    text = text[:m.start(1)] + csp + text[m.end(1):]
+    if token:
+        i = text.find("</head>")
+        if i < 0:
+            raise ValueError("missing </head>")
+        beacon = (f'<!-- mq:analytics --><script type="module" src="{CF_SCRIPT}" '
+                  f"data-cf-beacon='{{\"token\": \"{token}\"}}'></script><!-- /mq:analytics -->")
+        text = text[:i] + beacon + "\n" + text[i:]
+    return text
 
 
 def framed(text: str, skin: bool = False, lang: str = "ar") -> str:
@@ -1555,6 +1593,10 @@ def targets() -> dict[Path, str]:
         if f.name == "index.html" and 'http-equiv="refresh"' not in text:
             check_names(str(f.relative_to(ROOT)), text)
     out[ROOT / "404.html"] = not_found()
+    token = analytics_token()                          # CSO-ADR-012: cookie-free counts on every page with a CSP
+    for f in list(out):
+        if f.suffix == ".html":
+            out[f] = with_analytics(out[f], token)
     store = ROOT / "site" / "lastmod.json"            # path -> {sha of what a reader sees, the day it last changed}
     old = json.loads(store.read_text(encoding="utf-8")) if store.is_file() else {}
     today = datetime.now(ZoneInfo("Asia/Dubai")).date().isoformat()
