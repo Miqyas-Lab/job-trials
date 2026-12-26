@@ -288,24 +288,26 @@ def test_cookie_free_analytics_goes_on_every_page_with_a_csp_and_comes_off_clean
     spec = importlib.util.spec_from_file_location("bsp", ROOT / "scripts/build_site_pages.py")
     b = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(b)
-    pages = [p for p in ROOT.rglob("*.html") if not str(p.relative_to(ROOT)).startswith(("results", ".git"))
-             and "Content-Security-Policy" in p.read_text(encoding="utf-8")]
-    assert len(pages) >= 40
+    pages = [p for p in b.targets() if p.suffix == ".html" and 'http-equiv="refresh"' not in p.read_text(encoding="utf-8")]
+    assert len(pages) >= 42 and ROOT / "findings/qt07-waraqa-fp16-int8/index.html" in pages     # qt-07 has no CSP
     tok = "0123456789abcdef0123456789abcdef"
     for p in pages:
-        before = p.read_text(encoding="utf-8")
+        before = b.with_analytics(p.read_text(encoding="utf-8"), "")      # the page without the counter
+        assert "cloudflareinsights" not in before, p
         on = b.with_analytics(before, tok)
-        csp = re.search(r'Content-Security-Policy" content="([^"]*)"', on).group(1)
-        script = re.search(r"script-src ([^;]*)", csp).group(1).split()
-        connect = re.search(r"connect-src ([^;]*)", csp).group(1).split()
-        assert script.count(b.CF_SCRIPT) == 1 and connect.count(b.CF_CONNECT) == 1, p
+        m = re.search(r'Content-Security-Policy" content="([^"]*)"', on)
+        if m:
+            script = re.search(r"script-src ([^;]*)", m.group(1)).group(1).split()
+            connect = re.search(r"connect-src ([^;]*)", m.group(1)).group(1).split()
+            assert script.count(b.CF_SCRIPT) == 1 and connect.count(b.CF_CONNECT) == 1, p
         assert on.count("<!-- mq:analytics -->") == 1 and on.index("<!-- mq:analytics -->") < on.index("</head>"), p
         assert f'"token": "{tok}"' in on
         assert b.with_analytics(on, tok) == on, p                       # idempotent
         assert b.with_analytics(on, "") == before, p                    # removed without a trace
     tz = (ROOT / "tokenizer/index.html").read_text(encoding="utf-8")
     assert "https://huggingface.co" in b.with_analytics(tz, tok)        # a page's own CSP entries stay
-    assert b.analytics_token() == ""                                   # nothing switched on in the committed config
+    live = b.analytics_token()                                         # the committed token is on every such page
+    assert live and all(f'"token": "{live}"' in p.read_text(encoding="utf-8") for p in pages)
 
 
 def test_analytics_token_is_checked(tmp_path, monkeypatch):

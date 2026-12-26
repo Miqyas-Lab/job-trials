@@ -3,4 +3,4 @@
 # reports pages and referring hosts, not query strings (the YouTube links' UTM tags are kept for the record but not
 # read by it). The token is public: it is written into every page. Empty token: no script and no CSP change.
 provider: cloudflare
-token: ""
+token: "1d26bc386e0945f0af3991b11ce163fb"   # miqyaslab.com, added 26 Dec 2026

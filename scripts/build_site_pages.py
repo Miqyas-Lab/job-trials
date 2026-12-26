@@ -295,20 +295,22 @@ def analytics_token() -> str:
 
 
 def with_analytics(text: str, token: str) -> str:
-    """The cookie-free counter on a page that has a Content-Security-Policy: the beacon before </head> and its two hosts
-    in script-src and connect-src. Idempotent; an empty token removes both."""
+    """The cookie-free counter on every page a reader sees (not the old-address redirects): the beacon before </head>
+    and, where the page has a Content-Security-Policy, its two hosts in script-src and connect-src. Idempotent; an
+    empty token removes both."""
     text = re.sub(r"\n?<!-- mq:analytics -->.*?<!-- /mq:analytics -->", "", text, flags=re.S)
-    m = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)"', text)
-    if not m:
+    if 'http-equiv="refresh"' in text or "</head>" not in text:
         return text
-    csp = m.group(1).replace(" " + CF_SCRIPT, "").replace(" " + CF_CONNECT, "")
-    if token:
-        for d, host in (("script-src", CF_SCRIPT), ("connect-src", CF_CONNECT)):
-            if re.search(rf"(^|; ){d} ", csp):
-                csp = re.sub(rf"((?:^|; ){d} [^;]*)", lambda x: x.group(1) + " " + host, csp, count=1)
-            else:
-                csp += f"; {d} 'self' {host}"
-    text = text[:m.start(1)] + csp + text[m.end(1):]
+    m = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)"', text)
+    if m:
+        csp = m.group(1).replace(" " + CF_SCRIPT, "").replace(" " + CF_CONNECT, "")
+        if token:
+            for d, host in (("script-src", CF_SCRIPT), ("connect-src", CF_CONNECT)):
+                if re.search(rf"(^|; ){d} ", csp):
+                    csp = re.sub(rf"((?:^|; ){d} [^;]*)", lambda x: x.group(1) + " " + host, csp, count=1)
+                else:
+                    csp += f"; {d} 'self' {host}"
+        text = text[:m.start(1)] + csp + text[m.end(1):]
     if token:
         i = text.find("</head>")
         if i < 0:
@@ -1593,7 +1595,7 @@ def targets() -> dict[Path, str]:
         if f.name == "index.html" and 'http-equiv="refresh"' not in text:
             check_names(str(f.relative_to(ROOT)), text)
     out[ROOT / "404.html"] = not_found()
-    token = analytics_token()                          # CSO-ADR-012: cookie-free counts on every page with a CSP
+    token = analytics_token()                          # CSO-ADR-012: cookie-free counts on every page a reader sees
     for f in list(out):
         if f.suffix == ".html":
             out[f] = with_analytics(out[f], token)
