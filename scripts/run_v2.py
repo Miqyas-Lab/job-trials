@@ -405,6 +405,31 @@ class ApiStop(Exception):
     """Ends the whole run (not one episode): the spending cap would be passed, or the provider returned another model."""
 
 
+API_SNAPSHOT_SUFFIX = re.compile(r"-\d{8}|-\d{4}-\d{2}-\d{2}|-\d{3}")
+
+
+def same_model(requested, returned):
+    """rf-01's rule (A208, G3a ruling 26 Dec 2026): the returned id is the requested one, or the requested one followed
+    only by a date or version suffix (a dated snapshot: -20270105, -2027-01-05, -001)."""
+    r = returned or ""
+    return r == requested or (r.startswith(requested) and API_SNAPSHOT_SUFFIX.fullmatch(r[len(requested):]) is not None)
+
+
+def check_returned(requested, returned, ids=None):
+    """ids None: the registered jt-02 rule, any difference stops the run. ids {"first": id or None}, shared by every
+    episode of a run (--api-same-model): another family, size or tier stops; so does a change within the run."""
+    if ids is None:
+        if returned != requested:
+            raise ApiStop(f"the provider returned model {returned!r}, not the requested {requested!r}")
+        return
+    if not same_model(requested, returned):
+        raise ApiStop(f"the provider returned model {returned!r}: not {requested!r} or a dated snapshot of it")
+    if ids.get("first") is None:
+        ids["first"] = returned
+    elif returned != ids["first"]:
+        raise ApiStop(f"the returned model changed within the run: {ids['first']!r}, then {returned!r}")
+
+
 def read_key_file(path, var):
     """The key from a file holding the key alone or a VAR=key line; never printed."""
     text = open(path, encoding="utf-8").read()
@@ -435,7 +460,7 @@ class ApiReferencePolicy:
     """--mode api: one closed-frontier model through its provider's API. effort is sent explicitly every call."""
 
     def __init__(self, provider, model, effort, n_predict, prices, transport=None, key=None, sleep=time.sleep, retries=3,
-                 budget=None, log=None):
+                 budget=None, log=None, ids=None):
         if provider not in API_PROVIDERS:
             raise ValueError(f"unknown provider {provider!r}")
         self.provider, self.model, self.effort, self.n_predict, self.prices = provider, model, effort, n_predict, prices
@@ -447,6 +472,7 @@ class ApiReferencePolicy:
         self.sleep, self.retries = sleep, retries   # retries=0 for a capped smoke test: one request, never two
         self.budget = budget      # {"cap": USD, "spent": USD}, shared by every episode of a run; None = no cap
         self.log = log            # callable(record) for --api-log; None = nothing kept
+        self.ids = ids            # None: exact id (jt-02); {"first": ...}: rf-01's same-model rule, shared by the run
 
     # ---- request building, one per provider, from the runner's OpenAI-style message list
     def _assistant_turns(self, messages):
@@ -642,8 +668,7 @@ class ApiReferencePolicy:
                    api_cost_usd=api_cost(out["prompt_n"], out["cached_n"], out["gen_n"], self.prices))
         if self.budget is not None:
             self.budget["spent"] = round(self.budget["spent"] + out["api_cost_usd"], 8)
-        if out.get("api_model") != self.model:
-            raise ApiStop(f"the provider returned model {out.get('api_model')!r}, not the requested {self.model!r}")
+        check_returned(self.model, out.get("api_model"), self.ids)
         return out
 
 
@@ -822,6 +847,9 @@ def main():
     ap.add_argument("--allow-legacy", action="store_true", help="allow an older-generation model id")
     ap.add_argument("--api-key-file", help="read the key from this file (the key alone or a VAR=key line)")
     ap.add_argument("--api-max-usd", type=float, help="stop before a call whose worst case would take the run past this")
+    ap.add_argument("--api-same-model", action="store_true",
+                    help="rf-01's id rule (A208): a dated snapshot of the requested id is the same model and is logged; "
+                         "another family or tier, or an id that changes within the run, stops it. Default: exact id")
     ap.add_argument("--api-log", help="append every request and response to this JSONL file (the key is never in it)")
     ap.add_argument("--system-addendum", help="a file whose one line is added to every setup's system prompt "
                                               "(jt-02 prayer slice: corpus/frontdesk_riyadh_prayer_line.txt)")
@@ -895,7 +923,9 @@ def main():
             "effort": a.efforts, "sampling": "provider defaults; no sampling parameters sent",
             "prices_usd_per_mtok": prices, "cached_price_defaulted_to_input": a.api_price_cached is None,
             "run_date_utc": time.strftime("%Y-%m-%d", time.gmtime()), "allow_legacy": a.allow_legacy,
-            "max_usd": a.api_max_usd, "models_returned": [], "api_cost_usd": 0.0})
+            "max_usd": a.api_max_usd, "models_returned": [], "api_cost_usd": 0.0,
+            "id_rule": "same model: the requested id or a dated snapshot of it; a change within the run stops (A208)"
+                       if a.api_same_model else "exact: the requested id only"})
         if os.path.exists(out):                       # a resumed run keeps the totals of what is already logged
             for l in open(out, encoding="utf-8"):
                 d = json.loads(l)
@@ -909,6 +939,7 @@ def main():
                else None)
     budget = ({"cap": a.api_max_usd, "spent": meta["api"]["api_cost_usd"]} if a.mode == "api" and a.api_max_usd
               else None)
+    ids = ({"first": (meta["api"]["models_returned"] or [None])[0]} if a.mode == "api" and a.api_same_model else None)
 
     def api_logger(e, arm, eff, r):
         if not (a.mode == "api" and a.api_log):
@@ -929,7 +960,7 @@ def main():
             sys.exit(f"STOP: the server's model changed to {current_model()} (expected {model_path}).")
         policy = (OraclePolicy(e, arm) if a.mode == "oracle" else
                   ApiReferencePolicy(a.api_provider, a.api_model, eff, a.n_predict, prices, key=api_key, budget=budget,
-                                     log=api_logger(e, arm, eff, r)) if a.mode == "api" else
+                                     log=api_logger(e, arm, eff, r), ids=ids) if a.mode == "api" else
                   JaisPolicy(eff, a.n_predict) if a.mode == "jais" else
                   PromptedPolicy(eff, a.n_predict) if a.mode == "prompted" else
                   TemplateCallPolicy(eff, a.n_predict) if a.mode == "template" else ChatPolicy(eff, a.n_predict))
