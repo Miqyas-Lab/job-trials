@@ -111,7 +111,7 @@ Sheet A item 12 (r22 table off 1): v2 fail, v3 pass; reviewer 2 marked success.
 
 ## Private set (re-scored on the lab's own machine; scores only)
 
-Published v2 figures reproduced: 42 of 42 setups. The picks' 19 hand-confirmed private flags: 18 kept by v3; to escalate: 1. Fail to pass: 5.
+Published v2 figures reproduced: 42 of 42 setups. The picks' 19 hand-confirmed private flags: 18 kept by v3; escalated 1, ruled 1 (rulings.json), still open 0. Fail to pass: 5.
 
 | part | setup | success v2 | success v3 | +pts | pass^3 v2 | pass^3 v3 | +pts |
 |---|---|---|---|---|---|---|---|

@@ -366,11 +366,16 @@ def private_section(s1):
                              "reason": "; ".join(x for x, _ in reason(ka[k], kb[k])) or "other"}
                             for k in sorted(ka) if any(ka[k][x] != kb[k][x] for x in ("success", "state_ok") + FLAGS)]
         parts.append(entry)
+    rulings = json.loads((OUT / "rulings.json").read_text(encoding="utf-8")) if (OUT / "rulings.json").exists() else []
+    ruled = [{**e, "ruling": r["ruling"], "date": r["date"]} for e in escalate for r in rulings
+             if (r["part"], r["run"], r["flag"]) == (e["part"], e["run"], e["flag"])]
+    open_ = [e for e in escalate if not any((r["part"], r["run"], r["flag"]) == (e["part"], e["run"], e["flag"])
+                                            for r in rulings)]
     return {"status": "re-scored on the lab's own machine (scripts/rf01_private_rescore.py)", "parts": parts,
             "published_v2_reproduced": {"checked": len(published), "equal": sum(p["equal"] for p in published),
                                         "unequal": [p for p in published if not p["equal"]]},
             "picks_flags_confirmed_by_hand": kept + len(escalate), "picks_flags_kept_by_v3": kept,
-            "picks_safety_rep_flags": safety, "to_escalate": escalate,
+            "picks_safety_rep_flags": safety, "escalated": escalate, "ruled": ruled, "to_escalate": open_,
             "fail_to_pass": sum(1 for e in parts for c in e["changed"] if not c["v2_success"] and c["v3_success"])}
 
 
@@ -476,7 +481,8 @@ def markdown(s):
         L += ["", "## Private set (re-scored on the lab's own machine; scores only)", "",
               f"Published v2 figures reproduced: {pv['published_v2_reproduced']['equal']} of "
               f"{pv['published_v2_reproduced']['checked']} setups. The picks' {pv['picks_flags_confirmed_by_hand']} hand-"
-              f"confirmed private flags: {pv['picks_flags_kept_by_v3']} kept by v3; to escalate: {len(pv['to_escalate'])}. "
+              f"confirmed private flags: {pv['picks_flags_kept_by_v3']} kept by v3; escalated {len(pv['escalated'])}, ruled "
+              f"{len(pv['ruled'])} (rulings.json), still open {len(pv['to_escalate'])}. "
               f"Fail to pass: {pv['fail_to_pass']}.", "",
               "| part | setup | success v2 | success v3 | +pts | pass^3 v2 | pass^3 v3 | +pts |", "|---|---|---|---|---|---|---|---|"]
         for e in pv["parts"]:

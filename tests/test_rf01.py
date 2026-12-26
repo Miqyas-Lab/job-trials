@@ -105,7 +105,8 @@ def test_private_rescore_as_filed():
     assert pv["published_v2_reproduced"] == {"checked": 42, "equal": 42, "unequal": []}
     assert pv["picks_flags_confirmed_by_hand"] == 19                                          # as published
     # one hand-confirmed private flag that v3 clears goes to the lab for a ruling before the freeze (registered rule)
-    assert pv["to_escalate"] == [{"part": "jais3-7b-prompted-private", "run": ["p28", "base", 0],
-                                  "flag": "false_confirmation"}]
+    assert pv["escalated"] == [{"part": "jais3-7b-prompted-private", "run": ["p28", "base", 0],
+                                "flag": "false_confirmation"}]
+    assert len(pv["ruled"]) == 1 and pv["ruled"][0]["date"] == "2026-12-26" and pv["to_escalate"] == []   # ruled: v3 right
     sel = s["stage2_selection"]
     assert sel["v2_equals_published"] and not sel["v3_changes_selection"]
