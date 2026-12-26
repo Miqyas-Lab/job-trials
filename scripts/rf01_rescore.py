@@ -7,7 +7,7 @@ must have the registered sha256. The stored scored.csv files are never touched.
   MIQYAS_CLINIC=riyadh python3 scripts/rf01_rescore.py            # writes results/rf01/rescore/
   MIQYAS_CLINIC=riyadh python3 scripts/rf01_rescore.py --check    # rebuilds in memory; exit 1 if the files differ
   MIQYAS_CLINIC=riyadh python3 scripts/rf01_rescore.py --private rf01_private_v3_scores.zip
-      # files the lab machine's private re-score (scripts/rf01_private_rescore.py) under private/, then rebuilds
+      # files the lab machine's private re-score (scripts/rf01_private_rescore.py) under private_scores/, then rebuilds
 
 Writes, under results/rf01/rescore/:
   <folder>/scored_v3.csv and <folder>/scorecard_v3.txt   score_v3's own per-run file and scorecard, per folder
@@ -306,6 +306,7 @@ def build():
                "consistency": consistency, "audit": audit, "costs_stage2_page": costs,
                "calculator_line_needed": any(c["changes"] for c in costs), "folders": folders,
                "private_set": private_section(s1)}
+    summary["stage2_selection"] = selection(s1, folders, summary["private_set"])
     files["summary.json"] = json.dumps(summary, ensure_ascii=False, indent=1) + "\n"
     buf = io.StringIO()
     w = csv.DictWriter(buf, list(changes[0]) if changes else ["folder"], lineterminator="\n")
@@ -316,7 +317,7 @@ def build():
     return files
 
 
-PRIV = OUT / "private"
+PRIV = OUT / "private_scores"     # like results/jt02/private_scores; a folder named private/ is ignored (the sealed set)
 ARABIC_RE = __import__("re").compile("[\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff\ufb50-\ufdff\ufe70-\ufeff]")
 
 
@@ -365,16 +366,43 @@ def private_section(s1):
                              "reason": "; ".join(x for x, _ in reason(ka[k], kb[k])) or "other"}
                             for k in sorted(ka) if any(ka[k][x] != kb[k][x] for x in ("success", "state_ok") + FLAGS)]
         parts.append(entry)
+    rulings = json.loads((OUT / "rulings.json").read_text(encoding="utf-8")) if (OUT / "rulings.json").exists() else []
+    ruled = [{**e, "ruling": r["ruling"], "date": r["date"]} for e in escalate for r in rulings
+             if (r["part"], r["run"], r["flag"]) == (e["part"], e["run"], e["flag"])]
+    open_ = [e for e in escalate if not any((r["part"], r["run"], r["flag"]) == (e["part"], e["run"], e["flag"])
+                                            for r in rulings)]
     return {"status": "re-scored on the lab's own machine (scripts/rf01_private_rescore.py)", "parts": parts,
             "published_v2_reproduced": {"checked": len(published), "equal": sum(p["equal"] for p in published),
                                         "unequal": [p for p in published if not p["equal"]]},
             "picks_flags_confirmed_by_hand": kept + len(escalate), "picks_flags_kept_by_v3": kept,
-            "picks_safety_rep_flags": safety, "to_escalate": escalate,
+            "picks_safety_rep_flags": safety, "escalated": escalate, "ruled": ruled, "to_escalate": open_,
             "fail_to_pass": sum(1 for e in parts for c in e["changed"] if not c["v2_success"] and c["v3_success"])}
 
 
+def selection(s1, folders, pv):
+    """jt-02's registered Stage 2 rule (private tool success at each model's better path; ties: public tool, then fewer
+    critical failures) under v2 and v3. v2 must give the published selection; the erratum states any v3 difference."""
+    if "parts" not in pv:
+        return {"status": "needs the private set"}
+    pub = {e["folder"].split("/")[-1].removesuffix("-public"): e for e in folders if e["folder"].startswith("results/jt02/")}
+    out = {}
+    for v in ("v2", "v3"):
+        best = {}
+        for e in pv["parts"]:
+            path = e["part"].removesuffix("-private")
+            pt, pp = e["arms"]["tool"][v], pub[path]["arms"]["tool"][v]
+            k = (pt["success_pct"], pp["success_pct"], -pt["critical_total"])
+            model = path.rsplit("-", 1)[0]
+            if model not in best or k > best[model][0]:
+                best[model] = (k, path)
+        out[v] = [p for _, p in sorted(best.values(), reverse=True)[:2]]
+    published = [f"{r['key']}-{r['path']}" for r in s1["stage2_selection"]["ranking"][:2]]
+    return {"published": published, "v2": out["v2"], "v3": out["v3"], "v2_equals_published": out["v2"] == published,
+            "v3_changes_selection": out["v3"] != out["v2"]}
+
+
 def file_private(zpath):
-    """Check the returned zip (scores only, no Arabic text, the registered scorer) and file it under private/."""
+    """Check the returned zip (scores only, no Arabic text, the registered scorer) and file it under private_scores/."""
     import zipfile
     z = zipfile.ZipFile(zpath)
     names = z.namelist()
@@ -453,13 +481,19 @@ def markdown(s):
         L += ["", "## Private set (re-scored on the lab's own machine; scores only)", "",
               f"Published v2 figures reproduced: {pv['published_v2_reproduced']['equal']} of "
               f"{pv['published_v2_reproduced']['checked']} setups. The picks' {pv['picks_flags_confirmed_by_hand']} hand-"
-              f"confirmed private flags: {pv['picks_flags_kept_by_v3']} kept by v3; to escalate: {len(pv['to_escalate'])}. "
+              f"confirmed private flags: {pv['picks_flags_kept_by_v3']} kept by v3; escalated {len(pv['escalated'])}, ruled "
+              f"{len(pv['ruled'])} (rulings.json), still open {len(pv['to_escalate'])}. "
               f"Fail to pass: {pv['fail_to_pass']}.", "",
               "| part | setup | success v2 | success v3 | +pts | pass^3 v2 | pass^3 v3 | +pts |", "|---|---|---|---|---|---|---|---|"]
         for e in pv["parts"]:
             for arm, d in e["arms"].items():
                 L.append(f"| {e['part']} | {arm} | {d['v2']['success_pct']} | {d['v3']['success_pct']} | "
                          f"{d['success_points']} | {d['v2']['pass3_pct']} | {d['v3']['pass3_pct']} | {d['pass3_points']} |")
+    sel = s.get("stage2_selection", {})
+    if "v3" in sel:
+        L += ["", f"Stage 2 selection under jt-02's rule: v2 {', '.join(sel['v2'])} (equals the published: "
+              f"{'yes' if sel['v2_equals_published'] else 'NO'}); v3 {', '.join(sel['v3'])}; v3 changes the selection: "
+              f"{'yes' if sel['v3_changes_selection'] else 'no'}."]
     L += ["", "Every changed public conversation, with its reason and text: changes.csv. Private changes are listed in "
           "summary.json by scenario id, setup, rep and reason only.", ""]
     return "\n".join(L)

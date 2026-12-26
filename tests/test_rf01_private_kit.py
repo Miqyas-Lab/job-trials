@@ -101,3 +101,15 @@ def test_returned_zip_is_filed_and_reported(tmp_path, monkeypatch, capsys):
         z.writestr("x-private/notes.txt", "x")
     with pytest.raises(SystemExit, match="unexpected file"):
         R.file_private(tmp_path / "bad.zip")
+
+
+def test_a_missing_file_is_named(tmp_path, monkeypatch):
+    """Found on the Mac on 26 Dec: with an encrypted file not in the folder, the kit printed only its help text."""
+    m = kit(tmp_path)
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "riyadh_private_test.jsonl.age").write_bytes(b"x")
+    with pytest.raises(SystemExit) as e:
+        m.main(["kit", "riyadh_private_test.jsonl.age", "jt02_private_results_R.tar.gz.age"])
+    msg = str(e.value)
+    assert "Not found" in msg and "jt02_private_results_R.tar.gz.age" in msg and "riyadh_private_test.jsonl.age" in msg
+    assert msg.index("Not found") < msg.index("Files here now")

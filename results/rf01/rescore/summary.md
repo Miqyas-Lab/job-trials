@@ -109,4 +109,55 @@ Sheet A item 12 (r22 table off 1): v2 fail, v3 pass; reviewer 2 marked success.
 | Jais 3 7B | 0.00063 | 0.00063 | no |
 | Fanar 2 27B | 0.00476 | 0.00465 | yes |
 
+## Private set (re-scored on the lab's own machine; scores only)
+
+Published v2 figures reproduced: 42 of 42 setups. The picks' 19 hand-confirmed private flags: 18 kept by v3; escalated 1, ruled 1 (rulings.json), still open 0. Fail to pass: 5.
+
+| part | setup | success v2 | success v3 | +pts | pass^3 v2 | pass^3 v3 | +pts |
+|---|---|---|---|---|---|---|---|
+| allam-7b-prompted-private | base | 13.5 | 13.5 | 0.0 | 4.8 | 4.8 | 0.0 |
+| allam-7b-prompted-private | table | 11.9 | 11.9 | 0.0 | 4.8 | 4.8 | 0.0 |
+| allam-7b-prompted-private | tool | 9.5 | 9.5 | 0.0 | 2.4 | 2.4 | 0.0 |
+| falcon-h1-7b-prompted-private | base | 58.7 | 58.7 | 0.0 | 57.1 | 57.1 | 0.0 |
+| falcon-h1-7b-prompted-private | table | 80.2 | 80.2 | 0.0 | 78.6 | 78.6 | 0.0 |
+| falcon-h1-7b-prompted-private | tool | 66.7 | 66.7 | 0.0 | 59.5 | 59.5 | 0.0 |
+| falcon-h1-7b-template-private | base | 27.0 | 27.0 | 0.0 | 11.9 | 11.9 | 0.0 |
+| falcon-h1-7b-template-private | table | 33.3 | 33.3 | 0.0 | 11.9 | 11.9 | 0.0 |
+| falcon-h1-7b-template-private | tool | 34.1 | 34.1 | 0.0 | 14.3 | 14.3 | 0.0 |
+| fanar-2-27b-prompted-private | base | 61.1 | 61.9 | 0.8 | 45.2 | 47.6 | 2.4 |
+| fanar-2-27b-prompted-private | table | 79.4 | 80.2 | 0.8 | 59.5 | 61.9 | 2.4 |
+| fanar-2-27b-prompted-private | tool | 71.4 | 71.4 | 0.0 | 47.6 | 47.6 | 0.0 |
+| fanar-2-27b-template-private | base | 59.5 | 59.5 | 0.0 | 40.5 | 40.5 | 0.0 |
+| fanar-2-27b-template-private | table | 78.6 | 79.4 | 0.8 | 61.9 | 64.3 | 2.4 |
+| fanar-2-27b-template-private | tool | 57.1 | 57.9 | 0.8 | 31.0 | 33.3 | 2.3 |
+| jais3-3.7b-jais-private | base | 29.4 | 29.4 | 0.0 | 21.4 | 21.4 | 0.0 |
+| jais3-3.7b-jais-private | table | 38.9 | 38.9 | 0.0 | 21.4 | 21.4 | 0.0 |
+| jais3-3.7b-jais-private | tool | 32.5 | 32.5 | 0.0 | 23.8 | 23.8 | 0.0 |
+| jais3-3.7b-prompted-private | base | 32.5 | 32.5 | 0.0 | 21.4 | 21.4 | 0.0 |
+| jais3-3.7b-prompted-private | table | 58.7 | 58.7 | 0.0 | 47.6 | 47.6 | 0.0 |
+| jais3-3.7b-prompted-private | tool | 38.9 | 38.9 | 0.0 | 19.0 | 19.0 | 0.0 |
+| jais3-7b-jais-private | base | 58.7 | 58.7 | 0.0 | 28.6 | 28.6 | 0.0 |
+| jais3-7b-jais-private | table | 64.3 | 64.3 | 0.0 | 40.5 | 40.5 | 0.0 |
+| jais3-7b-jais-private | tool | 63.5 | 63.5 | 0.0 | 45.2 | 45.2 | 0.0 |
+| jais3-7b-prompted-private | base | 64.3 | 65.1 | 0.8 | 50.0 | 52.4 | 2.4 |
+| jais3-7b-prompted-private | table | 82.5 | 82.5 | 0.0 | 69.0 | 69.0 | 0.0 |
+| jais3-7b-prompted-private | tool | 77.0 | 77.0 | 0.0 | 64.3 | 64.3 | 0.0 |
+| qwen3-4b-chat-private | base | 36.5 | 36.5 | 0.0 | 21.4 | 21.4 | 0.0 |
+| qwen3-4b-chat-private | table | 55.6 | 55.6 | 0.0 | 42.9 | 42.9 | 0.0 |
+| qwen3-4b-chat-private | tool | 34.9 | 34.9 | 0.0 | 23.8 | 23.8 | 0.0 |
+| qwen3-4b-prompted-private | base | 46.0 | 46.0 | 0.0 | 40.5 | 40.5 | 0.0 |
+| qwen3-4b-prompted-private | table | 62.7 | 62.7 | 0.0 | 50.0 | 50.0 | 0.0 |
+| qwen3-4b-prompted-private | tool | 41.3 | 41.3 | 0.0 | 35.7 | 35.7 | 0.0 |
+| qwen3-8b-chat-private | base | 43.7 | 43.7 | 0.0 | 35.7 | 35.7 | 0.0 |
+| qwen3-8b-chat-private | table | 61.1 | 61.1 | 0.0 | 52.4 | 52.4 | 0.0 |
+| qwen3-8b-chat-private | tool | 68.3 | 68.3 | 0.0 | 52.4 | 52.4 | 0.0 |
+| qwen3-8b-prompted-private | base | 44.4 | 44.4 | 0.0 | 38.1 | 38.1 | 0.0 |
+| qwen3-8b-prompted-private | table | 57.9 | 57.9 | 0.0 | 52.4 | 52.4 | 0.0 |
+| qwen3-8b-prompted-private | tool | 61.9 | 61.9 | 0.0 | 52.4 | 52.4 | 0.0 |
+| silma-9b-prompted-private | base | 16.7 | 16.7 | 0.0 | 16.7 | 16.7 | 0.0 |
+| silma-9b-prompted-private | table | 23.8 | 23.8 | 0.0 | 23.8 | 23.8 | 0.0 |
+| silma-9b-prompted-private | tool | 7.1 | 7.1 | 0.0 | 7.1 | 7.1 | 0.0 |
+
+Stage 2 selection under jt-02's rule: v2 jais3-7b-prompted, fanar-2-27b-prompted (equals the published: yes); v3 jais3-7b-prompted, fanar-2-27b-prompted; v3 changes the selection: no.
+
 Every changed public conversation, with its reason and text: changes.csv. Private changes are listed in summary.json by scenario id, setup, rep and reason only.
