@@ -110,3 +110,68 @@ def test_private_rescore_as_filed():
     assert len(pv["ruled"]) == 1 and pv["ruled"][0]["date"] == "2026-12-26" and pv["to_escalate"] == []   # ruled: v3 right
     sel = s["stage2_selection"]
     assert sel["v2_equals_published"] and not sel["v3_changes_selection"]
+
+
+def test_api_model_id_rules():
+    # jt-02's registered rule (the default): any difference stops
+    RUN.check_returned("claude-sonnet-5-5", "claude-sonnet-5-5")
+    try:
+        RUN.check_returned("claude-sonnet-5-5", "claude-sonnet-5-5-20270105")
+        raise AssertionError("the default must stay exact")
+    except RUN.ApiStop:
+        pass
+    # rf-01's rule (A208): a dated snapshot is the same model; another family, size or tier is not
+    for got in ("claude-sonnet-5-5", "claude-sonnet-5-5-20270105", "gpt-6.2-sol-2027-01-05", "gemini-4-neon-001"):
+        req = got.split("-2027")[0].split("-001")[0]
+        assert RUN.same_model(req, got), got
+    for req, got in (("claude-sonnet-5-5", "claude-opus-5-5"), ("claude-sonnet-5-5", "claude-sonnet-5-55"),
+                     ("gpt-6.2-sol", "gpt-6.2-sol-mini"), ("gemini-4-neon", "gemini-4-neon-lite"),
+                     ("claude-sonnet-5-5", None), ("claude-sonnet-5-5", "claude-sonnet-5-5-1")):
+        assert not RUN.same_model(req, got), got
+    ids = {"first": None}
+    RUN.check_returned("claude-sonnet-5-5", "claude-sonnet-5-5-20270105", ids)
+    RUN.check_returned("claude-sonnet-5-5", "claude-sonnet-5-5-20270105", ids)          # same id again: fine
+    try:
+        RUN.check_returned("claude-sonnet-5-5", "claude-sonnet-5-5-20270201", ids)      # changed within the run
+        raise AssertionError("a change within the run must stop it")
+    except RUN.ApiStop as e:
+        assert "changed within the run" in str(e)
+
+
+def test_the_same_model_rule_holds_across_episodes_through_the_policy():
+    """The shared ids dict is what makes 'within the run' span episodes (one policy per episode)."""
+    def reply(model):
+        def transport(url, body, headers):
+            return 200, {"model": model, "content": [{"type": "text", "text": "تمام."}], "stop_reason": "end_turn",
+                         "usage": {"input_tokens": 10, "output_tokens": 2}}
+        return transport
+    prices = {"in": 1.0, "out": 1.0, "cached": 1.0}
+    ids = {"first": None}
+    msgs = [{"role": "system", "content": "x"}, {"role": "user", "content": "مرحبا"}]
+    for model in ("claude-sonnet-5-5-20270105", "claude-sonnet-5-5-20270105"):
+        p = RUN.ApiReferencePolicy("anthropic", "claude-sonnet-5-5", "medium", 8192, prices, transport=reply(model),
+                                   key="test", retries=0, ids=ids)
+        assert p.step(msgs, [], 0, {"turn": 0, "step_in_turn": 0})["api_model"] == model
+    p = RUN.ApiReferencePolicy("anthropic", "claude-sonnet-5-5", "medium", 8192, prices,
+                               transport=reply("claude-sonnet-5-5-20270201"), key="test", retries=0, ids=ids)
+    try:
+        p.step(msgs, [], 0, {"turn": 0, "step_in_turn": 0})
+        raise AssertionError("expected a stop")
+    except RUN.ApiStop:
+        pass
+
+
+def test_run_script_matches_the_registration():
+    sh = (ROOT / "scripts/run_rf01.sh").read_text(encoding="utf-8")
+    d = yaml.safe_load(TRIAL.read_text(encoding="utf-8"))
+    launches = [ln for ln in sh.splitlines() if "build/bin/llama-server\" -m" in ln]
+    assert launches and all("--cache-ram 0" in ln and "-np 1" in ln for ln in launches)             # every server start
+    assert "--rep-start 5 --reps 4 --safety-reps 0" in sh
+    assert sha("scripts/score_v3.py") in sh and sha("corpus/frontdesk_riyadh.jsonl") in sh
+    for m in d["models"]:
+        assert m["file"].split("sha256 ")[1][:64] in sh, m["id"]
+    for build in ("7df8b87", "9c9074e", "074005040e9c3511b1c43b4298bef09908285534", "fanar-2-27b",
+                  "results/qt03/chat_template_llamacpp.jinja", "-DLLAMA_USE_PREBUILT_UI=OFF"):
+        assert build in sh, build
+    assert "32768" in sh and "8192" in sh and "--split dev --arms tool" in sh            # window, cap, the pilot
+    assert "--split test" in sh and "private" not in sh.split("case")[-1]                # the test runs the public set only
