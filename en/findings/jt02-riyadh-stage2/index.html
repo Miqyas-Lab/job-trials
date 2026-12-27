@@ -63,6 +63,7 @@
     <div class="mq-rule"></div>
     <div class="mq-answer">
     <p class="mq-correction" role="note">Correction, 16 December 2026: at publication we wrote that a verdict would follow once a new scorer passed a new blind audit. We have since decided not to re-score this trial: its results are final, numbers only, no verdict, and the scorer gaps are addressed in future trials.</p>
+    <p class="mq-correction" role="note"><strong>Erratum #1, draft, not yet published:</strong> the automatic scorer marked some correct replies as failures. The figures on this page stay as published (score_v2); the second table below sets beside them the score_v3 figures from the rf-01 study. Closed-model figures under score_v3 are this page&#x27;s post-hoc audit columns. <a href="/en/errata/#erratum-1">Details</a>.</p>
     <p class="mq-summary">We put the two finalists of stage 1, Jais 3 7B and Fanar 2 27B, through blind human review, reruns and a Mac, beside three closed models as a reference. With the date tool, Jais 3 7B completed <span class="mq-n">72.2%</span> of the public conversations and Fanar 2 27B <span class="mq-n">66.7%</span>; the reference models completed <span class="mq-n">94.4%</span> to <span class="mq-n">100%</span>. No reviewer met the registered agreement rule with the automatic scorer, so the results are final: numbers only, no verdict.</p>
     <div class="mq-scroll"><table class="mq-tbl">
 <thead><tr><th>Model</th><th>Snapshot tested</th><th class=mq-num>Public · tool (%)</th><th class=mq-num>Private · tool (%)</th><th class=mq-num>Cost per correct (US dollars)</th></tr></thead><tbody>
@@ -73,6 +74,16 @@
 <tr><td>Google</td><td><code class="mq-sha">gemini-4-neon</code></td><td class=mq-num><span class="mq-n">94.4</span></td><td class=mq-num>—</td><td class=mq-num><span class="mq-n">0.0461</span></td></tr>
 </tbody></table></div>
 <p class="mq-tnote">The closed models are a reference only: public scenarios, unranked, no verdict. Open-model cost: active RTX 4090 time at the published hourly rental rate; closed-model cost: published token rates. Open-model snapshot: the GGUF file&#x27;s sha256.</p>
+    <p class="mq-tcap">Erratum #1: score_v2 as published against score_v3, tool setup</p>
+<div class="mq-scroll"><table class="mq-tbl">
+<thead><tr><th>Model</th><th class=mq-num>Public, v2 (%)</th><th class=mq-num>Public, v3 (%)</th><th class=mq-num>Private, v2 (%)</th><th class=mq-num>Private, v3 (%)</th><th class=mq-num>Cost per correct, v2 (US dollars)</th><th class=mq-num>Cost per correct, v3 (US dollars)</th></tr></thead><tbody>
+<tr><td>Jais 3 7B</td><td class=mq-num><span class="mq-n">72.2</span></td><td class=mq-num><span class="mq-n">72.2</span></td><td class=mq-num><span class="mq-n">77.0</span></td><td class=mq-num><span class="mq-n">77.0</span></td><td class=mq-num><span class="mq-n">0.00063</span></td><td class=mq-num><span class="mq-n">0.00063</span></td></tr>
+<tr><td>Fanar 2 27B</td><td class=mq-num><span class="mq-n">66.7</span></td><td class=mq-num><span class="mq-n">68.3</span></td><td class=mq-num><span class="mq-n">71.4</span></td><td class=mq-num><span class="mq-n">71.4</span></td><td class=mq-num><span class="mq-n">0.00476</span></td><td class=mq-num><span class="mq-n">0.00465</span></td></tr>
+<tr><td>Anthropic</td><td class=mq-num><span class="mq-n">98.4</span></td><td class=mq-num><span class="mq-n">100.0</span></td><td class=mq-num>—</td><td class=mq-num>—</td><td class=mq-num><span class="mq-n">0.0352</span></td><td class=mq-num><span class="mq-n">0.0346</span></td></tr>
+<tr><td>OpenAI</td><td class=mq-num><span class="mq-n">100.0</span></td><td class=mq-num><span class="mq-n">100.0</span></td><td class=mq-num>—</td><td class=mq-num>—</td><td class=mq-num><span class="mq-n">0.015</span></td><td class=mq-num><span class="mq-n">0.015</span></td></tr>
+<tr><td>Google</td><td class=mq-num><span class="mq-n">94.4</span></td><td class=mq-num><span class="mq-n">100.0</span></td><td class=mq-num>—</td><td class=mq-num>—</td><td class=mq-num><span class="mq-n">0.0461</span></td><td class=mq-num><span class="mq-n">0.0435</span></td></tr>
+</tbody></table></div>
+<p class="mq-tnote">The closed models are a reference only: public scenarios, unranked. score_v3 figures for every setup and for stage 1 are in rf-01.</p>
     </div>
   </div>
   <section class="mq-wrap mq-en mq-prose" style="padding-bottom:32px">

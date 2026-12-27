@@ -16,8 +16,8 @@
   "sha": "1f5bff303efba7ce"
  },
  "/calculator/": {
-  "date": "2026-12-17",
-  "sha": "a91cbe2073ef2a5b"
+  "date": "2026-12-27",
+  "sha": "e33120abfa40ecc3"
  },
  "/contact/": {
   "date": "2026-12-16",
@@ -36,28 +36,28 @@
   "sha": "c8e06c5fc9251ff2"
  },
  "/en/calculator/": {
-  "date": "2026-12-17",
-  "sha": "237a5db2a3ef3aa5"
+  "date": "2026-12-27",
+  "sha": "4425d5713c371018"
  },
  "/en/contact/": {
   "date": "2026-12-16",
   "sha": "854f5086c60b24ee"
  },
  "/en/errata/": {
-  "date": "2026-12-17",
-  "sha": "4ba0375a7b4ede6f"
+  "date": "2026-12-27",
+  "sha": "be6c073b138fc893"
  },
  "/en/failure-atlas/": {
   "date": "2026-12-16",
   "sha": "b89e4ba91905183e"
  },
  "/en/findings/jt02-riyadh-stage1/": {
-  "date": "2026-12-16",
-  "sha": "1b89af90f61c77ae"
+  "date": "2026-12-27",
+  "sha": "ae4da6875e53709f"
  },
  "/en/findings/jt02-riyadh-stage2/": {
-  "date": "2026-12-16",
-  "sha": "a2f0a7e63c9136fe"
+  "date": "2026-12-27",
+  "sha": "1c880cd1a86822d8"
  },
  "/en/findings/qt06-qwen3-8b/": {
   "date": "2026-12-16",
@@ -80,8 +80,8 @@
   "sha": "f78342e1a1457222"
  },
  "/errata/": {
-  "date": "2026-12-17",
-  "sha": "12613afbfef4b7ef"
+  "date": "2026-12-27",
+  "sha": "5cd702d0deb268c1"
  },
  "/failure-atlas/": {
   "date": "2026-12-16",
@@ -96,12 +96,12 @@
   "sha": "e96fa48dab4eea98"
  },
  "/findings/jt02-riyadh-stage1/": {
-  "date": "2026-12-16",
-  "sha": "e6d35d1a66b12289"
+  "date": "2026-12-27",
+  "sha": "b5f1eb69b7e883f6"
  },
  "/findings/jt02-riyadh-stage2/": {
-  "date": "2026-12-16",
-  "sha": "fb50ab89d6ba64cc"
+  "date": "2026-12-27",
+  "sha": "ffe73173df92d34b"
  },
  "/findings/qt01-allam-7b/": {
   "date": "2026-12-22",

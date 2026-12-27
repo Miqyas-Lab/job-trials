@@ -586,6 +586,109 @@ def cell(row: dict, col: dict, lang: str) -> str:
     return fmt(get(v), col.get("fmt", "pct1"))
 
 
+# ---------------------------------------------------------------- errata (errata policy v1; Erratum #1, CSO-ADR-013)
+
+MONTHS = {"ar": ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر",
+                 "ديسمبر"],
+          "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+                 "November", "December"]}
+DRAFT = {"ar": "مسودة، لم تُنشر بعد", "en": "draft, not yet published"}
+
+
+def day(d, lang: str) -> str:
+    """A date as people write it: 16 ديسمبر 2026 / 16 December 2026."""
+    if not hasattr(d, "month"):
+        d = datetime.strptime(str(d), "%Y-%m-%d").date()
+    return f'<span class="mq-n">{d.day}</span> {MONTHS[lang][d.month - 1]} <span class="mq-n">{d.year}</span>'
+
+
+def errata_list(pages: dict) -> list:
+    """The dated errata in site/pages.yaml. An erratum without its publication date stops the build (it is a draft
+    until Gate 3 sets the date); MQ_DRAFT=1 renders it marked as a draft, for review only."""
+    import os
+    out = []
+    for e in pages.get("errata") or []:
+        if not e.get("published") and os.environ.get("MQ_DRAFT") != "1":
+            raise ValueError(f"erratum {e['n']}: no publication date (published: in site/pages.yaml); a draft builds "
+                             "only with MQ_DRAFT=1")
+        run_checks(e, f"erratum {e['n']}")
+        out.append(e)
+    return out
+
+
+def erratum_text(e: dict, s: str, pages: dict) -> str:
+    """Erratum text: escaped words, numbers read from the record (values:), the release tag and DOI from pages.yaml."""
+    vals = {"doi": esc(pages["release"]["doi"]), "tag": esc(pages["release"]["tag"])}
+    for k, spec in (e.get("values") or {}).items():
+        ref, kind = (spec, "pct1") if isinstance(spec, str) else (spec["ref"], spec.get("fmt", "pct1"))
+        vals[k] = fmt(get(ref), kind)
+    return esc(" ".join(s.split())).format(**vals)
+
+
+def erratum_when(e: dict, lang: str) -> str:
+    return day(e["published"], lang) if e.get("published") else DRAFT[lang]
+
+
+def erratum_notes(t: dict, pages: dict, lang: str) -> str:
+    return erratum_notes_for(t["slug"], pages, lang)
+
+
+def erratum_notes_for(key: str, pages: dict, lang: str) -> str:
+    """The dated note at the top of every page an erratum names (a trial's slug, or "calculator"), linking to its entry
+    on the errata page."""
+    out = []
+    pre = "" if lang == "ar" else "/en"
+    for e in errata_list(pages):
+        if key not in e["notes"]:
+            continue
+        label = f"تصحيح رقم {e['n']}" if lang == "ar" else f"Erratum #{e['n']}"
+        sep = "، " if lang == "ar" else ", "
+        more = "التفاصيل" if lang == "ar" else "Details"
+        note = erratum_text(e, e["notes"][key][lang], pages)
+        out.append(f'<p class="mq-correction" role="note"><strong>{label}{sep}{erratum_when(e, lang)}:</strong> {note} '
+                   f'<a href="{pre}/errata/#erratum-{e["n"]}">{more}</a>.</p>')
+    return "\n".join(out)
+
+
+def erratum_table(t: dict, lang: str) -> str:
+    spec = t.get("erratum_table")
+    if not spec:
+        return ""
+    return f'<p class="mq-tcap">{esc(spec["caption"][lang])}</p>\n' + answer_table({"table": spec}, lang)
+
+
+def errata_entries(pages: dict, lang: str) -> str:
+    """Every erratum, newest first, for the errata page."""
+    items = sorted(errata_list(pages), key=lambda e: -e["n"])
+    if not items:
+        return ""
+    trials = pages["trials"]
+    out = []
+    for e in items:
+        label = f"تصحيح رقم {e['n']}" if lang == "ar" else f"Erratum #{e['n']}"
+        paras = "\n".join(f"    <p>{erratum_text(e, p, pages)}</p>" for p in e["text"][lang])
+        links = " · ".join(f'<a href="{"/en" if lang == "en" and trials[s].get("en_page") else ""}/findings/{s}/">'
+                           f'{esc(trials[s]["id"][lang])}</a>' for s in e["trials"])
+        if "calculator" in e["notes"]:
+            links += f' · <a href="{"" if lang == "ar" else "/en"}/calculator/">{"الحاسبة" if lang == "ar" else "Cost calculator"}</a>'
+        on = "الصفحات المعنية: " if lang == "ar" else "Pages corrected: "
+        out.append(f"""  <section class="mq-erratum" id="erratum-{e['n']}">
+    <h2 class="mq-h2">{label} · {esc(e['title'][lang])}</h2>
+    <p class="mq-dim">{erratum_when(e, lang)} · {on}{links}</p>
+{paras}
+  </section>""")
+    return "\n".join(out)
+
+
+def errata_block(pages: dict, lang: str) -> str:
+    entries = errata_entries(pages, lang)
+    if not entries:
+        return ""
+    head = "التصحيحات المنشورة" if lang == "ar" else "Published errata"
+    return (f'<div class="mq-prose{" mq-en" if lang == "en" else ""}" style="max-width:820px;margin:0 auto;'
+            f'padding:8px 24px 8px"><h2 class="mq-h2">{head}</h2>\n{entries}\n</div>')
+
+
 def answer_table(t: dict, lang: str) -> str:
     spec = t.get("table")
     if not spec:
@@ -756,8 +859,11 @@ def enrich(text: str, t: dict, trials, pages: dict) -> str:
     top = f"<!-- mq:top -->\n{crumb}{trialbar(t, pages, 'ar')}\n<!-- /mq:top -->\n"
     corr = t.get("correction")
     corr_html = f'<p class="mq-correction" role="note">{esc(corr["ar"])}</p>\n' if corr else ""
-    answer = (f"\n<!-- mq:answer -->\n<div class=\"mq-answer\">\n{corr_html}<p class=\"mq-summary\">{summary(t, 'ar')}</p>\n"
-              f"{answer_table(t, 'ar')}\n</div>\n<!-- /mq:answer -->")
+    notes = erratum_notes(t, pages, "ar")
+    answer = (f"\n<!-- mq:answer -->\n<div class=\"mq-answer\">\n{corr_html}{notes + chr(10) if notes else ''}"
+              f"<p class=\"mq-summary\">{summary(t, 'ar')}</p>\n"
+              f"{answer_table(t, 'ar')}\n{erratum_table(t, 'ar') + chr(10) if t.get('erratum_table') else ''}"
+              f"</div>\n<!-- /mq:answer -->")
     text = text[:m.start()] + top + text[m.start():m.end()] + answer + text[m.end():]
     i = text.find("<!-- mq:footer -->")
     if i < 0:
@@ -843,6 +949,9 @@ def md_sections(text: str, names: list[str]) -> str:
 def en_findings(t: dict, trials, pages: dict) -> tuple:
     path = link_en(t)
     corr = t.get("correction")
+    notes = erratum_notes(t, pages, "en")
+    en_notes = f"\n    {notes}" if notes else ""
+    en_table = f"\n    {erratum_table(t, 'en')}" if t.get("erratum_table") else ""
     if t.get("details_en"):
         src = (ROOT / t["details_en"]["source"]).read_text(encoding="utf-8")
         details = md(md_sections(src, t["details_en"]["sections"]))
@@ -855,9 +964,9 @@ def en_findings(t: dict, trials, pages: dict) -> tuple:
     <h1 class="mq-h1">{esc(t['en']['title'])}</h1>
     <div class="mq-rule"></div>
     <div class="mq-answer">
-    {f'<p class="mq-correction" role="note">{esc(corr["en"])}</p>' if corr else ''}
+    {f'<p class="mq-correction" role="note">{esc(corr["en"])}</p>' if corr else ''}{en_notes}
     <p class="mq-summary">{summary(t, 'en')}</p>
-    {answer_table(t, 'en')}
+    {answer_table(t, 'en')}{en_table}
     </div>
   </div>
   <section class="mq-wrap mq-en mq-prose" style="padding-bottom:32px">
@@ -1242,6 +1351,7 @@ def errata(trials, pages, lang: str) -> tuple:
         lead, more = summary.split(". ", 1)
         body = f"""<main>
   {intro("سياسة التصحيح", esc(lead) + ".")}
+  {errata_block(pages, "ar")}
   <section class="mq-prose" style="max-width:820px;margin:0 auto;padding:8px 24px 56px">
     <p>{esc(more)}</p>
     <p>النص الكامل للسياسة بالإنجليزية: <a href="/en/errata/" hreflang="en" dir="ltr">Errata policy</a>، ومصدرها في المستودع <a href="{GITHUB}/blob/main/docs/errata_policy.md" dir="ltr">docs/errata_policy.md</a>.</p>
@@ -1255,6 +1365,7 @@ def errata(trials, pages, lang: str) -> tuple:
     body = f"""<main>
   <div class="mq-wrap mq-en" style="padding-top:40px;padding-bottom:16px"><h1 class="mq-h1">{esc(h1)}</h1><div class="mq-rule"></div>
   <p class="mq-dim">From {srcl}. The Arabic summary is at <a href="/errata/" hreflang="ar">{SITE}/errata/</a>.</p></div>
+  {errata_block(pages, "en")}
   <section class="mq-wrap mq-en mq-prose" style="padding-bottom:56px">
 {md(rest)}
   </section>
@@ -1407,8 +1518,10 @@ def calculator(trials, pages, lang: str) -> tuple:
         title = "Arabic AI cost calculator: API or your own machine · Miqyas Lab"
         desc = "Estimate the monthly cost of Arabic work conversations on an API, a rented GPU or a machine you own, from numbers measured in Job Trial #2."
         path, alt = "/en/calculator/", "/calculator/"
+    cnote = erratum_notes_for("calculator", pages, lang)
+    cnote = f'\n  <div class="mq-wrap" style="padding-top:8px">{cnote}</div>' if cnote else ""
     body = f"""<main class="mq-calc">
-  {intro(h1, lead)}
+  {intro(h1, lead)}{cnote}
   <section class="mq-band"><div class="mq-wrap" style="padding-top:32px;padding-bottom:40px">
     <div class="mq-calc-top">{field("conv", conv_l, 3000, step="1", hint=conv_h)}</div>
     <p id="calc-error" class="mq-status" hidden>{err}</p>

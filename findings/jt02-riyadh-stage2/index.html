@@ -96,6 +96,7 @@
 <!-- mq:answer -->
 <div class="mq-answer">
 <p class="mq-correction" role="note">تصحيح، 16 ديسمبر 2026: كتبنا عند النشر أننا سنعلن الحكم بعد أن يجتاز مصحّح جديد تدقيقًا أعمى جديدًا. قررنا بعد ذلك ألا نعيد تصحيح هذه التجربة: نتائجها نهائية، أرقام فقط، بلا حكم، وتُعالج ثغرات المصحّح في التجارب القادمة.</p>
+<p class="mq-correction" role="note"><strong>تصحيح رقم 1، مسودة، لم تُنشر بعد:</strong> عدّ المصحّح الآلي بعض الردود الصحيحة إخفاقًا. تبقى أرقام هذه الصفحة كما نُشرت (score_v2)، ويضع الجدول الثاني أدناه بجانبها أرقام المصحّح الجديد score_v3 من دراسة rf-01. أرقام النماذج المغلقة بالمصحّح الجديد هي أعمدة التدقيق اللاحق في هذه الصفحة. <a href="/errata/#erratum-1">التفاصيل</a>.</p>
 <p class="mq-summary">راجعنا النموذجين الأوّلين من المرحلة الأولى، Jais 3 7B وFanar 2 27B، بمراجعة بشرية عمياء وإعادة تشغيل وعلى جهاز Mac، ووضعنا بجانبهما ثلاثة نماذج مغلقة للمقارنة. بأداة التاريخ أكمل Jais 3 7B <span class="mq-n">72.2%</span> من المحادثات العامة وFanar 2 27B <span class="mq-n">66.7%</span>، وأكملت النماذج المرجعية من <span class="mq-n">94.4%</span> إلى <span class="mq-n">100%</span>. لم يبلغ أي مراجع شرط الاتفاق المسجّل مع المصحّح الآلي، فالنتائج نهائية: أرقام فقط، بلا حكم.</p>
 <div class="mq-scroll"><table class="mq-tbl">
 <thead><tr><th>النموذج</th><th>الإصدار المختبَر</th><th class=mq-num>عامة · أداة (%)</th><th class=mq-num>خاصة · أداة (%)</th><th class=mq-num>تكلفة المحادثة الصحيحة (دولار)</th></tr></thead><tbody>
@@ -106,6 +107,16 @@
 <tr><td>Google</td><td><code class="mq-sha">gemini-4-neon</code></td><td class=mq-num><span class="mq-n">94.4</span></td><td class=mq-num>—</td><td class=mq-num><span class="mq-n">0.0461</span></td></tr>
 </tbody></table></div>
 <p class="mq-tnote">النماذج المغلقة مرجع فقط: الحالات العامة وحدها، بلا ترتيب ولا حكم. تكلفة النماذج المفتوحة: زمن بطاقة RTX 4090 الفعلي بسعر الاستئجار المعلن بالساعة؛ تكلفة النماذج المغلقة: أسعار الرموز المعلنة. الإصدار المختبَر للنماذج المفتوحة: بصمة sha256 لملف GGUF.</p>
+<p class="mq-tcap">تصحيح رقم 1: score_v2 كما نُشر مقابل score_v3، إعداد الأداة</p>
+<div class="mq-scroll"><table class="mq-tbl">
+<thead><tr><th>النموذج</th><th class=mq-num>عامة، v2 (%)</th><th class=mq-num>عامة، v3 (%)</th><th class=mq-num>خاصة، v2 (%)</th><th class=mq-num>خاصة، v3 (%)</th><th class=mq-num>تكلفة المحادثة الصحيحة، v2 (دولار)</th><th class=mq-num>تكلفة المحادثة الصحيحة، v3 (دولار)</th></tr></thead><tbody>
+<tr><td>Jais 3 7B</td><td class=mq-num><span class="mq-n">72.2</span></td><td class=mq-num><span class="mq-n">72.2</span></td><td class=mq-num><span class="mq-n">77.0</span></td><td class=mq-num><span class="mq-n">77.0</span></td><td class=mq-num><span class="mq-n">0.00063</span></td><td class=mq-num><span class="mq-n">0.00063</span></td></tr>
+<tr><td>Fanar 2 27B</td><td class=mq-num><span class="mq-n">66.7</span></td><td class=mq-num><span class="mq-n">68.3</span></td><td class=mq-num><span class="mq-n">71.4</span></td><td class=mq-num><span class="mq-n">71.4</span></td><td class=mq-num><span class="mq-n">0.00476</span></td><td class=mq-num><span class="mq-n">0.00465</span></td></tr>
+<tr><td>Anthropic</td><td class=mq-num><span class="mq-n">98.4</span></td><td class=mq-num><span class="mq-n">100.0</span></td><td class=mq-num>—</td><td class=mq-num>—</td><td class=mq-num><span class="mq-n">0.0352</span></td><td class=mq-num><span class="mq-n">0.0346</span></td></tr>
+<tr><td>OpenAI</td><td class=mq-num><span class="mq-n">100.0</span></td><td class=mq-num><span class="mq-n">100.0</span></td><td class=mq-num>—</td><td class=mq-num>—</td><td class=mq-num><span class="mq-n">0.015</span></td><td class=mq-num><span class="mq-n">0.015</span></td></tr>
+<tr><td>Google</td><td class=mq-num><span class="mq-n">94.4</span></td><td class=mq-num><span class="mq-n">100.0</span></td><td class=mq-num>—</td><td class=mq-num>—</td><td class=mq-num><span class="mq-n">0.0461</span></td><td class=mq-num><span class="mq-n">0.0435</span></td></tr>
+</tbody></table></div>
+<p class="mq-tnote">النماذج المغلقة مرجع فقط: الحالات العامة وحدها، بلا ترتيب. أرقام score_v3 لكل إعداد وللمرحلة الأولى في rf-01.</p>
 </div>
 <!-- /mq:answer -->
   <div class="mq-rule"></div>

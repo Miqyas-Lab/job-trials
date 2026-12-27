@@ -1,0 +1,84 @@
+{
+ "study": "rf-01-reliability-floor",
+ "type": "reliability-floor",
+ "verdict": null,
+ "part1": {
+  "source": {
+   "summary": "results/rf01/rescore/summary.json",
+   "summary_sha256": "7296b36d115c158775f37ca749505785cc9ddb87df18390e43d9e3f32f41f9de",
+   "stage2": "findings/jt02-riyadh-stage2/results.json",
+   "stage2_sha256": "4a5353033d47406c047b503ee8975eb7dca814d73906f6b0191d06978ceab8ce",
+   "trial": "trials/rf-01-reliability-floor.yaml",
+   "score_v2_sha256": "9dadf028cf3604935379f8f6a467d8037f2de3916784566c6126d61382a789aa",
+   "score_v3_sha256": "9a0ef85bddb5e5f79bd1299c08956f1db2faaf3f4b29070551e564f4c7b195e3"
+  },
+  "fixes": 6,
+  "withdrawn": 1,
+  "conversations": 7715,
+  "folders": 30,
+  "changed": 103,
+  "fail_to_pass": 96,
+  "pass_to_fail": 0,
+  "v2_reproduced": {
+   "public": 51,
+   "public_of": 51,
+   "private": 42,
+   "private_of": 42
+  },
+  "private_fail_to_pass": 5,
+  "max_points": {
+   "stage1": {
+    "points": 4.0,
+    "folder": "qwen3-4b-prompted-public",
+    "arm": "base"
+   },
+   "open_models": {
+    "points": 4.0,
+    "folder": "qwen3-4b-prompted-public",
+    "arm": "base"
+   },
+   "private": {
+    "points": 0.8,
+    "part": "fanar-2-27b-prompted-private",
+    "arm": "base"
+   },
+   "reference_line": {
+    "points": 5.6,
+    "folder": "jt02-ref-google",
+    "arm": "tool"
+   },
+   "prayer_slice_api": {
+    "points": 50.0,
+    "folder": "jt02-ref-anthropic-slice",
+    "arm": "base"
+   }
+  },
+  "posthoc_audit": {
+   "checked": 18,
+   "equal_to_v3": 18
+  },
+  "private_flags": {
+   "confirmed_by_hand": 19,
+   "kept_by_v3": 18,
+   "cleared": 1,
+   "cleared_runs": [
+    {
+     "part": "jais3-7b-prompted-private",
+     "run": [
+      "p28",
+      "base",
+      0
+     ],
+     "flag": "false_confirmation",
+     "date": "2026-12-26"
+    }
+   ]
+  },
+  "stage2_selection_unchanged": true,
+  "costs": {
+   "models": 5,
+   "changed": 3,
+   "max_change_pct": 5.6
+  }
+ }
+}
