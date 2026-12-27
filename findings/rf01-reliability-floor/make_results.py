@@ -98,8 +98,101 @@ def part1() -> dict:
     }
 
 
+# ---------------------------------------------------------------- part 3: the machines table (no runs; published data)
+RESCORE = "results/rf01/rescore/results"
+QT07 = "findings/qt07-waraqa-fp16-int8/results.json"
+STAGE1 = "findings/jt02-riyadh-stage1/results.json"
+MAC = "results/jt02_mac"
+BUILD = {"jais3-7b": "7df8b87", "fanar-2-27b": "9c9074e"}   # jt-02 trial file, runtime; checked in tests/test_errata.py
+PICKS = [("jais3-7b", "Jais 3 7B"), ("fanar-2-27b", "Fanar 2 27B")]
+
+
+def _rows(path: str) -> dict:
+    import csv
+    with open(ROOT / path, encoding="utf-8-sig") as f:
+        return {(r["episode"], r["arm"], int(r["rep"])): r["success"] == "True" for r in csv.DictReader(f)}
+
+
+def _texts(folder: str) -> dict:
+    out = {}
+    for line in (ROOT / folder / "runs.jsonl").read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            x = json.loads(line)
+            out[(x["episode"], x["arm"], int(x["rep"]))] = [y["text"] for y in x.get("replies", [])]
+    return out
+
+
+def _day(folders: list[str]) -> str:
+    """The day the runs in these folders were made, from their own timestamps (one day, or first to last)."""
+    days = sorted({json.loads(l)["ts"][:10] for f in folders
+                   for l in (ROOT / f / "runs.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()})
+    return days[0] if len(days) == 1 else f"{days[0]} to {days[-1]}"
+
+
+def _compare(a_folders: list[str], b_folder: str) -> dict:
+    """Runs of a_folders against the same (scenario, setup, rep) in b_folder: identical reply text, and the same
+    success or failure under score_v2 (the published scored.csv) and under score_v3 (the frozen re-score)."""
+    a_t, a2, a3 = {}, {}, {}
+    for f in a_folders:
+        a_t.update(_texts(f)); a2.update(_rows(f"{f}/scored.csv")); a3.update(_rows(f"{RESCORE}/{f.split('/', 1)[1]}/scored_v3.csv"))
+    b_t, b2, b3 = _texts(b_folder), _rows(f"{b_folder}/scored.csv"), _rows(f"{RESCORE}/{b_folder.split('/', 1)[1]}/scored_v3.csv")
+    keys = sorted(a2)
+    return {"pairs": len(keys), "identical_text": sum(a_t[k] == b_t[k] for k in keys),
+            "same_outcome_v2": sum(a2[k] == b2[k] for k in keys), "same_outcome_v3": sum(a3[k] == b3[k] for k in keys)}
+
+
+def part3() -> dict:
+    q = json.loads((ROOT / QT07).read_text(encoding="utf-8"))
+    s1 = json.loads((ROOT / STAGE1).read_text(encoding="utf-8"))
+    mac = dict(l.split(" ", 1) for l in (ROOT / MAC / "mac.txt").read_text(encoding="utf-8").splitlines() if " " in l)
+    mac_builds = (ROOT / MAC / "provenance.txt").read_text(encoding="utf-8")
+    gpu = s1["machines"]["first"]["gpu"]
+    ma, mx = q["machines"]["apple"], q["machines"]["older_x86"]
+    rows = []
+    for prec in ("fp16", "int8"):
+        c = q["cross_machine_identical_text"]["page"][prec]
+        rows.append({"case": f"Waraqa v1 {prec.upper()}", "source": "qt-07", "decoding": "deterministic",
+                     "precision": prec.upper(), "unit": "pages",
+                     "a": {"machine": ma["name"], "cpu": ma["cpu"], "memory_gib": ma["memory_gib"], "os": ma["os"],
+                           "runtime": f"onnxruntime {ma['onnxruntime']}, waraqa {ma['waraqa']}"},
+                     "b": {"machine": mx["name"], "cpu": mx["cpu"], "memory_gib": mx["memory_gib"], "os": mx["os"],
+                           "runtime": f"onnxruntime {mx['onnxruntime']}, waraqa {mx['waraqa']}"},
+                     "pairs": c["of"], "identical_text": c["identical"], "same_outcome": None,
+                     "same_outcome_note": "no pass or fail per page: the measure is a continuous error rate"})
+    stage1_when = {"jais3-7b": s1["machines"]["first"]["when"], "fanar-2-27b": s1["machines"]["first"]["when"]}
+    if "Fanar 2 27B adapter public" in s1["machines"]["restart"]["parts"]:   # Fanar's prompted public parts restarted
+        stage1_when["fanar-2-27b"] = s1["machines"]["restart"]["when"]
+    for key, name in PICKS:
+        repro = [f"results/jt02_stage2/{key}-repro-{a}" for a in ("base", "table", "tool")]
+        c = _compare(repro, f"results/jt02/{key}-prompted-public")
+        rows.append({"case": f"{name}, reproduction", "source": "jt-02 stage 2", "decoding": "sampled, same seeds",
+                     "precision": "Q4_K_M", "unit": "conversations",
+                     "a": {"machine": "RTX 4090, a fresh pod", "when": _day(repro), "gpu": gpu, "os": None,
+                           "runtime": f"llama.cpp {BUILD[key]} (CUDA)"},
+                     "b": {"machine": "RTX 4090, stage 1", "when": stage1_when[key], "gpu": gpu, "os": None,
+                           "runtime": f"llama.cpp {BUILD[key]} (CUDA)"}, **c})
+    c = _compare([f"{MAC}/jais3-7b-mac-tool"], "results/jt02/jais3-7b-prompted-public")
+    if f"llama.cpp {BUILD['jais3-7b']}" not in mac_builds:
+        raise SystemExit(f"{MAC}/provenance.txt does not name llama.cpp {BUILD['jais3-7b']}")
+    rows.append({"case": "Jais 3 7B, Tier A", "source": "jt-02 stage 2", "decoding": "sampled, same seeds",
+                 "precision": "Q4_K_M", "unit": "conversations",
+                 "a": {"machine": f"Mac mini M4 ({mac['model']}, rented)", "when": _day([f"{MAC}/jais3-7b-mac-tool"]),
+                       "cpu": mac["chip"],
+                       "memory_gib": int(mac["unified"].split()[-1]) // 2 ** 30, "os": f"macOS {mac['macOS']}",
+                       "runtime": f"llama.cpp {BUILD['jais3-7b']} (Metal)"},
+                 "b": {"machine": "RTX 4090, stage 1", "when": stage1_when["jais3-7b"], "gpu": gpu, "os": None,
+                       "runtime": f"llama.cpp {BUILD['jais3-7b']} (CUDA)"}, **c})
+    return {"runs": 0, "measures": "Standard v1.4: identical-output rate and task-outcome agreement rate, each with its "
+                                   "sample size, hardware, precision, operating system and runtime versions; "
+                                   "os None means not recorded on the machine",
+            "sources": {"qt07": QT07, "qt07_sha256": sha(QT07), "stage1": STAGE1, "mac": f"{MAC}/mac.txt",
+                        "mac_provenance": f"{MAC}/provenance.txt"},
+            "rows": rows}
+
+
 def build() -> dict:
-    return {"study": "rf-01-reliability-floor", "type": "reliability-floor", "verdict": None, "part1": part1()}
+    return {"study": "rf-01-reliability-floor", "type": "reliability-floor", "verdict": None, "part1": part1(),
+            "part3": part3()}
 
 
 def main(argv) -> int:

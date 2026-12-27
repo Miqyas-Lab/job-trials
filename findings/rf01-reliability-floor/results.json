@@ -80,5 +80,144 @@
    "changed": 3,
    "max_change_pct": 5.6
   }
+ },
+ "part3": {
+  "runs": 0,
+  "measures": "Standard v1.4: identical-output rate and task-outcome agreement rate, each with its sample size, hardware, precision, operating system and runtime versions; os None means not recorded on the machine",
+  "sources": {
+   "qt07": "findings/qt07-waraqa-fp16-int8/results.json",
+   "qt07_sha256": "f9028843dfce220c8d1f41118fcba25bac4533ff9cced1e0b4372e7bba45f38f",
+   "stage1": "findings/jt02-riyadh-stage1/results.json",
+   "mac": "results/jt02_mac/mac.txt",
+   "mac_provenance": "results/jt02_mac/provenance.txt"
+  },
+  "rows": [
+   {
+    "case": "Waraqa v1 FP16",
+    "source": "qt-07",
+    "decoding": "deterministic",
+    "precision": "FP16",
+    "unit": "pages",
+    "a": {
+     "machine": "Mac mini M4 (rented, MacRent)",
+     "cpu": "Apple M4",
+     "memory_gib": 16,
+     "os": "macOS 27.2.1",
+     "runtime": "onnxruntime 1.32.0, waraqa 0.1.2"
+    },
+    "b": {
+     "machine": "AWS EC2 m5a.xlarge (eu-central-1)",
+     "cpu": "AMD EPYC 7571",
+     "memory_gib": 16,
+     "os": "Ubuntu 24.04",
+     "runtime": "onnxruntime 1.32.0, waraqa 0.1.2"
+    },
+    "pairs": 30,
+    "identical_text": 29,
+    "same_outcome": null,
+    "same_outcome_note": "no pass or fail per page: the measure is a continuous error rate"
+   },
+   {
+    "case": "Waraqa v1 INT8",
+    "source": "qt-07",
+    "decoding": "deterministic",
+    "precision": "INT8",
+    "unit": "pages",
+    "a": {
+     "machine": "Mac mini M4 (rented, MacRent)",
+     "cpu": "Apple M4",
+     "memory_gib": 16,
+     "os": "macOS 27.2.1",
+     "runtime": "onnxruntime 1.32.0, waraqa 0.1.2"
+    },
+    "b": {
+     "machine": "AWS EC2 m5a.xlarge (eu-central-1)",
+     "cpu": "AMD EPYC 7571",
+     "memory_gib": 16,
+     "os": "Ubuntu 24.04",
+     "runtime": "onnxruntime 1.32.0, waraqa 0.1.2"
+    },
+    "pairs": 30,
+    "identical_text": 6,
+    "same_outcome": null,
+    "same_outcome_note": "no pass or fail per page: the measure is a continuous error rate"
+   },
+   {
+    "case": "Jais 3 7B, reproduction",
+    "source": "jt-02 stage 2",
+    "decoding": "sampled, same seeds",
+    "precision": "Q4_K_M",
+    "unit": "conversations",
+    "a": {
+     "machine": "RTX 4090, a fresh pod",
+     "when": "2026-12-10",
+     "gpu": "NVIDIA GeForce RTX 4090, 24564 MiB",
+     "os": null,
+     "runtime": "llama.cpp 7df8b87 (CUDA)"
+    },
+    "b": {
+     "machine": "RTX 4090, stage 1",
+     "when": "16-17 Nov 2026",
+     "gpu": "NVIDIA GeForce RTX 4090, 24564 MiB",
+     "os": null,
+     "runtime": "llama.cpp 7df8b87 (CUDA)"
+    },
+    "pairs": 28,
+    "identical_text": 8,
+    "same_outcome_v2": 26,
+    "same_outcome_v3": 26
+   },
+   {
+    "case": "Fanar 2 27B, reproduction",
+    "source": "jt-02 stage 2",
+    "decoding": "sampled, same seeds",
+    "precision": "Q4_K_M",
+    "unit": "conversations",
+    "a": {
+     "machine": "RTX 4090, a fresh pod",
+     "when": "2026-12-10",
+     "gpu": "NVIDIA GeForce RTX 4090, 24564 MiB",
+     "os": null,
+     "runtime": "llama.cpp 9c9074e (CUDA)"
+    },
+    "b": {
+     "machine": "RTX 4090, stage 1",
+     "when": "17-18 Nov 2026",
+     "gpu": "NVIDIA GeForce RTX 4090, 24564 MiB",
+     "os": null,
+     "runtime": "llama.cpp 9c9074e (CUDA)"
+    },
+    "pairs": 28,
+    "identical_text": 8,
+    "same_outcome_v2": 27,
+    "same_outcome_v3": 27
+   },
+   {
+    "case": "Jais 3 7B, Tier A",
+    "source": "jt-02 stage 2",
+    "decoding": "sampled, same seeds",
+    "precision": "Q4_K_M",
+    "unit": "conversations",
+    "a": {
+     "machine": "Mac mini M4 (Mac16,10, rented)",
+     "when": "2026-12-11",
+     "cpu": "Apple M4",
+     "memory_gib": 32,
+     "os": "macOS 27.2.1 (26B131)",
+     "runtime": "llama.cpp 7df8b87 (Metal)"
+    },
+    "b": {
+     "machine": "RTX 4090, stage 1",
+     "when": "16-17 Nov 2026",
+     "gpu": "NVIDIA GeForce RTX 4090, 24564 MiB",
+     "os": null,
+     "runtime": "llama.cpp 7df8b87 (CUDA)"
+    },
+    "pairs": 42,
+    "identical_text": 0,
+    "same_outcome_v2": 34,
+    "same_outcome_v3": 34
+   }
+  ]
  }
 }

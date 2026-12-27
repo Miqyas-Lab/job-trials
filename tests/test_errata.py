@@ -115,3 +115,30 @@ def test_the_note_and_table_appear_only_where_the_erratum_names(bsp):
     for path in ("calculator/index.html", "en/calculator/index.html", "errata/index.html", "en/errata/index.html"):
         assert 'id="erratum-1"' in (ROOT / path).read_text(encoding="utf-8") or "/errata/#erratum-1" in (
             ROOT / path).read_text(encoding="utf-8"), path
+
+
+def test_machines_table_reproduces_the_registered_rows():
+    """rf-01 part 3 registered its rows from published data; results.json must give the same counts, recomputed."""
+    import yaml
+    reg = yaml.safe_load((ROOT / "trials/rf-01-reliability-floor.yaml").read_text(encoding="utf-8"))["part_3_machines"]
+    got = {r["case"]: r for r in json.loads((ROOT / "findings/rf01-reliability-floor/results.json")
+                                            .read_text(encoding="utf-8"))["part3"]["rows"]}
+    assert [t["case"] for t in reg["table"]] == list(got)
+    for t in reg["table"]:
+        r = got[t["case"]]
+        n, of = (int(x) for x in re.match(r"(\d+) of (\d+)", t["identical_text"]).groups())
+        assert (r["identical_text"], r["pairs"]) == (n, of), t["case"]
+        if t["same_outcome"].startswith("N/A"):
+            assert r["same_outcome"] is None
+        else:
+            n, of = (int(x) for x in re.match(r"(\d+) of (\d+)", t["same_outcome"]).groups())
+            assert (r["same_outcome_v2"], r["pairs"]) == (n, of), t["case"]   # registered from the published v2
+
+
+def test_runtime_builds_are_those_on_record():
+    sys.path.insert(0, str(ROOT / "findings/rf01-reliability-floor"))
+    import make_results
+    runtime = (ROOT / "trials/jt-02-riyadh-clinic.yaml").read_text(encoding="utf-8")
+    mac = (ROOT / "results/jt02_mac/provenance.txt").read_text(encoding="utf-8")
+    for key, build in make_results.BUILD.items():
+        assert f"llama.cpp {build}" in runtime and f"llama.cpp {build}" in mac, key
