@@ -4,24 +4,6 @@
 .mq-home main a{color:var(--mq-nile)}
 .mq-home main a:hover{opacity:.88}
 .mq-home main .mq-go{font-weight:600}
-.mq-home a:focus-visible,.mq-home button:focus-visible{outline:3px solid var(--mq-red);outline-offset:3px}
-
-/* the shared header in one line, logo first */
-.mq-home .mq-header{border-bottom:0}
-.mq-home .mq-header .mq-bar{max-width:1288px;padding:18px 24px;justify-content:flex-start;gap:12px 28px}
-.mq-home .mq-header .mq-brand{display:contents}
-.mq-home .mq-brand>a:first-child{order:0}.mq-home .mq-brand .mq-sep{display:none}
-.mq-home .mq-nav{order:1;margin-inline-end:auto}
-.mq-home .mq-brand a.mq-ext{order:2;font:400 16px var(--mq-sans);color:var(--mq-nile);text-decoration:underline}
-.mq-home .mq-brand a.mq-lang{order:3;font-size:16px;font-weight:400;color:var(--mq-nile)}
-.mq-home .mq-menu a{font-weight:600}
-
-/* the dark footer */
-.mq-home .mq-footer{margin-top:0;border-top:0;background:var(--mq-ink);color:#FFFFFF}
-.mq-home .mq-footer .mq-bar{max-width:1288px;padding:56px 24px;gap:32px 64px;font-size:17px;color:#FFFFFF}
-.mq-home .mq-footer a{color:#FFFFFF;text-decoration:underline;padding:8px 0;margin-inline:0 32px}
-.mq-home .mq-footer .mq-foot-brand a{margin:0}
-.mq-foot-brand img{display:block;width:170px;height:auto;margin-bottom:10px}
 
 /* the latest trials: a table on wide screens, one block for each trial on narrow ones */
 .mq-latest{overflow-x:auto}
@@ -59,12 +41,8 @@
 @media (prefers-reduced-motion:reduce){.mk-dot,.mk-pick,.mk-tick,.mk-turn,.mk-open{animation:none}}
 .mq-home .who button:focus-visible,.mq-home .who a:focus-visible{outline-color:#FFFFFF}
 
-@media (max-width:899px){.mq-home .mq-nav{order:4;margin:0}.mq-home:not(.mq-ltr) .mq-brand>a:first-child{margin-left:auto}.mq-ltr .mq-brand>a:first-child{margin-right:auto}
-.mq-ltr.mq-home .mq-menu{left:auto;right:0}.mq-home:not(.mq-ltr) .mq-menu{right:auto;left:0}}
 @media (max-width:720px){.mq-home .mq-latest .mq-tbl{min-width:0}
 .mq-latest .mq-tbl,.mq-latest tbody,.mq-latest tr,.mq-latest td,.mq-latest tbody th{display:block}
 .mq-latest thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .mq-latest tr{padding:18px 0;border-bottom:1px solid var(--mq-rule)}.mq-latest tr:first-child{border-top:1px solid var(--mq-ink)}
 .mq-home .mq-latest .mq-tbl tbody th,.mq-home .mq-latest .mq-tbl td{border:0;padding:3px 0}}
-@media (max-width:640px){.mq-home .mq-header .mq-bar{padding:14px 16px;gap:10px}
-.mq-home .mq-brand a.mq-ext,.mq-home .mq-brand a.mq-lang{font-size:13px;white-space:nowrap}}

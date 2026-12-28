@@ -88,11 +88,13 @@
 <!-- /mq:header -->
 <main>
 <div class="mq-wrap mq-trial-head">
-  <nav class="mq-crumb" aria-label="المسار"><a href="/benchmarks/">التجارب</a> ← Qwen3 8B</nav>
+  <!-- mq:hero --><div class="mq-hero">
+<nav class="mq-crumb" aria-label="المسار"><a href="/benchmarks/">التجارب</a> ← Qwen3 8B</nav>
   <!-- mq:top -->
 <div class="mq-trialbar" role="group" aria-label="بيانات التجربة"><span class="mq-badge">qt-06</span><span>تجربة سريعة</span><span class="mq-n">2026-12-13</span><span>إيداع النتائج <a class="mq-n" href="https://github.com/Miqyas-Lab/job-trials/commit/b518e254b5de3c7202a5962496ad99773b475460">b518e25</a></span><span>DOI <a class="mq-n" href="https://doi.org/10.5281/zenodo.25299282">10.5281/zenodo.25299282</a></span><span><a class="mq-n" href="https://github.com/Miqyas-Lab/job-trials/releases/tag/jt-02-v1.0">jt-02-v1.0</a></span><span><a href="/en/findings/qt06-qwen3-8b/" hreflang="en" lang="en">English</a></span></div>
 <!-- /mq:top -->
 <h1 class="mq-h1">هل تتغيّر إجابة Qwen3 8B عن سؤال الامتحان الأول (exam01) إذا شُغّل بدقة أعلى؟</h1>
+</div><!-- /mq:hero -->
 <!-- mq:answer -->
 <div class="mq-answer">
 <p class="mq-summary">أعدنا اختبار إجابة Qwen3 8B عن سؤال الامتحان الأول بثلاث دقّات، 4-bit وQ8_0 وF16، كما وعدنا، بعشرين إجابة لكل إعداد. بالطلب الأصلي لم تتحسّن الإجابة بالدقة الأعلى: كانت فوق الدرجة الأدنى في <span class="mq-n">30%</span> من الإجابات بدقة 4-bit و<span class="mq-n">15%</span> بدقة F16. مع إعدادات الشركة والتفكير ارتفعت النسبة من <span class="mq-n">55%</span> بدقة 4-bit إلى <span class="mq-n">90%</span> بدقة F16.</p>
@@ -206,7 +208,7 @@
 <!-- mq:footer -->
 <footer class="mq-footer">
   <div class="mq-bar" data-nosnippet>
-    <span><span class="mq-n">miqyaslab.com</span> · مختبر مقياس</span>
+    <span class="mq-foot-brand"><img src="/assets/brand/miqyas-lockup-on-dark.svg" alt="مختبر مقياس" width="170" height="48"><a class="mq-n" href="mailto:hello@miqyaslab.com">hello@miqyaslab.com</a></span>
     <span><a href="/about/">عن المختبر</a><a href="/methodology/">المنهجية</a><a href="/contact/">تواصل</a><a href="https://github.com/Miqyas-Lab/job-trials">GitHub</a><a href="https://huggingface.co/Miqyas-Lab">Hugging Face</a><a href="https://x.com/miqyaslab">X @miqyaslab</a></span>
   </div>
 </footer>

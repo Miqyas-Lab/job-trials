@@ -1,166 +1,166 @@
 {
  "/": {
   "date": "2026-12-28",
-  "sha": "5a1ae406ae31c833"
+  "sha": "af62b04b1cb38246"
  },
  "/about/": {
-  "date": "2026-12-26",
-  "sha": "bdd24e81e3674b55"
+  "date": "2026-12-28",
+  "sha": "28af7bc78014217b"
  },
  "/bench/": {
   "date": "2026-12-17",
-  "sha": "8712dd5ee900363a"
+  "sha": "d693fa0bb1162e10"
  },
  "/benchmarks/": {
   "date": "2026-12-22",
-  "sha": "1f5bff303efba7ce"
+  "sha": "6e176ec26fd33d20"
  },
  "/calculator/": {
   "date": "2026-12-17",
-  "sha": "a91cbe2073ef2a5b"
+  "sha": "23be0f1d164a4ab7"
  },
  "/contact/": {
   "date": "2026-12-16",
-  "sha": "8da93555e9d2fe2e"
+  "sha": "c295ace17861f8e5"
  },
  "/en/": {
   "date": "2026-12-28",
-  "sha": "11ecefa86c384842"
+  "sha": "a45bb295f1744fbf"
  },
  "/en/about/": {
-  "date": "2026-12-26",
-  "sha": "fe49cacb27d523de"
+  "date": "2026-12-28",
+  "sha": "6750c0c8e783e4d3"
  },
  "/en/benchmarks/": {
   "date": "2026-12-28",
-  "sha": "59b5d12b6d055fd2"
+  "sha": "c49c4a2d4216f97d"
  },
  "/en/calculator/": {
   "date": "2026-12-17",
-  "sha": "237a5db2a3ef3aa5"
+  "sha": "e01031a2028160d3"
  },
  "/en/contact/": {
   "date": "2026-12-16",
-  "sha": "854f5086c60b24ee"
+  "sha": "c3b378e3ca806e94"
  },
  "/en/errata/": {
   "date": "2026-12-17",
-  "sha": "4ba0375a7b4ede6f"
+  "sha": "d8ea46736bc5497a"
  },
  "/en/failure-atlas/": {
   "date": "2026-12-16",
-  "sha": "b89e4ba91905183e"
+  "sha": "33fb83338992d2e2"
  },
  "/en/findings/jt02-riyadh-stage1/": {
   "date": "2026-12-16",
-  "sha": "1b89af90f61c77ae"
+  "sha": "a947996ed172dfb5"
  },
  "/en/findings/jt02-riyadh-stage2/": {
   "date": "2026-12-16",
-  "sha": "a2f0a7e63c9136fe"
+  "sha": "7dbef7915d1f7632"
  },
  "/en/findings/qt06-qwen3-8b/": {
   "date": "2026-12-16",
-  "sha": "0532e66639264f0e"
+  "sha": "897115cada6af3fd"
  },
  "/en/findings/qt07-waraqa-fp16-int8/": {
   "date": "2026-12-23",
-  "sha": "32d7f5d0aaea1a06"
+  "sha": "52a69f49b2061539"
  },
  "/en/independence/": {
   "date": "2026-12-26",
-  "sha": "3f67d89c5e9199d3"
+  "sha": "b3bda4653743d387"
  },
  "/en/standard/": {
   "date": "2026-12-17",
-  "sha": "50694d46bca69b38"
+  "sha": "b95b9ccdd2ac958b"
  },
  "/en/tools/": {
   "date": "2026-12-17",
-  "sha": "f78342e1a1457222"
+  "sha": "9deba19cb15213c3"
  },
  "/errata/": {
   "date": "2026-12-17",
-  "sha": "12613afbfef4b7ef"
+  "sha": "511d64546d5d4b91"
  },
  "/failure-atlas/": {
   "date": "2026-12-16",
-  "sha": "87b34fdb9021852e"
+  "sha": "213d1efa60584414"
  },
  "/findings/bf01-adapter-backfill/": {
   "date": "2026-12-22",
-  "sha": "d408faf3eb22a7f7"
+  "sha": "a2d923d17e23f914"
  },
  "/findings/frontdesk-v2/": {
   "date": "2026-12-22",
-  "sha": "e96fa48dab4eea98"
+  "sha": "0564bdf4fcd2a2fe"
  },
  "/findings/jt02-riyadh-stage1/": {
   "date": "2026-12-16",
-  "sha": "e6d35d1a66b12289"
+  "sha": "a4424a1a88fe345c"
  },
  "/findings/jt02-riyadh-stage2/": {
   "date": "2026-12-16",
-  "sha": "fb50ab89d6ba64cc"
+  "sha": "b25ccff34eccccd1"
  },
  "/findings/qt01-allam-7b/": {
   "date": "2026-12-22",
-  "sha": "f34fe7d4175821b8"
+  "sha": "68093b7d8c6ab465"
  },
  "/findings/qt02-falcon-h1-7b/": {
   "date": "2026-12-22",
-  "sha": "d081bb0bd45c0c8e"
+  "sha": "4a8f3da980aae746"
  },
  "/findings/qt03-fanar-2-27b/": {
   "date": "2026-12-22",
-  "sha": "1c497aecbc2a0de5"
+  "sha": "2b92c178ea15f73f"
  },
  "/findings/qt04-silma-9b/": {
   "date": "2026-12-22",
-  "sha": "6e18b62fc3050420"
+  "sha": "3d29ef928d2165e5"
  },
  "/findings/qt05-inkling-2-mini/": {
   "date": "2026-12-22",
-  "sha": "808388bdbe134daa"
+  "sha": "f09f05cf4a0883d0"
  },
  "/findings/qt06-qwen3-8b/": {
   "date": "2026-12-16",
-  "sha": "853ddd23e0448654"
+  "sha": "1f74613344701dc1"
  },
  "/findings/qt07-waraqa-fp16-int8/": {
   "date": "2026-12-23",
-  "sha": "d2b437d9bd6b7084"
+  "sha": "349ce95d8464c0d1"
  },
  "/findings/token-tax/": {
   "date": "2026-12-22",
-  "sha": "bce9ff41a4816b46"
+  "sha": "eac09bc1fa37d8bc"
  },
  "/glossary/": {
   "date": "2026-12-28",
-  "sha": "dc9d5b98ddab1e71"
+  "sha": "8f27aced9c7b21d2"
  },
  "/independence/": {
   "date": "2026-12-26",
-  "sha": "4cccbc75000a4957"
+  "sha": "f173bd19f4399b77"
  },
  "/methodology/": {
   "date": "2026-12-17",
-  "sha": "b2d0e342a27508a1"
+  "sha": "cecbf7d333d84617"
  },
  "/standard/": {
   "date": "2026-12-17",
-  "sha": "9913ba19d39e7467"
+  "sha": "69e504c6132bc29b"
  },
  "/standard/contributors/": {
   "date": "2026-12-16",
-  "sha": "b2a09d26156539b0"
+  "sha": "e3b0c44298fc1c14"
  },
  "/tokenizer/": {
   "date": "2026-12-16",
-  "sha": "e39318aeb7c41b78"
+  "sha": "f89be9a974e6b444"
  },
  "/tools/": {
   "date": "2026-12-17",
-  "sha": "9db577f3d12bd2de"
+  "sha": "6b66ceeb27a3e9f1"
  }
 }

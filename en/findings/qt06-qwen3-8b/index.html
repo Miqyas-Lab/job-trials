@@ -56,11 +56,12 @@
 </header>
 <!-- /mq:header -->
 <main>
-  <div class="mq-wrap mq-en" style="padding-top:32px;padding-bottom:24px">
+  <div class="mq-wrap mq-en" style="padding-bottom:24px">
+    <div class="mq-hero">
     <nav class="mq-crumb" aria-label="Breadcrumb"><a href="/en/benchmarks/">Benchmarks</a> › <span>qt-06</span></nav>
     <div class="mq-trialbar" role="group" aria-label="Trial details"><span class="mq-badge">qt-06</span><span>Quick Trial</span><span class="mq-n">2026-12-13</span><span>results commit <a class="mq-n" href="https://github.com/Miqyas-Lab/job-trials/commit/b518e254b5de3c7202a5962496ad99773b475460">b518e25</a></span><span>DOI <a class="mq-n" href="https://doi.org/10.5281/zenodo.25299282">10.5281/zenodo.25299282</a></span><span><a class="mq-n" href="https://github.com/Miqyas-Lab/job-trials/releases/tag/jt-02-v1.0">jt-02-v1.0</a></span><span><a href="/findings/qt06-qwen3-8b/" hreflang="ar" lang="ar">العربية</a></span></div>
     <h1 class="mq-h1">Does Qwen3 8B&#x27;s answer to exam01 change at higher precision? (4-bit, Q8_0, F16)</h1>
-    <div class="mq-rule"></div>
+    </div>
     <div class="mq-answer">
     
     <p class="mq-summary">As promised, we re-tested Qwen3 8B's answer to the exam01 question at three precisions, 4-bit, Q8_0 and F16, with twenty answers per setting. With the original prompt, higher precision did not help: <span class="mq-n">30%</span> of the answers were above the lowest score at 4-bit and <span class="mq-n">15%</span> at F16. With the maker's settings and thinking, the share rose from <span class="mq-n">55%</span> at 4-bit to <span class="mq-n">90%</span> at F16.</p>
@@ -101,7 +102,7 @@
 <!-- mq:footer -->
 <footer class="mq-footer">
   <div class="mq-bar" data-nosnippet>
-    <span><span class="mq-n">miqyaslab.com</span> · Miqyas Lab</span>
+    <span class="mq-foot-brand"><img src="/assets/brand/miqyas-lockup-on-dark.svg" alt="Miqyas Lab" width="170" height="48"><a class="mq-n" href="mailto:hello@miqyaslab.com">hello@miqyaslab.com</a></span>
     <span><a href="/en/about/">About</a><a href="/methodology/">Methodology</a><a href="/en/contact/">Contact</a><a href="https://github.com/Miqyas-Lab/job-trials">GitHub</a><a href="https://huggingface.co/Miqyas-Lab">Hugging Face</a><a href="https://x.com/miqyaslab">X @miqyaslab</a></span>
   </div>
 </footer>

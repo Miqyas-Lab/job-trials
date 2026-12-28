@@ -433,3 +433,17 @@ def test_no_arabic_setup_labels_in_the_english_tables():
     for path in ("/en/", "/en/benchmarks/"):
         table = page(path).split('class="mq-tbl"', 1)[1].split("</table>", 1)[0]
         assert not re.search(r"<bdi>[^<]*[؀-ۿ]", table), path
+
+
+def test_every_page_has_the_one_design():
+    """28 Dec 2026: the same header, footer and blue opening on every page, none left in an older look."""
+    for path, s in {**indexable(), "/404.html": (ROOT / "404.html").read_text(encoding="utf-8")}.items():
+        assert s.count('class="mq-header"') == 1 and s.count('class="mq-footer"') == 1, path
+        assert "miqyas-lockup-on-dark.svg" in s.split("<!-- mq:footer -->", 1)[1], path
+        if path in ("/", "/en/"):
+            continue                                                 # the home pages open with their own blue section
+        older = 'href="/assets/plain.css"' in s                      # its stylesheet colours the page's own opening
+        assert older != ('<div class="mq-hero">' in s), path
+        if not older:
+            hero = s.split('<div class="mq-hero">', 1)[1].split("</div>\n<!-- mq:answer", 1)[0]
+            assert "<h1" in hero, path

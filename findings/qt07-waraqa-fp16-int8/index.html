@@ -57,11 +57,13 @@
 <!-- /mq:header -->
 <main>
 <div class="mq-wrap mq-trial-head">
-  <!-- mq:top -->
+  <!-- mq:hero --><div class="mq-hero">
+<!-- mq:top -->
 <nav class="mq-crumb" aria-label="المسار"><a href="/benchmarks/">التجارب</a> › <span>qt-07</span></nav>
 <div class="mq-trialbar" role="group" aria-label="بيانات التجربة"><span class="mq-badge">qt-07</span><span>تجربة سريعة</span><span class="mq-n">2026-12-22</span><span>إيداع النتائج <a class="mq-n" href="https://github.com/Miqyas-Lab/job-trials/commit/377034fe891cde192c7b316ff4e7867a921ae2ec">377034f</a></span><span><a href="/en/findings/qt07-waraqa-fp16-int8/" hreflang="en" lang="en">English</a></span></div>
 <!-- /mq:top -->
 <h1 class="mq-h1">هل يغيّر تكميم «ورقة» إلى INT8 دقّة الحروف والتشكيل وسرعة القراءة مقارنةً بـ FP16، على صفحات لم يُدرَّب عليها؟</h1>
+</div><!-- /mq:hero -->
 <!-- mq:answer -->
 <div class="mq-answer">
 <p class="mq-summary">قرأت نسختا «ورقة» FP16 وINT8 الصفحاتِ الثلاثين نفسها، كما وعدنا مطوّرها. على Mac mini M4 كان خطأ الحروف <span class="mq-n">14.2%</span> بـ FP16 و<span class="mq-n">14.2%</span> بـ INT8، وخطأ التشكيل <span class="mq-n">36.1%</span> و<span class="mq-n">35.9%</span>. وفي تدقيق أعمى لكل موضع اختلفت فيه النسختان طابقت قراءةُ FP16 المطبوع في <span class="mq-n">34</span> موضعًا وقراءةُ INT8 في <span class="mq-n">26</span>، ولم تطابقه أيٌّ منهما في <span class="mq-n">161</span>.</p>
@@ -247,7 +249,7 @@
 <!-- mq:footer -->
 <footer class="mq-footer">
   <div class="mq-bar" data-nosnippet>
-    <span><span class="mq-n">miqyaslab.com</span> · مختبر مقياس</span>
+    <span class="mq-foot-brand"><img src="/assets/brand/miqyas-lockup-on-dark.svg" alt="مختبر مقياس" width="170" height="48"><a class="mq-n" href="mailto:hello@miqyaslab.com">hello@miqyaslab.com</a></span>
     <span><a href="/about/">عن المختبر</a><a href="/methodology/">المنهجية</a><a href="/contact/">تواصل</a><a href="https://github.com/Miqyas-Lab/job-trials">GitHub</a><a href="https://huggingface.co/Miqyas-Lab">Hugging Face</a><a href="https://x.com/miqyaslab">X @miqyaslab</a></span>
   </div>
 </footer>
