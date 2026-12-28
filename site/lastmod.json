@@ -92,8 +92,8 @@
   "sha": "a2d923d17e23f914"
  },
  "/findings/frontdesk-v2/": {
-  "date": "2026-12-22",
-  "sha": "0564bdf4fcd2a2fe"
+  "date": "2026-12-28",
+  "sha": "ee75f8fd3a61a990"
  },
  "/findings/jt02-riyadh-stage1/": {
   "date": "2026-12-16",
@@ -108,16 +108,16 @@
   "sha": "68093b7d8c6ab465"
  },
  "/findings/qt02-falcon-h1-7b/": {
-  "date": "2026-12-22",
-  "sha": "4a8f3da980aae746"
+  "date": "2026-12-28",
+  "sha": "a2ec022fe46285ae"
  },
  "/findings/qt03-fanar-2-27b/": {
-  "date": "2026-12-22",
-  "sha": "2b92c178ea15f73f"
+  "date": "2026-12-28",
+  "sha": "ebde369392c05b7a"
  },
  "/findings/qt04-silma-9b/": {
-  "date": "2026-12-22",
-  "sha": "3d29ef928d2165e5"
+  "date": "2026-12-28",
+  "sha": "3098d600b6bdda8b"
  },
  "/findings/qt05-inkling-2-mini/": {
   "date": "2026-12-22",
