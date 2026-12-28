@@ -16,7 +16,7 @@
 .mq-page{margin:0;background:var(--mq-paper);color:var(--mq-ink);font-family:var(--mq-sans);font-size:17px;line-height:1.7;
   -webkit-font-smoothing:antialiased}
 .mq-page *{box-sizing:border-box}
-.mq-wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+.mq-wrap{max-width:1288px;margin:0 auto;padding-left:24px;padding-right:24px}
 .mq-n{font-family:var(--mq-mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 
 /* header and footer: reset what older pages set on header, footer and img */
@@ -193,3 +193,49 @@
 .mq-status{margin:8px 0 0;font-size:14px;font-weight:600;color:var(--mq-ink)}
 .mq-status:empty{display:none}
 .mq-lead .mq-n,.mq-sub .mq-n,.mq-calc .mq-n{white-space:nowrap}
+
+/* One look on every page (28 Dec 2026): the home page's header, footer, blue opening and controls. */
+/* the shared header in one line, logo first */
+body .mq-header{border-bottom:0}
+body .mq-header .mq-bar{max-width:1288px;padding:18px 24px;justify-content:flex-start;gap:12px 28px}
+body .mq-header .mq-brand{display:contents}
+body .mq-brand>a:first-child{order:0}body .mq-brand .mq-sep{display:none}
+body .mq-nav{order:1;margin-inline-end:auto}
+body .mq-brand a.mq-ext{order:2;font:400 16px var(--mq-sans);color:var(--mq-nile);text-decoration:underline}
+body .mq-brand a.mq-lang{order:3;font-size:16px;font-weight:400;color:var(--mq-nile)}
+body .mq-menu a{font-weight:600}
+
+/* the dark footer */
+body .mq-footer{margin-top:0;border-top:0;background:var(--mq-ink);color:#FFFFFF}
+body .mq-footer .mq-bar{max-width:1288px;padding:56px 24px;gap:32px 64px;font-size:17px;color:#FFFFFF}
+body .mq-footer a{color:#FFFFFF;text-decoration:underline;padding:8px 0;margin-inline:0 32px}
+body .mq-footer .mq-foot-brand a{margin:0}
+.mq-foot-brand img{display:block;width:170px;height:auto;margin-bottom:10px}
+
+@media (max-width:899px){body .mq-nav{order:4;margin:0}body:not(.mq-ltr) .mq-brand>a:first-child{margin-left:auto}.mq-ltr .mq-brand>a:first-child{margin-right:auto}
+.mq-ltr .mq-menu{left:auto;right:0}body:not(.mq-ltr) .mq-menu{right:auto;left:0}}
+@media (max-width:640px){body .mq-header .mq-bar{padding:14px 16px;gap:10px}
+body .mq-brand a.mq-ext,body .mq-brand a.mq-lang{font-size:13px;white-space:nowrap}}
+.mq-header a:focus-visible,.mq-header button:focus-visible,.mq-footer a:focus-visible,.mq-page a:focus-visible,.mq-page button:focus-visible{outline:3px solid var(--mq-red);outline-offset:3px}
+body:not(.mq-home) .mq-footer{margin-top:56px}
+.mq-page{min-height:100vh;display:flex;flex-direction:column}.mq-page>main{flex:1 0 auto;width:100%}
+body:not(.mq-home) main:has(>.mq-band:last-child)~.mq-footer{margin-top:0}
+
+/* the blue opening: the border image paints the colour to both edges of the window without widening the page */
+.mq-hero{padding:clamp(32px,4vw,56px) 0 clamp(36px,4.4vw,64px);background:var(--mq-nile);color:#FFFFFF;
+  border-image:conic-gradient(var(--mq-nile) 0 0) fill 0/0/0 100vw;margin:0 0 36px;max-width:none}
+.mq-wrap:has(>.mq-hero:only-child)>.mq-hero{margin-bottom:0}
+.mq-hero h1,.mq-hero h1.mq-h1,.mq-trial .mq-hero .mq-h1{margin:0;max-width:1100px;font-family:var(--mq-serif);font-weight:700;letter-spacing:0;
+  font-size:clamp(28px,3.6vw,48px);line-height:1.5;color:#FFFFFF;text-wrap:balance}
+.mq-hero h1::after{content:none!important}
+.mq-hero .mq-lead{margin:16px 0 0;max-width:820px;font-size:19px;line-height:1.75;color:#DCE5F1}
+.mq-hero a,.mq-ltr .mq-hero .mq-crumb a{color:#FFFFFF;text-decoration:underline}
+.mq-hero .mq-crumb,.mq-ltr .mq-hero .mq-crumb{margin:0;font-size:16px;color:#DCE5F1}
+.mq-hero .mq-trialbar{margin:10px 0 18px;font-size:14px;color:#DCE5F1;border-color:rgba(255,255,255,.35)}
+.mq-hero .mq-badge{color:#FFFFFF;border-color:#FFFFFF}
+.mq-hero a:focus-visible{outline-color:#FFFFFF!important}
+
+.mq-read{padding-top:44px;padding-bottom:8px}
+.mq-read>*,.mq-prose>p,.mq-prose>ul,.mq-prose>ol,.mq-prose>pre{max-width:860px}
+.mq-btn{background:var(--mq-nile);border-radius:6px}.mq-btn-line{border-color:var(--mq-nile);color:var(--mq-nile);border-radius:6px}
+.mq-card{border-radius:10px}

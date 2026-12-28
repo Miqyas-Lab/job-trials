@@ -1,0 +1,48 @@
+/* The Arabic and English home pages (CSO-ADR-014, design approved 28 Dec 2026). Colours and fonts are the site's own. */
+.mq-home main{font-size:17px;line-height:1.75}
+.mq-home main *{box-sizing:content-box}
+.mq-home main a{color:var(--mq-nile)}
+.mq-home main a:hover{opacity:.88}
+.mq-home main .mq-go{font-weight:600}
+
+/* the latest trials: a table on wide screens, one block for each trial on narrow ones */
+.mq-latest{overflow-x:auto}
+.mq-home .mq-latest .mq-tbl{min-width:980px;font-size:17px;border-collapse:separate;border-spacing:0}
+.mq-home .mq-latest .mq-tbl th,.mq-home .mq-latest .mq-tbl td{padding:18px 10px;font-size:inherit;color:inherit}
+.mq-home .mq-latest thead th{padding:12px 10px;font-size:15px;font-weight:600}
+.mq-latest thead th:nth-child(1),.mq-latest thead th:nth-child(3){width:10%}
+.mq-latest thead th:nth-child(2){width:30%}.mq-latest thead th:nth-child(4){width:12%}
+.mq-latest thead th:nth-child(5){width:17%}.mq-latest thead th:nth-child(6){width:21%}
+.mq-home .mq-latest tbody th{border-bottom-color:var(--mq-rule);font-weight:400}
+.mq-home .mq-latest tbody th a{color:var(--mq-ink);font-family:var(--mq-serif);font-weight:700;font-size:21px;line-height:1.65}
+.mq-latest .mq-fig{display:flex;justify-content:space-between;gap:16px}
+.mq-latest time,.mq-latest td>a{font-size:15px}
+.mq-latest td>a{display:block;width:max-content;font-size:14px}
+
+/* the four stages and "who we serve" */
+.mk-dot{animation:mk-dot 3.2s ease-in-out infinite}
+.mk-pick{animation:mk-pick 3.2s ease-in-out infinite}
+.mk-tick{transform-box:fill-box;transform-origin:center;animation:mk-tick 5s cubic-bezier(.6,0,.2,1) infinite}
+.mk-turn{transform-origin:60px 60px;animation:mk-turn 6s cubic-bezier(.6,0,.3,1) infinite}
+.mk-open{animation:mk-open 4.8s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes mk-dot{0%,65%,100%{stroke-width:6}30%{stroke-width:13}}
+@keyframes mk-pick{0%,100%{stroke-width:20}50%{stroke-width:9}}
+@keyframes mk-tick{0%,8%,100%{transform:rotate(-75deg)}38%,82%{transform:rotate(0deg)}}
+@keyframes mk-turn{to{transform:rotate(360deg)}}
+@keyframes mk-open{0%,100%{stroke-width:4}35%,80%{stroke-width:15}}
+.who-s{transition:transform 1.1s cubic-bezier(.6,0,.2,1),width 1.1s cubic-bezier(.6,0,.2,1),height 1.1s cubic-bezier(.6,0,.2,1)}
+.who-s{position:absolute;left:0;top:0}
+.who-b{width:100%;height:100%;animation:who-b 3.6s ease-in-out infinite}
+.who-m{transition:width .6s cubic-bezier(.6,0,.2,1)}
+.who button:focus-visible,.who a:focus-visible{outline-color:#FFFFFF}
+@keyframes who-b{0%,60%,100%{transform:scaleX(1)}30%{transform:scaleX(.62)}}
+@media (max-width:860px){.who-stage{order:-1}}
+@media (prefers-reduced-motion:reduce){.who-s,.who-m{transition:none}.who-b{animation:none}}
+@media (prefers-reduced-motion:reduce){.mk-dot,.mk-pick,.mk-tick,.mk-turn,.mk-open{animation:none}}
+.mq-home .who button:focus-visible,.mq-home .who a:focus-visible{outline-color:#FFFFFF}
+
+@media (max-width:720px){.mq-home .mq-latest .mq-tbl{min-width:0}
+.mq-latest .mq-tbl,.mq-latest tbody,.mq-latest tr,.mq-latest td,.mq-latest tbody th{display:block}
+.mq-latest thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mq-latest tr{padding:18px 0;border-bottom:1px solid var(--mq-rule)}.mq-latest tr:first-child{border-top:1px solid var(--mq-ink)}
+.mq-home .mq-latest .mq-tbl tbody th,.mq-home .mq-latest .mq-tbl td{border:0;padding:3px 0}}

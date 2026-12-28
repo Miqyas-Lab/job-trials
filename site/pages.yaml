@@ -33,6 +33,18 @@ labels_en:                   # English for the setup labels of site/index.yaml's
   F16 أصلي: "F16, original"
   4-bit تفكير: "4-bit, thinking"
   F16 تفكير: "F16, thinking"
+  الحروف FP16: "Letters, FP16"
+  الحروف INT8: "Letters, INT8"
+  التشكيل FP16: "Diacritics, FP16"
+  التشكيل INT8: "Diacritics, INT8"
+
+lab:                         # CSO-ADR-014: the one description of the lab. line: the home page's opening sentence and
+  line:                      # the sharing picture. description: search, structured data and llms.txt (160 characters at most)
+    ar: "مختبر مستقل يختبر أداء نماذج الذكاء الاصطناعي في حالات استخدام عربية."
+    en: "An independent lab that tests how AI models perform in Arabic use cases."
+  description:
+    ar: "مختبر مقياس مختبر مستقل يختبر أداء نماذج الذكاء الاصطناعي في حالات استخدام عربية، مثل استقبال عيادة على واتساب، وينشر كل محادثة وكل رقم."
+    en: "Miqyas Lab is an independent lab that tests how AI models perform in Arabic use cases, and publishes every conversation and number."
 
 # Errata (errata policy v1, docs/errata_policy.md). Each erratum: a dated entry on /errata/ (AR, EN) and a dated note on
 # every page it names. Every number is read from the record (values:), counts written as words are checked (checks:).

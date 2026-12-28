@@ -344,3 +344,106 @@ def test_no_country_line_about_the_lab():
             assert bad not in text, f"{rel}: {bad}"
         checked += 1
     assert checked > 50
+
+
+# ---------------------------------------------------------------- CSO-ADR-014: the redesign keeps what search and AI read
+
+def without_scripts(s: str) -> str:
+    """The page's words as a reader without JavaScript gets them."""
+    s = re.sub(r"<(script|style|template|noscript)\b.*?</\1>", " ", s[s.index("<body"):], flags=re.S)
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", s)).split())
+
+
+def structured(s: str) -> list:
+    out = []
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
+        d = json.loads(block)
+        out += d.get("@graph", [d])
+    return out
+
+
+# What the home pages carried before the redesign (commit 92501fb), read from the pages themselves.
+BEFORE = json.loads((ROOT / "tests" / "home_before_adr014.json").read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("path", ["/", "/en/"])
+def test_the_new_home_page_keeps_what_the_old_one_gave_search(path):
+    s, old = page(path), BEFORE[path]
+    links = {html.unescape(u) for u in re.findall(r'href="([^"]+)"', s[s.index("<body"):])}
+    assert not set(old["links"]) - links
+    assert re.search(r"<title>(.*?)</title>", s, re.S).group(1) == old["title"]
+    for tag in old["address_tags"]:                      # canonical and hreflang, word for word
+        assert tag in s, tag
+    words = without_scripts(s)
+    for w in old["must_say"]:
+        assert w in words, w
+    assert len(words.split()) > old["words"]
+    assert len(re.findall(r"<h1\b", s)) == 1 and s.count("<table") == 1
+    h1 = " ".join(re.sub(r"<[^>]+>", " ", re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S).group(1)).split())
+    assert "مختبر مقياس" in h1 and "Miqyas Lab" in h1
+    levels = [int(x) for x in re.findall(r"<h([1-6])\b", s)]
+    assert all(b - a <= 1 for a, b in zip(levels, levels[1:])), levels
+    assert not re.search(r"<img(?![^>]*\balt=)", s)
+    assert not re.search(r"\son[a-z]+=", s[s.index("<body"):]) and "@@" not in s and "{{" not in s
+
+
+@pytest.mark.parametrize("path,lang", [("/", "ar"), ("/en/", "en")])
+def test_one_description_of_the_lab_everywhere(path, lang):
+    import yaml
+    lab = yaml.safe_load((ROOT / "site/pages.yaml").read_text(encoding="utf-8"))["lab"]
+    s = page(path)
+    assert html.escape(lab["description"][lang]) in re.search(r'<meta name="description" content="([^"]*)"', s).group(1).replace("&#x27;", "'")
+    assert lab["line"][lang] in without_scripts(s)
+    org = next(x for x in structured(s) if x["@type"] == "ResearchOrganization")
+    assert org["description"] == lab["description"]["en"]
+    assert lab["description"]["en"] in (ROOT / "llms.txt").read_text(encoding="utf-8")
+    readme, og = (ROOT / "README.md").read_text(encoding="utf-8"), (ROOT / "scripts/build_og_image.py").read_text(encoding="utf-8")
+    assert lab["line"][lang].rstrip(".") in readme and lab["line"][lang] in og
+
+
+def test_every_trial_page_says_where_it_sits():
+    n = 0
+    for path, s in indexable().items():
+        m = re.match(r"^(/en)?/findings/[^/]+/$", path)
+        if not m:
+            continue
+        trail = [x for x in structured(s) if x["@type"] == "BreadcrumbList"]
+        assert len(trail) == 1, path
+        items = trail[0]["itemListElement"]
+        pre = m.group(1) or ""
+        assert [i["item"] for i in items] == [SITE + pre + "/", SITE + pre + "/benchmarks/", SITE + path], path
+        assert [i["position"] for i in items] == [1, 2, 3] and all(i["name"] for i in items), path
+        n += 1
+    assert n >= 16
+
+
+def test_the_glossary_reads_without_scripts():
+    terms = json.loads((ROOT / "data/glossary.json").read_text(encoding="utf-8"))["terms"]
+    s = page("/glossary/")
+    words = without_scripts(s).replace(" ", "")
+    listed = next(x for x in structured(s) if x["@type"] == "DefinedTermSet")["hasDefinedTerm"]
+    assert len(listed) == len(terms)
+    for t in terms:
+        for k in ("ar", "en", "plain", "analogy", "why"):
+            assert "".join(t[k].split()) in words, (t["id"], k)
+        assert f'id="term-{t["id"]}"' in s
+
+
+def test_no_arabic_setup_labels_in_the_english_tables():
+    for path in ("/en/", "/en/benchmarks/"):
+        table = page(path).split('class="mq-tbl"', 1)[1].split("</table>", 1)[0]
+        assert not re.search(r"<bdi>[^<]*[؀-ۿ]", table), path
+
+
+def test_every_page_has_the_one_design():
+    """28 Dec 2026: the same header, footer and blue opening on every page, none left in an older look."""
+    for path, s in {**indexable(), "/404.html": (ROOT / "404.html").read_text(encoding="utf-8")}.items():
+        assert s.count('class="mq-header"') == 1 and s.count('class="mq-footer"') == 1, path
+        assert "miqyas-lockup-on-dark.svg" in s.split("<!-- mq:footer -->", 1)[1], path
+        if path in ("/", "/en/"):
+            continue                                                 # the home pages open with their own blue section
+        older = 'href="/assets/plain.css"' in s                      # its stylesheet colours the page's own opening
+        assert older != ('<div class="mq-hero">' in s), path
+        if not older:
+            hero = s.split('<div class="mq-hero">', 1)[1].split("</div>\n<!-- mq:answer", 1)[0]
+            assert "<h1" in hero, path

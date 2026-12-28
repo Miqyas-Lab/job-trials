@@ -268,7 +268,7 @@ def footer(lang: str = "ar") -> str:
     return f"""<!-- mq:footer -->
 <footer class="mq-footer">
   <div class="mq-bar" data-nosnippet>
-    <span><span class="mq-n">miqyaslab.com</span> · {NAME[lang]}</span>
+    <span class="mq-foot-brand"><img src="/assets/brand/miqyas-lockup-on-dark.svg" alt="{NAME[lang]}" width="170" height="48"><a class="mq-n" href="mailto:{EMAIL}">{EMAIL}</a></span>
     <span><a href="{pre}/about/">{about}</a><a href="{method_href}">{method}</a><a href="{pre}/contact/">{contact}</a><a href="{GITHUB}">GitHub</a><a href="{HF}">Hugging Face</a><a href="{X}">X @miqyaslab</a></span>
   </div>
 </footer>
@@ -281,6 +281,7 @@ FOOTER = footer()
 SKIN = """<!-- mq:skin -->
 <link rel="stylesheet" href="/assets/findings.css">
 <!-- /mq:skin -->"""
+SKIN_PLAIN = SKIN.replace("findings.css", "plain.css")   # bench, methodology, contributors, glossary, tokenizer
 
 
 def analytics_token() -> str:
@@ -321,14 +322,14 @@ def with_analytics(text: str, token: str) -> str:
     return text
 
 
-def framed(text: str, skin: bool = False, lang: str = "ar") -> str:
-    """The shared header and footer (and, for findings pages, the skin); nothing else changes."""
+def framed(text: str, skin: str = "", lang: str = "ar") -> str:
+    """The shared header and footer (and the skin, for pages written outside this script); nothing else changes."""
     text = re.sub(r"\n?<!-- mq:skin -->.*?<!-- /mq:skin -->", "", text, flags=re.S)
     if skin:
         i = text.find("</head>")
         if i < 0:
             raise ValueError("missing </head> or </body>")
-        text = text[:i] + SKIN + "\n" + text[i:]
+        text = text[:i] + skin + "\n" + text[i:]
     text = re.sub(r"\n?<!-- mq:header -->.*?<!-- /mq:header -->", "", text, flags=re.S)
     text = re.sub(r"\n?<!-- mq:footer -->.*?<!-- /mq:footer -->", "", text, flags=re.S)
     text = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + header(lang), text, count=1)
@@ -354,16 +355,15 @@ def og_image(path: str) -> tuple[str, int, int]:
 
 
 def content_sha(text: str) -> str:
-    """What a reader sees of a page, without the head and the shared frame; when it changes, the page's sitemap
-    lastmod becomes the build day (site/lastmod.json keeps the dates)."""
+    """The words, links and pictures of a page, without the head, the shared frame and the styling; when they change,
+    the page's sitemap lastmod becomes the build day (site/lastmod.json keeps the dates)."""
     m = re.search(r"<main\b.*?</main>", text, flags=re.S)
-    if m:
-        body = m.group(0)
-    else:
-        i, j = text.find("<body"), text.rfind("</body>")
-        body = text[i:j] if i >= 0 else text
-        body = re.sub(r"<!-- mq:(header|footer|skin) -->.*?<!-- /mq:\1 -->", "", body, flags=re.S)
-    return hashlib.sha256(" ".join(body.split()).encode()).hexdigest()[:16]
+    body = m.group(0) if m else text[max(text.find("<body"), 0):]
+    body = re.sub(r"<!-- mq:(header|footer|skin) -->.*?<!-- /mq:\1 -->", "", body, flags=re.S)
+    body = re.sub(r"<style\b.*?</style>|<!--.*?-->", "", body, flags=re.S)
+    refs = re.findall(r'(?:href|src|alt)="([^"]*)"', body)
+    words = html.unescape(re.sub(r"<[^>]+>", " ", body)).split()
+    return hashlib.sha256(" ".join(words + refs).encode()).hexdigest()[:16]
 
 
 def jsonld(data) -> str:
@@ -404,6 +404,9 @@ def head_block(lang: str, path: str, title: str, desc: str, alt: str | None, ld=
 
 
 def page(lang: str, path: str, title: str, desc: str, body: str, alt: str | None = None, ld=None) -> str:
+    is_home = path in ("/", "/en/")
+    css = '\n<link rel="stylesheet" href="/assets/pages/home.css">' if is_home else ""
+    home_js = '\n<script src="/assets/pages/home.js" defer></script>' if is_home else ""
     return f"""<!DOCTYPE html>
 <html lang="{lang}" dir="{"rtl" if lang == "ar" else "ltr"}">
 <head>
@@ -412,12 +415,12 @@ def page(lang: str, path: str, title: str, desc: str, body: str, alt: str | None
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {head_block(lang, path, title, desc, alt, ld)}
-<link rel="icon" href="/assets/brand/miqyas-favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/brand/miqyas-favicon.svg" type="image/svg+xml">{css}
 </head>
-<body class="mq-page{" mq-ltr" if lang == "en" else ""}">
+<body class="mq-page{" mq-ltr" if lang == "en" else ""}{" mq-home" if is_home else ""}">
 {header(lang, alt)}
 {body}
-{footer(lang)}
+{footer(lang)}{home_js}
 </body>
 </html>
 """
@@ -473,10 +476,10 @@ def relink(text: str, here: str) -> str:
 def not_found() -> str:
     """404.html: GitHub Pages serves it at any missing address, so every link on it is absolute; noindex, no canonical."""
     body = """<main>
-  <div class="mq-wrap mq-prose" style="padding-top:56px;padding-bottom:64px">
-    <h1 class="mq-h1">الصفحة غير موجودة</h1><div class="mq-rule"></div>
-    <p class="mq-lead">ربما نُقلت هذه الصفحة أو تغيّر عنوانها. ابدأ من <a href="/benchmarks/">كل التجارب</a>.</p>
-    <div lang="en" dir="ltr" style="margin-top:44px">
+  <div class="mq-wrap"><div class="mq-hero"><h1 class="mq-h1">الصفحة غير موجودة</h1>
+    <p class="mq-lead">ربما نُقلت هذه الصفحة أو تغيّر عنوانها. ابدأ من <a href="/benchmarks/">كل التجارب</a>.</p></div></div>
+  <div class="mq-wrap mq-prose" style="padding-top:44px;padding-bottom:64px">
+    <div lang="en" dir="ltr">
       <h2 class="mq-h2">Page not found</h2>
       <p class="mq-lead">This page may have moved or changed its address. Start from <a href="/en/benchmarks/">all benchmarks</a>.</p>
     </div>
@@ -685,8 +688,7 @@ def errata_block(pages: dict, lang: str) -> str:
     if not entries:
         return ""
     head = "التصحيحات المنشورة" if lang == "ar" else "Published errata"
-    return (f'<div class="mq-prose{" mq-en" if lang == "en" else ""}" style="max-width:820px;margin:0 auto;'
-            f'padding:8px 24px 8px"><h2 class="mq-h2">{head}</h2>\n{entries}\n</div>')
+    return (f'<div class="mq-wrap mq-prose mq-read{" mq-en" if lang == "en" else ""}"><h2 class="mq-h2">{head}</h2>\n{entries}\n</div>')
 
 
 def answer_table(t: dict, lang: str) -> str:
@@ -793,7 +795,7 @@ def cite_block(t: dict, trials, pages: dict, lang: str) -> str:
 def org(lang_desc: str = "en") -> dict:
     pages = load("pages.yaml")
     return {"@type": "ResearchOrganization", "@id": ORG_ID, "name": NAME["en"], "alternateName": NAME["ar"],
-            "url": SITE + "/", "logo": SITE + "/assets/brand/miqyas-lockup-on-light.svg",
+            "url": SITE + "/", "description": pages["lab"]["description"]["en"], "logo": SITE + "/assets/brand/miqyas-lockup-on-light.svg",
             "disambiguatingDescription": pages["non_affiliation"]["en"],
             "sameAs": pages["same_as"]}
 
@@ -823,10 +825,49 @@ def findings_ld(t: dict, pages: dict, lang: str, path: str) -> dict:
         art["identifier"] = f"https://doi.org/{doi}"
     if dist:
         ds["distribution"] = dist
-    return {"@context": "https://schema.org", "@graph": [ds, art, org()]}
+    pre = "" if lang == "ar" else "/en"
+    steps = [(NAME[lang], pre + "/"), ("التجارب" if lang == "ar" else "Benchmarks", pre + "/benchmarks/"), (t["id"][lang], path)]
+    trail = {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": name, "item": SITE + p} for i, (name, p) in enumerate(steps, 1)]}
+    return {"@context": "https://schema.org", "@graph": [ds, art, trail, org()]}
+
+
+# ---------------------------------------------------------------- the glossary
+
+def with_terms(text: str) -> tuple[str, dict]:
+    """CSO-ADR-014: the glossary's terms as text in the page, from data/glossary.json, so that a reader without scripts,
+    a search engine or an assistant finds them; and the same terms as structured data. The drawn path stays above."""
+    terms = json.loads((ROOT / "data" / "glossary.json").read_text(encoding="utf-8"))["terms"]
+    lat = lambda s: re.sub(r"[A-Za-z0-9][A-Za-z0-9.,/ -]*[A-Za-z0-9]|[A-Za-z0-9]", lambda m: f'<span class="lt">{m[0]}</span>', esc(s))
+    items = "\n".join(f'''  <section id="term-{t["id"]}">
+    <h3>{esc(t["ar"])} <span class="lt">{esc(t["en"])}</span></h3>
+    <p>{lat(t["plain"])}</p>
+    <p><b>تشبيه:</b> {lat(t["analogy"])}</p>
+    <p><b>لماذا يهمك؟</b> {lat(t["why"])}</p>
+  </section>''' for t in terms)
+    text = re.sub(r"<!-- mq:terms -->.*?<!-- /mq:terms -->\n", "", text, flags=re.S)
+    i = text.index("</article>") + len("</article>\n")
+    text = text[:i] + f'''<!-- mq:terms -->
+<section class="terms" aria-labelledby="all-terms">
+  <h2 id="all-terms">المصطلحات كاملة</h2>
+{items}
+</section>
+<!-- /mq:terms -->
+''' + text[i:]
+    url = SITE + "/glossary/"
+    ld = {"@context": "https://schema.org", "@graph": [{
+        "@type": "DefinedTermSet", "@id": url + "#terms", "url": url, "name": "معجم مختبر مقياس", "inLanguage": "ar",
+        "publisher": {"@id": ORG_ID}, "hasDefinedTerm": [
+            {"@type": "DefinedTerm", "@id": f'{url}#term-{t["id"]}', "url": f'{url}#term-{t["id"]}', "name": t["ar"],
+             "alternateName": t["en"], "description": t["plain"], "inDefinedTermSet": {"@id": url + "#terms"}} for t in terms]},
+        org()]}
+    return text, ld
 
 
 # ---------------------------------------------------------------- findings pages
+
+HERO_ON, HERO_OFF = '<!-- mq:hero --><div class="mq-hero">\n', "\n</div><!-- /mq:hero -->"
+
 
 def enrich(text: str, t: dict, trials, pages: dict) -> str:
     """CSO-ADR-006 on an Arabic findings page: head block, links, H1, metadata bar, summary and table, citation."""
@@ -847,6 +888,7 @@ def enrich(text: str, t: dict, trials, pages: dict) -> str:
     text = re.sub(r"<!-- mq:top -->.*?<!-- /mq:top -->\n", "", text, flags=re.S)
     text = re.sub(r"\n<!-- mq:answer -->.*?<!-- /mq:answer -->", "", text, flags=re.S)
     text = re.sub(r"<!-- mq:cite -->.*?<!-- /mq:cite -->\n", "", text, flags=re.S)
+    text = text.replace(HERO_ON, "").replace(HERO_OFF, "")
     m = re.search(r"<h1\b[^>]*>(.*?)</h1>", text, flags=re.S)
     if not m:
         raise ValueError(f"{t['slug']}: no <h1>")
@@ -864,7 +906,8 @@ def enrich(text: str, t: dict, trials, pages: dict) -> str:
               f"<p class=\"mq-summary\">{summary(t, 'ar')}</p>\n"
               f"{answer_table(t, 'ar')}\n{erratum_table(t, 'ar') + chr(10) if t.get('erratum_table') else ''}"
               f"</div>\n<!-- /mq:answer -->")
-    text = text[:m.start()] + top + text[m.start():m.end()] + answer + text[m.end():]
+    k = m.start() if crumb else text.rindex('<nav class="mq-crumb"', 0, m.start())
+    text = text[:k] + HERO_ON + text[k:m.start()] + top + text[m.start():m.end()] + HERO_OFF + answer + text[m.end():]
     i = text.find("<!-- mq:footer -->")
     if i < 0:
         raise ValueError(f"{t['slug']}: not framed")
@@ -958,11 +1001,12 @@ def en_findings(t: dict, trials, pages: dict) -> tuple:
     else:
         details = md(t.get("details_en_text", ""))
     body = f"""<main>
-  <div class="mq-wrap mq-en" style="padding-top:32px;padding-bottom:24px">
+  <div class="mq-wrap mq-en" style="padding-bottom:24px">
+    <div class="mq-hero">
     <nav class="mq-crumb" aria-label="Breadcrumb"><a href="/en/benchmarks/">Benchmarks</a> › <span>{esc(t['id']['en'])}</span></nav>
     {trialbar(t, pages, 'en')}
     <h1 class="mq-h1">{esc(t['en']['title'])}</h1>
-    <div class="mq-rule"></div>
+    </div>
     <div class="mq-answer">
     {f'<p class="mq-correction" role="note">{esc(corr["en"])}</p>' if corr else ''}{en_notes}
     <p class="mq-summary">{summary(t, 'en')}</p>
@@ -988,67 +1032,68 @@ def section(inner: str, band: bool = False, pad: str = "48px") -> str:
 
 
 def intro(h1: str, lead: str) -> str:
-    return (f'<div class="mq-wrap" style="padding-top:40px;padding-bottom:32px"><h1 class="mq-h1">{h1}</h1>'
-            f'<div class="mq-rule"></div><p class="mq-lead">{lead}</p></div>')
+    return f'<div class="mq-wrap"><div class="mq-hero"><h1 class="mq-h1">{h1}</h1><p class="mq-lead">{lead}</p></div></div>'
 
 
-SCALE = """<div class="mq-column" aria-hidden="true"><div class="mq-scale">
-      <div class="mq-tick" style="top:10%"></div><div class="mq-tick mq-minor" style="top:27%"></div><div class="mq-tick" style="top:44%"></div>
-      <div class="mq-tick mq-minor" style="top:61%"></div><div class="mq-tick" style="top:78%"></div><div class="mq-dot"></div>
-    </div></div>"""
+def strokes() -> str:
+    """The 36 strokes of the home page's "who we serve" picture in their first shape (a skyline); assets/pages/home.js
+    moves the same strokes into the other two."""
+    out, starts = [], (0, 6, 18, 28)
+    for i in range(36):
+        c = max(k for k, s in enumerate(starts) if i >= s)
+        x, y, red = 14 + c * 24, 90 - (i - starts[c]) * 7, i == 17
+        out.append(f'<div class="who-s" style="width:19cqw;height:{4 if red else 2.6}cqw;transform:translate({x}cqw,{y}cqw) '
+                   f'translate(-50%,-50%) rotate(0deg);transition-delay:{i * 12}ms"><div class="who-b" '
+                   f'style="background:{"#EB3B2C" if red else "#1F4E8C"};animation-delay:{i * .1 - 3.6:.1f}s"></div></div>')
+    return "\n".join(out)
+
+
+def latest_table(rows, pages, lang: str) -> str:
+    """The home page's table of the latest trials: a real table, stacked on narrow screens by assets/pages/home.css."""
+    ar = lang == "ar"
+    labels = pages["labels_en"]
+    head = ["التجربة", "العنوان", "النوع", "التاريخ", "الرقم الرئيسي", "البيانات والأرشيف"] if ar else [
+        "Trial", "Title", "Type", "Date", "Headline figure", "Data and archive"]
+    region = "أحدث التجارب المنشورة" if ar else "Latest published trials"
+    out = [f'<div class="mq-latest" tabindex="0" role="region" aria-label="{region}"><table class="mq-tbl"><thead><tr>'
+           + "".join(f'<th scope="col">{h}</th>' for h in head) + "</tr></thead><tbody>"]
+    for t in rows:
+        title, href = (t["title"], link_ar(t)) if ar else (t["en"]["title"], link_en(t))
+        note = "" if ar or t.get("en_page") else ' <span class="mq-dim">(Arabic)</span>'
+        bars = t.get("bars") or ({t["headline"]["label"]: t["headline"]["ref"]} if t.get("headline") else {})
+        figs = "".join(f'<span class="mq-fig"><bdi>{esc(k if ar else labels.get(k, k))}</bdi> {fmt(get(ref), "pct1")}</span> '
+                       for k, ref in bars.items()) or "—"
+        raw = raw_link(t["slug"])
+        data = " ".join(x for x in (f'<a class="mq-n" href="{raw}">results.json</a>' if raw else "",
+                                    doi_link(pages) if t.get("doi") else "") if x) or "—"
+        out.append(f'<tr><td>{esc(t["id"][lang])}</td><th scope="row"><a href="{href}">{esc(title)}</a>{note}</th>'
+                   f'<td>{esc(pages["types"][t["type"]][lang])}</td><td><time class="mq-n" datetime="{t["date"]}">{t["date"]}</time></td>'
+                   f"<td>{figs}</td><td>{data}</td></tr>")
+    return "\n".join(out) + "\n</tbody></table></div>"
+
+
+HOME_LATEST = ("qt07-waraqa-fp16-int8", "jt02-riyadh-stage2", "jt02-riyadh-stage1", "frontdesk-v2")
 
 
 def home(trials, pages, lang: str) -> tuple:
-    latest = [t for t in trials if t["slug"] in ("qt07-waraqa-fp16-int8", "jt02-riyadh-stage2", "jt02-riyadh-stage1", "frontdesk-v2")]
+    """CSO-ADR-014: the lab first, the latest results as proof. The text is in site/home_ar.html and site/home_en.html;
+    the lab's description comes from site/pages.yaml and every number in the table from the results."""
+    body = (ROOT / "site" / f"home_{lang}.html").read_text(encoding="utf-8").strip()
+    for mark, value in (("@@LAB_LINE@@", esc(pages["lab"]["line"][lang])), ("@@STROKES@@", strokes()),
+                        ("@@TRIALS@@", latest_table([t for t in trials if t["slug"] in HOME_LATEST], pages, lang))):
+        if body.count(mark) != 1:
+            raise ValueError(f"site/home_{lang}.html: {mark} must appear once")
+        body = body.replace(mark, value)
     if lang == "ar":
-        hero = f"""<section class="mq-wrap" style="padding-top:64px;padding-bottom:40px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-end">
-    <div style="flex:7 1 520px;min-width:0">
-    <h1 class="mq-h1" style="font-size:48px;line-height:1.3">مختبر مقياس · <span lang="en" dir="ltr">Miqyas Lab</span></h1>
-    <div class="mq-rule" style="margin:20px 0"></div>
-    <p style="margin:0;font-size:22px;line-height:1.6;max-width:720px">مختبر مستقل يختبر نماذج الذكاء الاصطناعي في عمل حقيقي بالعربية، وينشر كل محادثة.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px"><a class="mq-btn" href="/benchmarks/">كل التجارب</a><a class="mq-btn-line" href="/standard/">المعيار</a></div>
-    </div>
-    {SCALE}
-  </section>"""
-        h_latest, h_gov = "أحدث التجارب المنشورة", "كيف نعمل"
-        gov = [("لا مال من المختبرات", "لا نقبل مالًا من أي مختبر نختبر نماذجه، ونعلن أي دعم آخر ومصدره."),
-               ("حالات خاصة مختومة", "يشترط معيارنا مجموعة اختبار خاصة لا تُنشر ما دامت قيد الاستخدام، ونعلن أي تعرّض لها."),
-               ("قابل لإعادة الإنتاج", "البروتوكول مسجّل في git قبل التشغيل، والكود والمحادثات الخام منشورة، والإصدارات مؤرشفة بمعرّف DOI على Zenodo.")]
-        more = f'<a href="/benchmarks/">كل التجارب</a> · <a href="/independence/">الاستقلالية</a> · <a href="{GITHUB}">GitHub</a> · <a href="{HF}">Hugging Face</a>'
-        title = "مختبر مقياس (Miqyas Lab): تقييم مستقل للذكاء الاصطناعي العربي"
-        desc = "مختبر مقياس مختبر مستقل يختبر نماذج الذكاء الاصطناعي في عمل حقيقي بالعربية، مثل استقبال عيادة على واتساب، وينشر كل محادثة وكل رقم."
-        path, alt = "/", "/en/"
+        path, alt, title = "/", "/en/", "مختبر مقياس (Miqyas Lab): تقييم مستقل للذكاء الاصطناعي العربي"
     else:
-        hero = f"""<section class="mq-wrap" style="padding-top:64px;padding-bottom:40px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-end">
-    <div style="flex:7 1 520px;min-width:0">
-    <h1 class="mq-h1" style="font-size:48px;line-height:1.2">Miqyas Lab · <span lang="ar" dir="rtl">مختبر مقياس</span></h1>
-    <div class="mq-rule" style="margin:20px 0"></div>
-    <p style="margin:0;font-size:22px;line-height:1.6;max-width:720px">An independent lab that tests AI models on real work in Arabic and publishes every conversation.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px"><a class="mq-btn" href="/en/benchmarks/">All benchmarks</a><a class="mq-btn-line" href="/en/standard/">The standard</a></div>
-    </div>
-    {SCALE}
-  </section>"""
-        h_latest, h_gov = "Latest published trials", "How we work"
-        gov = [("No money from model labs", "We accept no money from any lab whose models we test, and disclose any other support and its source."),
-               ("Sealed private splits", "Our standard requires a private test set that is not published while it is in use; any exposure is disclosed."),
-               ("Reproducible", "Protocols are committed to git before any run, code and raw conversations are published, and releases are archived on Zenodo with a DOI.")]
-        more = f'<a href="/en/benchmarks/">All benchmarks</a> · <a href="/en/independence/">Independence</a> · <a href="{GITHUB}">GitHub</a> · <a href="{HF}">Hugging Face</a>'
-        title = "Miqyas Lab (مختبر مقياس) — independent Arabic AI evaluation lab"
-        desc = "Miqyas Lab is an independent lab that tests AI models on real work in Arabic and publishes every conversation and number."
-        path, alt = "/en/", "/"
-    explorer = ('<section class="mq-band" aria-label="مستكشف النتائج"><div class="mq-wrap" style="padding-top:48px;padding-bottom:48px">'
-                '<div id="mq-explorer"></div></div></section>') if lang == "ar" else ""
-    body = f"""<main>
-  {hero}
-  {section(f'<h2 class="mq-h2">{h_latest}</h2>' + trials_table(trials, pages, lang, latest), band=True)}
-  {section(f'<h2 class="mq-h2" style="font-size:32px;margin-bottom:24px">{h_gov}</h2><div class="mq-gov">' + ''.join(
-      f'<div style="border-top:3px solid #1F4E8C;padding-top:16px"><h3 style="margin:0 0 8px;font-size:20px">{a}</h3>'
-      f'<p style="margin:0;font-size:16px;line-height:1.6;color:#3A3F47">{b}</p></div>' for a, b in gov) + f'</div><p class="mq-more">{more}</p>')}
-  {explorer}
-</main>"""
-    ld = {"@context": "https://schema.org", "@graph": [org(), {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/",
-                                                                "name": NAME["en"], "alternateName": NAME["ar"],
-                                                                "inLanguage": ["ar", "en"], "publisher": {"@id": ORG_ID}}]}
+        path, alt, title = "/en/", "/", "Miqyas Lab (مختبر مقياس) — independent Arabic AI evaluation lab"
+    desc = pages["lab"]["description"][lang]
+    ld = {"@context": "https://schema.org", "@graph": [org(), {
+        "@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": NAME["en"], "alternateName": NAME["ar"],
+        "description": pages["lab"]["description"]["en"], "inLanguage": ["ar", "en"], "publisher": {"@id": ORG_ID}}, {
+        "@type": "WebPage", "@id": SITE + path + "#page", "url": SITE + path, "name": title, "description": desc,
+        "inLanguage": lang, "isPartOf": {"@id": SITE + "/#site"}, "about": {"@id": ORG_ID}}]}
     return (lang, path, title, desc, body, alt, ld)
 
 
@@ -1182,7 +1227,7 @@ def independence(trials, pages, lang: str) -> tuple:
     {card("كل دعم معلن", 'قد نقبل رصيدًا سحابيًا أو عتادًا أو خدمات من أي جهة. كل دعم قيمته <span class="mq-n">50</span> دولارًا أو أكثر يُعلن هنا وفي صفحة كل تجربة يمسّها، باسم الجهة ونوع الدعم.')}
     {card("القواعد نفسها للجميع", "لا أحد يدفع ليظهر في أي مقارنة، وقواعد الاطلاع المسبق أدناه واحدة لكل المختبرات.")}
   </div></section>
-  <section class="mq-prose" style="max-width:820px;margin:0 auto;padding:48px 24px 56px">
+  <section class="mq-wrap mq-prose mq-read">
     <h2 class="mq-h2">الاطلاع المسبق قبل النشر</h2>
     <p>قبل نشر تجربة عمل، أو دراسة معمّقة لنموذج واحد وعدنا بها، نرسل المسودة إلى المختبر قبل خمسة أيام عمل إن كانت لدينا جهة اتصال فيه، لتصحيح أخطاء الوقائع أو الإعداد فقط. لا يحق له منع النشر ولا تأخيره، وكل تصحيح يُسجَّل علنًا.</p>
     <p>التجارب السريعة التي تُنشر يوم صدور النموذج لا تمر باطلاع مسبق؛ أي خطأ فيها يُصحَّح بعد النشر علنًا، وقد نعيد تشغيلها.</p>
@@ -1215,7 +1260,7 @@ def independence(trials, pages, lang: str) -> tuple:
     {card("All support disclosed", 'We may accept cloud credit, hardware or services from anyone. Any support worth <span class="mq-n">USD 50</span> or more is disclosed here and on the page of every trial it touches, with the giver and the kind of support.')}
     {card("The same rules for everyone", "Nobody pays to appear in any comparison, and the preview rules below are the same for every lab.")}
   </div></section>
-  <section class="mq-prose" style="max-width:820px;margin:0 auto;padding:48px 24px 56px">
+  <section class="mq-wrap mq-prose mq-read">
     <h2 class="mq-h2">Preview before publication</h2>
     <p>Before we publish a Job Trial, or a single-model deep dive we promised, we send the draft to the lab five working days ahead when we have a contact there, for factual or setup errors only. The lab cannot veto or delay publication, and every correction is logged publicly.</p>
     <p>Quick Trials published on a model's release day get no preview; any error in them is corrected publicly after publication, and we may re-run them.</p>
@@ -1247,8 +1292,8 @@ def about(trials, pages, lang: str) -> tuple:
     na = pages["non_affiliation"][lang]
     if lang == "ar":
         body = f"""<main>
-  {intro("عن مختبر مقياس", "مختبر مقياس مختبر مستقل يختبر نماذج الذكاء الاصطناعي في عمل حقيقي بالعربية، ثم يساعد المؤسسات على فهمها وتشغيلها على أجهزتها.")}
-  <section class="mq-prose" style="max-width:820px;margin:0 auto;padding:16px 24px 56px">
+  {intro("عن مختبر مقياس", "مختبر مقياس مختبر مستقل يختبر أداء نماذج الذكاء الاصطناعي في حالات استخدام عربية، ثم يساعد المؤسسات على فهمها وتشغيلها على أجهزتها.")}
+  <section class="mq-wrap mq-prose mq-read">
     <p>نضع النموذج في وظيفة حقيقية، مثل استقبال عيادة على واتساب، بحالات مكتوبة مسبقًا ومحادثات كاملة، ثم ننشر الأرقام وكل محادثة. برنامج التجارب اسمه «تجارب العمل» (<span lang="en" dir="ltr">Miqyas Job Trials</span>)، وبيانات الإخفاقات في «أطلس الإخفاقات» (<span lang="en" dir="ltr">Miqyas Failure Atlas</span>).</p>
     <p><a href="/benchmarks/">التجارب</a> · <a href="/standard/">المعيار</a> · <a href="/independence/">الاستقلالية</a> · <a href="/contact/">تواصل</a></p>
     <h2 class="mq-h2" style="margin-top:32px">لا صلة لنا بجهات أخرى</h2>
@@ -1256,12 +1301,12 @@ def about(trials, pages, lang: str) -> tuple:
   </section>
 </main>"""
         title, desc, path, alt = ("عن مختبر مقياس (Miqyas Lab) · مختبر مقياس",
-                                  "من هو مختبر مقياس: مختبر مستقل يختبر نماذج الذكاء الاصطناعي في عمل حقيقي بالعربية، ولا صلة له بجهات أخرى تحمل الاسم نفسه.",
+                                  "من هو مختبر مقياس: مختبر مستقل يختبر أداء نماذج الذكاء الاصطناعي في حالات استخدام عربية، ولا صلة له بجهات أخرى تحمل الاسم نفسه.",
                                   "/about/", "/en/about/")
     else:
         body = f"""<main>
-  {intro("About Miqyas Lab", "Miqyas Lab is an independent lab that tests AI models on real work in Arabic, then helps organisations understand them and run them on their own machines.")}
-  <section class="mq-prose" style="max-width:820px;margin:0 auto;padding:16px 24px 56px">
+  {intro("About Miqyas Lab", "Miqyas Lab is an independent lab that tests how AI models perform in Arabic use cases, then helps organisations understand them and run them on their own machines.")}
+  <section class="mq-wrap mq-prose mq-read">
     <p>We put a model in a real job, such as a clinic's WhatsApp front desk, with scenarios written in advance and complete conversations, then publish the numbers and every conversation. The trial programme is Miqyas Job Trials; the failure data is the Miqyas Failure Atlas.</p>
     <p><a href="/en/benchmarks/">Benchmarks</a> · <a href="/en/standard/">The standard</a> · <a href="/en/independence/">Independence</a> · <a href="/en/contact/">Contact</a></p>
     <h2 class="mq-h2" style="margin-top:32px">Not affiliated</h2>
@@ -1269,7 +1314,7 @@ def about(trials, pages, lang: str) -> tuple:
   </section>
 </main>"""
         title, desc, path, alt = ("About Miqyas Lab (مختبر مقياس) · Miqyas Lab",
-                                  "Who Miqyas Lab is: an independent lab that tests AI models on real work in Arabic, not affiliated with other organisations of a similar name.",
+                                  "Who Miqyas Lab is: an independent lab that tests how AI models perform in Arabic use cases, not affiliated with other organisations of a similar name.",
                                   "/en/about/", "/about/")
     return (lang, path, title, desc, body, alt, {"@context": "https://schema.org", "@type": "AboutPage", "url": SITE + path,
                                                  "mainEntity": org()})
@@ -1311,8 +1356,8 @@ def ar_standard(trials, pages) -> tuple:
     first, rest = src.split("\n", 1)
     h1 = first.lstrip("# ").strip()
     body = f"""<main>
-  <div class="mq-wrap" style="padding-top:40px;padding-bottom:16px"><h1 class="mq-h1">{esc(h1)}</h1><div class="mq-rule"></div>
-  <p class="mq-dim">ملخص عربي للمعيار من <a href="{GITHUB}/blob/main/docs/job_trial_standard_ar.md" dir="ltr">docs/job_trial_standard_ar.md</a>. النص الكامل بالإنجليزية هو المرجع: <a href="/en/standard/" hreflang="en" dir="ltr">The Miqyas Job Trial Standard</a>.</p></div>
+  <div class="mq-wrap"><div class="mq-hero"><h1 class="mq-h1">{esc(h1)}</h1></div></div>
+  <div class="mq-wrap" style="padding-top:28px"><p class="mq-dim">ملخص عربي للمعيار من <a href="{GITHUB}/blob/main/docs/job_trial_standard_ar.md" dir="ltr">docs/job_trial_standard_ar.md</a>. النص الكامل بالإنجليزية هو المرجع: <a href="/en/standard/" hreflang="en" dir="ltr">The Miqyas Job Trial Standard</a>.</p></div>
   <section class="mq-wrap mq-prose" style="padding-bottom:56px">
 {md(rest)}
   </section>
@@ -1327,8 +1372,8 @@ def en_standard(trials, pages) -> tuple:
     first, rest = src.split("\n", 1)
     h1 = first.lstrip("# ").strip()
     body = f"""<main>
-  <div class="mq-wrap mq-en" style="padding-top:40px;padding-bottom:16px"><h1 class="mq-h1">{esc(h1)}</h1><div class="mq-rule"></div>
-  <p class="mq-dim">The English text of the standard, from <a href="{GITHUB}/blob/main/docs/job_trial_standard.md">docs/job_trial_standard.md</a>. An Arabic summary is at <a href="/standard/" hreflang="ar">{SITE}/standard/</a>. Errors in published trials are corrected under the <a href="/en/errata/">errata policy</a>.</p></div>
+  <div class="mq-wrap mq-en"><div class="mq-hero"><h1 class="mq-h1">{esc(h1)}</h1></div></div>
+  <div class="mq-wrap mq-en" style="padding-top:28px"><p class="mq-dim">The English text of the standard, from <a href="{GITHUB}/blob/main/docs/job_trial_standard.md">docs/job_trial_standard.md</a>. An Arabic summary is at <a href="/standard/" hreflang="ar">{SITE}/standard/</a>. Errors in published trials are corrected under the <a href="/en/errata/">errata policy</a>.</p></div>
   <section class="mq-wrap mq-en mq-prose" style="padding-bottom:56px">
 {md(rest)}
   </section>
@@ -1352,7 +1397,7 @@ def errata(trials, pages, lang: str) -> tuple:
         body = f"""<main>
   {intro("سياسة التصحيح", esc(lead) + ".")}
   {errata_block(pages, "ar")}
-  <section class="mq-prose" style="max-width:820px;margin:0 auto;padding:8px 24px 56px">
+  <section class="mq-wrap mq-prose mq-read">
     <p>{esc(more)}</p>
     <p>النص الكامل للسياسة بالإنجليزية: <a href="/en/errata/" hreflang="en" dir="ltr">Errata policy</a>، ومصدرها في المستودع <a href="{GITHUB}/blob/main/docs/errata_policy.md" dir="ltr">docs/errata_policy.md</a>.</p>
     <p class="mq-dim" style="margin-top:24px">كل تعديل على هذه السياسة مؤرخ ومحفوظ في <a href="{hist}">سجل git العام</a>.</p>
@@ -1363,8 +1408,8 @@ def errata(trials, pages, lang: str) -> tuple:
                 body, "/en/errata/", None)
     h1 = first.lstrip("# ").split(" · ")[0].strip()
     body = f"""<main>
-  <div class="mq-wrap mq-en" style="padding-top:40px;padding-bottom:16px"><h1 class="mq-h1">{esc(h1)}</h1><div class="mq-rule"></div>
-  <p class="mq-dim">From {srcl}. The Arabic summary is at <a href="/errata/" hreflang="ar">{SITE}/errata/</a>.</p></div>
+  <div class="mq-wrap mq-en"><div class="mq-hero"><h1 class="mq-h1">{esc(h1)}</h1></div></div>
+  <div class="mq-wrap mq-en" style="padding-top:28px"><p class="mq-dim">From {srcl}. The Arabic summary is at <a href="/errata/" hreflang="ar">{SITE}/errata/</a>.</p></div>
   {errata_block(pages, "en")}
   <section class="mq-wrap mq-en mq-prose" style="padding-bottom:56px">
 {md(rest)}
@@ -1568,8 +1613,7 @@ def robots() -> str:
 def llms(trials, pages) -> str:
     r = pages["release"]
     lines = ["# Miqyas Lab (مختبر مقياس)", "",
-             "> Miqyas Lab is an independent lab that tests AI models on real work in Arabic "
-             "and publishes every conversation and number. " + pages["non_affiliation"]["en"].split(". ", 1)[1], "",
+             "> " + pages["lab"]["description"]["en"] + " " + pages["non_affiliation"]["en"].split(". ", 1)[1], "",
              f"- Benchmarks, every trial in one table: {SITE}/en/benchmarks/ (Arabic: {SITE}/benchmarks/)",
              f"- The Job Trial Standard: {SITE}/en/standard/ (Markdown: {GITHUB}/blob/main/docs/job_trial_standard.md)",
              f"- Miqyas Failure Atlas: {SITE}/en/failure-atlas/ (dataset: {HF}/miqyas-failure-atlas)",
@@ -1615,8 +1659,8 @@ tags:
 
 # Miqyas Lab — Miqyas Job Trials (jt-02)
 
-Job Trial #2 from [Miqyas Lab](https://miqyaslab.com/en/) (مختبر مقياس), an independent lab that tests AI
-models on real work in Arabic and publishes every conversation: open Arabic models as the WhatsApp front
+Job Trial #2 from [Miqyas Lab](https://miqyaslab.com/en/) (مختبر مقياس), an independent lab that tests how AI
+models perform in Arabic use cases and publishes every conversation: open Arabic models as the WhatsApp front
 desk of a dental clinic in Riyadh, with patients writing in Najdi Arabic. Numbers only, no verdict.
 
 - Stage 1: {plain(summary(s1, "en"))}
@@ -1691,14 +1735,17 @@ def targets() -> dict[Path, str]:
     for d, (title, desc, alt) in FRAMED.items():
         path = f"/{d}/"
         f = ROOT / d / "index.html"
-        text = relink(framed(f.read_text(encoding="utf-8")), path)
+        text = relink(framed(f.read_text(encoding="utf-8"), skin=SKIN_PLAIN), path)
         if alt:
             text = re.sub(r'(<a class="mq-lang" href=")[^"]*(")', lambda m: m.group(1) + alt + m.group(2), text, count=1)
-        out[f] = set_head(text, head_block("ar", path, title, desc, alt))
+        ld = None
+        if d == "glossary":
+            text, ld = with_terms(text)
+        out[f] = set_head(text, head_block("ar", path, title, desc, alt, ld))
         entries.append((path, alt, "ar", None))
     for t in trials:
         f = ROOT / "findings" / t["slug"] / "index.html"
-        out[f] = enrich(framed(f.read_text(encoding="utf-8"), skin=True), t, trials, pages)
+        out[f] = enrich(framed(f.read_text(encoding="utf-8"), skin=SKIN), t, trials, pages)
         entries.append((link_ar(t), link_en(t) if t.get("en_page") else None, "ar", None))
     for d in REDIRECTS:
         new = MOVES[f"/{d}/"]
