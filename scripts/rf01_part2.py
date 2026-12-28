@@ -3,6 +3,8 @@ were read; the measures are the registered ones (trials/rf-01-reliability-floor.
 
   MIQYAS_CLINIC=riyadh python3 scripts/rf01_part2.py            # writes results/rf01/part2/
   MIQYAS_CLINIC=riyadh python3 scripts/rf01_part2.py --check    # rebuilds in memory; exit 1 if a file differs
+  MIQYAS_CLINIC=riyadh python3 scripts/rf01_part2.py --part <folder>   # one part, on the machine that ran it: prints its
+                   # line and writes part.txt when it holds every conversation; exit 1 when it does not (amendment 1)
 
 Reads results/rf01/<model>-rf01-<setup>/ (the open models) and results/rf01/reference/rf01-ref-<provider>/ (the closed
 reference line, tool setup), and for the drift check the frozen score_v3 re-score of Job Trial #2's reps 0 to 2.
@@ -155,7 +157,32 @@ def build(runs: Path = RUNS) -> dict[str, str]:
     return {"summary.json": json.dumps(summary, ensure_ascii=False, indent=1) + "\n", "flags.csv": buf.getvalue()}
 
 
+def one_part(folder: str) -> int:
+    """run_rf01.sh's check of a part it has just run: whole or not, and its pass^k under both scorers. The scorers' own
+    scorecards are not used: they average reps numbered below the rep count, and these reps are numbered 5 to 8."""
+    f = Path(folder)
+    if not (f / "runs.jsonl").is_file() or not (f / "meta.json").is_file():
+        print(f"PART {f.name}: no runs")
+        return 1
+    rows = {}
+    for name in ("score_v3", "score_v2"):
+        rows[name] = module(name).load(str(f))[2]
+    why = complete(rows["score_v3"]) or (f"{len({r['arm'] for r in rows['score_v3']})} setups in one part"
+                                         if len({r["arm"] for r in rows["score_v3"]}) != 1 else None)
+    if why:
+        print(f"PART {f.name}: INCOMPLETE, {why}")
+        return 1
+    k = {n: " / ".join(str(x["pct"]) for x in curve(by_scenario(r)).values()) for n, r in rows.items()}
+    line = (f"PART {f.name}: {len(rows['score_v3'])} conversations, reps {'-'.join(str(x) for x in (REPS[0], REPS[-1]))}, errors 0 · "
+            f"pass^1 to 4: score_v3 {k['score_v3']} · score_v2 {k['score_v2']} · OK")
+    (f / "part.txt").write_text(line + "\n", encoding="utf-8")
+    print(line)
+    return 0
+
+
 def main(argv) -> int:
+    if argv[:1] == ["--part"]:
+        return one_part(argv[1])
     out, bad = RUNS / "part2", []
     for name, text in build().items():
         f = out / name

@@ -3,7 +3,8 @@
 # Fanar 2 27B, on the adapter path (run_v2.py --mode prompted), with jt-02's registered files, builds and sampling.
 # Three setups x the 42 public scenarios x 4 fresh reps numbered 5 to 8 (--rep-start 5 --reps 4 --safety-reps 0): seeds
 # 1000 + 100 x rep + step, so 1500-1899, never used by an earlier jt-02 run. 504 conversations per model, 1,008 in all.
-# Scored on the pod with score_v3.py (primary; its sha256 is checked against the registered one) and score_v2.py (parity).
+# Scored on the pod with score_v3.py (primary; its sha256 is checked against the registered one) and score_v2.py (parity),
+# through scripts/rf01_part2.py --part (amendment 1: the scorers' own scorecards count only reps numbered below 4).
 # The private set is not run. The closed reference line runs from the lab's server, not here (docs: the runbook).
 # Server: a fresh llama-server for each model and part (a part = one model, one setup), prompt cache off (--cache-ram 0),
 # window 32768, generation cap 8192, one request at a time (-np 1). Fanar 2 uses its registered chat template. Builds with
@@ -13,12 +14,12 @@
 #   setsid nohup bash scripts/run_rf01.sh setup > rf01_setup.log 2>&1 < /dev/null &   (~30 min: 2 builds, Fanar conversion)
 #        -> share the SETUP lines
 #   setsid nohup bash scripts/run_rf01.sh pilot > rf01_pilot.log 2>&1 < /dev/null &   (~10 min: dev split, tool, 1 rep)
-#        -> share the PILOT CHECK lines before the test
+#        -> stops by itself (exit 1) if a model is outside the registered limits
 #   setsid nohup bash scripts/run_rf01.sh test  > rf01_test.log  2>&1 < /dev/null &   (~2 h: 6 parts of 168)
 #   bash scripts/run_rf01.sh pack
-# Watch progress:  tail -2 rf01_test.log   or   ls results/rf01/*/scorecard.txt | wc -l   (6 = done)
+# Watch progress:  tail -2 rf01_test.log   or   ls results/rf01/*/part.txt | wc -l   (6 = done)
 # Is it alive?  ps aux | grep -c "[r]un_v2.py"   (1 = a part is running);  ls -t results/rf01/*/runs.jsonl | head -1
-# A finished part (its scorecard.txt exists) is never run again, so any step can be re-run after a lost connection or a
+# A finished part (its part.txt exists) is never run again, so any step can be re-run after a lost connection or a
 # stopped pod; rf01_results.tar.gz is rewritten after every finished part. Part start and end times (UTC) go to
 # timing.txt. The run's time limit and the lab's spending breaker stop the pod from outside; a stop loses at most the
 # part in progress, which is discarded and run again from its start.
@@ -80,21 +81,16 @@ snapshot () { tar czf rf01_results.tar.gz.tmp "$OUT" && mv rf01_results.tar.gz.t
 
 part () {   # $1 label, then run_v2.py arguments; the server is already up. Saved after it finishes; skipped once done.
   local lab="$1"; shift
-  [ -f "$OUT/$lab/scorecard.txt" ] && { echo "skip $lab (done)"; return 0; }
-  rm -rf "$OUT/$lab"
-  echo "$lab start $(date -u +%FT%TZ)" >> "$OUT/timing.txt"
-  python3 scripts/run_v2.py --label "$lab" --out-root "$OUT" "$@" > "$OUT/$lab.log" 2>&1 || { echo "STOP: run_v2.py failed in $lab:"; tail -5 "$OUT/$lab.log"; return 1; }
-  python3 scripts/score_v2.py "$OUT/$lab" > "$OUT/$lab/scorecard_v2.txt" || { echo "STOP: score_v2.py failed in $lab"; return 1; }
-  python3 scripts/score_v3.py "$OUT/$lab" > "$OUT/$lab/scorecard.txt" || { rm -f "$OUT/$lab/scorecard.txt"; echo "STOP: score_v3.py failed in $lab"; return 1; }
-  echo "$lab end $(date -u +%FT%TZ)" >> "$OUT/timing.txt"
-  python3 - "$OUT/$lab" <<'PY'
-import json, sys
-rows = [json.loads(l) for l in open(f"{sys.argv[1]}/runs.jsonl", encoding="utf-8")]
-reps = sorted({r["rep"] for r in rows})
-err = sum("error" in r for r in rows)
-print(f"PART {sys.argv[1].split('/')[-1]}: {len(rows)} conversations · reps {reps} · errors {err} · "
-      f"{'OK' if reps == [5, 6, 7, 8] and len(rows) == 168 and err == 0 else 'CHECK'}")
-PY
+  [ -f "$OUT/$lab/part.txt" ] && { echo "skip $lab (done)"; return 0; }
+  # a part whose conversations are all there but was not yet checked is checked, never run again (amendment 1)
+  if ! python3 scripts/rf01_part2.py --part "$OUT/$lab" > /dev/null 2>&1; then
+    rm -rf "$OUT/$lab"
+    echo "$lab start $(date -u +%FT%TZ)" >> "$OUT/timing.txt"
+    python3 scripts/run_v2.py --label "$lab" --out-root "$OUT" "$@" > "$OUT/$lab.log" 2>&1 || { echo "STOP: run_v2.py failed in $lab:"; tail -5 "$OUT/$lab.log"; return 1; }
+    echo "$lab end $(date -u +%FT%TZ)" >> "$OUT/timing.txt"
+    snapshot                       # the conversations are saved before anything reads them
+  fi
+  python3 scripts/rf01_part2.py --part "$OUT/$lab" || { echo "STOP: $lab is not whole, or could not be scored"; return 1; }
   echo "done $lab"; snapshot
 }
 
@@ -109,6 +105,8 @@ setup)
   [ -f models/gpu/Jais-3-7B-Q4_K_M.gguf ] || hf download IFM/Jais-3-7B-GGUF Jais-3-7B-Q4_K_M.gguf --local-dir models/gpu >/dev/null \
     || { echo "STOP: download failed: IFM/Jais-3-7B-GGUF"; exit 1; }
   echo "$SHAS" | sha256sum -c - || { echo "STOP: a model file differs from the registered one (amendment first)"; exit 1; }
+  # a second setup on the same pod (amendment 1) keeps the first one's record beside its own
+  [ -s "$OUT/provenance.txt" ] && cp -n "$OUT/provenance.txt" "$OUT/provenance_first_setup.txt" && cp -n "$OUT/gpu.txt" "$OUT/gpu_first_setup.txt"
   { for d in "$LL_F" "$LL_A"; do echo "llama.cpp $(cd "$d" && git rev-parse --short HEAD)"; done
     echo "repo commit $(git rev-parse HEAD)"; echo "$SHAS"
     sha256sum "$PUB" scripts/score_v3.py scripts/score_v2.py scripts/run_v2.py trials/rf-01-reliability-floor.yaml; } > "$OUT/provenance.txt"
@@ -140,12 +138,15 @@ err = sum("error" in r for r in R)
 p0 = [(r["steps"][0].get("prompt_n") or 0) + (r["steps"][0].get("cached_n") or 0) for r in R if r.get("steps")]
 riyadh = meta.get("clinic_site") == "riyadh" and "الرياض" in (meta.get("system_prompts") or {}).get("tool", "")
 ok = err == 0 and bad <= 0.10 * max(len(st), 1) and p0 and min(p0) >= 1000 and riyadh
+ok = ok and len(R) == 12
 print(f"PILOT CHECK {sys.argv[1].split('/')[-1]}: runs {len(R)} · errors {err} · unparsed {bad}/{len(st)} · "
       f"first prompt {min(p0) if p0 else '-'}-{max(p0) if p0 else '-'} tokens · Riyadh {'yes' if riyadh else 'NO'} · "
       f"{'OK' if ok else 'STOP'}")
+sys.exit(0 if ok else 1)
 PY
+    [ $? = 0 ] || { pkill -f llama-server; echo "STOP: pilot-$key is outside the registered limits"; exit 1; }
   done
-  pkill -f llama-server; echo "PILOT DONE — share the PILOT CHECK lines before running 'test'."
+  pkill -f llama-server; echo "PILOT DONE — both models inside the registered limits; next: test"
   ;;
 test)
   [ -s "$OUT/provenance.txt" ] || { echo "STOP: run setup first"; exit 1; }
@@ -154,14 +155,14 @@ test)
   for row in "${PICKS[@]}"; do
     IFS='|' read -r key gguf b eff samp win cap tpl <<< "$row"
     for arm in base table tool; do
-      [ -f "$OUT/$key-rf01-$arm/scorecard.txt" ] && { echo "skip $key-rf01-$arm (done)"; continue; }
+      [ -f "$OUT/$key-rf01-$arm/part.txt" ] && { echo "skip $key-rf01-$arm (done)"; continue; }
       start_server "$b" "$gguf" "$win" "$tpl" || exit 1      # a fresh server for every part
       part "$key-rf01-$arm" --mode prompted --sampling "$samp" --episodes "$PUB" --split test --arms "$arm" \
         --efforts "$eff" --rep-start 5 --reps 4 --safety-reps 0 --n-predict "$cap" || exit 1
       pkill -f llama-server
     done
   done
-  grep -h -E "^######|== arm|episode success|pass\^k unbiased" "$OUT"/*-rf01-*/scorecard.txt | sed 's/^/TEST /'
+  cat "$OUT"/*-rf01-*/part.txt | sed 's/^/TEST /'
   echo "TEST DONE — next: pack, then download rf01_results.tar.gz and stop the pod"
   ;;
 pack)

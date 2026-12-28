@@ -119,3 +119,85 @@ def test_every_critical_flag_is_listed_for_the_hand_review(built):
     assert len(flags) == sum(p.get("critical_flags", 0) for p in s["parts"]) > 0
     assert all(f["conversation"].startswith("المريض: ") and "النموذج: " in f["conversation"] and not f["verdict"] for f in flags)
     assert len({(f["model"], f["arm"], f["episode"], f["rep"], f["flag"]) for f in flags}) == len(flags)
+
+
+# ---------------------------------------------------------------- the run script itself, end to end without a GPU
+
+PICKED = [f"{k}-rf01-{a}" for k in ("jais3-7b", "fanar-2-27b") for a in ("base", "table", "tool")]
+
+
+@pytest.fixture
+def pod(tmp_path):
+    """A copy of the repository with stand-ins for what only the pod has: the server, curl's health check and pkill.
+    `python3 scripts/run_v2.py --mode prompted` becomes the oracle, which needs no model; everything else is real."""
+    repo, home, fake = tmp_path / "repo", tmp_path / "home", tmp_path / "bin"
+    shutil.copytree(ROOT / "scripts", repo / "scripts")
+    shutil.copytree(ROOT / "corpus", repo / "corpus")
+    (repo / "results/rf01").mkdir(parents=True)
+    (repo / "results/rf01/provenance.txt").write_text("stand-in\n")
+    for b in ("7df8b87", "9c9074e"):
+        d = home / f"llama.cpp-{b}/build/bin"
+        d.mkdir(parents=True)
+        (d / "llama-server").write_text("#!/bin/sh\nexit 0\n")
+        (d / "llama-server").chmod(0o755)
+    fake.mkdir()
+    (fake / "curl").write_text("#!/bin/sh\necho '{\"status\":\"ok\"}'\n")
+    (fake / "pkill").write_text("#!/bin/sh\nexit 0\n")
+    (fake / "sleep").write_text("#!/bin/sh\nexit 0\n")
+    (fake / "python3").write_text(f"""#!{sys.executable}
+import os, sys
+a = sys.argv[1:]
+if a and a[0] == "scripts/run_v2.py":
+    open("calls.txt", "a").write(a[a.index("--label") + 1] + "\\n")
+    if os.environ.get("BREAK") == a[a.index("--label") + 1]:
+        sys.exit("stand-in failure")
+    a[a.index("--mode") + 1] = "oracle"
+    i = a.index("--sampling"); del a[i:i + 2]
+os.execv({sys.executable!r}, [{sys.executable!r}, *a])
+""")
+    for f in fake.iterdir():
+        f.chmod(0o755)
+
+    def run(step, **env):
+        import subprocess
+        return subprocess.run(["bash", "scripts/run_rf01.sh", step], cwd=repo, capture_output=True, text=True, timeout=600,
+                              env={**os.environ, "HOME": str(home), "PATH": f"{fake}:{os.environ['PATH']}", **env})
+    run.repo = repo
+    run.calls = lambda: (repo / "calls.txt").read_text().split() if (repo / "calls.txt").is_file() else []
+    return run
+
+
+def test_the_whole_test_step_runs_scores_and_packs(pod):
+    """28 Dec: the pod's first part finished its 168 conversations and the script stopped while scoring them, because the
+    scorers' scorecards average reps numbered below 4 and these are 5 to 8. No test had run the script to its end."""
+    import tarfile
+    for k in ("jais3-7b", "fanar-2-27b"):
+        (pod.repo / f"results/rf01/pilot-{k}").mkdir()
+        (pod.repo / f"results/rf01/pilot-{k}/runs.jsonl").write_text("{}\n")
+    r = pod("test", BREAK="fanar-2-27b-rf01-table")                 # stops in the fifth part ...
+    assert r.returncode == 1 and "STOP: run_v2.py failed in fanar-2-27b-rf01-table" in r.stdout, r.stdout + r.stderr
+    assert pod.calls() == PICKED[:5]
+    with tarfile.open(pod.repo / "rf01_results.tar.gz") as t:       # ... with the four finished ones saved
+        assert sum(n.endswith("/part.txt") for n in t.getnames()) == 4
+    (pod.repo / "results/rf01/jais3-7b-rf01-base/part.txt").unlink()  # as on 28 Dec: all there, never checked
+    r = pod("test")
+    assert r.returncode == 0 and "TEST DONE" in r.stdout, r.stdout + r.stderr
+    assert pod.calls() == PICKED[:5] + PICKED[4:]                   # only the broken part and the last one ran again
+    done = [ln for ln in r.stdout.splitlines() if ln.startswith("TEST PART")]
+    assert len(done) == 6 and all("168 conversations, reps 5-8, errors 0" in ln and ln.endswith("OK") for ln in done)
+    r = pod("pack")
+    assert "6 parts of 6" in r.stdout
+    with tarfile.open(pod.repo / "rf01_results.tar.gz") as t:
+        assert {n.split("/")[2] for n in t.getnames() if n.endswith("/runs.jsonl") and "-rf01-" in n} == set(PICKED)
+
+
+def test_a_pilot_outside_the_limits_stops_the_script(pod):
+    r = pod("pilot")                                                 # the oracle has no prompt tokens: outside the limits
+    assert r.returncode == 1 and "STOP: pilot-jais3-7b is outside the registered limits" in r.stdout, r.stdout + r.stderr
+    assert "PILOT DONE" not in r.stdout and pod.calls() == ["pilot-jais3-7b"]
+
+
+def test_a_part_with_an_error_or_a_gap_is_not_called_whole(p2, tmp_path, capsys):
+    stand_in("results/jt02/jais3-7b-prompted-public", tmp_path / "x-rf01-base", "base", drop=1)
+    assert p2.one_part(str(tmp_path / "x-rf01-base")) == 1 and "167 of 168" in capsys.readouterr().out
+    assert not (tmp_path / "x-rf01-base/part.txt").exists()
