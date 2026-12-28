@@ -70,7 +70,7 @@ def test_trial_file_pins():
     d = yaml.safe_load(TRIAL.read_text(encoding="utf-8"))
     text = TRIAL.read_text(encoding="utf-8")
     assert d["status"] == "registered" and d["results"] is None
-    assert [a["number"] for a in d["amendments"]] == [1]
+    assert [a["number"] for a in d["amendments"]] == [1, 2]
     assert sha("scripts/score_v3.py") in d["part_1_scorer"]["scorer"]
     assert sha("scripts/score_v2.py") in d["part_1_scorer"]["scorer"]
     assert sha("trials/rf-01/rescore_runs.csv") in d["part_1_scorer"]["runs"]

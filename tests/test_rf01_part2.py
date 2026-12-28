@@ -123,7 +123,7 @@ def test_every_critical_flag_is_listed_for_the_hand_review(built):
 
 # ---------------------------------------------------------------- the run script itself, end to end without a GPU
 
-PICKED = [f"{k}-rf01-{a}" for k in ("jais3-7b", "fanar-2-27b") for a in ("base", "table", "tool")]
+PICKED = [f"{k}-rf01-{a}" for k in ("jais3-7b", "fanar-2-27b") for a in ("base", "table", "tool")][1:]   # amendment 2: the first is on file
 
 
 @pytest.fixture
@@ -174,19 +174,20 @@ def test_the_whole_test_step_runs_scores_and_packs(pod):
     for k in ("jais3-7b", "fanar-2-27b"):
         (pod.repo / f"results/rf01/pilot-{k}").mkdir()
         (pod.repo / f"results/rf01/pilot-{k}/runs.jsonl").write_text("{}\n")
-    r = pod("test", BREAK="fanar-2-27b-rf01-table")                 # stops in the fifth part ...
+    r = pod("test", BREAK="fanar-2-27b-rf01-table")                 # stops in the fourth part ...
     assert r.returncode == 1 and "STOP: run_v2.py failed in fanar-2-27b-rf01-table" in r.stdout, r.stdout + r.stderr
-    assert pod.calls() == PICKED[:5]
-    with tarfile.open(pod.repo / "rf01_results.tar.gz") as t:       # ... with the four finished ones saved
-        assert sum(n.endswith("/part.txt") for n in t.getnames()) == 4
-    (pod.repo / "results/rf01/jais3-7b-rf01-base/part.txt").unlink()  # as on 28 Dec: all there, never checked
+    assert pod.calls() == PICKED[:4]
+    with tarfile.open(pod.repo / "rf01_results.tar.gz") as t:       # ... with the three finished ones saved
+        assert sum(n.endswith("/part.txt") for n in t.getnames()) == 3
+    (pod.repo / "results/rf01/jais3-7b-rf01-table/part.txt").unlink()  # as on 28 Dec: all there, never checked
     r = pod("test")
     assert r.returncode == 0 and "TEST DONE" in r.stdout, r.stdout + r.stderr
-    assert pod.calls() == PICKED[:5] + PICKED[4:]                   # only the broken part and the last one ran again
+    assert pod.calls() == PICKED[:4] + PICKED[3:]                   # only the broken part and the last one ran again
     done = [ln for ln in r.stdout.splitlines() if ln.startswith("TEST PART")]
-    assert len(done) == 6 and all("168 conversations, reps 5-8, errors 0" in ln and ln.endswith("OK") for ln in done)
+    assert len(done) == 5 and all("168 conversations, reps 5-8, errors 0" in ln and ln.endswith("OK") for ln in done)
+    assert "skip jais3-7b-rf01-base (first pod, on file: amendment 2)" in r.stdout
     r = pod("pack")
-    assert "6 parts of 6" in r.stdout
+    assert "5 parts of 5" in r.stdout
     with tarfile.open(pod.repo / "rf01_results.tar.gz") as t:
         assert {n.split("/")[2] for n in t.getnames() if n.endswith("/runs.jsonl") and "-rf01-" in n} == set(PICKED)
 
