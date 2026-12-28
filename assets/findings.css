@@ -1,18 +1,18 @@
 /* Findings pages in the site look (phase 2, 27 Nov 2026). Loaded after each page's own styles, on findings pages
    only, so it restyles the published pages without touching their words or numbers. Colours and type from site.css. */
 body{background:var(--mq-paper);color:var(--mq-ink);font-family:var(--mq-sans);padding-block-end:0}
-body > .wrap{max-width:1200px;padding:40px 24px 56px}
+body > .wrap{max-width:1288px;padding:0 24px 8px}
 body > .wrap > *{max-width:860px}
+body > .wrap > header{max-width:none}body > .wrap > header > *:not(.mq-hero){max-width:860px}
 body > .wrap > .scroll,body > .wrap > .obs,body > .wrap > img.card,body > .wrap > section.section-head{max-width:none}
-a{color:var(--mq-nile);text-decoration:none}
-a:hover{text-decoration:underline}
+a{color:var(--mq-nile);text-decoration:underline}
 
 /* the page's own logo bar and logo footer repeat the site header and footer; the page's notes stay */
 .brandbar,.brandfoot{display:none}
 
 /* the label strip stays (a Quick Trial says so on every artefact), as a quiet line under the header */
 .strip{background:var(--mq-tint);border-block-end:1px solid var(--mq-rule)}
-.strip .wrap{max-width:1200px;padding:10px 24px;font-family:var(--mq-mono);color:var(--mq-dim)}
+.strip .wrap{max-width:1288px;padding:10px 24px;font-family:var(--mq-mono);color:var(--mq-dim)}
 .strip b{color:var(--mq-ink)}
 
 /* title */
@@ -31,8 +31,8 @@ p,li{font-size:16px;line-height:1.8}
 .num,.ci{font-family:var(--mq-mono)}
 
 /* scorecard image and tables as cards */
-img.card{border:1px solid var(--mq-rule);border-radius:12px;margin:32px 0 8px}
-.scroll{border:1px solid var(--mq-rule);border-radius:12px;margin:16px 0 8px;background:var(--mq-paper)}
+img.card{border:1px solid var(--mq-rule);border-radius:10px;margin:32px 0 8px}
+.scroll{border:1px solid var(--mq-rule);border-radius:10px;margin:16px 0 8px;background:var(--mq-paper)}
 .scroll .data-table{margin:0;min-width:640px}
 .data-table th{background:var(--mq-tint);font-family:var(--mq-sans);font-size:13px;color:var(--mq-body);font-weight:500;padding:12px 14px}
 .data-table td{padding:12px 14px;border-block-end:1px solid var(--mq-rule)}
@@ -40,7 +40,7 @@ img.card{border:1px solid var(--mq-rule);border-radius:12px;margin:32px 0 8px}
 .data-table tbody tr:hover{background:var(--mq-tint)}
 
 /* observations and dated notes as tinted panels */
-.obs{background:var(--mq-tint);border:1px solid var(--mq-rule);border-radius:12px;padding:20px 24px;margin:32px 0}
+.obs{background:var(--mq-tint);border:1px solid var(--mq-rule);border-radius:10px;padding:20px 24px;margin:32px 0}
 .obs h2{margin-top:0;font-size:24px}
 
 /* English notes stay on the pages that carry them */
@@ -48,14 +48,14 @@ img.card{border:1px solid var(--mq-rule);border-radius:12px;margin:32px 0 8px}
 .en p,.en li{font-family:var(--mq-sans)}
 
 @media (max-width:640px){
-  body > .wrap{padding:28px 16px 40px}
+  body > .wrap{padding:0 24px 8px}
   h2{font-size:24px;margin-top:36px}
   .obs{padding:16px}
 }
 
 /* the trial template (Najm's page renderer, from 27 Nov 2026): same look, built from the results */
 body.mq-trial{background:var(--mq-paper)}
-.mq-trial-head{padding-top:40px;padding-bottom:48px}
+.mq-trial-head{padding-top:0;padding-bottom:48px}
 .mq-crumb{font-size:14px;color:var(--mq-dim)}
 .mq-trial .mq-h1{margin-top:16px;max-width:900px}
 .mq-meta{margin:0;font-size:15px;color:var(--mq-dim)}
@@ -71,3 +71,17 @@ body.mq-trial{background:var(--mq-paper)}
 @media (max-width:640px){.mq-trial .mq-h1{font-size:32px}.mq-trial-two{grid-template-columns:1fr}}
 .mq-trial-charts .mq-plot{margin-top:30px}
 .mq-meta .num{white-space:nowrap}
+
+/* 28 Dec 2026: the first trials' small headings, green links and lists follow the later pages */
+.section-head{padding-block-start:0}
+.section-head h2,.memo h2{font-size:28px;font-weight:700;letter-spacing:0}
+.section-head p{font-size:16px;color:var(--mq-body);max-width:860px}
+.section-head a,footer a,.memo a{color:var(--mq-nile)}
+.mq-footer a{color:#FFFFFF}
+.meta{font-family:var(--mq-sans);font-size:15px}
+.meta a{color:var(--mq-nile);border:0;text-decoration:underline}
+body > .wrap ul,body > .wrap ol{padding-inline-start:22px}
+.wrap > footer{margin-block:40px 0;font-size:15px;color:#5B6068}
+.mq-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.mq-grid > *,.mq-trial-two > *{min-width:0}
+.mq-trial-body .scroll,.mq-trial .scroll{max-width:100%;overflow-x:auto}
