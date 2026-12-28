@@ -200,5 +200,20 @@ disclosure: >
   Trial #2; the reviewers are not named. Licences of models and corpus; independence page.
 
 preregistration_commit: null   # the commit that merges this file
-amendments: []
+amendments:
+  - number: 1
+    date: 2026-12-28
+    what: >
+      The run script only (scripts/run_rf01.sh); no model, setting, scenario, seed, measure or scoring rule changes. On
+      28 December the script stopped after its first part (Jais 3 7B, base setup, 168 conversations): the conversations
+      had finished, and the scoring printout failed, because the scorers' own scorecards average only reps numbered
+      below the rep count and the fresh reps are numbered 5 to 8. The script now saves each part's conversations before
+      scoring, and scores them with scripts/rf01_part2.py --part, which uses score_v3.py and score_v2.py unchanged and
+      the registered estimator. The pilot step now stops by itself when a model is outside the registered limits.
+    first_part: >
+      The first part is kept and used. When this amendment was written its results had not been read by the lab, and it
+      was still on the pod's disk, not yet scored. The run is to continue on the same pod: the software is built again
+      (the pod keeps its models and results, not its builds), both setups' records are kept, and both pilots, which
+      were inside the limits, are not run again. If the pod cannot be started again, a further amendment says what is
+      done with the first part before any new run.
 results: null
