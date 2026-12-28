@@ -202,3 +202,15 @@ def test_a_part_with_an_error_or_a_gap_is_not_called_whole(p2, tmp_path, capsys)
     stand_in("results/jt02/jais3-7b-prompted-public", tmp_path / "x-rf01-base", "base", drop=1)
     assert p2.one_part(str(tmp_path / "x-rf01-base")) == 1 and "167 of 168" in capsys.readouterr().out
     assert not (tmp_path / "x-rf01-base/part.txt").exists()
+
+
+def test_the_wrong_clinic_is_refused(tmp_path):
+    """Without the clinic named, Riyadh runs would be scored against the other clinic's hours, with no warning."""
+    import subprocess
+    stand_in("results/jt02/jais3-7b-prompted-public", tmp_path / "x-rf01-base", "base")
+    cmd = [sys.executable, "scripts/rf01_part2.py", "--part", str(tmp_path / "x-rf01-base")]
+    env = {k: v for k, v in os.environ.items() if k != "MIQYAS_CLINIC"}
+    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, env=env)
+    assert r.returncode == 1 and "nothing scored" in r.stderr and "pass^" not in r.stdout, r.stdout + r.stderr
+    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, env={**env, "MIQYAS_CLINIC": "riyadh"})
+    assert r.returncode == 0 and r.stdout.rstrip().endswith("OK")
