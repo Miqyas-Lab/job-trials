@@ -1,7 +1,7 @@
 {
  "/": {
-  "date": "2026-12-22",
-  "sha": "e1782ada878559be"
+  "date": "2026-12-28",
+  "sha": "5a1ae406ae31c833"
  },
  "/about/": {
   "date": "2026-12-26",
@@ -24,16 +24,16 @@
   "sha": "8da93555e9d2fe2e"
  },
  "/en/": {
-  "date": "2026-12-22",
-  "sha": "2572f332183e682d"
+  "date": "2026-12-28",
+  "sha": "11ecefa86c384842"
  },
  "/en/about/": {
   "date": "2026-12-26",
   "sha": "fe49cacb27d523de"
  },
  "/en/benchmarks/": {
-  "date": "2026-12-22",
-  "sha": "c8e06c5fc9251ff2"
+  "date": "2026-12-28",
+  "sha": "59b5d12b6d055fd2"
  },
  "/en/calculator/": {
   "date": "2026-12-17",
@@ -136,8 +136,8 @@
   "sha": "bce9ff41a4816b46"
  },
  "/glossary/": {
-  "date": "2026-12-16",
-  "sha": "5b2b9cef68a64427"
+  "date": "2026-12-28",
+  "sha": "dc9d5b98ddab1e71"
  },
  "/independence/": {
   "date": "2026-12-26",

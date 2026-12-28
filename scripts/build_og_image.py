@@ -39,8 +39,8 @@ html,body{margin:0;width:1200px;height:630px;background:var(--mq-paper);overflow
     <div class="og-text">
       <h1>مختبر مقياس · Miqyas Lab</h1>
       <div class="mq-rule"></div>
-      <p class="ar">مختبر مستقل يختبر نماذج الذكاء الاصطناعي في عمل حقيقي بالعربية، وينشر كل محادثة.</p>
-      <p class="en">An independent lab that tests AI models on real work in Arabic and publishes every conversation.</p>
+      <p class="ar">مختبر مستقل يختبر أداء نماذج الذكاء الاصطناعي في حالات استخدام عربية.</p>
+      <p class="en">An independent lab that tests how AI models perform in Arabic use cases.</p>
     </div>
     <div class="mq-column" aria-hidden="true"><div class="mq-scale">
       <div class="mq-tick" style="top:10%"></div><div class="mq-tick mq-minor" style="top:27%"></div><div class="mq-tick" style="top:44%"></div>
