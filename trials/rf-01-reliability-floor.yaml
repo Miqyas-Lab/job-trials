@@ -216,4 +216,19 @@ amendments:
       (the pod keeps its models and results, not its builds), both setups' records are kept, and both pilots, which
       were inside the limits, are not run again. If the pod cannot be started again, a further amendment says what is
       done with the first part before any new run.
+  - number: 2
+    date: 2026-12-28
+    what: >
+      The first pod could not be started again with a GPU, so the five remaining parts of the open models run on a second
+      pod of the same type (one RTX 4090, Secure Cloud), with the registered models, builds, settings and scenarios.
+      The first pod was started without a GPU only to copy its files. No setting, scenario, seed, measure or scoring rule
+      changes.
+    first_part: >
+      Jais 3 7B, base setup: 168 conversations, 42 scenarios by 4 reps, no error row, kept and used; it is not run again.
+      Its runs.jsonl has sha256 2efda90e157057e2d8979afb7bd87b8d0a0915f8188ac6b63aad2cd84f9b2c70,
+      recorded here before its results were read; the file is added to this repository with the other parts. Both pods'
+      hardware and software records are published with the results. Correction to amendment 1: it said the part was not
+      yet scored. score_v2.py had written its per-conversation file on the pod before it stopped; that file had not been
+      read either, and it is not used: the part is scored again from its conversations.
+    pilots: "both pilots are run again on the second pod, before its first part"
 results: null

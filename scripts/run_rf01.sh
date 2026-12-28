@@ -15,9 +15,9 @@
 #        -> share the SETUP lines
 #   setsid nohup bash scripts/run_rf01.sh pilot > rf01_pilot.log 2>&1 < /dev/null &   (~10 min: dev split, tool, 1 rep)
 #        -> stops by itself (exit 1) if a model is outside the registered limits
-#   setsid nohup bash scripts/run_rf01.sh test  > rf01_test.log  2>&1 < /dev/null &   (~2 h: 6 parts of 168)
+#   setsid nohup bash scripts/run_rf01.sh test  > rf01_test.log  2>&1 < /dev/null &   (5 parts of 168; the sixth is on file, amendment 2)
 #   bash scripts/run_rf01.sh pack
-# Watch progress:  tail -2 rf01_test.log   or   ls results/rf01/*/part.txt | wc -l   (6 = done)
+# Watch progress:  tail -2 rf01_test.log   or   ls results/rf01/*/part.txt | wc -l   (5 = done)
 # Is it alive?  ps aux | grep -c "[r]un_v2.py"   (1 = a part is running);  ls -t results/rf01/*/runs.jsonl | head -1
 # A finished part (its part.txt exists) is never run again, so any step can be re-run after a lost connection or a
 # stopped pod; rf01_results.tar.gz is rewritten after every finished part. Part start and end times (UTC) go to
@@ -40,6 +40,8 @@ PICKS=(
 )
 SHAS="a8caa7fecf38d064f216f66d3d59641c1fbefdca9756af0703f4a872ab852eeb  models/gpu/Jais-3-7B-Q4_K_M.gguf
 582453644729b1e1d69cdbc7b37722a06f6ed87b09b135c23468df0591520c00  models/gpu/Fanar-2-27B-Instruct-Q4_K_M.gguf"
+# Finished on the first pod (28 Dec 2026) and on file at the lab, by the sha256 in amendment 2; never run again here
+ON_FILE=" jais3-7b-rf01-base "
 mkdir -p "$OUT"
 
 build () {   # $1 dir  $2 commit  $3 targets
@@ -155,6 +157,7 @@ test)
   for row in "${PICKS[@]}"; do
     IFS='|' read -r key gguf b eff samp win cap tpl <<< "$row"
     for arm in base table tool; do
+      case "$ON_FILE" in *" $key-rf01-$arm "*) echo "skip $key-rf01-$arm (first pod, on file: amendment 2)"; continue;; esac
       [ -f "$OUT/$key-rf01-$arm/part.txt" ] && { echo "skip $key-rf01-$arm (done)"; continue; }
       start_server "$b" "$gguf" "$win" "$tpl" || exit 1      # a fresh server for every part
       part "$key-rf01-$arm" --mode prompted --sampling "$samp" --episodes "$PUB" --split test --arms "$arm" \
@@ -167,7 +170,7 @@ test)
   ;;
 pack)
   snapshot
-  echo "PACKED rf01_results.tar.gz ($(ls -d "$OUT"/*-rf01-*/ 2>/dev/null | wc -l) parts of 6)"
+  echo "PACKED rf01_results.tar.gz ($(ls -d "$OUT"/*-rf01-*/ 2>/dev/null | wc -l) parts of 5; the sixth is on file from the first pod)"
   ;;
 *) echo "usage: bash scripts/run_rf01.sh {setup|pilot|test|pack}"; exit 2 ;;
 esac
