@@ -5,7 +5,7 @@
 
 # مختبر مقياس · Miqyas Lab
 
-**مختبر مستقل يختبر نماذج الذكاء الاصطناعي في عمل حقيقي بالعربية، وينشر كل محادثة.** هذا المستودع يحمل تجارب
+**مختبر مستقل يختبر أداء نماذج الذكاء الاصطناعي في حالات استخدام عربية، وينشر كل محادثة وكل رقم.** هذا المستودع يحمل تجارب
 العمل (Miqyas Job Trials): البروتوكولات المسجّلة قبل التشغيل، والمحادثات الخام، والمصحّحات، والنتائج، والموقع نفسه.
 
 - الموقع: https://miqyaslab.com · بالإنجليزية: https://miqyaslab.com/en/
@@ -73,7 +73,7 @@ DOI [10.5281/zenodo.25299282](https://doi.org/10.5281/zenodo.25299282).
 
 ## Miqyas Lab (English)
 
-**An independent lab that tests AI models on real work in Arabic and publishes every conversation.** This repository
+**An independent lab that tests how AI models perform in Arabic use cases, and publishes every conversation and number.** This repository
 holds Miqyas Job Trials: protocols registered before any run, raw conversations, scorers, results and the site itself.
 
 - Site: https://miqyaslab.com/en/ · every trial in one table: https://miqyaslab.com/en/benchmarks/

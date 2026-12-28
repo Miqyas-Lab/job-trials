@@ -1,0 +1,94 @@
+{
+ "/": {
+  "title": "مختبر مقياس (Miqyas Lab): تقييم مستقل للذكاء الاصطناعي العربي",
+  "links": [
+   "/",
+   "/about/",
+   "/assets/site.css",
+   "/benchmarks/",
+   "/contact/",
+   "/en/",
+   "/failure-atlas/",
+   "/findings/frontdesk-v2/",
+   "/findings/jt02-riyadh-stage1/",
+   "/findings/jt02-riyadh-stage2/",
+   "/findings/qt07-waraqa-fp16-int8/",
+   "/independence/",
+   "/methodology/",
+   "/standard/",
+   "/tools/",
+   "https://doi.org/10.5281/zenodo.25299282",
+   "https://github.com/Miqyas-Lab/job-trials",
+   "https://github.com/Miqyas-Lab/job-trials/blob/main/findings/frontdesk-v2/results.json",
+   "https://github.com/Miqyas-Lab/job-trials/blob/main/findings/jt02-riyadh-stage1/results.json",
+   "https://github.com/Miqyas-Lab/job-trials/blob/main/findings/jt02-riyadh-stage2/results.json",
+   "https://github.com/Miqyas-Lab/job-trials/blob/main/findings/qt07-waraqa-fp16-int8/results.json",
+   "https://huggingface.co/Miqyas-Lab",
+   "https://x.com/miqyaslab"
+  ],
+  "address_tags": [
+   "<link rel=\"canonical\" href=\"https://miqyaslab.com/\">",
+   "<link rel=\"alternate\" hreflang=\"ar\" href=\"https://miqyaslab.com/\">",
+   "<link rel=\"alternate\" hreflang=\"en\" href=\"https://miqyaslab.com/en/\">",
+   "<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://miqyaslab.com/\">"
+  ],
+  "words": 234,
+  "must_say": [
+   "هل يغيّر INT8 دقّة «ورقة» في الحروف والتشكيل؟",
+   "النموذجان الأوّلان في عيادة الرياض: أرقام بلا حكم",
+   "هل يدير نموذج عربي مفتوح استقبال عيادة في الرياض؟",
+   "هل يقدر نموذج عربي مفتوح يدير استقبال عيادة على واتساب؟",
+   "Zenodo",
+   "DOI",
+   "git",
+   "المختبرات",
+   "مختومة"
+  ]
+ },
+ "/en/": {
+  "title": "Miqyas Lab (مختبر مقياس) — independent Arabic AI evaluation lab",
+  "links": [
+   "/",
+   "/assets/site.css",
+   "/en/",
+   "/en/about/",
+   "/en/benchmarks/",
+   "/en/contact/",
+   "/en/failure-atlas/",
+   "/en/findings/jt02-riyadh-stage1/",
+   "/en/findings/jt02-riyadh-stage2/",
+   "/en/findings/qt07-waraqa-fp16-int8/",
+   "/en/independence/",
+   "/en/standard/",
+   "/en/tools/",
+   "/findings/frontdesk-v2/",
+   "/methodology/",
+   "https://doi.org/10.5281/zenodo.25299282",
+   "https://github.com/Miqyas-Lab/job-trials",
+   "https://github.com/Miqyas-Lab/job-trials/blob/main/findings/frontdesk-v2/results.json",
+   "https://github.com/Miqyas-Lab/job-trials/blob/main/findings/jt02-riyadh-stage1/results.json",
+   "https://github.com/Miqyas-Lab/job-trials/blob/main/findings/jt02-riyadh-stage2/results.json",
+   "https://github.com/Miqyas-Lab/job-trials/blob/main/findings/qt07-waraqa-fp16-int8/results.json",
+   "https://huggingface.co/Miqyas-Lab",
+   "https://x.com/miqyaslab"
+  ],
+  "address_tags": [
+   "<link rel=\"canonical\" href=\"https://miqyaslab.com/en/\">",
+   "<link rel=\"alternate\" hreflang=\"ar\" href=\"https://miqyaslab.com/\">",
+   "<link rel=\"alternate\" hreflang=\"en\" href=\"https://miqyaslab.com/en/\">",
+   "<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://miqyaslab.com/\">"
+  ],
+  "words": 290,
+  "must_say": [
+   "Does quantising Waraqa's line reader to INT8 change its accuracy or speed? (FP16 against INT8)",
+   "Job Trial #2, stage 2: Jais 3 7B and Fanar 2 27B under blind human review",
+   "Job Trial #2, stage 1: eight open Arabic models (Jais 3, Fanar 2, Qwen3, Falcon-H1, ALLaM, SILMA) on a Riyadh clinic's front desk",
+   "Job Trial #1: can Jais 3 or Qwen3 run a clinic's WhatsApp front desk, offline?",
+   "Zenodo",
+   "DOI",
+   "git",
+   "no cash funding",
+   "Sealed"
+  ]
+ }
+}
