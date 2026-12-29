@@ -45,7 +45,8 @@
   "job": "تجربة عمل",
   "quick": "تجربة سريعة",
   "fill": "استكمال",
-  "meas": "قياس"
+  "meas": "قياس",
+  "rel": "الحدّ الأدنى للموثوقية · أرقام فقط"
  },
  "explorer": [
   {
@@ -401,6 +402,26 @@
   }
  ],
  "trials": [
+  {
+   "slug": "rf01-reliability-floor",
+   "type": "rel",
+   "type_label": "الحدّ الأدنى للموثوقية · أرقام فقط",
+   "date": "2026-12-29",
+   "title": "إذا أعدنا كل محادثة أربع مرات، ففي كم محادثة ينجح النموذج فيها كلّها؟",
+   "metric": "نجاح في المرات الأربع كلّها، إعداد التقويم",
+   "model": null,
+   "bars": [
+    {
+     "label": "Jais 3 7B",
+     "v": 57.1
+    },
+    {
+     "label": "Fanar 2 27B",
+     "v": 54.8
+    }
+   ],
+   "url": "/findings/rf01-reliability-floor/"
+  },
   {
    "slug": "qt07-waraqa-fp16-int8",
    "type": "quick",

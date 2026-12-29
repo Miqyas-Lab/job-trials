@@ -98,10 +98,19 @@ def complete(rows) -> str | None:
     return None
 
 
+def right_clinic(folder: Path, v3) -> None:
+    """The scorers check times against the clinic named in MIQYAS_CLINIC. A folder run at another clinic is refused: scored
+    against the wrong opening hours it gives plausible, wrong figures."""
+    site = json.loads((folder / "meta.json").read_text(encoding="utf-8")).get("clinic_site")
+    if site != v3.SITE:
+        raise SystemExit(f"{folder.name} was run at the {site} clinic and MIQYAS_CLINIC is {v3.SITE}: nothing scored")
+
+
 def one(p: dict, v3, v2, flags: list) -> dict:
     head = {k: p[k] for k in ("key", "name", "arm", "reference_only")}
     if not (p["folder"] / "runs.jsonl").is_file():
         return {**head, "status": "incomplete", "why": "no runs on record"}
+    right_clinic(p["folder"], v3)
     meta, _, rows = v3.load(str(p["folder"]))
     rows = [r for r in rows if r["arm"] == p["arm"]]
     why = complete(rows)
@@ -133,6 +142,7 @@ def one(p: dict, v3, v2, flags: list) -> dict:
                               "verdict": ""})
     return {**out, "status": "complete", "conversations": len(rows), "scenarios": len(by), "correct": sum(map(sum, by.values())),
             "pass_k": curve(by), "pass_k_v2": {k: x["pct"] for k, x in curve(by2).items()},
+            "successes_of_4": {e: sum(by[e]) for e in sorted(by)},
             "scenarios_by_successes": {str(c): sum(sum(v) == c for v in by.values()) for c in range(5)},
             "drift": drift(by, december(p["december"], p["arm"])),
             "critical_runs": crit, "critical_flags": sum(crit.values()),
@@ -166,7 +176,9 @@ def one_part(folder: str) -> int:
         return 1
     rows = {}
     for name in ("score_v3", "score_v2"):
-        rows[name] = module(name).load(str(f))[2]
+        scorer = module(name)
+        right_clinic(f, scorer)
+        rows[name] = scorer.load(str(f))[2]
     why = complete(rows["score_v3"]) or (f"{len({r['arm'] for r in rows['score_v3']})} setups in one part"
                                          if len({r["arm"] for r in rows["score_v3"]}) != 1 else None)
     if why:

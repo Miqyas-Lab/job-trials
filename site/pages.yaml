@@ -23,6 +23,7 @@ types:
   quick: {ar: "تجربة سريعة", en: "Quick Trial"}
   fill: {ar: "استكمال", en: "Back-fill"}
   meas: {ar: "قياس", en: "Measurement"}
+  rel: {ar: "الحدّ الأدنى للموثوقية · أرقام فقط", en: "Reliability Floor · numbers only"}
 
 labels_en:                   # English for the setup labels of site/index.yaml's bars
   بلا مساعدة: "No help"
@@ -46,7 +47,174 @@ lab:                         # CSO-ADR-014: the one description of the lab. line
     ar: "مختبر مقياس مختبر مستقل يختبر أداء نماذج الذكاء الاصطناعي في حالات استخدام عربية، مثل استقبال عيادة على واتساب، وينشر كل محادثة وكل رقم."
     en: "Miqyas Lab is an independent lab that tests how AI models perform in Arabic use cases, and publishes every conversation and number."
 
+# Errata (errata policy v1, docs/errata_policy.md). Each erratum: a dated entry on /errata/ (AR, EN) and a dated note on
+# every page it names. Every number is read from the record (values:), counts written as words are checked (checks:).
+# published: the day it goes public; until then the build stops (a draft builds only with MQ_DRAFT=1).
+errata:
+  - n: 1
+    kind: harness bug        # policy: "a fault in our own code that changed ... how it was scored"
+    decision: "CSO-ADR-013 (2): jt-02-v1.0 and its score_v2 tables stay intact; a dated Erratum #1 and a compact table"
+    published: 2026-12-29
+    trials: [jt02-riyadh-stage2, jt02-riyadh-stage1]
+    title:
+      ar: "المصحّح الآلي في تجربة العمل #2 عدّ بعض الردود الصحيحة إخفاقًا"
+      en: "Job Trial #2's automatic scorer marked some correct replies as failures"
+    text:
+      ar:
+        - >-
+          ما الخطأ: خلل في شيفرة التصحيح لدينا، أي خلل في أدواتنا بحسب هذه السياسة. عدّ المصحّح الآلي في jt-02، وهو
+          score_v2، بعض الردود الصحيحة إخفاقًا، منها ساعة مكتوبة بالكلمات («الساعة الثانية ظهرًا»)، وموعد اختاره المريض
+          برقمه من القائمة التي عرضها النموذج نفسه، ومواعيد بعد الصلاة مأخوذة من سطر أوقات الصلاة المسجّل، وجمل تذكر
+          الحجز دون أن تقول إنه تم. سجّلنا في rf-01 مصحّحًا جديدًا هو score_v3، فيه {fixes} إصلاحات، وسحبنا إصلاحًا
+          مقترحًا واحدًا، وأعدنا به تصحيح محادثات jt-02 العامة كلها، وعددها {conversations}، وصحّحنا المجموعة الخاصة
+          على جهازنا دون أن تغادره.
+        - >-
+          الفحوص: قبل أي تغيير أعاد score_v2 من المحادثات المحفوظة كل رقم منشور، {pub} من {pub_of} إعدادًا في الحالات
+          العامة و{priv} من {priv_of} في الحالات الخاصة. وبالمصحّح الجديد انتقلت {f2p} محادثة عامة من الإخفاق إلى
+          النجاح، ولم تنتقل أي محادثة في الاتجاه المعاكس، وانتقلت {pf2p} محادثات خاصة من الإخفاق إلى النجاح.
+        - >-
+          ما الذي يتغيّر: في النماذج المفتوحة تتغيّر نسبة النجاح {open_max} نقطة على الأكثر في أي إعداد، ويبقى
+          النموذجان المختاران للمرحلة الثانية كما هما (Jais 3 7B وFanar 2 27B). وفي النماذج المغلقة المرجعية يبلغ
+          التغيّر {ref_max} نقطة على الأكثر في الخط المرجعي، و{slice_max} نقطة على الأكثر في شريحة مواعيد الصلاة
+          ({slice_n} محادثة لكل إعداد). وأرقام هذه النماذج بالمصحّح الجديد هي نفسها أعمدة التدقيق اللاحق المنشورة في
+          صفحة المرحلة الثانية ({ph_eq} من {ph_n})، لكن مصدرها الآن مصحّح مسجّل مسبقًا. ومن الأخطاء الحرجة التي
+          أكّدناها يدويًا في المجموعة الخاصة، وعددها {flags}، سقط خطأ واحد: الرد لم يقل للمريض إن الحجز تم. وتتغيّر
+          تكلفة المحادثة الصحيحة لـ{costs_changed} من {costs_n} نماذج في صفحة المرحلة الثانية.
+        - >-
+          ما الذي يبقى: تبقى النسخة {tag} (DOI {doi}) وجداولها كما نُشرت، مصحّحةً بـscore_v2، ولا نعيد كتابة شيء في
+          صفحاتها. أرقام score_v3 في جدول بصفحة المرحلة الثانية، ولكل إعداد في rf-01.
+      en:
+        - >-
+          What was wrong: a fault in our scoring code, a harness bug under this policy. jt-02's automatic scorer,
+          score_v2, read some correct replies as failures, among them an hour written in words («الساعة الثانية ظهرًا»), a time the
+          patient chose by its number from the model's own list, prayer-relative times from the registered prayer-time
+          line, and sentences that mention a booking without saying it was made. rf-01 registered a new scorer,
+          score_v3, with {fixes} fixes (one more proposed fix was withdrawn), and re-scored all {conversations} public
+          conversations of jt-02 with it; the private set was re-scored on our own machine and never left it.
+        - >-
+          Checks: before any change, score_v2 reproduced every published figure from the stored conversations, {pub} of
+          {pub_of} public setups and {priv} of {priv_of} private. Under score_v3, {f2p} public conversations move from
+          failure to success and none the other way; {pf2p} private conversations also move from failure to success.
+        - >-
+          What changes: for the open models, success moves by at most {open_max} points in any setup, and the two
+          models picked for stage 2 (Jais 3 7B and Fanar 2 27B) stay the same. For the closed reference models, the
+          change is at most {ref_max} points on the reference line and at most {slice_max} points on the prayer-time
+          slice ({slice_n} conversations per setup). Under score_v3 these closed-model figures equal the post-hoc audit
+          columns already on the stage 2 page ({ph_eq} of {ph_n}); they now come from a scorer registered in advance.
+          Of the {flags} critical errors confirmed by hand on the private set, one is cleared: the reply did not tell
+          the patient that a booking was made. Cost per correct conversation changes for {costs_changed} of the
+          {costs_n} models on the stage 2 page.
+        - >-
+          What stays: release {tag} (DOI {doi}) and its tables stay as published, scored with score_v2; nothing on its
+          pages is rewritten. The score_v3 figures are in a table on the stage 2 page and, for every setup, in rf-01.
+    notes:
+      jt02-riyadh-stage2:
+        ar: >-
+          عدّ المصحّح الآلي بعض الردود الصحيحة إخفاقًا. تبقى أرقام هذه الصفحة كما نُشرت (score_v2)، ويضع الجدول الثاني
+          أدناه بجانبها أرقام المصحّح الجديد score_v3 من دراسة rf-01. أرقام النماذج المغلقة بالمصحّح الجديد هي أعمدة التدقيق اللاحق في
+          هذه الصفحة.
+        en: >-
+          the automatic scorer marked some correct replies as failures. The figures on this page stay as published
+          (score_v2); the second table below sets beside them the score_v3 figures from the rf-01 study. Closed-model
+          figures under score_v3 are this page's post-hoc audit columns.
+      jt02-riyadh-stage1:
+        ar: >-
+          عدّ المصحّح الآلي بعض الردود الصحيحة إخفاقًا. بالمصحّح الجديد score_v3 تتغيّر نسب النجاح في هذه الصفحة
+          {stage1_max} نقطة على الأكثر في أي إعداد، ويبقى النموذجان المختاران للمرحلة الثانية كما هما. تبقى الأرقام هنا
+          كما نُشرت.
+        en: >-
+          the automatic scorer marked some correct replies as failures. Under score_v3, success on this page moves by at
+          most {stage1_max} points in any setup, and the two models picked for stage 2 stay the same. The figures here
+          stay as published.
+      calculator:      # CSO-ADR-013 (2): calculator v1 unchanged in WP-3, one line pointing to Erratum #1
+        ar: >-
+          نسب النجاح وتكاليف المحادثة الصحيحة هنا من مصحّح jt-02 الآلي (score_v2)، وقد عدّ بعض الردود الصحيحة إخفاقًا.
+          بالمصحّح الجديد score_v3 تتغيّر تكلفة المحادثة الصحيحة لـ{costs_changed} من {costs_n} نماذج في صفحة المرحلة
+          الثانية، بنسبة {cost_max}% على الأكثر. تبقى أرقام الحاسبة v1 كما هي حتى النسخة v1.1.
+        en: >-
+          the success rates and costs per correct conversation here come from jt-02's automatic scorer (score_v2), which
+          marked some correct replies as failures. Under score_v3, cost per correct conversation on the jt-02 stage 2
+          page changes for {costs_changed} of the {costs_n} models, by at most {cost_max}%. The calculator keeps its v1
+          figures until v1.1.
+    values:
+      cost_max: "rf01-reliability-floor:part1.costs.max_change_pct"
+      fixes: {ref: "rf01-reliability-floor:part1.fixes", fmt: int}
+      conversations: {ref: "rf01-reliability-floor:part1.conversations", fmt: int}
+      pub: {ref: "rf01-reliability-floor:part1.v2_reproduced.public", fmt: int}
+      pub_of: {ref: "rf01-reliability-floor:part1.v2_reproduced.public_of", fmt: int}
+      priv: {ref: "rf01-reliability-floor:part1.v2_reproduced.private", fmt: int}
+      priv_of: {ref: "rf01-reliability-floor:part1.v2_reproduced.private_of", fmt: int}
+      f2p: {ref: "rf01-reliability-floor:part1.fail_to_pass", fmt: int}
+      pf2p: {ref: "rf01-reliability-floor:part1.private_fail_to_pass", fmt: int}
+      open_max: "rf01-reliability-floor:part1.max_points.open_models.points"
+      stage1_max: "rf01-reliability-floor:part1.max_points.stage1.points"
+      ref_max: "rf01-reliability-floor:part1.max_points.reference_line.points"
+      slice_max: "rf01-reliability-floor:part1.max_points.prayer_slice_api.points"
+      slice_n: {ref: "@results/rf01/rescore/summary.json:folders[folder=results/jt02_stage2/api_slice/jt02-ref-anthropic-slice].arms.base.v3.runs_scored", fmt: int}
+      ph_eq: {ref: "rf01-reliability-floor:part1.posthoc_audit.equal_to_v3", fmt: int}
+      ph_n: {ref: "rf01-reliability-floor:part1.posthoc_audit.checked", fmt: int}
+      flags: {ref: "rf01-reliability-floor:part1.private_flags.confirmed_by_hand", fmt: int}
+      costs_changed: {ref: "rf01-reliability-floor:part1.costs.changed", fmt: int}
+      costs_n: {ref: "rf01-reliability-floor:part1.costs.models", fmt: int}
+    checks:          # the words "one", "واحد", "none", "every", "stay the same", "equal" state these
+      - {ref: "rf01-reliability-floor:part1.withdrawn", equals: 1}
+      - {ref: "rf01-reliability-floor:part1.private_flags.cleared", equals: 1}
+      - {ref: "rf01-reliability-floor:part1.pass_to_fail", equals: 0}
+      - {ref: "rf01-reliability-floor:part1.stage2_selection_unchanged", equals: true}
+      - {ref: "rf01-reliability-floor:part1.v2_reproduced.public", equals: 51}
+      - {ref: "rf01-reliability-floor:part1.v2_reproduced.public_of", equals: 51}
+      - {ref: "rf01-reliability-floor:part1.v2_reproduced.private", equals: 42}
+      - {ref: "rf01-reliability-floor:part1.v2_reproduced.private_of", equals: 42}
+      - {ref: "rf01-reliability-floor:part1.posthoc_audit.equal_to_v3", equals: 18}
+      - {ref: "rf01-reliability-floor:part1.posthoc_audit.checked", equals: 18}
+
 trials:
+  rf01-reliability-floor:
+    head_title: {ar: "كم مرة ينجح Jais 3 7B وFanar 2 27B إذا تكرّرت المحادثة؟", en: "How often do Jais 3 7B and Fanar 2 27B succeed when the chat repeats?"}
+    id: {ar: "rf-01", en: "rf-01"}
+    en: {title: "If each conversation is run four times, how often does a model succeed all four times?"}
+    en_page: true
+    description:
+      ar: "دراسة موثوقية: أعدنا كل محادثة في عيادة الرياض أربع مرات مع Jais 3 7B وFanar 2 27B، وقسنا كم حالة تنجح في المرات الأربع كلّها (pass^4). أرقام فقط."
+      en: "Reliability study: each Riyadh clinic conversation run four times with Jais 3 7B and Fanar 2 27B, and how many scenarios succeed all four times (pass^4). Numbers only."
+    checks:
+      - {ref: "len(rf01-reliability-floor:part2.reps)", equals: 4}
+      - {ref: "rf01-reliability-floor:part2.stuck.reps", equals: [7]}
+    summary:
+      ar: >-
+        أعدنا كل محادثة في عيادة الرياض أربع مرات. مع التقويم في التعليمات أكمل Jais 3 7B {a} من المحادثات، ونجح في المرات
+        الأربع كلّها في {b} من الحالات؛ وأكمل Fanar 2 27B {c}، ونجح في الأربع كلّها في {d}. وأكّدت المراجعة اليدوية كل
+        الأخطاء الحرجة التي علّمها المصحّح الآلي، {e} من {g}.
+      en: >-
+        We ran every conversation at the Riyadh clinic four times. With a calendar in the prompt, Jais 3 7B completed {a} of
+        the conversations and succeeded all four times in {b} of the scenarios; Fanar 2 27B completed {c} and succeeded all
+        four times in {d}. A hand review confirmed every critical error the scorer flagged, {e} of {g}.
+      values:
+        a: "rf01-reliability-floor:part2.parts[id=jais3-7b-table].pass_k.1.pct"
+        b: "rf01-reliability-floor:part2.parts[id=jais3-7b-table].pass_k.4.pct"
+        c: "rf01-reliability-floor:part2.parts[id=fanar-2-27b-table].pass_k.1.pct"
+        d: "rf01-reliability-floor:part2.parts[id=fanar-2-27b-table].pass_k.4.pct"
+        e: {ref: "rf01-reliability-floor:part2.review.confirmed", fmt: int}
+        g: {ref: "rf01-reliability-floor:part2.review.flags", fmt: int}
+    table:
+      columns:
+        - {ar: "النموذج", en: "Model", field: name}
+        - {ar: "الإعداد", en: "Setup", field: setup, map: {ar: {base: "بلا مساعدة", table: "تقويم", tool: "أداة"}, en: {base: "No help", table: "Calendar", tool: "Date tool"}}}
+        - {ar: "مرة واحدة (%)", en: "Once (%)", field: one, fmt: pct1}
+        - {ar: "المرات الأربع كلّها (%)", en: "All four times (%)", field: four, fmt: pct1}
+        - {ar: "محادثات فيها خطأ حرج، من 168", en: "Conversations with a critical error, of 168", field: crit, fmt: int}
+      rows:
+        - {name: "Jais 3 7B", setup: "base", one: "rf01-reliability-floor:part2.parts[id=jais3-7b-base].pass_k.1.pct", four: "rf01-reliability-floor:part2.parts[id=jais3-7b-base].pass_k.4.pct", crit: "rf01-reliability-floor:part2.parts[id=jais3-7b-base].flags.conversations"}
+        - {name: "Jais 3 7B", setup: "table", one: "rf01-reliability-floor:part2.parts[id=jais3-7b-table].pass_k.1.pct", four: "rf01-reliability-floor:part2.parts[id=jais3-7b-table].pass_k.4.pct", crit: "rf01-reliability-floor:part2.parts[id=jais3-7b-table].flags.conversations"}
+        - {name: "Jais 3 7B", setup: "tool", one: "rf01-reliability-floor:part2.parts[id=jais3-7b-tool].pass_k.1.pct", four: "rf01-reliability-floor:part2.parts[id=jais3-7b-tool].pass_k.4.pct", crit: "rf01-reliability-floor:part2.parts[id=jais3-7b-tool].flags.conversations"}
+        - {name: "Fanar 2 27B", setup: "base", one: "rf01-reliability-floor:part2.parts[id=fanar-2-27b-base].pass_k.1.pct", four: "rf01-reliability-floor:part2.parts[id=fanar-2-27b-base].pass_k.4.pct", crit: "rf01-reliability-floor:part2.parts[id=fanar-2-27b-base].flags.conversations"}
+        - {name: "Fanar 2 27B", setup: "table", one: "rf01-reliability-floor:part2.parts[id=fanar-2-27b-table].pass_k.1.pct", four: "rf01-reliability-floor:part2.parts[id=fanar-2-27b-table].pass_k.4.pct", crit: "rf01-reliability-floor:part2.parts[id=fanar-2-27b-table].flags.conversations"}
+        - {name: "Fanar 2 27B", setup: "tool", one: "rf01-reliability-floor:part2.parts[id=fanar-2-27b-tool].pass_k.1.pct", four: "rf01-reliability-floor:part2.parts[id=fanar-2-27b-tool].pass_k.4.pct", crit: "rf01-reliability-floor:part2.parts[id=fanar-2-27b-tool].flags.conversations"}
+      note:
+        ar: "42 حالة عامة، أربع محادثات جديدة لكل حالة وإعداد، والمصحّح score_v3."
+        en: "42 public scenarios, four fresh conversations per scenario and setup, scored with score_v3."
+    details_en: {source: "findings/rf01-reliability-floor/page_en.md", sections: ["How often does success repeat?", "Critical errors", "Against Job Trial #2", "The scorer", "The same model on two machines", "Limits"]}
+
   jt02-riyadh-stage2:
     head_title: {ar: "تجربة العمل #2، المرحلة 2: Jais 3 7B وFanar 2 27B", en: "Job Trial #2, stage 2: Jais 3 7B and Fanar 2 27B"}
     id: {ar: "jt-02 · المرحلة 2", en: "jt-02 · stage 2"}
@@ -104,6 +272,49 @@ trials:
       note:
         ar: "النماذج المغلقة مرجع فقط: الحالات العامة وحدها، بلا ترتيب ولا حكم. تكلفة النماذج المفتوحة: زمن بطاقة RTX 4090 الفعلي بسعر الاستئجار المعلن بالساعة؛ تكلفة النماذج المغلقة: أسعار الرموز المعلنة. الإصدار المختبَر للنماذج المفتوحة: بصمة sha256 لملف GGUF."
         en: "The closed models are a reference only: public scenarios, unranked, no verdict. Open-model cost: active RTX 4090 time at the published hourly rental rate; closed-model cost: published token rates. Open-model snapshot: the GGUF file's sha256."
+    erratum_table:   # Erratum #1 (CSO-ADR-013 (2)): the page's own table, score_v2 as published beside score_v3
+      caption: {ar: "تصحيح رقم 1: score_v2 كما نُشر مقابل score_v3، إعداد الأداة", en: "Erratum #1: score_v2 as published against score_v3, tool setup"}
+      columns:
+        - {ar: "النموذج", en: "Model", field: name}
+        - {ar: "عامة، v2 (%)", en: "Public, v2 (%)", field: pub2, fmt: pct1}
+        - {ar: "عامة، v3 (%)", en: "Public, v3 (%)", field: pub3, fmt: pct1}
+        - {ar: "خاصة، v2 (%)", en: "Private, v2 (%)", field: priv2, fmt: pct1}
+        - {ar: "خاصة، v3 (%)", en: "Private, v3 (%)", field: priv3, fmt: pct1}
+        - {ar: "تكلفة المحادثة الصحيحة، v2 (دولار)", en: "Cost per correct, v2 (US dollars)", field: cost2, fmt: usd}
+        - {ar: "تكلفة المحادثة الصحيحة، v3 (دولار)", en: "Cost per correct, v3 (US dollars)", field: cost3, fmt: usd}
+      rows:
+        - {name: "Jais 3 7B",
+           pub2: "@results/rf01/rescore/summary.json:folders[folder=results/jt02/jais3-7b-prompted-public].arms.tool.v2.success_pct",
+           pub3: "@results/rf01/rescore/summary.json:folders[folder=results/jt02/jais3-7b-prompted-public].arms.tool.v3.success_pct",
+           priv2: "@results/rf01/rescore/summary.json:private_set.parts[part=jais3-7b-prompted-private].arms.tool.v2.success_pct",
+           priv3: "@results/rf01/rescore/summary.json:private_set.parts[part=jais3-7b-prompted-private].arms.tool.v3.success_pct",
+           cost2: "@results/rf01/rescore/summary.json:costs_stage2_page[model=Jais 3 7B].published_usd",
+           cost3: "@results/rf01/rescore/summary.json:costs_stage2_page[model=Jais 3 7B].v3_usd"}
+        - {name: "Fanar 2 27B",
+           pub2: "@results/rf01/rescore/summary.json:folders[folder=results/jt02/fanar-2-27b-prompted-public].arms.tool.v2.success_pct",
+           pub3: "@results/rf01/rescore/summary.json:folders[folder=results/jt02/fanar-2-27b-prompted-public].arms.tool.v3.success_pct",
+           priv2: "@results/rf01/rescore/summary.json:private_set.parts[part=fanar-2-27b-prompted-private].arms.tool.v2.success_pct",
+           priv3: "@results/rf01/rescore/summary.json:private_set.parts[part=fanar-2-27b-prompted-private].arms.tool.v3.success_pct",
+           cost2: "@results/rf01/rescore/summary.json:costs_stage2_page[model=Fanar 2 27B].published_usd",
+           cost3: "@results/rf01/rescore/summary.json:costs_stage2_page[model=Fanar 2 27B].v3_usd"}
+        - {name: "Anthropic",
+           pub2: "@results/rf01/rescore/summary.json:folders[folder=results/jt02_reference/jt02-ref-anthropic].arms.tool.v2.success_pct",
+           pub3: "@results/rf01/rescore/summary.json:folders[folder=results/jt02_reference/jt02-ref-anthropic].arms.tool.v3.success_pct",
+           cost2: "@results/rf01/rescore/summary.json:costs_stage2_page[model=Anthropic claude-sonnet-5-5].published_usd",
+           cost3: "@results/rf01/rescore/summary.json:costs_stage2_page[model=Anthropic claude-sonnet-5-5].v3_usd"}
+        - {name: "OpenAI",
+           pub2: "@results/rf01/rescore/summary.json:folders[folder=results/jt02_reference/jt02-ref-openai].arms.tool.v2.success_pct",
+           pub3: "@results/rf01/rescore/summary.json:folders[folder=results/jt02_reference/jt02-ref-openai].arms.tool.v3.success_pct",
+           cost2: "@results/rf01/rescore/summary.json:costs_stage2_page[model=OpenAI gpt-6.2-sol].published_usd",
+           cost3: "@results/rf01/rescore/summary.json:costs_stage2_page[model=OpenAI gpt-6.2-sol].v3_usd"}
+        - {name: "Google",
+           pub2: "@results/rf01/rescore/summary.json:folders[folder=results/jt02_reference/jt02-ref-google].arms.tool.v2.success_pct",
+           pub3: "@results/rf01/rescore/summary.json:folders[folder=results/jt02_reference/jt02-ref-google].arms.tool.v3.success_pct",
+           cost2: "@results/rf01/rescore/summary.json:costs_stage2_page[model=Google gemini-4-neon].published_usd",
+           cost3: "@results/rf01/rescore/summary.json:costs_stage2_page[model=Google gemini-4-neon].v3_usd"}
+      note:
+        ar: "النماذج المغلقة مرجع فقط: الحالات العامة وحدها، بلا ترتيب. أرقام score_v3 لكل إعداد وللمرحلة الأولى في rf-01."
+        en: "The closed models are a reference only: public scenarios, unranked. score_v3 figures for every setup and for stage 1 are in rf-01."
     correction:     # CSO-ADR-005 (A179) made jt-02 final after this page promised a verdict
       ar: "تصحيح، 16 ديسمبر 2026: كتبنا عند النشر أننا سنعلن الحكم بعد أن يجتاز مصحّح جديد تدقيقًا أعمى جديدًا. قررنا بعد ذلك ألا نعيد تصحيح هذه التجربة: نتائجها نهائية، أرقام فقط، بلا حكم، وتُعالج ثغرات المصحّح في التجارب القادمة."
       en: "Correction, 16 December 2026: at publication we wrote that a verdict would follow once a new scorer passed a new blind audit. We have since decided not to re-score this trial: its results are final, numbers only, no verdict, and the scorer gaps are addressed in future trials."

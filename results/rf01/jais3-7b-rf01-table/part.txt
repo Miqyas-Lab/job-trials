@@ -1,0 +1,1 @@
+PART jais3-7b-rf01-table: 168 conversations, reps 5-8, errors 0 · pass^1 to 4: score_v3 75.6 / 66.7 / 60.7 / 57.1 · score_v2 75.6 / 66.7 / 60.7 / 57.1 · OK

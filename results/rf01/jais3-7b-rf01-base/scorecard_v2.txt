@@ -1,0 +1,2 @@
+
+######## results/rf01/jais3-7b-rf01-base   model models/gpu/Jais-3-7B-Q4_K_M.gguf   (168 episode runs)

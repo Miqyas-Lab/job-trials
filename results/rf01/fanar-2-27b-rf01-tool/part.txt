@@ -1,0 +1,1 @@
+PART fanar-2-27b-rf01-tool: 168 conversations, reps 5-8, errors 0 · pass^1 to 4: score_v3 63.1 / 49.6 / 41.7 / 35.7 · score_v2 61.9 / 49.2 / 41.7 / 35.7 · OK

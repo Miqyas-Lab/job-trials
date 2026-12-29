@@ -20,6 +20,7 @@ types:
   quick: تجربة سريعة
   fill: استكمال
   meas: قياس
+  rel: 'الحدّ الأدنى للموثوقية · أرقام فقط'
 
 explorer:
   - id: paths
@@ -68,6 +69,14 @@ explorer:
       Qwen3 4B: "frontdesk-v2:models[key=qwen3-4b-q4-v2]"
 
 trials:            # newest first
+  - slug: rf01-reliability-floor
+    type: rel
+    date: '2026-12-29'
+    title: 'إذا أعدنا كل محادثة أربع مرات، ففي كم محادثة ينجح النموذج فيها كلّها؟'
+    metric: 'نجاح في المرات الأربع كلّها، إعداد التقويم'
+    bars:
+      Jais 3 7B: 'rf01-reliability-floor:part2.parts[id=jais3-7b-table].pass_k.4.pct'
+      Fanar 2 27B: 'rf01-reliability-floor:part2.parts[id=fanar-2-27b-table].pass_k.4.pct'
   - slug: qt07-waraqa-fp16-int8
     type: quick
     date: '2026-12-22'

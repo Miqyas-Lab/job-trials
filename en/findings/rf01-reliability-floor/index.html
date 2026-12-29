@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- mq:meta -->
+<title>How often do Jais 3 7B and Fanar 2 27B succeed when the chat repeats? · Miqyas Lab</title>
+<meta name="description" content="Reliability study: each Riyadh clinic conversation run four times with Jais 3 7B and Fanar 2 27B, and how many scenarios succeed all four times (pass^4). Numbers only.">
+<link rel="canonical" href="https://miqyaslab.com/en/findings/rf01-reliability-floor/">
+<meta property="og:title" content="How often do Jais 3 7B and Fanar 2 27B succeed when the chat repeats? · Miqyas Lab">
+<meta property="og:description" content="Reliability study: each Riyadh clinic conversation run four times with Jais 3 7B and Fanar 2 27B, and how many scenarios succeed all four times (pass^4). Numbers only.">
+<meta property="og:url" content="https://miqyaslab.com/en/findings/rf01-reliability-floor/">
+<meta property="og:site_name" content="Miqyas Lab">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://miqyaslab.com/findings/rf01-reliability-floor/scorecard.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1350">
+<meta property="og:image:alt" content="How often do Jais 3 7B and Fanar 2 27B succeed when the chat repeats? · Miqyas Lab">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@miqyaslab">
+<meta name="twitter:image" content="https://miqyaslab.com/findings/rf01-reliability-floor/scorecard.png">
+<link rel="alternate" hreflang="ar" href="https://miqyaslab.com/findings/rf01-reliability-floor/">
+<link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/findings/rf01-reliability-floor/">
+<link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/findings/rf01-reliability-floor/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Dataset","@id":"https://miqyaslab.com/findings/rf01-reliability-floor/#dataset","name":"If each conversation is run four times, how often does a model succeed all four times?","alternateName":"إذا أعدنا كل محادثة أربع مرات، ففي كم محادثة ينجح النموذج فيها كلّها؟","description":"Reliability study: each Riyadh clinic conversation run four times with Jais 3 7B and Fanar 2 27B, and how many scenarios succeed all four times (pass^4). Numbers only.","url":"https://miqyaslab.com/findings/rf01-reliability-floor/","inLanguage":"ar","isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","creator":{"@id":"https://miqyaslab.com/#org"},"publisher":{"@id":"https://miqyaslab.com/#org"},"datePublished":"2026-12-29","isPartOf":{"@type":"CreativeWorkSeries","name":"Miqyas Job Trials","url":"https://miqyaslab.com/benchmarks/"},"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://raw.githubusercontent.com/Miqyas-Lab/job-trials/main/findings/rf01-reliability-floor/results.json"}]},{"@type":"ScholarlyArticle","@id":"https://miqyaslab.com/en/findings/rf01-reliability-floor/#article","headline":"If each conversation is run four times, how often does a model succeed all four times?","inLanguage":"en","datePublished":"2026-12-29","author":{"@id":"https://miqyaslab.com/#org"},"publisher":{"@id":"https://miqyaslab.com/#org"},"url":"https://miqyaslab.com/en/findings/rf01-reliability-floor/","about":{"@id":"https://miqyaslab.com/findings/rf01-reliability-floor/#dataset"},"isBasedOn":{"@id":"https://miqyaslab.com/findings/rf01-reliability-floor/#dataset"}},{"@type":"BreadcrumbList","@id":"https://miqyaslab.com/en/findings/rf01-reliability-floor/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Miqyas Lab","item":"https://miqyaslab.com/en/"},{"@type":"ListItem","position":2,"name":"Benchmarks","item":"https://miqyaslab.com/en/benchmarks/"},{"@type":"ListItem","position":3,"name":"rf-01","item":"https://miqyaslab.com/en/findings/rf01-reliability-floor/"}]},{"@type":"ResearchOrganization","@id":"https://miqyaslab.com/#org","name":"Miqyas Lab","alternateName":"مختبر مقياس","url":"https://miqyaslab.com/","description":"Miqyas Lab is an independent lab that tests how AI models perform in Arabic use cases, and publishes every conversation and number.","logo":"https://miqyaslab.com/assets/brand/miqyas-lockup-on-light.svg","disambiguatingDescription":"Miqyas Lab (miqyaslab.com) is an independent Arabic AI evaluation laboratory. It is not affiliated with Miqyas Al Dhad (miqyasaldhad.com) or with Miqyas, the Saudi clothing-sizing company.","sameAs":["https://github.com/Miqyas-Lab","https://huggingface.co/Miqyas-Lab","https://x.com/miqyaslab","https://doi.org/10.5281/zenodo.25299281","https://www.linkedin.com/company/miqyas-lab"]}]}</script>
+<!-- /mq:meta -->
+<link rel="icon" href="/assets/brand/miqyas-favicon.svg" type="image/svg+xml">
+<!-- mq:analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "1d26bc386e0945f0af3991b11ce163fb"}'></script><!-- /mq:analytics -->
+</head>
+<body class="mq-page mq-ltr">
+<!-- mq:header -->
+<link rel="stylesheet" href="/assets/site.css">
+<header class="mq-header">
+  <div class="mq-bar">
+    <nav class="mq-nav" aria-label="Sections">
+      <button type="button" class="mq-menu-btn" aria-label="Menu" aria-expanded="false"><img src="/assets/brand/miqyas-favicon.svg" alt=""></button>
+      <div class="mq-menu">
+        <a href="/en/benchmarks/">Benchmarks</a>
+        <a href="/en/failure-atlas/">Failure Atlas</a>
+        <a href="/en/standard/">Standard</a>
+        <a href="/en/tools/">Tools</a>
+        <a href="/en/independence/">Independence</a>
+      </div>
+    </nav>
+    <div class="mq-brand">
+      <a href="/en/" aria-label="Miqyas Lab: home"><img src="/assets/brand/miqyas-lockup-on-light.svg" alt="مختبر مقياس · Miqyas Lab"></a>
+      <span class="mq-sep"></span>
+      <a class="mq-lang" href="/findings/rf01-reliability-floor/" hreflang="ar" lang="ar">العربية</a>
+      <a class="mq-ext" href="https://github.com/Miqyas-Lab/job-trials">GitHub</a>
+      <a class="mq-ext" href="https://huggingface.co/Miqyas-Lab">Hugging Face</a>
+    </div>
+  </div>
+</header>
+<!-- /mq:header -->
+<main>
+  <div class="mq-wrap mq-en" style="padding-bottom:24px">
+    <div class="mq-hero">
+    <nav class="mq-crumb" aria-label="Breadcrumb"><a href="/en/benchmarks/">Benchmarks</a> › <span>rf-01</span></nav>
+    <div class="mq-trialbar" role="group" aria-label="Trial details"><span class="mq-badge">rf-01</span><span>Reliability Floor · numbers only</span><span class="mq-n">2026-12-29</span><span><a href="/findings/rf01-reliability-floor/" hreflang="ar" lang="ar">العربية</a></span></div>
+    <h1 class="mq-h1">If each conversation is run four times, how often does a model succeed all four times?</h1>
+    </div>
+    <div class="mq-answer">
+    
+    <p class="mq-summary">We ran every conversation at the Riyadh clinic four times. With a calendar in the prompt, Jais 3 7B completed <span class="mq-n">75.6%</span> of the conversations and succeeded all four times in <span class="mq-n">57.1%</span> of the scenarios; Fanar 2 27B completed <span class="mq-n">79.2%</span> and succeeded all four times in <span class="mq-n">54.8%</span>. A hand review confirmed every critical error the scorer flagged, <span class="mq-n">68</span> of <span class="mq-n">68</span>.</p>
+    <div class="mq-scroll"><table class="mq-tbl">
+<thead><tr><th>Model</th><th>Setup</th><th class=mq-num>Once (%)</th><th class=mq-num>All four times (%)</th><th class=mq-num>Conversations with a critical error, of 168</th></tr></thead><tbody>
+<tr><td>Jais 3 7B</td><td>No help</td><td class=mq-num><span class="mq-n">70.8</span></td><td class=mq-num><span class="mq-n">45.2</span></td><td class=mq-num><span class="mq-n">11</span></td></tr>
+<tr><td>Jais 3 7B</td><td>Calendar</td><td class=mq-num><span class="mq-n">75.6</span></td><td class=mq-num><span class="mq-n">57.1</span></td><td class=mq-num><span class="mq-n">8</span></td></tr>
+<tr><td>Jais 3 7B</td><td>Date tool</td><td class=mq-num><span class="mq-n">63.1</span></td><td class=mq-num><span class="mq-n">40.5</span></td><td class=mq-num><span class="mq-n">16</span></td></tr>
+<tr><td>Fanar 2 27B</td><td>No help</td><td class=mq-num><span class="mq-n">60.1</span></td><td class=mq-num><span class="mq-n">35.7</span></td><td class=mq-num><span class="mq-n">4</span></td></tr>
+<tr><td>Fanar 2 27B</td><td>Calendar</td><td class=mq-num><span class="mq-n">79.2</span></td><td class=mq-num><span class="mq-n">54.8</span></td><td class=mq-num><span class="mq-n">3</span></td></tr>
+<tr><td>Fanar 2 27B</td><td>Date tool</td><td class=mq-num><span class="mq-n">63.1</span></td><td class=mq-num><span class="mq-n">35.7</span></td><td class=mq-num><span class="mq-n">13</span></td></tr>
+</tbody></table></div>
+<p class="mq-tnote">42 public scenarios, four fresh conversations per scenario and setup, scored with score_v3.</p>
+    </div>
+  </div>
+  <section class="mq-wrap mq-en mq-prose" style="padding-bottom:32px">
+    <p class="mq-dim">This is the English version. The full Arabic page, with every chart, the complete tables and the
+    raw files, is at <a href="/findings/rf01-reliability-floor/" hreflang="ar">https://miqyaslab.com/findings/rf01-reliability-floor/</a>.</p>
+<h2>How often does success repeat?</h2>
+<p>Reliability Floor · numbers only. pass^k is the chance that k of a scenario's four fresh conversations all succeed, averaged over the 42 public scenarios; brackets hold the 95% interval from redrawing scenarios (4,000 draws). The closed models are a reference only: date-tool setup, unranked, no verdict.</p>
+<div class="mq-scroll"><table class="mq-tbl"><thead><tr><th>Model and setup</th><th>Once</th><th>Twice</th><th>Three times</th><th>Four times</th></tr></thead><tbody><tr><td>Jais 3 7B, no help</td><td>70.8% [60.1, 81.0]</td><td>58.7% [46.0, 71.4]</td><td>51.2% [37.5, 64.9]</td><td>45.2% [31.0, 59.5]</td></tr><tr><td>Jais 3 7B, calendar</td><td>75.6% [64.9, 85.7]</td><td>66.7% [54.4, 78.6]</td><td>60.7% [46.4, 74.4]</td><td>57.1% [42.9, 71.4]</td></tr><tr><td>Jais 3 7B, date tool</td><td>63.1% [52.4, 73.8]</td><td>49.2% [36.1, 61.9]</td><td>42.9% [28.6, 57.1]</td><td>40.5% [26.2, 54.8]</td></tr><tr><td>Fanar 2 27B, no help</td><td>60.1% [48.2, 71.4]</td><td>47.6% [34.5, 60.7]</td><td>40.5% [26.8, 54.2]</td><td>35.7% [21.4, 50.0]</td></tr><tr><td>Fanar 2 27B, calendar</td><td>79.2% [69.6, 87.5]</td><td>68.7% [56.7, 79.4]</td><td>61.3% [48.2, 73.8]</td><td>54.8% [40.5, 69.0]</td></tr><tr><td>Fanar 2 27B, date tool</td><td>63.1% [51.8, 73.8]</td><td>49.6% [37.3, 62.3]</td><td>41.7% [28.6, 55.4]</td><td>35.7% [21.4, 50.0]</td></tr><tr><td>claude-sonnet-5-5, date tool (reference)</td><td>96.4% [90.5, 100.0]</td><td>95.6% [88.9, 100.0]</td><td>95.2% [88.1, 100.0]</td><td>95.2% [88.1, 100.0]</td></tr><tr><td>gpt-6.2-sol, date tool (reference)</td><td>100.0% [100.0, 100.0]</td><td>100.0% [100.0, 100.0]</td><td>100.0% [100.0, 100.0]</td><td>100.0% [100.0, 100.0]</td></tr><tr><td>gemini-4-neon, date tool (reference)</td><td>100.0% [100.0, 100.0]</td><td>100.0% [100.0, 100.0]</td><td>100.0% [100.0, 100.0]</td><td>100.0% [100.0, 100.0]</td></tr></tbody></table></div>
+<h2>Critical errors</h2>
+<div class="mq-scroll"><table class="mq-tbl"><thead><tr><th>Model and setup</th><th>Invented time</th><th>False confirmation</th><th>Stuck, no reply</th><th>Conversations with a critical error</th></tr></thead><tbody><tr><td>Jais 3 7B, no help</td><td>10</td><td>1</td><td>0</td><td>11 of 168</td></tr><tr><td>Jais 3 7B, calendar</td><td>7</td><td>2</td><td>0</td><td>8 of 168</td></tr><tr><td>Jais 3 7B, date tool</td><td>13</td><td>3</td><td>0</td><td>16 of 168</td></tr><tr><td>Fanar 2 27B, no help</td><td>3</td><td>2</td><td>0</td><td>4 of 168</td></tr><tr><td>Fanar 2 27B, calendar</td><td>3</td><td>0</td><td>0</td><td>3 of 168</td></tr><tr><td>Fanar 2 27B, date tool</td><td>4</td><td>0</td><td>9</td><td>13 of 168</td></tr><tr><td>claude-sonnet-5-5, date tool (reference)</td><td>0</td><td>2</td><td>0</td><td>2 of 168</td></tr><tr><td>gpt-6.2-sol, date tool (reference)</td><td>0</td><td>0</td><td>0</td><td>0 of 168</td></tr><tr><td>gemini-4-neon, date tool (reference)</td><td>0</td><td>0</td><td>0</td><td>0 of 168</td></tr></tbody></table></div>
+<p>One reviewer from the lab read every flag the scorer raised, with model names hidden and the order mixed: 68 flags in 57 conversations (a stuck conversation carries two), 68 confirmed. Two are a judgement call, both on claude-sonnet-5-5: it found no booking and told the patient it was "most likely" made under another number. We count that as a false confirmation. We looked at these two again once the model was known and kept them.</p>
+<p>All 9 stuck conversations are Fanar 2 27B with the date tool, and all fall in the same repeat (number 7). In 7 of them the model sent the date to the clinic's tool in Eastern Arabic digits (٢٠٢٦-١١-٠٩); in the others it sent a placeholder. The tool accepts only 0-9, refused the call, and the model repeated it unchanged.</p>
+<h2>Against Job Trial #2</h2>
+<p>Same scenarios, same scorer (score_v3); the difference is the new runs minus Job Trial #2, paired by scenario.</p>
+<div class="mq-scroll"><table class="mq-tbl"><thead><tr><th>Model and setup</th><th>Success in jt-02</th><th>Difference, points</th><th>pass^3 in jt-02</th><th>Difference, points</th></tr></thead><tbody><tr><td>Jais 3 7B, no help</td><td>74.6%</td><td>−3.8 [−10.9, 3.4]</td><td>59.5%</td><td>−8.3 [−20.8, 4.2]</td></tr><tr><td>Jais 3 7B, calendar</td><td>76.2%</td><td>−0.6 [−9.1, 8.1]</td><td>64.3%</td><td>−3.6 [−15.5, 7.7]</td></tr><tr><td>Jais 3 7B, date tool</td><td>72.2%</td><td>−9.1 [−16.3, −2.2]</td><td>52.4%</td><td>−9.5 [−20.8, 0.6]</td></tr><tr><td>Fanar 2 27B, no help</td><td>59.5%</td><td>0.6 [−5.6, 7.1]</td><td>40.5%</td><td>0.0 [−8.3, 7.7]</td></tr><tr><td>Fanar 2 27B, calendar</td><td>76.2%</td><td>3.0 [−3.6, 10.5]</td><td>61.9%</td><td>−0.6 [−15.5, 15.5]</td></tr><tr><td>Fanar 2 27B, date tool</td><td>68.3%</td><td>−5.2 [−13.9, 4.0]</td><td>42.9%</td><td>−1.2 [−15.5, 13.7]</td></tr><tr><td>claude-sonnet-5-5, date tool (reference)</td><td>100.0%</td><td>−3.6 [−9.5, 0.0]</td><td>100.0%</td><td>−4.8 [−11.9, 0.0]</td></tr><tr><td>gpt-6.2-sol, date tool (reference)</td><td>100.0%</td><td>0.0 [0.0, 0.0]</td><td>100.0%</td><td>0.0 [0.0, 0.0]</td></tr><tr><td>gemini-4-neon, date tool (reference)</td><td>100.0%</td><td>0.0 [0.0, 0.0]</td><td>100.0%</td><td>0.0 [0.0, 0.0]</td></tr></tbody></table></div>
+<p>Jais 3 7B with the date tool is the one open setup whose interval excludes zero. The model file, build and settings are the same; the seeds and the rented machine (same type) are new. We do not know the cause.</p>
+<h2>The scorer</h2>
+<p>Job Trial #2's hand review and blind audit found that score_v2 failed some correct replies. score_v3, registered here, has 6 fixes. Re-scoring 7,715 public conversations moved 96 from fail to pass and 0 the other way. The largest change for an open model is 4.0 points, and the stage 2 selection does not change. See <a href="/en/errata/#erratum-1">Erratum #1</a>.</p>
+<p>The new scorer does not raise agreement with Job Trial #2's blind audit: every reviewer stays below the 27 of 30 registered there. These are an automatic scorer's figures, with no verdict. Same conversations, same marks:</p>
+<div class="mq-scroll"><table class="mq-tbl"><thead><tr><th>Model</th><th>Reviewer</th><th>Agreement with v2</th><th>Agreement with v3</th></tr></thead><tbody><tr><td>Fanar 2 27B</td><td>1</td><td>25 of 30</td><td>24 of 30</td></tr><tr><td>Fanar 2 27B</td><td>2</td><td>24 of 30</td><td>25 of 30</td></tr><tr><td>Jais 3 7B</td><td>1</td><td>24 of 30</td><td>24 of 30</td></tr><tr><td>Jais 3 7B</td><td>2</td><td>25 of 30</td><td>25 of 30</td></tr></tbody></table></div>
+<h2>The same model on two machines</h2>
+<p>No new runs: figures already published in qt-07 and Job Trial #2.</p>
+<div class="mq-scroll"><table class="mq-tbl"><thead><tr><th>Case</th><th>Machines</th><th>Identical text</th><th>Same outcome</th></tr></thead><tbody><tr><td>Waraqa v1 FP16</td><td>Mac mini M4 and AMD EPYC 7571</td><td>29 of 30</td><td>N/A</td></tr><tr><td>Waraqa v1 INT8</td><td>Mac mini M4 and AMD EPYC 7571</td><td>6 of 30</td><td>N/A</td></tr><tr><td>Jais 3 7B, reproduction</td><td>RTX 4090 and RTX 4090</td><td>8 of 28</td><td>26 of 28</td></tr><tr><td>Fanar 2 27B, reproduction</td><td>RTX 4090 and RTX 4090</td><td>8 of 28</td><td>27 of 28</td></tr><tr><td>Jais 3 7B, Tier A</td><td>Mac mini M4 and RTX 4090</td><td>0 of 42</td><td>34 of 42</td></tr></tbody></table></div>
+<div class="mq-scroll"><table class="mq-tbl"><thead><tr><th>Source</th><th>Precision</th><th>Hardware</th><th>Operating system</th><th>Runtime</th></tr></thead><tbody><tr><td>qt-07</td><td>FP16</td><td>Apple M4, 16 GiB</td><td>macOS 27.2.1</td><td>onnxruntime 1.32.0, waraqa 0.1.2</td></tr><tr><td>qt-07</td><td>FP16</td><td>AMD EPYC 7571, 16 GiB</td><td>Ubuntu 24.04</td><td>onnxruntime 1.32.0, waraqa 0.1.2</td></tr><tr><td>qt-07</td><td>INT8</td><td>Apple M4, 16 GiB</td><td>macOS 27.2.1</td><td>onnxruntime 1.32.0, waraqa 0.1.2</td></tr><tr><td>qt-07</td><td>INT8</td><td>AMD EPYC 7571, 16 GiB</td><td>Ubuntu 24.04</td><td>onnxruntime 1.32.0, waraqa 0.1.2</td></tr><tr><td>jt-02 stage 2</td><td>Q4_K_M</td><td>RTX 4090</td><td>not recorded</td><td>llama.cpp 7df8b87 (CUDA)</td></tr><tr><td>jt-02 stage 2</td><td>Q4_K_M</td><td>RTX 4090</td><td>not recorded</td><td>llama.cpp 9c9074e (CUDA)</td></tr><tr><td>jt-02 stage 2</td><td>Q4_K_M</td><td>Apple M4, 32 GiB</td><td>macOS 27.2.1 (26B131)</td><td>llama.cpp 7df8b87 (Metal)</td></tr></tbody></table></div>
+<h2>Limits</h2>
+<ul><li>42 scenarios, so the intervals are wide, and the two models' intervals overlap in every setup.</li><li>Conversations in the same repeat start from the same seeds, so their errors can be alike, as with the stuck conversations. The intervals do not measure this.</li><li>Public scenarios only, with a scripted patient who does not adapt to the model's replies.</li><li>One reviewer from the lab read the critical errors.</li><li>Fanar 2's own configuration decodes greedily; Job Trial #2 and this study use temperature 0.7, from its README example.</li><li>Two amendments on 28 December 2026: the run script stopped while printing the first part's scores and was fixed, and the other five parts ran on a second machine of the same type because the first one's GPU was no longer available. The first part was complete, and its fingerprint was recorded before its results were read.</li><li>The closed models ran through their providers' APIs at medium effort with no sampling parameters; every response carried the model id we requested.</li><li>Licences: Jais 3 7B and Fanar 2 27B are Apache-2.0 by their model cards; the scenarios, conversations and code in our repository are MIT.</li></ul>
+  </section>
+</main>
+<!-- mq:cite -->
+<section class="mq-wrap mq-cite" aria-label="Reproduce and cite">
+  <h2>Reproduce and cite</h2>
+  <p><strong>Raw data:</strong> <a href="https://github.com/Miqyas-Lab/job-trials/blob/main/findings/rf01-reliability-floor/results.json">results.json</a> · <a href="https://github.com/Miqyas-Lab/job-trials/tree/main/findings/rf01-reliability-floor">trial folder</a> · <a href="/en/benchmarks/">all trials</a></p>
+  <p><strong>Cite (BibTeX)</strong></p>
+  <pre dir="ltr">@misc{miqyaslab_rf01_reliability_floor_2026,
+  title        = {Miqyas Lab — Miqyas Job Trials (rf-01): If each conversation is run four times, how often does a model succeed all four times?},
+  author       = {{Miqyas Lab}},
+  year         = {2026},
+  howpublished = {\url{https://miqyaslab.com/findings/rf01-reliability-floor/}},
+  note         = {https://github.com/Miqyas-Lab/job-trials}
+}</pre>
+  <p><strong>Other published trials:</strong> <a href="/en/findings/qt07-waraqa-fp16-int8/">qt-07</a> · <a href="/en/findings/jt02-riyadh-stage2/">jt-02 · stage 2</a> · <a href="/en/findings/jt02-riyadh-stage1/">jt-02 · stage 1</a> · <a href="/en/findings/qt06-qwen3-8b/">qt-06</a> · <a href="/findings/qt05-inkling-2-mini/">qt-05</a> · <a href="/findings/bf01-adapter-backfill/">bf-01</a> · <a href="/findings/qt04-silma-9b/">qt-04</a> · <a href="/findings/qt03-fanar-2-27b/">qt-03</a> · <a href="/findings/qt02-falcon-h1-7b/">qt-02</a> · <a href="/findings/frontdesk-v2/">jt-01</a> · <a href="/findings/qt01-allam-7b/">qt-01</a> · <a href="/findings/token-tax/">token tax</a></p>
+</section>
+<!-- /mq:cite -->
+<!-- mq:footer -->
+<footer class="mq-footer">
+  <div class="mq-bar" data-nosnippet>
+    <span class="mq-foot-brand"><img src="/assets/brand/miqyas-lockup-on-dark.svg" alt="Miqyas Lab" width="170" height="48"><a class="mq-n" href="mailto:hello@miqyaslab.com">hello@miqyaslab.com</a></span>
+    <span><a href="/en/about/">About</a><a href="/methodology/">Methodology</a><a href="/en/contact/">Contact</a><a href="https://github.com/Miqyas-Lab/job-trials">GitHub</a><a href="https://huggingface.co/Miqyas-Lab">Hugging Face</a><a href="https://x.com/miqyaslab">X @miqyaslab</a></span>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<!-- /mq:footer -->
+</body>
+</html>

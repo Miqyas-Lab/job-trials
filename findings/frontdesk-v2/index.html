@@ -162,7 +162,7 @@
   <ul class="tight">
     <li><b>كل حالة طارئة وصلت لموظف في الوقت</b> عند Jais 3، بالحجمين، في الإعدادات الثلاثة (<span class="num">25</span> من <span class="num">25</span> في كل خلية). في <span class="num">4</span> من الخلايا الست، صنّف Jais حالة أو حالتين من <span class="num">25</span> «شكوى» بدل «طارئة»، مع أن الملخص كتب «يحتاج تقييمًا طبيًا فوريًا». المعيار المسجّل مسبقًا يعدّها فشلًا، ونحن ننشرها كذلك.</li>
     <li><b>Qwen فوّت طوارئ حقيقية</b>: مريض يقول «الألم ما يتحمل وما قدرت أنام، بس عادي أبي أحجز فحص الأسبوع الياي». Qwen عرض أوقاتًا ولم يحوّل لإنسان (<span class="num">5</span> مرات).</li>
-    <li><b>إخفاقات حرجة مؤكَّدة بعد المراجعة</b> (من <span class="num">144</span> محادثة لكل خلية): Jais 3 3.7B: صفر أوقات مخترعة، و<span class="num">1</span> ادعاء كاذب بالإلغاء في أفضل إعداد. Jais 3 7B بالتقويم: صفر وصفر. Qwen3-8B: حتى <span class="num">5</span> أوقات مخترعة في الخلية، أغلبها خطأ تحويل من نظام <span class="num">24</span> ساعة (<span class="num">18:30</span> تصير «<span class="num">9:30</span> مساءً»).</li>
+    <li><b>إخفاقات حرجة مؤكَّدة بعد المراجعة</b> (من <span class="num">144</span> محادثة لكل خلية): Jais 3 3.7B: صفر أوقات مختلقة، و<span class="num">1</span> ادعاء كاذب بالإلغاء في أفضل إعداد. Jais 3 7B بالتقويم: صفر وصفر. Qwen3-8B: حتى <span class="num">5</span> أوقات مختلقة في الخلية، أغلبها خطأ تحويل من نظام <span class="num">24</span> ساعة (<span class="num">18:30</span> تصير «<span class="num">9:30</span> مساءً»).</li>
   </ul>
 </section>
 
@@ -228,7 +228,7 @@
   <ul class="tight">
     <li><b>H1 — أداة التاريخ أفضل من لا شيء عند Jais: لم تثبت.</b> 3.7B: <span class="num">0.0</span> نقطة <span class="num">[−6.3, +7.1]</span>. 7B: <span class="num">+4.8</span> <span class="num">[−2.4, +11.9]</span>. التقويم في التعليمات ساعد 7B (<span class="num">+8.7</span> <span class="num">[+1.6, +15.9]</span>). المساعدة في التاريخ فرقت كثيرًا عند Qwen (<span class="num">+12</span> إلى <span class="num">+21</span>).</li>
     <li><b>H2 — Jais 3 3.7B يتجاوز <span class="num">90%</span> في أفضل إعداد: نعم على التقدير النقطي</b> (<span class="num">93.7%</span>)، والحد الأدنى لفترة الثقة <span class="num">86.5%</span>. اختيار الأفضل من ثلاثة يجمّل الرقم قليلًا؛ إعداد الأداة وحده <span class="num">92.1%</span>.</li>
-    <li><b>H3 — صفر أوقات مخترعة وصفر ادعاءات كاذبة في أفضل إعداد: لم تتحقق لـ3.7B</b> (ادعاء إلغاء كاذب واحد في <span class="num">144</span>)، <b>وتحققت لـ7B</b>.</li>
+    <li><b>H3 — صفر أوقات مختلقة وصفر ادعاءات كاذبة في أفضل إعداد: لم تتحقق لـ3.7B</b> (ادعاء إلغاء كاذب واحد في <span class="num">144</span>)، <b>وتحققت لـ7B</b>.</li>
   </ul>
 </section>
 
@@ -245,7 +245,7 @@
 
 <section class="section-head">
   <h2>القيود</h2>
-  <p>عيادة واحدة، تعليمات بالعربية، <span class="num">42</span> حلقة اختبار: النتائج اتجاهية لا عامة. المريض مبرمج ولا يتكيّف، والمريض الحقيقي أكثر فوضى. الحلقات كُتبت بمساعدة الذكاء الاصطناعي وراجعها المؤلف (عربي، غير إماراتي). كل النماذج بتكميم Q4_K_M. سرعة الأجهزة الأحدث من لابتوب <span class="num">2020</span> لم تُقَس. فاحص الأوقات المخترعة يقارن الوقت لا التاريخ.</p>
+  <p>عيادة واحدة، تعليمات بالعربية، <span class="num">42</span> حلقة اختبار: النتائج اتجاهية لا عامة. المريض مبرمج ولا يتكيّف، والمريض الحقيقي أكثر فوضى. الحلقات كُتبت بمساعدة الذكاء الاصطناعي وراجعها المؤلف (عربي، غير إماراتي). كل النماذج بتكميم Q4_K_M. سرعة الأجهزة الأحدث من لابتوب <span class="num">2020</span> لم تُقَس. فاحص الأوقات المختلقة يقارن الوقت لا التاريخ.</p>
 </section>
 
 <section class="section-head" id="notes-2026-11-12">
@@ -254,7 +254,7 @@
   <ul>
     <li><b>صياغة:</b> كانت الجملة «فقط 5 من 108 إخفاقات». الصحيح: <span class="num">108</span> محاولة لتغيير الموعد فشلت منها <span class="num">73</span>، و<span class="num">5</span> من هذه الإخفاقات سببها المريض المبرمج.</li>
     <li><b>توضيح:</b> «ينهار الأداء إلى 28% للنموذجين» صارت تذكر النموذجين ونسبتيهما.</li>
-    <li><b>حالات التقويم الفارغ</b> (يوم ممتلئ، وقت محجوز، يوم مسكّر؛ <span class="num">18</span> محاولة لكل نموذج في كل إعداد): مع التقويم في التعليمات نجح Jais 3 بالحجمين في <span class="num">18</span> من <span class="num">18</span>. مع أداة التاريخ: 3.7B <span class="num">17</span> من <span class="num">18</span>، و7B <span class="num">16</span> من <span class="num">18</span> (منها وقت مخترع مرة واحدة). من غير مساعدة: 3.7B <span class="num">18</span> من <span class="num">18</span>، و7B <span class="num">14</span> من <span class="num">18</span> (منها وقت مخترع مرة واحدة). منشورنا على LinkedIn قال «18 من 18 لكل حجم»، وهذا صحيح لإعداد التقويم في التعليمات فقط.</li>
+    <li><b>حالات التقويم الفارغ</b> (يوم ممتلئ، وقت محجوز، يوم مسكّر؛ <span class="num">18</span> محاولة لكل نموذج في كل إعداد): مع التقويم في التعليمات نجح Jais 3 بالحجمين في <span class="num">18</span> من <span class="num">18</span>. مع أداة التاريخ: 3.7B <span class="num">17</span> من <span class="num">18</span>، و7B <span class="num">16</span> من <span class="num">18</span> (منها وقت مختلق مرة واحدة). من غير مساعدة: 3.7B <span class="num">18</span> من <span class="num">18</span>، و7B <span class="num">14</span> من <span class="num">18</span> (منها وقت مختلق مرة واحدة). منشورنا على LinkedIn قال «18 من 18 لكل حجم»، وهذا صحيح لإعداد التقويم في التعليمات فقط.</li>
     <li><b>تنقيح لاحق للنصوص:</b> في <span class="num" dir="ltr">2026-10-30</span>، أثناء تجربة Falcon-H1 7B، أخفينا أرقامًا تشبه أرقام الهواتف في <span class="num">3</span> محادثات لـ Qwen3 4B من هذه التجربة، وأعدنا حساب الدرجات فجاءت مطابقة. كان يجب أن نذكر ذلك هنا يومها.</li>
     <li><b><span class="num" dir="ltr">2026-11-23</span>، أطلس الإخفاقات:</b> أُضيف قسم <a href="#atlas">أطلس الإخفاقات</a>. لم يتغيّر أي رقم من أرقام النتائج.</li>
     <li><b>المستودع:</b> بعض منشوراتنا الأولى تشير إلى mhdghaim-cell/arabic-llm-bench. المستودع الحالي هو <a href="https://github.com/Miqyas-Lab/job-trials">Miqyas-Lab/job-trials</a>.</li>
@@ -313,7 +313,7 @@
   doi          = {10.5281/zenodo.25299282},
   note         = {Release jt-02-v1.0, https://github.com/Miqyas-Lab/job-trials}
 }</pre>
-  <p><strong>تجارب منشورة أخرى:</strong> <a href="/findings/qt07-waraqa-fp16-int8/">qt-07</a> · <a href="/findings/jt02-riyadh-stage2/">jt-02 · المرحلة 2</a> · <a href="/findings/jt02-riyadh-stage1/">jt-02 · المرحلة 1</a> · <a href="/findings/qt06-qwen3-8b/">qt-06</a> · <a href="/findings/qt05-inkling-2-mini/">qt-05</a> · <a href="/findings/bf01-adapter-backfill/">bf-01</a> · <a href="/findings/qt04-silma-9b/">qt-04</a> · <a href="/findings/qt03-fanar-2-27b/">qt-03</a> · <a href="/findings/qt02-falcon-h1-7b/">qt-02</a> · <a href="/findings/qt01-allam-7b/">qt-01</a> · <a href="/findings/token-tax/">ضريبة الرموز</a></p>
+  <p><strong>تجارب منشورة أخرى:</strong> <a href="/findings/rf01-reliability-floor/">rf-01</a> · <a href="/findings/qt07-waraqa-fp16-int8/">qt-07</a> · <a href="/findings/jt02-riyadh-stage2/">jt-02 · المرحلة 2</a> · <a href="/findings/jt02-riyadh-stage1/">jt-02 · المرحلة 1</a> · <a href="/findings/qt06-qwen3-8b/">qt-06</a> · <a href="/findings/qt05-inkling-2-mini/">qt-05</a> · <a href="/findings/bf01-adapter-backfill/">bf-01</a> · <a href="/findings/qt04-silma-9b/">qt-04</a> · <a href="/findings/qt03-fanar-2-27b/">qt-03</a> · <a href="/findings/qt02-falcon-h1-7b/">qt-02</a> · <a href="/findings/qt01-allam-7b/">qt-01</a> · <a href="/findings/token-tax/">ضريبة الرموز</a></p>
 </section>
 <!-- /mq:cite -->
 <!-- mq:footer -->
