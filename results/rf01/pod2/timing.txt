@@ -1,0 +1,10 @@
+jais3-7b-rf01-table start 2026-12-28T11:43:27Z
+jais3-7b-rf01-table end 2026-12-28T11:47:32Z
+jais3-7b-rf01-tool start 2026-12-28T11:47:53Z
+jais3-7b-rf01-tool end 2026-12-28T11:52:23Z
+fanar-2-27b-rf01-base start 2026-12-28T11:53:08Z
+fanar-2-27b-rf01-base end 2026-12-28T12:25:40Z
+fanar-2-27b-rf01-table start 2026-12-28T12:26:25Z
+fanar-2-27b-rf01-table end 2026-12-28T12:58:40Z
+fanar-2-27b-rf01-tool start 2026-12-28T12:59:25Z
+fanar-2-27b-rf01-tool end 2026-12-28T13:35:07Z

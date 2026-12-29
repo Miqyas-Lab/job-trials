@@ -1,7 +1,7 @@
 {
  "/": {
-  "date": "2026-12-28",
-  "sha": "af62b04b1cb38246"
+  "date": "2026-12-29",
+  "sha": "06aeb00fa1bbd52e"
  },
  "/about/": {
   "date": "2026-12-28",
@@ -12,52 +12,52 @@
   "sha": "d693fa0bb1162e10"
  },
  "/benchmarks/": {
-  "date": "2026-12-22",
-  "sha": "6e176ec26fd33d20"
+  "date": "2026-12-29",
+  "sha": "54fc53df64231a9b"
  },
  "/calculator/": {
-  "date": "2026-12-17",
-  "sha": "23be0f1d164a4ab7"
+  "date": "2026-12-29",
+  "sha": "c5cdc438a14cbef1"
  },
  "/contact/": {
   "date": "2026-12-16",
   "sha": "c295ace17861f8e5"
  },
  "/en/": {
-  "date": "2026-12-28",
-  "sha": "a45bb295f1744fbf"
+  "date": "2026-12-29",
+  "sha": "ca7bd92fc9fc585d"
  },
  "/en/about/": {
   "date": "2026-12-28",
   "sha": "6750c0c8e783e4d3"
  },
  "/en/benchmarks/": {
-  "date": "2026-12-28",
-  "sha": "c49c4a2d4216f97d"
+  "date": "2026-12-29",
+  "sha": "c75a579c82cc6e9e"
  },
  "/en/calculator/": {
-  "date": "2026-12-17",
-  "sha": "e01031a2028160d3"
+  "date": "2026-12-29",
+  "sha": "148ed421e4b20fcf"
  },
  "/en/contact/": {
   "date": "2026-12-16",
   "sha": "c3b378e3ca806e94"
  },
  "/en/errata/": {
-  "date": "2026-12-17",
-  "sha": "d8ea46736bc5497a"
+  "date": "2026-12-29",
+  "sha": "0e1942478b107e55"
  },
  "/en/failure-atlas/": {
   "date": "2026-12-16",
   "sha": "33fb83338992d2e2"
  },
  "/en/findings/jt02-riyadh-stage1/": {
-  "date": "2026-12-16",
-  "sha": "a947996ed172dfb5"
+  "date": "2026-12-29",
+  "sha": "661ecec9e6f49c21"
  },
  "/en/findings/jt02-riyadh-stage2/": {
-  "date": "2026-12-16",
-  "sha": "7dbef7915d1f7632"
+  "date": "2026-12-29",
+  "sha": "399f06092d5a66c7"
  },
  "/en/findings/qt06-qwen3-8b/": {
   "date": "2026-12-16",
@@ -67,61 +67,65 @@
   "date": "2026-12-23",
   "sha": "52a69f49b2061539"
  },
+ "/en/findings/rf01-reliability-floor/": {
+  "date": "2026-12-29",
+  "sha": "b478a5ca40514045"
+ },
  "/en/independence/": {
   "date": "2026-12-26",
   "sha": "b3bda4653743d387"
  },
  "/en/standard/": {
-  "date": "2026-12-17",
-  "sha": "b95b9ccdd2ac958b"
+  "date": "2026-12-29",
+  "sha": "550bd98a05109cb7"
  },
  "/en/tools/": {
   "date": "2026-12-17",
   "sha": "9deba19cb15213c3"
  },
  "/errata/": {
-  "date": "2026-12-17",
-  "sha": "511d64546d5d4b91"
+  "date": "2026-12-29",
+  "sha": "dd5c90e55e31d51f"
  },
  "/failure-atlas/": {
   "date": "2026-12-16",
   "sha": "213d1efa60584414"
  },
  "/findings/bf01-adapter-backfill/": {
-  "date": "2026-12-22",
-  "sha": "a2d923d17e23f914"
+  "date": "2026-12-28",
+  "sha": "a65b7e1e80c5f010"
  },
  "/findings/frontdesk-v2/": {
-  "date": "2026-12-22",
-  "sha": "0564bdf4fcd2a2fe"
+  "date": "2026-12-29",
+  "sha": "b6297d44eb9f0a4a"
  },
  "/findings/jt02-riyadh-stage1/": {
-  "date": "2026-12-16",
-  "sha": "a4424a1a88fe345c"
+  "date": "2026-12-29",
+  "sha": "c2e9ee88a53478ff"
  },
  "/findings/jt02-riyadh-stage2/": {
-  "date": "2026-12-16",
-  "sha": "b25ccff34eccccd1"
+  "date": "2026-12-29",
+  "sha": "e786b69e6e363e70"
  },
  "/findings/qt01-allam-7b/": {
-  "date": "2026-12-22",
-  "sha": "68093b7d8c6ab465"
+  "date": "2026-12-28",
+  "sha": "8f22d875ba5af725"
  },
  "/findings/qt02-falcon-h1-7b/": {
-  "date": "2026-12-22",
-  "sha": "4a8f3da980aae746"
+  "date": "2026-12-29",
+  "sha": "e53174fd1e29f0a4"
  },
  "/findings/qt03-fanar-2-27b/": {
-  "date": "2026-12-22",
-  "sha": "2b92c178ea15f73f"
+  "date": "2026-12-29",
+  "sha": "cbdc052dfae6b60a"
  },
  "/findings/qt04-silma-9b/": {
-  "date": "2026-12-22",
-  "sha": "3d29ef928d2165e5"
+  "date": "2026-12-29",
+  "sha": "d1c76d7656289d97"
  },
  "/findings/qt05-inkling-2-mini/": {
-  "date": "2026-12-22",
-  "sha": "f09f05cf4a0883d0"
+  "date": "2026-12-28",
+  "sha": "a5bf4bd2d42edb27"
  },
  "/findings/qt06-qwen3-8b/": {
   "date": "2026-12-16",
@@ -131,9 +135,13 @@
   "date": "2026-12-23",
   "sha": "349ce95d8464c0d1"
  },
+ "/findings/rf01-reliability-floor/": {
+  "date": "2026-12-29",
+  "sha": "1bfd455133ee6490"
+ },
  "/findings/token-tax/": {
-  "date": "2026-12-22",
-  "sha": "eac09bc1fa37d8bc"
+  "date": "2026-12-28",
+  "sha": "4c281c3d68067d9b"
  },
  "/glossary/": {
   "date": "2026-12-28",
@@ -148,8 +156,8 @@
   "sha": "cecbf7d333d84617"
  },
  "/standard/": {
-  "date": "2026-12-17",
-  "sha": "69e504c6132bc29b"
+  "date": "2026-12-29",
+  "sha": "107f844e42ec249b"
  },
  "/standard/contributors/": {
   "date": "2026-12-16",

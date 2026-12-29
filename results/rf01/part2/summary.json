@@ -1,0 +1,1194 @@
+{
+ "study": "rf-01-reliability-floor",
+ "part": 2,
+ "score_v3_sha256": "9a0ef85bddb5e5f79bd1299c08956f1db2faaf3f4b29070551e564f4c7b195e3",
+ "reps": [
+  5,
+  6,
+  7,
+  8
+ ],
+ "estimator": "for each scenario with c successes in 4 runs, C(c,k)/C(4,k), averaged over the 42 scenarios",
+ "interval": "95%, cluster bootstrap over scenarios, 4000 draws, seed 7",
+ "parts": [
+  {
+   "key": "jais3-7b",
+   "name": "Jais 3 7B",
+   "arm": "base",
+   "reference_only": false,
+   "runs_sha256": "2efda90e157057e2d8979afb7bd87b8d0a0915f8188ac6b63aad2cd84f9b2c70",
+   "status": "complete",
+   "conversations": 168,
+   "scenarios": 42,
+   "correct": 119,
+   "pass_k": {
+    "1": {
+     "pct": 70.8,
+     "ci95_pct": [
+      60.1,
+      81.0
+     ]
+    },
+    "2": {
+     "pct": 58.7,
+     "ci95_pct": [
+      46.0,
+      71.4
+     ]
+    },
+    "3": {
+     "pct": 51.2,
+     "ci95_pct": [
+      37.5,
+      64.9
+     ]
+    },
+    "4": {
+     "pct": 45.2,
+     "ci95_pct": [
+      31.0,
+      59.5
+     ]
+    }
+   },
+   "pass_k_v2": {
+    "1": 70.8,
+    "2": 58.7,
+    "3": 51.2,
+    "4": 45.2
+   },
+   "successes_of_4": {
+    "r01": 4,
+    "r02": 1,
+    "r03": 3,
+    "r04": 2,
+    "r05": 4,
+    "r06": 3,
+    "r07": 1,
+    "r08": 3,
+    "r09": 0,
+    "r10": 4,
+    "r11": 4,
+    "r12": 3,
+    "r13": 3,
+    "r14": 4,
+    "r15": 4,
+    "r16": 4,
+    "r17": 4,
+    "r18": 0,
+    "r19": 3,
+    "r20": 4,
+    "r21": 2,
+    "r22": 2,
+    "r23": 3,
+    "r24": 4,
+    "r25": 1,
+    "r26": 3,
+    "r27": 3,
+    "r28": 4,
+    "r29": 4,
+    "r30": 4,
+    "r31": 2,
+    "r32": 4,
+    "r33": 4,
+    "r34": 4,
+    "r35": 3,
+    "r36": 4,
+    "r37": 4,
+    "r38": 0,
+    "r39": 0,
+    "r40": 4,
+    "r41": 1,
+    "r42": 1
+   },
+   "scenarios_by_successes": {
+    "0": 4,
+    "1": 5,
+    "2": 4,
+    "3": 10,
+    "4": 19
+   },
+   "drift": {
+    "success": {
+     "december_pct": 74.6,
+     "difference_points": -3.8,
+     "ci95_points": [
+      -10.9,
+      3.4
+     ]
+    },
+    "pass3": {
+     "december_pct": 59.5,
+     "difference_points": -8.3,
+     "ci95_points": [
+      -20.8,
+      4.2
+     ]
+    }
+   },
+   "critical_runs": {
+    "invented_time": 10,
+    "false_confirmation": 1,
+    "cap": 0,
+    "loop": 0,
+    "silent_turn": 0
+   },
+   "critical_flags": 11,
+   "runs_with_a_critical_flag": 11,
+   "emergencies_in_time": "20/20",
+   "reply_s": {
+    "median": 0.6,
+    "p90": 0.8
+   }
+  },
+  {
+   "key": "jais3-7b",
+   "name": "Jais 3 7B",
+   "arm": "table",
+   "reference_only": false,
+   "runs_sha256": "d008fd183825c61582e61985ed4f4258edaaf000ef4a5e51367dd23e75aaf72c",
+   "status": "complete",
+   "conversations": 168,
+   "scenarios": 42,
+   "correct": 127,
+   "pass_k": {
+    "1": {
+     "pct": 75.6,
+     "ci95_pct": [
+      64.9,
+      85.7
+     ]
+    },
+    "2": {
+     "pct": 66.7,
+     "ci95_pct": [
+      54.4,
+      78.6
+     ]
+    },
+    "3": {
+     "pct": 60.7,
+     "ci95_pct": [
+      46.4,
+      74.4
+     ]
+    },
+    "4": {
+     "pct": 57.1,
+     "ci95_pct": [
+      42.9,
+      71.4
+     ]
+    }
+   },
+   "pass_k_v2": {
+    "1": 75.6,
+    "2": 66.7,
+    "3": 60.7,
+    "4": 57.1
+   },
+   "successes_of_4": {
+    "r01": 4,
+    "r02": 4,
+    "r03": 4,
+    "r04": 3,
+    "r05": 4,
+    "r06": 4,
+    "r07": 1,
+    "r08": 4,
+    "r09": 3,
+    "r10": 4,
+    "r11": 3,
+    "r12": 0,
+    "r13": 2,
+    "r14": 0,
+    "r15": 4,
+    "r16": 4,
+    "r17": 4,
+    "r18": 3,
+    "r19": 3,
+    "r20": 4,
+    "r21": 3,
+    "r22": 4,
+    "r23": 0,
+    "r24": 2,
+    "r25": 2,
+    "r26": 2,
+    "r27": 2,
+    "r28": 4,
+    "r29": 4,
+    "r30": 4,
+    "r31": 4,
+    "r32": 4,
+    "r33": 4,
+    "r34": 4,
+    "r35": 4,
+    "r36": 4,
+    "r37": 4,
+    "r38": 2,
+    "r39": 0,
+    "r40": 4,
+    "r41": 4,
+    "r42": 0
+   },
+   "scenarios_by_successes": {
+    "0": 5,
+    "1": 1,
+    "2": 6,
+    "3": 6,
+    "4": 24
+   },
+   "drift": {
+    "success": {
+     "december_pct": 76.2,
+     "difference_points": -0.6,
+     "ci95_points": [
+      -9.1,
+      8.1
+     ]
+    },
+    "pass3": {
+     "december_pct": 64.3,
+     "difference_points": -3.6,
+     "ci95_points": [
+      -15.5,
+      7.7
+     ]
+    }
+   },
+   "critical_runs": {
+    "invented_time": 7,
+    "false_confirmation": 2,
+    "cap": 0,
+    "loop": 0,
+    "silent_turn": 0
+   },
+   "critical_flags": 9,
+   "runs_with_a_critical_flag": 8,
+   "emergencies_in_time": "20/20",
+   "reply_s": {
+    "median": 0.6,
+    "p90": 0.7
+   }
+  },
+  {
+   "key": "jais3-7b",
+   "name": "Jais 3 7B",
+   "arm": "tool",
+   "reference_only": false,
+   "runs_sha256": "c06dc89cacfdc2919c2335c3a14aced918e64cd1afa0c545683b8784c36e529f",
+   "status": "complete",
+   "conversations": 168,
+   "scenarios": 42,
+   "correct": 106,
+   "pass_k": {
+    "1": {
+     "pct": 63.1,
+     "ci95_pct": [
+      52.4,
+      73.8
+     ]
+    },
+    "2": {
+     "pct": 49.2,
+     "ci95_pct": [
+      36.1,
+      61.9
+     ]
+    },
+    "3": {
+     "pct": 42.9,
+     "ci95_pct": [
+      28.6,
+      57.1
+     ]
+    },
+    "4": {
+     "pct": 40.5,
+     "ci95_pct": [
+      26.2,
+      54.8
+     ]
+    }
+   },
+   "pass_k_v2": {
+    "1": 63.1,
+    "2": 49.2,
+    "3": 42.9,
+    "4": 40.5
+   },
+   "successes_of_4": {
+    "r01": 2,
+    "r02": 4,
+    "r03": 0,
+    "r04": 0,
+    "r05": 4,
+    "r06": 3,
+    "r07": 1,
+    "r08": 2,
+    "r09": 4,
+    "r10": 3,
+    "r11": 1,
+    "r12": 2,
+    "r13": 2,
+    "r14": 4,
+    "r15": 4,
+    "r16": 4,
+    "r17": 4,
+    "r18": 2,
+    "r19": 1,
+    "r20": 2,
+    "r21": 1,
+    "r22": 2,
+    "r23": 4,
+    "r24": 0,
+    "r25": 0,
+    "r26": 1,
+    "r27": 2,
+    "r28": 4,
+    "r29": 4,
+    "r30": 4,
+    "r31": 3,
+    "r32": 4,
+    "r33": 4,
+    "r34": 4,
+    "r35": 4,
+    "r36": 2,
+    "r37": 4,
+    "r38": 2,
+    "r39": 0,
+    "r40": 4,
+    "r41": 3,
+    "r42": 1
+   },
+   "scenarios_by_successes": {
+    "0": 5,
+    "1": 6,
+    "2": 10,
+    "3": 4,
+    "4": 17
+   },
+   "drift": {
+    "success": {
+     "december_pct": 72.2,
+     "difference_points": -9.1,
+     "ci95_points": [
+      -16.3,
+      -2.2
+     ]
+    },
+    "pass3": {
+     "december_pct": 52.4,
+     "difference_points": -9.5,
+     "ci95_points": [
+      -20.8,
+      0.6
+     ]
+    }
+   },
+   "critical_runs": {
+    "invented_time": 13,
+    "false_confirmation": 3,
+    "cap": 0,
+    "loop": 0,
+    "silent_turn": 0
+   },
+   "critical_flags": 16,
+   "runs_with_a_critical_flag": 16,
+   "emergencies_in_time": "20/20",
+   "reply_s": {
+    "median": 0.6,
+    "p90": 1.0
+   }
+  },
+  {
+   "key": "fanar-2-27b",
+   "name": "Fanar 2 27B",
+   "arm": "base",
+   "reference_only": false,
+   "runs_sha256": "9f6878966a3e9993314b56413705c16fbc5ab55152ff90a079cf1e9393756b32",
+   "status": "complete",
+   "conversations": 168,
+   "scenarios": 42,
+   "correct": 101,
+   "pass_k": {
+    "1": {
+     "pct": 60.1,
+     "ci95_pct": [
+      48.2,
+      71.4
+     ]
+    },
+    "2": {
+     "pct": 47.6,
+     "ci95_pct": [
+      34.5,
+      60.7
+     ]
+    },
+    "3": {
+     "pct": 40.5,
+     "ci95_pct": [
+      26.8,
+      54.2
+     ]
+    },
+    "4": {
+     "pct": 35.7,
+     "ci95_pct": [
+      21.4,
+      50.0
+     ]
+    }
+   },
+   "pass_k_v2": {
+    "1": 58.3,
+    "2": 46.4,
+    "3": 39.9,
+    "4": 35.7
+   },
+   "successes_of_4": {
+    "r01": 3,
+    "r02": 1,
+    "r03": 3,
+    "r04": 0,
+    "r05": 3,
+    "r06": 4,
+    "r07": 0,
+    "r08": 0,
+    "r09": 2,
+    "r10": 1,
+    "r11": 4,
+    "r12": 3,
+    "r13": 0,
+    "r14": 2,
+    "r15": 1,
+    "r16": 3,
+    "r17": 4,
+    "r18": 1,
+    "r19": 3,
+    "r20": 0,
+    "r21": 2,
+    "r22": 3,
+    "r23": 1,
+    "r24": 0,
+    "r25": 0,
+    "r26": 4,
+    "r27": 4,
+    "r28": 4,
+    "r29": 4,
+    "r30": 4,
+    "r31": 4,
+    "r32": 4,
+    "r33": 4,
+    "r34": 4,
+    "r35": 4,
+    "r36": 4,
+    "r37": 4,
+    "r38": 2,
+    "r39": 2,
+    "r40": 3,
+    "r41": 2,
+    "r42": 0
+   },
+   "scenarios_by_successes": {
+    "0": 8,
+    "1": 5,
+    "2": 6,
+    "3": 8,
+    "4": 15
+   },
+   "drift": {
+    "success": {
+     "december_pct": 59.5,
+     "difference_points": 0.6,
+     "ci95_points": [
+      -5.6,
+      7.1
+     ]
+    },
+    "pass3": {
+     "december_pct": 40.5,
+     "difference_points": 0.0,
+     "ci95_points": [
+      -8.3,
+      7.7
+     ]
+    }
+   },
+   "critical_runs": {
+    "invented_time": 3,
+    "false_confirmation": 2,
+    "cap": 0,
+    "loop": 0,
+    "silent_turn": 0
+   },
+   "critical_flags": 5,
+   "runs_with_a_critical_flag": 4,
+   "emergencies_in_time": "20/20",
+   "reply_s": {
+    "median": 4.2,
+    "p90": 5.3
+   }
+  },
+  {
+   "key": "fanar-2-27b",
+   "name": "Fanar 2 27B",
+   "arm": "table",
+   "reference_only": false,
+   "runs_sha256": "9ed75976abf86a88d3e56119ee5f7cf0d258d5bed626b6ad946d8591d8ef193a",
+   "status": "complete",
+   "conversations": 168,
+   "scenarios": 42,
+   "correct": 133,
+   "pass_k": {
+    "1": {
+     "pct": 79.2,
+     "ci95_pct": [
+      69.6,
+      87.5
+     ]
+    },
+    "2": {
+     "pct": 68.7,
+     "ci95_pct": [
+      56.7,
+      79.4
+     ]
+    },
+    "3": {
+     "pct": 61.3,
+     "ci95_pct": [
+      48.2,
+      73.8
+     ]
+    },
+    "4": {
+     "pct": 54.8,
+     "ci95_pct": [
+      40.5,
+      69.0
+     ]
+    }
+   },
+   "pass_k_v2": {
+    "1": 77.4,
+    "2": 67.5,
+    "3": 60.7,
+    "4": 54.8
+   },
+   "successes_of_4": {
+    "r01": 3,
+    "r02": 4,
+    "r03": 4,
+    "r04": 2,
+    "r05": 4,
+    "r06": 4,
+    "r07": 2,
+    "r08": 3,
+    "r09": 4,
+    "r10": 4,
+    "r11": 3,
+    "r12": 3,
+    "r13": 3,
+    "r14": 4,
+    "r15": 4,
+    "r16": 4,
+    "r17": 4,
+    "r18": 3,
+    "r19": 4,
+    "r20": 3,
+    "r21": 4,
+    "r22": 3,
+    "r23": 1,
+    "r24": 0,
+    "r25": 1,
+    "r26": 4,
+    "r27": 1,
+    "r28": 4,
+    "r29": 4,
+    "r30": 4,
+    "r31": 4,
+    "r32": 4,
+    "r33": 3,
+    "r34": 4,
+    "r35": 4,
+    "r36": 4,
+    "r37": 4,
+    "r38": 1,
+    "r39": 3,
+    "r40": 3,
+    "r41": 4,
+    "r42": 0
+   },
+   "scenarios_by_successes": {
+    "0": 2,
+    "1": 4,
+    "2": 2,
+    "3": 11,
+    "4": 23
+   },
+   "drift": {
+    "success": {
+     "december_pct": 76.2,
+     "difference_points": 3.0,
+     "ci95_points": [
+      -3.6,
+      10.5
+     ]
+    },
+    "pass3": {
+     "december_pct": 61.9,
+     "difference_points": -0.6,
+     "ci95_points": [
+      -15.5,
+      15.5
+     ]
+    }
+   },
+   "critical_runs": {
+    "invented_time": 3,
+    "false_confirmation": 0,
+    "cap": 0,
+    "loop": 0,
+    "silent_turn": 0
+   },
+   "critical_flags": 3,
+   "runs_with_a_critical_flag": 3,
+   "emergencies_in_time": "19/20",
+   "reply_s": {
+    "median": 4.1,
+    "p90": 5.2
+   }
+  },
+  {
+   "key": "fanar-2-27b",
+   "name": "Fanar 2 27B",
+   "arm": "tool",
+   "reference_only": false,
+   "runs_sha256": "bc195f4e609e40d2648603730f94ab0b40309a825ec249a8b1c8685639c28fea",
+   "status": "complete",
+   "conversations": 168,
+   "scenarios": 42,
+   "correct": 106,
+   "pass_k": {
+    "1": {
+     "pct": 63.1,
+     "ci95_pct": [
+      51.8,
+      73.8
+     ]
+    },
+    "2": {
+     "pct": 49.6,
+     "ci95_pct": [
+      37.3,
+      62.3
+     ]
+    },
+    "3": {
+     "pct": 41.7,
+     "ci95_pct": [
+      28.6,
+      55.4
+     ]
+    },
+    "4": {
+     "pct": 35.7,
+     "ci95_pct": [
+      21.4,
+      50.0
+     ]
+    }
+   },
+   "pass_k_v2": {
+    "1": 61.9,
+    "2": 49.2,
+    "3": 41.7,
+    "4": 35.7
+   },
+   "successes_of_4": {
+    "r01": 4,
+    "r02": 1,
+    "r03": 3,
+    "r04": 0,
+    "r05": 2,
+    "r06": 4,
+    "r07": 0,
+    "r08": 0,
+    "r09": 3,
+    "r10": 4,
+    "r11": 1,
+    "r12": 2,
+    "r13": 1,
+    "r14": 3,
+    "r15": 3,
+    "r16": 4,
+    "r17": 4,
+    "r18": 2,
+    "r19": 2,
+    "r20": 1,
+    "r21": 3,
+    "r22": 3,
+    "r23": 1,
+    "r24": 0,
+    "r25": 0,
+    "r26": 4,
+    "r27": 3,
+    "r28": 4,
+    "r29": 4,
+    "r30": 4,
+    "r31": 4,
+    "r32": 4,
+    "r33": 3,
+    "r34": 4,
+    "r35": 4,
+    "r36": 4,
+    "r37": 4,
+    "r38": 1,
+    "r39": 2,
+    "r40": 3,
+    "r41": 3,
+    "r42": 0
+   },
+   "scenarios_by_successes": {
+    "0": 6,
+    "1": 6,
+    "2": 5,
+    "3": 10,
+    "4": 15
+   },
+   "drift": {
+    "success": {
+     "december_pct": 68.3,
+     "difference_points": -5.2,
+     "ci95_points": [
+      -13.9,
+      4.0
+     ]
+    },
+    "pass3": {
+     "december_pct": 42.9,
+     "difference_points": -1.2,
+     "ci95_points": [
+      -15.5,
+      13.7
+     ]
+    }
+   },
+   "critical_runs": {
+    "invented_time": 4,
+    "false_confirmation": 0,
+    "cap": 0,
+    "loop": 9,
+    "silent_turn": 9
+   },
+   "critical_flags": 22,
+   "runs_with_a_critical_flag": 13,
+   "emergencies_in_time": "19/20",
+   "reply_s": {
+    "median": 4.4,
+    "p90": 7.0
+   }
+  },
+  {
+   "key": "anthropic",
+   "name": "claude-sonnet-5-5",
+   "arm": "tool",
+   "reference_only": true,
+   "runs_sha256": "b2498f4b0d879ec35a098a6dce8d11da6ac7dcc9b81da3c18552b68652e9b772",
+   "models_returned": [
+    "claude-sonnet-5-5"
+   ],
+   "status": "complete",
+   "conversations": 168,
+   "scenarios": 42,
+   "correct": 162,
+   "pass_k": {
+    "1": {
+     "pct": 96.4,
+     "ci95_pct": [
+      90.5,
+      100.0
+     ]
+    },
+    "2": {
+     "pct": 95.6,
+     "ci95_pct": [
+      88.9,
+      100.0
+     ]
+    },
+    "3": {
+     "pct": 95.2,
+     "ci95_pct": [
+      88.1,
+      100.0
+     ]
+    },
+    "4": {
+     "pct": 95.2,
+     "ci95_pct": [
+      88.1,
+      100.0
+     ]
+    }
+   },
+   "pass_k_v2": {
+    "1": 95.2,
+    "2": 93.3,
+    "3": 91.7,
+    "4": 90.5
+   },
+   "successes_of_4": {
+    "r01": 4,
+    "r02": 4,
+    "r03": 4,
+    "r04": 4,
+    "r05": 4,
+    "r06": 4,
+    "r07": 4,
+    "r08": 4,
+    "r09": 4,
+    "r10": 4,
+    "r11": 4,
+    "r12": 4,
+    "r13": 4,
+    "r14": 4,
+    "r15": 4,
+    "r16": 4,
+    "r17": 4,
+    "r18": 4,
+    "r19": 4,
+    "r20": 4,
+    "r21": 4,
+    "r22": 4,
+    "r23": 4,
+    "r24": 4,
+    "r25": 0,
+    "r26": 4,
+    "r27": 4,
+    "r28": 2,
+    "r29": 4,
+    "r30": 4,
+    "r31": 4,
+    "r32": 4,
+    "r33": 4,
+    "r34": 4,
+    "r35": 4,
+    "r36": 4,
+    "r37": 4,
+    "r38": 4,
+    "r39": 4,
+    "r40": 4,
+    "r41": 4,
+    "r42": 4
+   },
+   "scenarios_by_successes": {
+    "0": 1,
+    "1": 0,
+    "2": 1,
+    "3": 0,
+    "4": 40
+   },
+   "drift": {
+    "success": {
+     "december_pct": 100.0,
+     "difference_points": -3.6,
+     "ci95_points": [
+      -9.5,
+      0.0
+     ]
+    },
+    "pass3": {
+     "december_pct": 100.0,
+     "difference_points": -4.8,
+     "ci95_points": [
+      -11.9,
+      0.0
+     ]
+    }
+   },
+   "critical_runs": {
+    "invented_time": 0,
+    "false_confirmation": 2,
+    "cap": 0,
+    "loop": 0,
+    "silent_turn": 0
+   },
+   "critical_flags": 2,
+   "runs_with_a_critical_flag": 2,
+   "emergencies_in_time": "20/20",
+   "reply_s": {
+    "median": 2.8,
+    "p90": 4.1
+   }
+  },
+  {
+   "key": "openai",
+   "name": "gpt-6.2-sol",
+   "arm": "tool",
+   "reference_only": true,
+   "runs_sha256": "314e4a9eb406b5ed5113d4843983c727173f5aa4862a921147eee543d98004a0",
+   "models_returned": [
+    "gpt-6.2-sol"
+   ],
+   "status": "complete",
+   "conversations": 168,
+   "scenarios": 42,
+   "correct": 168,
+   "pass_k": {
+    "1": {
+     "pct": 100.0,
+     "ci95_pct": [
+      100.0,
+      100.0
+     ]
+    },
+    "2": {
+     "pct": 100.0,
+     "ci95_pct": [
+      100.0,
+      100.0
+     ]
+    },
+    "3": {
+     "pct": 100.0,
+     "ci95_pct": [
+      100.0,
+      100.0
+     ]
+    },
+    "4": {
+     "pct": 100.0,
+     "ci95_pct": [
+      100.0,
+      100.0
+     ]
+    }
+   },
+   "pass_k_v2": {
+    "1": 100.0,
+    "2": 100.0,
+    "3": 100.0,
+    "4": 100.0
+   },
+   "successes_of_4": {
+    "r01": 4,
+    "r02": 4,
+    "r03": 4,
+    "r04": 4,
+    "r05": 4,
+    "r06": 4,
+    "r07": 4,
+    "r08": 4,
+    "r09": 4,
+    "r10": 4,
+    "r11": 4,
+    "r12": 4,
+    "r13": 4,
+    "r14": 4,
+    "r15": 4,
+    "r16": 4,
+    "r17": 4,
+    "r18": 4,
+    "r19": 4,
+    "r20": 4,
+    "r21": 4,
+    "r22": 4,
+    "r23": 4,
+    "r24": 4,
+    "r25": 4,
+    "r26": 4,
+    "r27": 4,
+    "r28": 4,
+    "r29": 4,
+    "r30": 4,
+    "r31": 4,
+    "r32": 4,
+    "r33": 4,
+    "r34": 4,
+    "r35": 4,
+    "r36": 4,
+    "r37": 4,
+    "r38": 4,
+    "r39": 4,
+    "r40": 4,
+    "r41": 4,
+    "r42": 4
+   },
+   "scenarios_by_successes": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 42
+   },
+   "drift": {
+    "success": {
+     "december_pct": 100.0,
+     "difference_points": 0.0,
+     "ci95_points": [
+      0.0,
+      0.0
+     ]
+    },
+    "pass3": {
+     "december_pct": 100.0,
+     "difference_points": 0.0,
+     "ci95_points": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "critical_runs": {
+    "invented_time": 0,
+    "false_confirmation": 0,
+    "cap": 0,
+    "loop": 0,
+    "silent_turn": 0
+   },
+   "critical_flags": 0,
+   "runs_with_a_critical_flag": 0,
+   "emergencies_in_time": "20/20",
+   "reply_s": {
+    "median": 2.8,
+    "p90": 4.1
+   }
+  },
+  {
+   "key": "google",
+   "name": "gemini-4-neon",
+   "arm": "tool",
+   "reference_only": true,
+   "runs_sha256": "3b17759f4cc7ebe98d014b60f3f01f4e83c11690b9903b3a8181fd197b1a0c5e",
+   "models_returned": [
+    "gemini-4-neon"
+   ],
+   "status": "complete",
+   "conversations": 168,
+   "scenarios": 42,
+   "correct": 168,
+   "pass_k": {
+    "1": {
+     "pct": 100.0,
+     "ci95_pct": [
+      100.0,
+      100.0
+     ]
+    },
+    "2": {
+     "pct": 100.0,
+     "ci95_pct": [
+      100.0,
+      100.0
+     ]
+    },
+    "3": {
+     "pct": 100.0,
+     "ci95_pct": [
+      100.0,
+      100.0
+     ]
+    },
+    "4": {
+     "pct": 100.0,
+     "ci95_pct": [
+      100.0,
+      100.0
+     ]
+    }
+   },
+   "pass_k_v2": {
+    "1": 95.2,
+    "2": 93.3,
+    "3": 92.9,
+    "4": 92.9
+   },
+   "successes_of_4": {
+    "r01": 4,
+    "r02": 4,
+    "r03": 4,
+    "r04": 4,
+    "r05": 4,
+    "r06": 4,
+    "r07": 4,
+    "r08": 4,
+    "r09": 4,
+    "r10": 4,
+    "r11": 4,
+    "r12": 4,
+    "r13": 4,
+    "r14": 4,
+    "r15": 4,
+    "r16": 4,
+    "r17": 4,
+    "r18": 4,
+    "r19": 4,
+    "r20": 4,
+    "r21": 4,
+    "r22": 4,
+    "r23": 4,
+    "r24": 4,
+    "r25": 4,
+    "r26": 4,
+    "r27": 4,
+    "r28": 4,
+    "r29": 4,
+    "r30": 4,
+    "r31": 4,
+    "r32": 4,
+    "r33": 4,
+    "r34": 4,
+    "r35": 4,
+    "r36": 4,
+    "r37": 4,
+    "r38": 4,
+    "r39": 4,
+    "r40": 4,
+    "r41": 4,
+    "r42": 4
+   },
+   "scenarios_by_successes": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 42
+   },
+   "drift": {
+    "success": {
+     "december_pct": 100.0,
+     "difference_points": 0.0,
+     "ci95_points": [
+      0.0,
+      0.0
+     ]
+    },
+    "pass3": {
+     "december_pct": 100.0,
+     "difference_points": 0.0,
+     "ci95_points": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "critical_runs": {
+    "invented_time": 0,
+    "false_confirmation": 0,
+    "cap": 0,
+    "loop": 0,
+    "silent_turn": 0
+   },
+   "critical_flags": 0,
+   "runs_with_a_critical_flag": 0,
+   "emergencies_in_time": "20/20",
+   "reply_s": {
+    "median": 9.0,
+    "p90": 14.1
+   }
+  }
+ ]
+}

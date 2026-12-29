@@ -1,0 +1,46 @@
+{
+  "headline": "كم مرة ينجح النموذج حين تتكرّر المحادثة نفسها؟",
+  "names_ok": [
+    "Jais",
+    "Fanar"
+  ],
+  "context": {
+    "text": "الحدّ الأدنى للموثوقية · أرقام فقط · {n} محادثة في عيادة الرياض",
+    "values": {
+      "n": {
+        "path": "part2.open_conversations"
+      }
+    }
+  },
+  "groups": {
+    "path": "part2.scorecard",
+    "id": "id",
+    "names": {
+      "jais3-7b-base": "Jais 3 7B · بلا مساعدة",
+      "jais3-7b-table": "Jais 3 7B · تقويم",
+      "jais3-7b-tool": "Jais 3 7B · أداة",
+      "fanar-2-27b-base": "Fanar 2 27B · بلا مساعدة",
+      "fanar-2-27b-table": "Fanar 2 27B · تقويم",
+      "fanar-2-27b-tool": "Fanar 2 27B · أداة"
+    }
+  },
+  "series": [
+    {
+      "field": "once",
+      "label": "نجاح في محادثة واحدة",
+      "colour": "nile"
+    },
+    {
+      "field": "four",
+      "label": "نجاح في المرات الأربع كلّها",
+      "colour": "red"
+    }
+  ],
+  "value": "pct",
+  "interval": "ci95_pct",
+  "rank_by": "four",
+  "caveat": {
+    "text": "حالات عامة وعيادة واحدة: الأرقام لا تنتقل إلى عمل آخر",
+    "values": {}
+  }
+}

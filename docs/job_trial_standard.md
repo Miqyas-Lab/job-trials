@@ -1,6 +1,6 @@
-# The Miqyas Job Trial Standard, v1.3
+# The Miqyas Job Trial Standard, v1.4
 
-**Status:** v1 adopted 26 October 2026; v1.1 adopted 28 October 2026 (private held-out test set, Quick Trials); v1.2 adopted 29 October 2026 (fair shot); v1.3 adopted 3 December 2026 (closed-frontier reference line, commercial hardware tiers A and B, cross-provider rubric grading with a calibration gate, job selection weights). Licence: CC BY 4.0. Anyone may run a Job Trial under this standard and say so, provided the trial meets every requirement below and the report says which version of the standard it follows.
+**Status:** v1 adopted 26 October 2026; v1.1 adopted 28 October 2026 (private held-out test set, Quick Trials); v1.2 adopted 29 October 2026 (fair shot); v1.3 adopted 3 December 2026 (closed-frontier reference line, commercial hardware tiers A and B, cross-provider rubric grading with a calibration gate, job selection weights); v1.4 adopted 29 December 2026 (results from more than one machine). Licence: CC BY 4.0. Anyone may run a Job Trial under this standard and say so, provided the trial meets every requirement below and the report says which version of the standard it follows.
 **Maintainer:** Miqyas Lab (مقياس). Changes to the standard are versioned; a trial is judged against the version named in its protocol.
 **Reference implementation:** Job Trial #1, `findings/frontdesk-v2/`, protocol `docs/frontdesk_protocol_v2.md`.
 
@@ -102,7 +102,7 @@ Open weights, Arabic capability claimed by the publisher, runs in llama.cpp at t
 Each edition ships a reproduction kit: ten test episodes, one command, and a result file format. A reproducer who returns a result is named on the edition page in the same type as the author, with their numbers published as received.
 
 ## 6. Versioning of this standard
-v1, 26 October 2026. v1.1, 28 October 2026: private held-out test set (R3) and Quick Trials (numbers only). v1.2, 29 October 2026: fair shot (common setup, all declared setups reported, adapter calibration, lab rerun). v1.3, 3 December 2026: the amendment below, for trials registered on or after that date. Proposed changes are issues in the repository; accepted changes produce v1.1, v2, and so on. An edition names the version it follows in its measurement strip.
+v1, 26 October 2026. v1.1, 28 October 2026: private held-out test set (R3) and Quick Trials (numbers only). v1.2, 29 October 2026: fair shot (common setup, all declared setups reported, adapter calibration, lab rerun). v1.3, 3 December 2026: the amendment below, for trials registered on or after that date. v1.4, 29 December 2026: results from more than one machine, the second amendment below. Proposed changes are issues in the repository; accepted changes produce v1.1, v2, and so on. An edition names the version it follows in its measurement strip.
 
 ## Amendment v1.3 (2026-12-03) — Enterprise Reference Lines, Modern Hardware Ladder & Cross-Provider Grading
 
@@ -134,3 +134,22 @@ Candidate jobs are prioritized strictly by weighted market value rather than sim
 3. Deterministic Verifiability via Code / Job Compiler (1.5×)
 4. Dialect & Bilingual AR/EN Friction (1.0×)
 5. Non-Lab Enterprise Consortium Sponsorability (1.0×)
+
+## Amendment v1.4 (29 December 2026) — Results from More Than One Machine
+
+This amendment updates Job Trial Standard v1.3 for all trials registered on or after 29 December 2026. Earlier published trials remain governed by their registered standard version. The rf-01 study applied the rule before this text was published, as its registration says.
+
+### 1. When it applies
+- It applies when a trial reports the same model on more than one machine, processor or precision stack.
+- It does not require a trial to run on more than one machine.
+
+### 2. What the trial reports
+For each pair of machines or stacks, on the same scenarios or items, with the number of pairs compared:
+- **Identical-output rate:** the share of pairs whose text is the same character for character, or whose tool calls are the same, with the same arguments in the same order. The report says which of the two it counted.
+- **Task-outcome agreement rate:** the share of pairs that both succeed or both fail. Where the measure has no pass or fail (an error rate, for example), it is reported as not applicable.
+
+The two rates are always reported together: outputs that differ can still reach the same outcome, so neither rate stands in for the other.
+
+### 3. What is named beside the rates
+- For each machine: the hardware (processor or GPU model, and memory), the precision or quantisation, the operating system, and the runtime with its version. A detail that was not recorded is reported as not recorded.
+- Whether decoding was deterministic or sampled and, if sampled, whether the seeds were the same.

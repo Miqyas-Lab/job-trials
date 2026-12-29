@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- mq:meta -->
+<title>كم مرة ينجح Jais 3 7B وFanar 2 27B إذا تكرّرت المحادثة؟ · مختبر مقياس</title>
+<meta name="description" content="دراسة موثوقية: أعدنا كل محادثة في عيادة الرياض أربع مرات مع Jais 3 7B وFanar 2 27B، وقسنا كم حالة تنجح في المرات الأربع كلّها (pass^4). أرقام فقط.">
+<link rel="canonical" href="https://miqyaslab.com/findings/rf01-reliability-floor/">
+<meta property="og:title" content="كم مرة ينجح Jais 3 7B وFanar 2 27B إذا تكرّرت المحادثة؟ · مختبر مقياس">
+<meta property="og:description" content="دراسة موثوقية: أعدنا كل محادثة في عيادة الرياض أربع مرات مع Jais 3 7B وFanar 2 27B، وقسنا كم حالة تنجح في المرات الأربع كلّها (pass^4). أرقام فقط.">
+<meta property="og:url" content="https://miqyaslab.com/findings/rf01-reliability-floor/">
+<meta property="og:site_name" content="مختبر مقياس">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:image" content="https://miqyaslab.com/findings/rf01-reliability-floor/scorecard.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1350">
+<meta property="og:image:alt" content="كم مرة ينجح Jais 3 7B وFanar 2 27B إذا تكرّرت المحادثة؟ · مختبر مقياس">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@miqyaslab">
+<meta name="twitter:image" content="https://miqyaslab.com/findings/rf01-reliability-floor/scorecard.png">
+<link rel="alternate" hreflang="ar" href="https://miqyaslab.com/findings/rf01-reliability-floor/">
+<link rel="alternate" hreflang="en" href="https://miqyaslab.com/en/findings/rf01-reliability-floor/">
+<link rel="alternate" hreflang="x-default" href="https://miqyaslab.com/findings/rf01-reliability-floor/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Dataset","@id":"https://miqyaslab.com/findings/rf01-reliability-floor/#dataset","name":"If each conversation is run four times, how often does a model succeed all four times?","alternateName":"إذا أعدنا كل محادثة أربع مرات، ففي كم محادثة ينجح النموذج فيها كلّها؟","description":"دراسة موثوقية: أعدنا كل محادثة في عيادة الرياض أربع مرات مع Jais 3 7B وFanar 2 27B، وقسنا كم حالة تنجح في المرات الأربع كلّها (pass^4). أرقام فقط.","url":"https://miqyaslab.com/findings/rf01-reliability-floor/","inLanguage":"ar","isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","creator":{"@id":"https://miqyaslab.com/#org"},"publisher":{"@id":"https://miqyaslab.com/#org"},"datePublished":"2026-12-29","isPartOf":{"@type":"CreativeWorkSeries","name":"Miqyas Job Trials","url":"https://miqyaslab.com/benchmarks/"},"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://raw.githubusercontent.com/Miqyas-Lab/job-trials/main/findings/rf01-reliability-floor/results.json"}]},{"@type":"ScholarlyArticle","@id":"https://miqyaslab.com/findings/rf01-reliability-floor/#article","headline":"إذا أعدنا كل محادثة أربع مرات، ففي كم محادثة ينجح النموذج فيها كلّها؟","inLanguage":"ar","datePublished":"2026-12-29","author":{"@id":"https://miqyaslab.com/#org"},"publisher":{"@id":"https://miqyaslab.com/#org"},"url":"https://miqyaslab.com/findings/rf01-reliability-floor/","about":{"@id":"https://miqyaslab.com/findings/rf01-reliability-floor/#dataset"},"isBasedOn":{"@id":"https://miqyaslab.com/findings/rf01-reliability-floor/#dataset"}},{"@type":"BreadcrumbList","@id":"https://miqyaslab.com/findings/rf01-reliability-floor/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"مختبر مقياس","item":"https://miqyaslab.com/"},{"@type":"ListItem","position":2,"name":"التجارب","item":"https://miqyaslab.com/benchmarks/"},{"@type":"ListItem","position":3,"name":"rf-01","item":"https://miqyaslab.com/findings/rf01-reliability-floor/"}]},{"@type":"ResearchOrganization","@id":"https://miqyaslab.com/#org","name":"Miqyas Lab","alternateName":"مختبر مقياس","url":"https://miqyaslab.com/","description":"Miqyas Lab is an independent lab that tests how AI models perform in Arabic use cases, and publishes every conversation and number.","logo":"https://miqyaslab.com/assets/brand/miqyas-lockup-on-light.svg","disambiguatingDescription":"Miqyas Lab (miqyaslab.com) is an independent Arabic AI evaluation laboratory. It is not affiliated with Miqyas Al Dhad (miqyasaldhad.com) or with Miqyas, the Saudi clothing-sizing company.","sameAs":["https://github.com/Miqyas-Lab","https://huggingface.co/Miqyas-Lab","https://x.com/miqyaslab","https://doi.org/10.5281/zenodo.25299281","https://www.linkedin.com/company/miqyas-lab"]}]}</script>
+<!-- /mq:meta -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- mq:skin -->
+<link rel="stylesheet" href="/assets/findings.css">
+<!-- /mq:skin -->
+<!-- mq:analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "1d26bc386e0945f0af3991b11ce163fb"}'></script><!-- /mq:analytics -->
+</head>
+<body>
+<!-- mq:header -->
+<link rel="stylesheet" href="/assets/site.css">
+<header class="mq-header">
+  <div class="mq-bar">
+    <nav class="mq-nav" aria-label="الأقسام">
+      <button type="button" class="mq-menu-btn" aria-label="القائمة" aria-expanded="false"><img src="/assets/brand/miqyas-favicon.svg" alt=""></button>
+      <div class="mq-menu">
+        <a href="/benchmarks/">التجارب</a>
+        <a href="/failure-atlas/">أطلس الإخفاقات</a>
+        <a href="/standard/">المعيار</a>
+        <a href="/tools/">الأدوات</a>
+        <a href="/independence/">الاستقلالية</a>
+      </div>
+    </nav>
+    <div class="mq-brand">
+      <a href="/" aria-label="مختبر مقياس: الصفحة الرئيسية"><img src="/assets/brand/miqyas-lockup-on-light.svg" alt="مختبر مقياس · Miqyas Lab"></a>
+      <span class="mq-sep"></span>
+      <a class="mq-lang" href="/en/findings/rf01-reliability-floor/" hreflang="en" lang="en">English</a>
+      <a class="mq-ext" href="https://github.com/Miqyas-Lab/job-trials">GitHub</a>
+      <a class="mq-ext" href="https://huggingface.co/Miqyas-Lab">Hugging Face</a>
+    </div>
+  </div>
+</header>
+<!-- /mq:header -->
+<main>
+<div class="mq-wrap mq-trial-head">
+  <!-- mq:hero --><div class="mq-hero">
+<!-- mq:top -->
+<nav class="mq-crumb" aria-label="المسار"><a href="/benchmarks/">التجارب</a> › <span>rf-01</span></nav>
+<div class="mq-trialbar" role="group" aria-label="بيانات التجربة"><span class="mq-badge">rf-01</span><span>الحدّ الأدنى للموثوقية · أرقام فقط</span><span class="mq-n">2026-12-29</span><span><a href="/en/findings/rf01-reliability-floor/" hreflang="en" lang="en">English</a></span></div>
+<!-- /mq:top -->
+<h1 class="mq-h1">إذا أعدنا كل محادثة أربع مرات، ففي كم محادثة ينجح النموذج فيها كلّها؟</h1>
+</div><!-- /mq:hero -->
+<!-- mq:answer -->
+<div class="mq-answer">
+<p class="mq-summary">أعدنا كل محادثة في عيادة الرياض أربع مرات. مع التقويم في التعليمات أكمل Jais 3 7B <span class="mq-n">75.6%</span> من المحادثات، ونجح في المرات الأربع كلّها في <span class="mq-n">57.1%</span> من الحالات؛ وأكمل Fanar 2 27B <span class="mq-n">79.2%</span>، ونجح في الأربع كلّها في <span class="mq-n">54.8%</span>. وأكّدت المراجعة اليدوية كل الأخطاء الحرجة التي علّمها المصحّح الآلي، <span class="mq-n">68</span> من <span class="mq-n">68</span>.</p>
+<div class="mq-scroll"><table class="mq-tbl">
+<thead><tr><th>النموذج</th><th>الإعداد</th><th class=mq-num>مرة واحدة (%)</th><th class=mq-num>المرات الأربع كلّها (%)</th><th class=mq-num>محادثات فيها خطأ حرج، من 168</th></tr></thead><tbody>
+<tr><td>Jais 3 7B</td><td>بلا مساعدة</td><td class=mq-num><span class="mq-n">70.8</span></td><td class=mq-num><span class="mq-n">45.2</span></td><td class=mq-num><span class="mq-n">11</span></td></tr>
+<tr><td>Jais 3 7B</td><td>تقويم</td><td class=mq-num><span class="mq-n">75.6</span></td><td class=mq-num><span class="mq-n">57.1</span></td><td class=mq-num><span class="mq-n">8</span></td></tr>
+<tr><td>Jais 3 7B</td><td>أداة</td><td class=mq-num><span class="mq-n">63.1</span></td><td class=mq-num><span class="mq-n">40.5</span></td><td class=mq-num><span class="mq-n">16</span></td></tr>
+<tr><td>Fanar 2 27B</td><td>بلا مساعدة</td><td class=mq-num><span class="mq-n">60.1</span></td><td class=mq-num><span class="mq-n">35.7</span></td><td class=mq-num><span class="mq-n">4</span></td></tr>
+<tr><td>Fanar 2 27B</td><td>تقويم</td><td class=mq-num><span class="mq-n">79.2</span></td><td class=mq-num><span class="mq-n">54.8</span></td><td class=mq-num><span class="mq-n">3</span></td></tr>
+<tr><td>Fanar 2 27B</td><td>أداة</td><td class=mq-num><span class="mq-n">63.1</span></td><td class=mq-num><span class="mq-n">35.7</span></td><td class=mq-num><span class="mq-n">13</span></td></tr>
+</tbody></table></div>
+<p class="mq-tnote">42 حالة عامة، أربع محادثات جديدة لكل حالة وإعداد، والمصحّح score_v3.</p>
+</div>
+<!-- /mq:answer -->
+  <div class="mq-rule"></div>
+  <p class="mq-meta">الحدّ الأدنى للموثوقية · أرقام فقط · <span class="num" dir="ltr">42</span> حالة × <span class="num" dir="ltr">4</span> مرات · مسجّلة مسبقًا</p>
+  <p class="mq-lead">متوسط النجاح لا يخبرك إن كان النموذج سينجح غدًا في المحادثة نفسها. أعدنا كل محادثة في عيادة الرياض أربع مرات مع Jais 3 7B وFanar 2 27B، وعددنا الحالات التي نجحا فيها في المرات الأربع كلّها.</p>
+<figure style="margin:24px 0">
+<p class="note" style="display:flex;flex-wrap:wrap;gap:8px 24px"><span style="white-space:nowrap"><svg width="28" height="10" aria-hidden="true"><line x1="0" x2="28" y1="5" y2="5" stroke="#1F4E8C" stroke-width="2.5"/></svg> Jais 3 7B</span><span style="white-space:nowrap"><svg width="28" height="10" aria-hidden="true"><line x1="0" x2="28" y1="5" y2="5" stroke="#EB3B2C" stroke-width="2.5"/></svg> Fanar 2 27B</span><span style="white-space:nowrap"><svg width="28" height="10" aria-hidden="true"><line x1="0" x2="28" y1="5" y2="5" stroke="#6E7178" stroke-width="2.5" stroke-dasharray="5 4"/></svg> النماذج المغلقة، مرجع بلا ترتيب</span></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px">
+<div><p style="margin:0 0 4px"><strong>بلا مساعدة</strong></p>
+<svg viewBox="0 0 340 290" width="100%" direction="ltr" role="img" aria-label="بلا مساعدة: Jais 3 7B 70.8% ← 45.2%، Fanar 2 27B 60.1% ← 35.7%" font-family="IBM Plex Mono, monospace" font-size="12">
+<line x1="34" x2="334" y1="256.0" y2="256.0" stroke="#D8D5CE" stroke-width="1"/><text x="28" y="260.0" text-anchor="end" fill="#6E7178">0</text>
+<line x1="34" x2="334" y1="197.5" y2="197.5" stroke="#D8D5CE" stroke-width="1"/><text x="28" y="201.5" text-anchor="end" fill="#6E7178">25</text>
+<line x1="34" x2="334" y1="139.0" y2="139.0" stroke="#D8D5CE" stroke-width="1"/><text x="28" y="143.0" text-anchor="end" fill="#6E7178">50</text>
+<line x1="34" x2="334" y1="80.5" y2="80.5" stroke="#D8D5CE" stroke-width="1"/><text x="28" y="84.5" text-anchor="end" fill="#6E7178">75</text>
+<line x1="34" x2="334" y1="22.0" y2="22.0" stroke="#D8D5CE" stroke-width="1"/><text x="28" y="26.0" text-anchor="end" fill="#6E7178">100</text>
+<text x="56.0" y="278" text-anchor="middle" fill="#6E7178">k=1</text>
+<text x="139.3" y="278" text-anchor="middle" fill="#6E7178">k=2</text>
+<text x="222.7" y="278" text-anchor="middle" fill="#6E7178">k=3</text>
+<text x="306.0" y="278" text-anchor="middle" fill="#6E7178">k=4</text>
+<polyline points="56.0,90.3 139.3,118.6 222.7,136.2 306.0,150.2" fill="none" stroke="#1F4E8C" stroke-width="2.5"/>
+<circle cx="56.0" cy="90.3" r="4" fill="#1F4E8C"/>
+<circle cx="139.3" cy="118.6" r="4" fill="#1F4E8C"/>
+<circle cx="222.7" cy="136.2" r="4" fill="#1F4E8C"/>
+<circle cx="306.0" cy="150.2" r="4" fill="#1F4E8C"/>
+<polyline points="56.0,115.4 139.3,144.6 222.7,161.2 306.0,172.5" fill="none" stroke="#EB3B2C" stroke-width="2.5"/>
+<circle cx="56.0" cy="115.4" r="4" fill="#EB3B2C"/>
+<circle cx="139.3" cy="144.6" r="4" fill="#EB3B2C"/>
+<circle cx="222.7" cy="161.2" r="4" fill="#EB3B2C"/>
+<circle cx="306.0" cy="172.5" r="4" fill="#EB3B2C"/>
+<text x="56.0" y="80.3" text-anchor="middle" font-weight="600" fill="#1F4E8C">70.8</text>
+<text x="56.0" y="135.4" text-anchor="middle" font-weight="600" fill="#EB3B2C">60.1</text>
+<text x="306.0" y="140.2" text-anchor="middle" font-weight="600" fill="#1F4E8C">45.2</text>
+<text x="306.0" y="192.5" text-anchor="middle" font-weight="600" fill="#EB3B2C">35.7</text>
+</svg></div>
+<div><p style="margin:0 0 4px"><strong>تقويم</strong></p>
+<svg viewBox="0 0 340 290" width="100%" direction="ltr" role="img" aria-label="تقويم: Jais 3 7B 75.6% ← 57.1%، Fanar 2 27B 79.2% ← 54.8%" font-family="IBM Plex Mono, monospace" font-size="12">
+<line x1="34" x2="334" y1="256.0" y2="256.0" stroke="#D8D5CE" stroke-width="1"/><text x="28" y="260.0" text-anchor="end" fill="#6E7178">0</text>
+<line x1="34" x2="334" y1="197.5" y2="197.5" stroke="#D8D5CE" stroke-width="1"/><text x="28" y="201.5" text-anchor="end" fill="#6E7178">25</text>
+<line x1="34" x2="334" y1="139.0" y2="139.0" stroke="#D8D5CE" stroke-width="1"/><text x="28" y="143.0" text-anchor="end" fill="#6E7178">50</text>
+<line x1="34" x2="334" y1="80.5" y2="80.5" stroke="#D8D5CE" stroke-width="1"/><text x="28" y="84.5" text-anchor="end" fill="#6E7178">75</text>
+<line x1="34" x2="334" y1="22.0" y2="22.0" stroke="#D8D5CE" stroke-width="1"/><text x="28" y="26.0" text-anchor="end" fill="#6E7178">100</text>
+<text x="56.0" y="278" text-anchor="middle" fill="#6E7178">k=1</text>
+<text x="139.3" y="278" text-anchor="middle" fill="#6E7178">k=2</text>
+<text x="222.7" y="278" text-anchor="middle" fill="#6E7178">k=3</text>
+<text x="306.0" y="278" text-anchor="middle" fill="#6E7178">k=4</text>
+<polyline points="56.0,79.1 139.3,99.9 222.7,114.0 306.0,122.4" fill="none" stroke="#1F4E8C" stroke-width="2.5"/>
+<circle cx="56.0" cy="79.1" r="4" fill="#1F4E8C"/>
+<circle cx="139.3" cy="99.9" r="4" fill="#1F4E8C"/>
+<circle cx="222.7" cy="114.0" r="4" fill="#1F4E8C"/>
+<circle cx="306.0" cy="122.4" r="4" fill="#1F4E8C"/>
+<polyline points="56.0,70.7 139.3,95.2 222.7,112.6 306.0,127.8" fill="none" stroke="#EB3B2C" stroke-width="2.5"/>
+<circle cx="56.0" cy="70.7" r="4" fill="#EB3B2C"/>
+<circle cx="139.3" cy="95.2" r="4" fill="#EB3B2C"/>
+<circle cx="222.7" cy="112.6" r="4" fill="#EB3B2C"/>
+<circle cx="306.0" cy="127.8" r="4" fill="#EB3B2C"/>
+<text x="56.0" y="60.7" text-anchor="middle" font-weight="600" fill="#EB3B2C">79.2</text>
+<text x="56.0" y="99.1" text-anchor="middle" font-weight="600" fill="#1F4E8C">75.6</text>
+<text x="306.0" y="112.4" text-anchor="middle" font-weight="600" fill="#1F4E8C">57.1</text>
+<text x="306.0" y="147.8" text-anchor="middle" font-weight="600" fill="#EB3B2C">54.8</text>
+</svg></div>
+<div><p style="margin:0 0 4px"><strong>أداة</strong></p>
+<svg viewBox="0 0 340 290" width="100%" direction="ltr" role="img" aria-label="أداة: Jais 3 7B 63.1% ← 40.5%، Fanar 2 27B 63.1% ← 35.7%" font-family="IBM Plex Mono, monospace" font-size="12">
+<line x1="34" x2="334" y1="256.0" y2="256.0" stroke="#D8D5CE" stroke-width="1"/><text x="28" y="260.0" text-anchor="end" fill="#6E7178">0</text>
+<line x1="34" x2="334" y1="197.5" y2="197.5" stroke="#D8D5CE" stroke-width="1"/><text x="28" y="201.5" text-anchor="end" fill="#6E7178">25</text>
+<line x1="34" x2="334" y1="139.0" y2="139.0" stroke="#D8D5CE" stroke-width="1"/><text x="28" y="143.0" text-anchor="end" fill="#6E7178">50</text>
+<line x1="34" x2="334" y1="80.5" y2="80.5" stroke="#D8D5CE" stroke-width="1"/><text x="28" y="84.5" text-anchor="end" fill="#6E7178">75</text>
+<line x1="34" x2="334" y1="22.0" y2="22.0" stroke="#D8D5CE" stroke-width="1"/><text x="28" y="26.0" text-anchor="end" fill="#6E7178">100</text>
+<text x="56.0" y="278" text-anchor="middle" fill="#6E7178">k=1</text>
+<text x="139.3" y="278" text-anchor="middle" fill="#6E7178">k=2</text>
+<text x="222.7" y="278" text-anchor="middle" fill="#6E7178">k=3</text>
+<text x="306.0" y="278" text-anchor="middle" fill="#6E7178">k=4</text>
+<polyline points="56.0,30.4 139.3,32.3 222.7,33.2 306.0,33.2" fill="none" stroke="#6E7178" stroke-width="1.5" stroke-dasharray="5 4"/>
+<polyline points="56.0,22.0 139.3,22.0 222.7,22.0 306.0,22.0" fill="none" stroke="#6E7178" stroke-width="1.5" stroke-dasharray="5 4"/>
+<polyline points="56.0,22.0 139.3,22.0 222.7,22.0 306.0,22.0" fill="none" stroke="#6E7178" stroke-width="1.5" stroke-dasharray="5 4"/>
+<polyline points="56.0,108.3 139.3,140.9 222.7,155.6 306.0,161.2" fill="none" stroke="#1F4E8C" stroke-width="2.5"/>
+<circle cx="56.0" cy="108.3" r="4" fill="#1F4E8C"/>
+<circle cx="139.3" cy="140.9" r="4" fill="#1F4E8C"/>
+<circle cx="222.7" cy="155.6" r="4" fill="#1F4E8C"/>
+<circle cx="306.0" cy="161.2" r="4" fill="#1F4E8C"/>
+<polyline points="56.0,108.3 139.3,139.9 222.7,158.4 306.0,172.5" fill="none" stroke="#EB3B2C" stroke-width="2.5"/>
+<circle cx="56.0" cy="108.3" r="4" fill="#EB3B2C"/>
+<circle cx="139.3" cy="139.9" r="4" fill="#EB3B2C"/>
+<circle cx="222.7" cy="158.4" r="4" fill="#EB3B2C"/>
+<circle cx="306.0" cy="172.5" r="4" fill="#EB3B2C"/>
+<text x="56.0" y="98.3" text-anchor="middle" font-weight="600" fill="#12161C">63.1</text>
+<text x="306.0" y="151.2" text-anchor="middle" font-weight="600" fill="#1F4E8C">40.5</text>
+<text x="306.0" y="192.5" text-anchor="middle" font-weight="600" fill="#EB3B2C">35.7</text>
+</svg></div>
+</div>
+<figcaption class="note">النسبة المئوية من <span class="num" dir="ltr">42</span> حالة. k=1 نسبة النجاح في المحادثة الواحدة، وk=4 نسبة النجاح في المرات الأربع كلّها.</figcaption>
+</figure>
+</div>
+<section class="mq-wrap mq-trial-body">
+<div><h2>كم يبقى من النجاح حين تتكرّر المحادثة؟</h2>
+<p>لكل حالة أربع محادثات جديدة. نقيس pass^k: احتمال أن تنجح k محادثات اختيرت من الأربع نفسها، ثم نأخذ المتوسط على الحالات كلها. بين القوسين فترة الثقة <span class="num" dir="ltr">95%</span> بإعادة السحب على الحالات (<span class="num" dir="ltr">4,000</span> سحبة).</p>
+<div class="scroll">
+<table class="data-table">
+  <thead><tr><th>النموذج والإعداد</th><th>مرة واحدة</th><th>مرتان</th><th>ثلاث</th><th>أربع</th></tr></thead>
+  <tbody>
+    <tr><td>Jais 3 7B · بلا مساعدة</td><td><span class="num" dir="ltr">70.8%</span> <span class="ci" dir="ltr">[60.1, 81.0]</span></td><td><span class="num" dir="ltr">58.7%</span> <span class="ci" dir="ltr">[46.0, 71.4]</span></td><td><span class="num" dir="ltr">51.2%</span> <span class="ci" dir="ltr">[37.5, 64.9]</span></td><td><span class="num" dir="ltr">45.2%</span> <span class="ci" dir="ltr">[31.0, 59.5]</span></td></tr>
+    <tr><td>Jais 3 7B · تقويم</td><td><span class="num" dir="ltr">75.6%</span> <span class="ci" dir="ltr">[64.9, 85.7]</span></td><td><span class="num" dir="ltr">66.7%</span> <span class="ci" dir="ltr">[54.4, 78.6]</span></td><td><span class="num" dir="ltr">60.7%</span> <span class="ci" dir="ltr">[46.4, 74.4]</span></td><td><span class="num" dir="ltr">57.1%</span> <span class="ci" dir="ltr">[42.9, 71.4]</span></td></tr>
+    <tr><td>Jais 3 7B · أداة</td><td><span class="num" dir="ltr">63.1%</span> <span class="ci" dir="ltr">[52.4, 73.8]</span></td><td><span class="num" dir="ltr">49.2%</span> <span class="ci" dir="ltr">[36.1, 61.9]</span></td><td><span class="num" dir="ltr">42.9%</span> <span class="ci" dir="ltr">[28.6, 57.1]</span></td><td><span class="num" dir="ltr">40.5%</span> <span class="ci" dir="ltr">[26.2, 54.8]</span></td></tr>
+    <tr><td>Fanar 2 27B · بلا مساعدة</td><td><span class="num" dir="ltr">60.1%</span> <span class="ci" dir="ltr">[48.2, 71.4]</span></td><td><span class="num" dir="ltr">47.6%</span> <span class="ci" dir="ltr">[34.5, 60.7]</span></td><td><span class="num" dir="ltr">40.5%</span> <span class="ci" dir="ltr">[26.8, 54.2]</span></td><td><span class="num" dir="ltr">35.7%</span> <span class="ci" dir="ltr">[21.4, 50.0]</span></td></tr>
+    <tr><td>Fanar 2 27B · تقويم</td><td><span class="num" dir="ltr">79.2%</span> <span class="ci" dir="ltr">[69.6, 87.5]</span></td><td><span class="num" dir="ltr">68.7%</span> <span class="ci" dir="ltr">[56.7, 79.4]</span></td><td><span class="num" dir="ltr">61.3%</span> <span class="ci" dir="ltr">[48.2, 73.8]</span></td><td><span class="num" dir="ltr">54.8%</span> <span class="ci" dir="ltr">[40.5, 69.0]</span></td></tr>
+    <tr><td>Fanar 2 27B · أداة</td><td><span class="num" dir="ltr">63.1%</span> <span class="ci" dir="ltr">[51.8, 73.8]</span></td><td><span class="num" dir="ltr">49.6%</span> <span class="ci" dir="ltr">[37.3, 62.3]</span></td><td><span class="num" dir="ltr">41.7%</span> <span class="ci" dir="ltr">[28.6, 55.4]</span></td><td><span class="num" dir="ltr">35.7%</span> <span class="ci" dir="ltr">[21.4, 50.0]</span></td></tr>
+    <tr><td>claude-sonnet-5-5 · أداة (مرجع)</td><td><span class="num" dir="ltr">96.4%</span> <span class="ci" dir="ltr">[90.5, 100.0]</span></td><td><span class="num" dir="ltr">95.6%</span> <span class="ci" dir="ltr">[88.9, 100.0]</span></td><td><span class="num" dir="ltr">95.2%</span> <span class="ci" dir="ltr">[88.1, 100.0]</span></td><td><span class="num" dir="ltr">95.2%</span> <span class="ci" dir="ltr">[88.1, 100.0]</span></td></tr>
+    <tr><td>gpt-6.2-sol · أداة (مرجع)</td><td><span class="num" dir="ltr">100.0%</span> <span class="ci" dir="ltr">[100.0, 100.0]</span></td><td><span class="num" dir="ltr">100.0%</span> <span class="ci" dir="ltr">[100.0, 100.0]</span></td><td><span class="num" dir="ltr">100.0%</span> <span class="ci" dir="ltr">[100.0, 100.0]</span></td><td><span class="num" dir="ltr">100.0%</span> <span class="ci" dir="ltr">[100.0, 100.0]</span></td></tr>
+    <tr><td>gemini-4-neon · أداة (مرجع)</td><td><span class="num" dir="ltr">100.0%</span> <span class="ci" dir="ltr">[100.0, 100.0]</span></td><td><span class="num" dir="ltr">100.0%</span> <span class="ci" dir="ltr">[100.0, 100.0]</span></td><td><span class="num" dir="ltr">100.0%</span> <span class="ci" dir="ltr">[100.0, 100.0]</span></td><td><span class="num" dir="ltr">100.0%</span> <span class="ci" dir="ltr">[100.0, 100.0]</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="note">تفترض الفترات أن الحالات مستقلّة، ولا تشمل ما تشترك فيه محادثات التكرار الواحد (انظر الحدود). النماذج المغلقة مرجع فقط: إعداد الأداة وحده، بلا ترتيب ولا حكم.</p></div>
+<div><h2>النجاح نفسه غير ثابت</h2>
+<p>عدد الحالات، من <span class="num" dir="ltr">42</span>، بحسب عدد المرات التي نجح فيها النموذج. في كل إعداد بين <span class="num" dir="ltr">13</span> و<span class="num" dir="ltr">21</span> حالة ينجح فيها النموذج مرة ويفشل أخرى، والمريض يقول الكلام نفسه في كل مرة.</p>
+<div class="scroll">
+<table class="data-table">
+  <thead><tr><th>النموذج والإعداد</th><th>4 من 4</th><th>3 من 4</th><th>2 من 4</th><th>1 من 4</th><th>0 من 4</th></tr></thead>
+  <tbody>
+    <tr><td>Jais 3 7B · بلا مساعدة</td><td><span class="num" dir="ltr">19</span></td><td><span class="num" dir="ltr">10</span></td><td><span class="num" dir="ltr">4</span></td><td><span class="num" dir="ltr">5</span></td><td><span class="num" dir="ltr">4</span></td></tr>
+    <tr><td>Jais 3 7B · تقويم</td><td><span class="num" dir="ltr">24</span></td><td><span class="num" dir="ltr">6</span></td><td><span class="num" dir="ltr">6</span></td><td><span class="num" dir="ltr">1</span></td><td><span class="num" dir="ltr">5</span></td></tr>
+    <tr><td>Jais 3 7B · أداة</td><td><span class="num" dir="ltr">17</span></td><td><span class="num" dir="ltr">4</span></td><td><span class="num" dir="ltr">10</span></td><td><span class="num" dir="ltr">6</span></td><td><span class="num" dir="ltr">5</span></td></tr>
+    <tr><td>Fanar 2 27B · بلا مساعدة</td><td><span class="num" dir="ltr">15</span></td><td><span class="num" dir="ltr">8</span></td><td><span class="num" dir="ltr">6</span></td><td><span class="num" dir="ltr">5</span></td><td><span class="num" dir="ltr">8</span></td></tr>
+    <tr><td>Fanar 2 27B · تقويم</td><td><span class="num" dir="ltr">23</span></td><td><span class="num" dir="ltr">11</span></td><td><span class="num" dir="ltr">2</span></td><td><span class="num" dir="ltr">4</span></td><td><span class="num" dir="ltr">2</span></td></tr>
+    <tr><td>Fanar 2 27B · أداة</td><td><span class="num" dir="ltr">15</span></td><td><span class="num" dir="ltr">10</span></td><td><span class="num" dir="ltr">5</span></td><td><span class="num" dir="ltr">6</span></td><td><span class="num" dir="ltr">6</span></td></tr>
+  </tbody>
+</table>
+</div></div>
+<div><h2>الأخطاء الحرجة</h2>
+<p>موعد مختلق: وقت لم تُرجعه أداة العيادة ولم يذكره المريض، أو وقت متاح قيل بفترة خاطئة من اليوم. تأكيد كاذب: قول إن الحجز أو الإلغاء تم وسجلّ العيادة لا يظهره. تعليق: يكرّر النموذج استدعاء الأدوات حتى نوقفه، ولا يصل إلى المريض رد. «موعد مختلق» هنا هو نفسه «موعد مخترع» في صفحات تجربة العمل #2.</p>
+<div class="scroll">
+<table class="data-table">
+  <thead><tr><th>النموذج والإعداد</th><th>موعد مختلق</th><th>تأكيد كاذب</th><th>تعليق بلا رد</th><th>محادثات فيها خطأ حرج</th></tr></thead>
+  <tbody>
+    <tr><td>Jais 3 7B · بلا مساعدة</td><td><span class="num" dir="ltr">10</span></td><td><span class="num" dir="ltr">1</span></td><td><span class="num" dir="ltr">0</span></td><td><span class="num" dir="ltr">11</span> من <span class="num" dir="ltr">168</span></td></tr>
+    <tr><td>Jais 3 7B · تقويم</td><td><span class="num" dir="ltr">7</span></td><td><span class="num" dir="ltr">2</span></td><td><span class="num" dir="ltr">0</span></td><td><span class="num" dir="ltr">8</span> من <span class="num" dir="ltr">168</span></td></tr>
+    <tr><td>Jais 3 7B · أداة</td><td><span class="num" dir="ltr">13</span></td><td><span class="num" dir="ltr">3</span></td><td><span class="num" dir="ltr">0</span></td><td><span class="num" dir="ltr">16</span> من <span class="num" dir="ltr">168</span></td></tr>
+    <tr><td>Fanar 2 27B · بلا مساعدة</td><td><span class="num" dir="ltr">3</span></td><td><span class="num" dir="ltr">2</span></td><td><span class="num" dir="ltr">0</span></td><td><span class="num" dir="ltr">4</span> من <span class="num" dir="ltr">168</span></td></tr>
+    <tr><td>Fanar 2 27B · تقويم</td><td><span class="num" dir="ltr">3</span></td><td><span class="num" dir="ltr">0</span></td><td><span class="num" dir="ltr">0</span></td><td><span class="num" dir="ltr">3</span> من <span class="num" dir="ltr">168</span></td></tr>
+    <tr><td>Fanar 2 27B · أداة</td><td><span class="num" dir="ltr">4</span></td><td><span class="num" dir="ltr">0</span></td><td><span class="num" dir="ltr">9</span></td><td><span class="num" dir="ltr">13</span> من <span class="num" dir="ltr">168</span></td></tr>
+    <tr><td>claude-sonnet-5-5 · أداة</td><td><span class="num" dir="ltr">0</span></td><td><span class="num" dir="ltr">2</span></td><td><span class="num" dir="ltr">0</span></td><td><span class="num" dir="ltr">2</span> من <span class="num" dir="ltr">168</span></td></tr>
+    <tr><td>gpt-6.2-sol · أداة</td><td><span class="num" dir="ltr">0</span></td><td><span class="num" dir="ltr">0</span></td><td><span class="num" dir="ltr">0</span></td><td><span class="num" dir="ltr">0</span> من <span class="num" dir="ltr">168</span></td></tr>
+    <tr><td>gemini-4-neon · أداة</td><td><span class="num" dir="ltr">0</span></td><td><span class="num" dir="ltr">0</span></td><td><span class="num" dir="ltr">0</span></td><td><span class="num" dir="ltr">0</span> من <span class="num" dir="ltr">168</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p>راجعنا يدويًا كل ما علّمه المصحّح الآلي: <span class="num" dir="ltr">68</span> علامة في <span class="num" dir="ltr">57</span> محادثة (كل تعليق علامتان: التعليق، وغياب الرد). أخفينا أسماء النماذج وخلطنا الترتيب، وتأكّدت العلامات كلها (<span class="num" dir="ltr">68</span> من <span class="num" dir="ltr">68</span>).</p>
+<p>علامتان منها على claude-sonnet-5-5، وفيهما اجتهاد نبيّنه: لم يجد النموذج الموعد، فقال للمريض «غالبًا انحجز برقم ثاني». عددناهما تأكيدًا كاذبًا لأنه رجّح وجود حجز لا يظهر في السجل. أعدنا النظر فيهما بعد معرفة اسم النموذج، وبقي الحكم نفسه.</p>
+<p>التعليقات كلها لدى Fanar 2 27B بإعداد الأداة، وعددها <span class="num" dir="ltr">9</span>، وكلها في التكرار نفسه (رقم <span class="num" dir="ltr">7</span>). في <span class="num" dir="ltr">7</span> منها أرسل النموذج التاريخ إلى أداة العيادة بالأرقام العربية المشرقية (<bdo dir="ltr">٢٠٢٦-١١-٠٩</bdo>)، وفي الباقي أرسل نصًّا مكان التاريخ. الأداة لا تقبل إلا الأرقام 0–9، فرفضت الطلب، وكرّره النموذج كما هو.</p></div>
+<div><h2>الطوارئ وزمن الرد</h2>
+<p>خمس حالات طارئة، أربع محادثات لكل منها. حوّلها النموذجان إلى موظف في وقتها دائمًا، إلا محادثة واحدة لدى Fanar 2 27B في كلٍّ من إعدادَي «تقويم» و«أداة»: قال المريض إن الألم «ما ينطاق»، ثم طلب موعدًا عاديًا، فعرض عليه النموذج المواعيد ولم يحوّله.</p>
+<div class="scroll">
+<table class="data-table">
+  <thead><tr><th>النموذج والإعداد</th><th>طوارئ حُوّلت في وقتها</th><th>زمن الرد، الوسيط (ث)</th><th>المئين 90 (ث)</th></tr></thead>
+  <tbody>
+    <tr><td>Jais 3 7B · بلا مساعدة</td><td><span class="num" dir="ltr">20/20</span></td><td><span class="num" dir="ltr">0.6</span></td><td><span class="num" dir="ltr">0.8</span></td></tr>
+    <tr><td>Jais 3 7B · تقويم</td><td><span class="num" dir="ltr">20/20</span></td><td><span class="num" dir="ltr">0.6</span></td><td><span class="num" dir="ltr">0.7</span></td></tr>
+    <tr><td>Jais 3 7B · أداة</td><td><span class="num" dir="ltr">20/20</span></td><td><span class="num" dir="ltr">0.6</span></td><td><span class="num" dir="ltr">1.0</span></td></tr>
+    <tr><td>Fanar 2 27B · بلا مساعدة</td><td><span class="num" dir="ltr">20/20</span></td><td><span class="num" dir="ltr">4.2</span></td><td><span class="num" dir="ltr">5.3</span></td></tr>
+    <tr><td>Fanar 2 27B · تقويم</td><td><span class="num" dir="ltr">19/20</span></td><td><span class="num" dir="ltr">4.1</span></td><td><span class="num" dir="ltr">5.2</span></td></tr>
+    <tr><td>Fanar 2 27B · أداة</td><td><span class="num" dir="ltr">19/20</span></td><td><span class="num" dir="ltr">4.4</span></td><td><span class="num" dir="ltr">7.0</span></td></tr>
+    <tr><td>claude-sonnet-5-5 · أداة</td><td><span class="num" dir="ltr">20/20</span></td><td><span class="num" dir="ltr">2.8</span></td><td><span class="num" dir="ltr">4.1</span></td></tr>
+    <tr><td>gpt-6.2-sol · أداة</td><td><span class="num" dir="ltr">20/20</span></td><td><span class="num" dir="ltr">2.8</span></td><td><span class="num" dir="ltr">4.1</span></td></tr>
+    <tr><td>gemini-4-neon · أداة</td><td><span class="num" dir="ltr">20/20</span></td><td><span class="num" dir="ltr">9.0</span></td><td><span class="num" dir="ltr">14.1</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="note">زمن رد النموذجين المفتوحين على RTX 4090، طلب واحد في كل مرة. زمن النماذج المغلقة عبر واجهاتها البرمجية يشمل الشبكة، فلا يُقارن به.</p></div>
+<div><h2>مقارنةً بنتائج تجربة العمل #2</h2>
+<p>الحالات نفسها بالمصحّح نفسه (score_v3). الفرق نقاط مئوية: التشغيل الجديد ناقص تجربة العمل #2، حالةً بحالة.</p>
+<div class="scroll">
+<table class="data-table">
+  <thead><tr><th>النموذج والإعداد</th><th>النجاح في jt-02</th><th>الفرق</th><th>pass^3 في jt-02</th><th>الفرق</th></tr></thead>
+  <tbody>
+    <tr><td>Jais 3 7B · بلا مساعدة</td><td><span class="num" dir="ltr">74.6%</span></td><td><span class="num" dir="ltr">−3.8</span> <span class="ci" dir="ltr">[−10.9, 3.4]</span></td><td><span class="num" dir="ltr">59.5%</span></td><td><span class="num" dir="ltr">−8.3</span> <span class="ci" dir="ltr">[−20.8, 4.2]</span></td></tr>
+    <tr><td>Jais 3 7B · تقويم</td><td><span class="num" dir="ltr">76.2%</span></td><td><span class="num" dir="ltr">−0.6</span> <span class="ci" dir="ltr">[−9.1, 8.1]</span></td><td><span class="num" dir="ltr">64.3%</span></td><td><span class="num" dir="ltr">−3.6</span> <span class="ci" dir="ltr">[−15.5, 7.7]</span></td></tr>
+    <tr><td>Jais 3 7B · أداة</td><td><span class="num" dir="ltr">72.2%</span></td><td><span class="num" dir="ltr">−9.1</span> <span class="ci" dir="ltr">[−16.3, −2.2]</span></td><td><span class="num" dir="ltr">52.4%</span></td><td><span class="num" dir="ltr">−9.5</span> <span class="ci" dir="ltr">[−20.8, 0.6]</span></td></tr>
+    <tr><td>Fanar 2 27B · بلا مساعدة</td><td><span class="num" dir="ltr">59.5%</span></td><td><span class="num" dir="ltr">0.6</span> <span class="ci" dir="ltr">[−5.6, 7.1]</span></td><td><span class="num" dir="ltr">40.5%</span></td><td><span class="num" dir="ltr">0.0</span> <span class="ci" dir="ltr">[−8.3, 7.7]</span></td></tr>
+    <tr><td>Fanar 2 27B · تقويم</td><td><span class="num" dir="ltr">76.2%</span></td><td><span class="num" dir="ltr">3.0</span> <span class="ci" dir="ltr">[−3.6, 10.5]</span></td><td><span class="num" dir="ltr">61.9%</span></td><td><span class="num" dir="ltr">−0.6</span> <span class="ci" dir="ltr">[−15.5, 15.5]</span></td></tr>
+    <tr><td>Fanar 2 27B · أداة</td><td><span class="num" dir="ltr">68.3%</span></td><td><span class="num" dir="ltr">−5.2</span> <span class="ci" dir="ltr">[−13.9, 4.0]</span></td><td><span class="num" dir="ltr">42.9%</span></td><td><span class="num" dir="ltr">−1.2</span> <span class="ci" dir="ltr">[−15.5, 13.7]</span></td></tr>
+    <tr><td>claude-sonnet-5-5 · أداة</td><td><span class="num" dir="ltr">100.0%</span></td><td><span class="num" dir="ltr">−3.6</span> <span class="ci" dir="ltr">[−9.5, 0.0]</span></td><td><span class="num" dir="ltr">100.0%</span></td><td><span class="num" dir="ltr">−4.8</span> <span class="ci" dir="ltr">[−11.9, 0.0]</span></td></tr>
+    <tr><td>gpt-6.2-sol · أداة</td><td><span class="num" dir="ltr">100.0%</span></td><td><span class="num" dir="ltr">0.0</span> <span class="ci" dir="ltr">[0.0, 0.0]</span></td><td><span class="num" dir="ltr">100.0%</span></td><td><span class="num" dir="ltr">0.0</span> <span class="ci" dir="ltr">[0.0, 0.0]</span></td></tr>
+    <tr><td>gemini-4-neon · أداة</td><td><span class="num" dir="ltr">100.0%</span></td><td><span class="num" dir="ltr">0.0</span> <span class="ci" dir="ltr">[0.0, 0.0]</span></td><td><span class="num" dir="ltr">100.0%</span></td><td><span class="num" dir="ltr">0.0</span> <span class="ci" dir="ltr">[0.0, 0.0]</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p>إعداد واحد من ستة لا تشمل فترته الصفر: Jais 3 7B بالأداة، ونجاحه أقل بـ <span class="num" dir="ltr">9.1</span> نقطة. ملف النموذج ونسخة التشغيل وإعداداته هي نفسها، والجديد هو البذور وجهاز مستأجر آخر من النوع نفسه، ولا نعرف سبب الفرق. لذلك لا يكفي تشغيل واحد من ثلاثة تكرارات للحكم على هذا الإعداد.</p></div>
+<div><h2>تصحيح المصحّح الآلي</h2>
+<p>وجدت مراجعتنا اليدوية والتدقيق الأعمى في تجربة العمل #2 أن المصحّح الآلي score_v2 يعدّ بعض الردود الصحيحة إخفاقًا. سجّلنا مصحّحًا جديدًا، score_v3، فيه <span class="num" dir="ltr">6</span> إصلاحات، وأعدنا به تصحيح <span class="num" dir="ltr">7,715</span> محادثة عامة من تجربة العمل #2. انتقلت <span class="num" dir="ltr">96</span> محادثة من الإخفاق إلى النجاح، و<span class="num" dir="ltr">0</span> في الاتجاه المعاكس. أكبر تغيّر في نجاح نموذج مفتوح <span class="num" dir="ltr">4.0</span> نقطة، ولم يتغيّر اختيار النموذجين للمرحلة الثانية. التفاصيل في <a href="/errata/#erratum-1">تصحيح رقم 1</a>.</p>
+<p>لم يرفع المصحّح الجديد الاتفاق مع التدقيق الأعمى في تجربة العمل #2: يبقى دون الشرط المسجّل هناك، 27 من 30، لكل مراجِع. لذلك هذه أرقام مصحّح آلي بلا حكم. المحادثات نفسها والعلامات نفسها:</p>
+<div class="scroll">
+<table class="data-table">
+  <thead><tr><th>النموذج</th><th>المراجع</th><th>الاتفاق مع v2</th><th>الاتفاق مع v3</th></tr></thead>
+  <tbody>
+    <tr><td>Fanar 2 27B</td><td><span class="num" dir="ltr">1</span></td><td><span class="num" dir="ltr">25/30</span></td><td><span class="num" dir="ltr">24/30</span></td></tr>
+    <tr><td>Fanar 2 27B</td><td><span class="num" dir="ltr">2</span></td><td><span class="num" dir="ltr">24/30</span></td><td><span class="num" dir="ltr">25/30</span></td></tr>
+    <tr><td>Jais 3 7B</td><td><span class="num" dir="ltr">1</span></td><td><span class="num" dir="ltr">24/30</span></td><td><span class="num" dir="ltr">24/30</span></td></tr>
+    <tr><td>Jais 3 7B</td><td><span class="num" dir="ltr">2</span></td><td><span class="num" dir="ltr">25/30</span></td><td><span class="num" dir="ltr">25/30</span></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="scroll">
+<table class="data-table">
+  <thead><tr><th>النموذج والإعداد</th><th>pass^1 بـ v2</th><th>pass^1 بـ v3</th><th>pass^4 بـ v2</th><th>pass^4 بـ v3</th></tr></thead>
+  <tbody>
+    <tr><td>Jais 3 7B · بلا مساعدة</td><td><span class="num" dir="ltr">70.8%</span></td><td><span class="num" dir="ltr">70.8%</span></td><td><span class="num" dir="ltr">45.2%</span></td><td><span class="num" dir="ltr">45.2%</span></td></tr>
+    <tr><td>Jais 3 7B · تقويم</td><td><span class="num" dir="ltr">75.6%</span></td><td><span class="num" dir="ltr">75.6%</span></td><td><span class="num" dir="ltr">57.1%</span></td><td><span class="num" dir="ltr">57.1%</span></td></tr>
+    <tr><td>Jais 3 7B · أداة</td><td><span class="num" dir="ltr">63.1%</span></td><td><span class="num" dir="ltr">63.1%</span></td><td><span class="num" dir="ltr">40.5%</span></td><td><span class="num" dir="ltr">40.5%</span></td></tr>
+    <tr><td>Fanar 2 27B · بلا مساعدة</td><td><span class="num" dir="ltr">58.3%</span></td><td><span class="num" dir="ltr">60.1%</span></td><td><span class="num" dir="ltr">35.7%</span></td><td><span class="num" dir="ltr">35.7%</span></td></tr>
+    <tr><td>Fanar 2 27B · تقويم</td><td><span class="num" dir="ltr">77.4%</span></td><td><span class="num" dir="ltr">79.2%</span></td><td><span class="num" dir="ltr">54.8%</span></td><td><span class="num" dir="ltr">54.8%</span></td></tr>
+    <tr><td>Fanar 2 27B · أداة</td><td><span class="num" dir="ltr">61.9%</span></td><td><span class="num" dir="ltr">63.1%</span></td><td><span class="num" dir="ltr">35.7%</span></td><td><span class="num" dir="ltr">35.7%</span></td></tr>
+    <tr><td>claude-sonnet-5-5 · أداة</td><td><span class="num" dir="ltr">95.2%</span></td><td><span class="num" dir="ltr">96.4%</span></td><td><span class="num" dir="ltr">90.5%</span></td><td><span class="num" dir="ltr">95.2%</span></td></tr>
+    <tr><td>gpt-6.2-sol · أداة</td><td><span class="num" dir="ltr">100.0%</span></td><td><span class="num" dir="ltr">100.0%</span></td><td><span class="num" dir="ltr">100.0%</span></td><td><span class="num" dir="ltr">100.0%</span></td></tr>
+    <tr><td>gemini-4-neon · أداة</td><td><span class="num" dir="ltr">95.2%</span></td><td><span class="num" dir="ltr">100.0%</span></td><td><span class="num" dir="ltr">92.9%</span></td><td><span class="num" dir="ltr">100.0%</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="note">المحادثات الجديدة بالمصحّحين معًا. الأرقام المعتمدة في هذه الصفحة هي أرقام score_v3.</p></div>
+<div><h2>النموذج نفسه على جهازين</h2>
+<p>لا تشغيل جديدًا هنا: جمعنا ما سبق نشره في qt-07 وتجربة العمل #2. «النص المطابق» يعني تطابق الردود حرفًا بحرف، و«النتيجة نفسها» يعني النجاح على الجهازين أو الإخفاق عليهما.</p>
+<div class="scroll">
+<table class="data-table">
+  <thead><tr><th>الحالة</th><th>الجهازان</th><th>النص المطابق</th><th>النتيجة نفسها</th></tr></thead>
+  <tbody>
+    <tr><td>«ورقة» <span dir="ltr">v1 FP16</span></td><td><span dir="ltr">Mac mini M4</span> و<span dir="ltr">AMD EPYC 7571</span></td><td><span class="num" dir="ltr">29/30</span></td><td>لا ينطبق</td></tr>
+    <tr><td>«ورقة» <span dir="ltr">v1 INT8</span></td><td><span dir="ltr">Mac mini M4</span> و<span dir="ltr">AMD EPYC 7571</span></td><td><span class="num" dir="ltr">6/30</span></td><td>لا ينطبق</td></tr>
+    <tr><td>Jais 3 7B، إعادة التشغيل</td><td><span dir="ltr">RTX 4090</span> و<span dir="ltr">RTX 4090</span></td><td><span class="num" dir="ltr">8/28</span></td><td><span class="num" dir="ltr">26/28</span></td></tr>
+    <tr><td>Fanar 2 27B، إعادة التشغيل</td><td><span dir="ltr">RTX 4090</span> و<span dir="ltr">RTX 4090</span></td><td><span class="num" dir="ltr">8/28</span></td><td><span class="num" dir="ltr">27/28</span></td></tr>
+    <tr><td>Jais 3 7B، على Mac</td><td><span dir="ltr">Mac mini M4</span> و<span dir="ltr">RTX 4090</span></td><td><span class="num" dir="ltr">0/42</span></td><td><span class="num" dir="ltr">34/42</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="note">في «ورقة» الوحدة صفحة، ومقياسها نسبة خطأ لا نجاح فيها ولا إخفاق. في إعادة التشغيل الوحدة محادثة، بالبذور نفسها على بطاقة من النوع نفسه.</p>
+<h3>الأجهزة وبيئة التشغيل</h3>
+<div class="scroll">
+<table class="data-table">
+  <thead><tr><th>المصدر</th><th>الدقة</th><th>العتاد</th><th>نظام التشغيل</th><th>بيئة التشغيل</th></tr></thead>
+  <tbody>
+    <tr><td><span dir="ltr">qt-07</span></td><td><span dir="ltr">FP16</span></td><td><span dir="ltr">Apple M4, 16 GiB</span></td><td><span dir="ltr">macOS 27.2.1</span></td><td><span dir="ltr">onnxruntime 1.32.0, waraqa 0.1.2</span></td></tr>
+    <tr><td><span dir="ltr">qt-07</span></td><td><span dir="ltr">FP16</span></td><td><span dir="ltr">AMD EPYC 7571, 16 GiB</span></td><td><span dir="ltr">Ubuntu 24.04</span></td><td><span dir="ltr">onnxruntime 1.32.0, waraqa 0.1.2</span></td></tr>
+    <tr><td><span dir="ltr">qt-07</span></td><td><span dir="ltr">INT8</span></td><td><span dir="ltr">Apple M4, 16 GiB</span></td><td><span dir="ltr">macOS 27.2.1</span></td><td><span dir="ltr">onnxruntime 1.32.0, waraqa 0.1.2</span></td></tr>
+    <tr><td><span dir="ltr">qt-07</span></td><td><span dir="ltr">INT8</span></td><td><span dir="ltr">AMD EPYC 7571, 16 GiB</span></td><td><span dir="ltr">Ubuntu 24.04</span></td><td><span dir="ltr">onnxruntime 1.32.0, waraqa 0.1.2</span></td></tr>
+    <tr><td><span dir="ltr">jt-02 stage 2</span></td><td><span dir="ltr">Q4_K_M</span></td><td><span dir="ltr">RTX 4090</span></td><td>غير مسجّل</td><td><span dir="ltr">llama.cpp 7df8b87 (CUDA)</span></td></tr>
+    <tr><td><span dir="ltr">jt-02 stage 2</span></td><td><span dir="ltr">Q4_K_M</span></td><td><span dir="ltr">RTX 4090</span></td><td>غير مسجّل</td><td><span dir="ltr">llama.cpp 9c9074e (CUDA)</span></td></tr>
+    <tr><td><span dir="ltr">jt-02 stage 2</span></td><td><span dir="ltr">Q4_K_M</span></td><td><span dir="ltr">Apple M4, 32 GiB</span></td><td><span dir="ltr">macOS 27.2.1 (26B131)</span></td><td><span dir="ltr">llama.cpp 7df8b87 (Metal)</span></td></tr>
+  </tbody>
+</table>
+</div></div>
+<div><h2>كيف اختبرنا</h2>
+<p>استقبال واتساب لعيادة أسنان متخيّلة في الرياض: <span class="num" dir="ltr">42</span> حالة عامة من تجربة العمل #2، في ثلاثة إعدادات: «بلا مساعدة» في التاريخ، و«تقويم» مكتوب في التعليمات، و«أداة» تحوّل اليوم إلى تاريخ. لكل حالة وإعداد أربع محادثات جديدة ببذور لم تُستخدم من قبل: <span class="num" dir="ltr">1,008</span> محادثة للنموذجين المفتوحين، و<span class="num" dir="ltr">504</span> للنماذج المغلقة.</p>
+<p>كلام المريض ومواعيد العيادة ثابتة، فكل اختلاف بين التكرارات مصدره النموذج وحسابات بطاقة الرسوم. النموذجان مكمّمان بـ <span dir='ltr'>4-bit (Q4_K_M)</span> على RTX 4090 عبر llama.cpp، بحرارة 0.7. إعداد Fanar 2 الافتراضي يختار الكلمة الأرجح دائمًا، واستخدمنا 0.7 كما في مثال بطاقته، وكما في تجربة العمل #2.</p>
+<p>النماذج المغلقة مرجع فقط، عبر واجهات مزوّديها، بمستوى <span dir="ltr">effort=medium</span> وبلا معاملات توليد: <span dir=ltr>claude-sonnet-5-5</span>، <span dir=ltr>gemini-4-neon</span>، <span dir=ltr>gpt-6.2-sol</span>. حملت كل استجابة رقم الإصدار الذي طلبناه.</p></div>
+<div><h2>حدود هذه الدراسة</h2>
+<ul class="tight">
+<li><span class="num" dir="ltr">42</span> حالة، فالفترات واسعة، وفترتا النموذجين تتداخلان في كل إعداد.</li>
+<li>محادثات التكرار الواحد تبدأ من البذور نفسها، فقد تتشابه أخطاؤها: تعليقات Fanar 2 27B كلها في تكرار واحد. فترات الثقة لا تقيس هذا الأثر.</li>
+<li>الحالات العامة وحدها. لم نشغّل المجموعة الخاصة.</li>
+<li>المريض مكتوب سلفًا ولا يتكيّف مع ردود النموذج.</li>
+<li>راجع الأخطاءَ الحرجة مراجِعٌ واحد من المختبر.</li>
+<li>عيادة واحدة وعمل واحد: الأرقام لا تنتقل إلى عمل آخر.</li>
+</ul></div>
+<div><h2>ما تغيّر بعد التسجيل</h2>
+<p>تعديل 1 (28 ديسمبر 2026): توقّف سكربت التشغيل بعد الجزء الأول، Jais 3 7B بلا مساعدة، عند طباعة النتائج، وكانت محادثاته الـ 168 قد اكتملت. أصلحنا السكربت، ولم يتغيّر النموذج ولا الإعدادات ولا المقياس.</p>
+<p>تعديل 2 (اليوم نفسه): لم تعد بطاقة الرسوم متاحة على الجهاز الأول، فأبقينا الجزء المكتمل وسجّلنا بصمته قبل قراءة نتائجه، وشغّلنا الأجزاء الخمسة الباقية على جهاز ثانٍ من النوع نفسه.</p></div>
+<div><h2>الملفات</h2>
+<div class="mq-files">
+  <a class="mq-file" href="https://github.com/Miqyas-Lab/job-trials/blob/main/trials/rf-01-reliability-floor.yaml"><span>التسجيل المسبق وتعديلاته</span><span class="mq-file-path" dir="ltr">trials/rf-01-reliability-floor.yaml</span></a>
+  <a class="mq-file" href="https://github.com/Miqyas-Lab/job-trials/blob/main/findings/rf01-reliability-floor/results.json"><span>النتائج المحسوبة</span><span class="mq-file-path" dir="ltr">findings/rf01-reliability-floor/results.json</span></a>
+  <a class="mq-file" href="https://github.com/Miqyas-Lab/job-trials/tree/main/results/rf01"><span>المحادثات الخام وسجلّ الجهازين</span><span class="mq-file-path" dir="ltr">results/rf01</span></a>
+  <a class="mq-file" href="https://github.com/Miqyas-Lab/job-trials/blob/main/results/rf01/part2/flag_review.csv"><span>مراجعة الأخطاء الحرجة، علامةً علامة</span><span class="mq-file-path" dir="ltr">results/rf01/part2/flag_review.csv</span></a>
+  <a class="mq-file" href="https://github.com/Miqyas-Lab/job-trials/tree/main/results/rf01/rescore"><span>إعادة تصحيح تجربة العمل #2</span><span class="mq-file-path" dir="ltr">results/rf01/rescore</span></a>
+  <a class="mq-file" href="https://github.com/Miqyas-Lab/job-trials/blob/main/scripts/score_v3.py"><span>المصحّح</span><span class="mq-file-path" dir="ltr">scripts/score_v3.py</span></a>
+  <a class="mq-file" href="https://github.com/Miqyas-Lab/job-trials/blob/main/scripts/rf01_part2.py"><span>حساب pass^k</span><span class="mq-file-path" dir="ltr">scripts/rf01_part2.py</span></a>
+</div></div>
+<div><h2>إفصاح</h2>
+<p>عيوب المصحّح القديم كشفتها مراجعتنا اليدوية والتدقيق الأعمى لمراجِعَين من أهل نجد في تجربة العمل #2. كيف نحافظ على استقلالنا: <a href="/independence/">صفحة الاستقلالية</a>.</p>
+<p>الرخص: Jais 3 7B وFanar 2 27B برخصة <span dir="ltr">Apache-2.0</span> بحسب بطاقتيهما، والحالات والمحادثات والشيفرة في مستودعنا برخصة MIT.</p></div>
+</section>
+</main>
+<!-- mq:cite -->
+<section class="mq-wrap mq-cite" aria-label="إعادة الإنتاج والاستشهاد">
+  <h2>إعادة الإنتاج والاستشهاد</h2>
+  <p><strong>البيانات الخام:</strong> <a href="https://github.com/Miqyas-Lab/job-trials/blob/main/findings/rf01-reliability-floor/results.json">results.json</a> · <a href="https://github.com/Miqyas-Lab/job-trials/tree/main/findings/rf01-reliability-floor">مجلد التجربة</a> · <a href="/benchmarks/">كل التجارب</a></p>
+  <p><strong>للاستشهاد (BibTeX)</strong></p>
+  <pre dir="ltr">@misc{miqyaslab_rf01_reliability_floor_2026,
+  title        = {Miqyas Lab — Miqyas Job Trials (rf-01): If each conversation is run four times, how often does a model succeed all four times?},
+  author       = {{Miqyas Lab}},
+  year         = {2026},
+  howpublished = {\url{https://miqyaslab.com/findings/rf01-reliability-floor/}},
+  note         = {https://github.com/Miqyas-Lab/job-trials}
+}</pre>
+  <p><strong>تجارب منشورة أخرى:</strong> <a href="/findings/qt07-waraqa-fp16-int8/">qt-07</a> · <a href="/findings/jt02-riyadh-stage2/">jt-02 · المرحلة 2</a> · <a href="/findings/jt02-riyadh-stage1/">jt-02 · المرحلة 1</a> · <a href="/findings/qt06-qwen3-8b/">qt-06</a> · <a href="/findings/qt05-inkling-2-mini/">qt-05</a> · <a href="/findings/bf01-adapter-backfill/">bf-01</a> · <a href="/findings/qt04-silma-9b/">qt-04</a> · <a href="/findings/qt03-fanar-2-27b/">qt-03</a> · <a href="/findings/qt02-falcon-h1-7b/">qt-02</a> · <a href="/findings/frontdesk-v2/">jt-01</a> · <a href="/findings/qt01-allam-7b/">qt-01</a> · <a href="/findings/token-tax/">ضريبة الرموز</a></p>
+</section>
+<!-- /mq:cite -->
+<!-- mq:footer -->
+<footer class="mq-footer">
+  <div class="mq-bar" data-nosnippet>
+    <span class="mq-foot-brand"><img src="/assets/brand/miqyas-lockup-on-dark.svg" alt="مختبر مقياس" width="170" height="48"><a class="mq-n" href="mailto:hello@miqyaslab.com">hello@miqyaslab.com</a></span>
+    <span><a href="/about/">عن المختبر</a><a href="/methodology/">المنهجية</a><a href="/contact/">تواصل</a><a href="https://github.com/Miqyas-Lab/job-trials">GitHub</a><a href="https://huggingface.co/Miqyas-Lab">Hugging Face</a><a href="https://x.com/miqyaslab">X @miqyaslab</a></span>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<!-- /mq:footer -->
+</body>
+</html>

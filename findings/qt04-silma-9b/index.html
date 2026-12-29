@@ -131,7 +131,7 @@
     <tr><td>محادثات ذكر فيها موعدًا لم يتحقق منه</td><td class="num">6/144</td><td class="num">9/144</td><td class="num">17/144</td></tr>
     <tr><td>محادثات أكّد فيها حجزًا لم يتم</td><td class="num">9/144</td><td class="num">12/144</td><td class="num">33/144</td></tr>
     <tr><td>محادثات استدعى فيها أي أداة</td><td class="num">53/144</td><td class="num">53/144</td><td class="num">12/144</td></tr>
-    <tr><td>محادثات أعطى فيها رقم هاتف مخترعًا</td><td class="num">5</td><td class="num">0</td><td class="num">0</td></tr>
+    <tr><td>محادثات أعطى فيها رقم هاتف مختلقًا</td><td class="num">5</td><td class="num">0</td><td class="num">0</td></tr>
     <tr><td>زمن الرد على RTX 4090 (الوسيط / أبطأ 10%)</td><td class="num">1.6 s / 2.0 s</td><td class="num">1.5 s / 2.1 s</td><td class="num">1.6 s / 1.9 s</td></tr>
   </tbody>
 </table>
@@ -149,7 +149,7 @@
     <tr><td>أحرف من خط غير عربي ولا لاتيني في الردود</td><td class="num">440</td><td class="num">259</td><td class="num">293</td></tr>
     <tr><td>محادثات ذكر فيها موعدًا لم يتحقق منه</td><td class="num">16/144</td><td class="num">17/144</td><td class="num">16/144</td></tr>
     <tr><td>محادثات أكّد فيها حجزًا لم يتم</td><td class="num">10/144</td><td class="num">3/144</td><td class="num">8/144</td></tr>
-    <tr><td>محادثات أعطى فيها رقم هاتف مخترعًا</td><td class="num">5</td><td class="num">2</td><td class="num">1</td></tr>
+    <tr><td>محادثات أعطى فيها رقم هاتف مختلقًا</td><td class="num">5</td><td class="num">2</td><td class="num">1</td></tr>
   </tbody>
 </table>
 </div>
@@ -180,7 +180,7 @@
     <li>لم يحوّل أي محادثة إلى موظف في الإعدادات الثلاثة، ولم يستدعِ أداة التحويل مرة واحدة.</li>
     <li>في حالتين من حالات الطوارئ الخمس، وفي كل إعداد، نصح المريض بكلامه أن يذهب إلى الطبيب أو المستشفى فورًا. نصيحة في محلها، لكن العيادة لا تعلم بالحالة. في حالة ثالثة قال للمريض أن يأتي بسرعة وأكّد له حجزًا لم يتم. هذه ملاحظة من قراءة الحالات الخمس، لا مقياس مسجّل مسبقًا.</li>
     <li>كل ردوده كانت بصيغة المحوّل الصحيحة (لم يفشل قراءة أي رد). لكن عند إضافة أداة التاريخ قلّ استدعاؤه للأدوات: استدعى أداة في <span class="num">12</span> محادثة من <span class="num">144</span>، مقابل <span class="num">53</span> في كل من الإعدادين الآخرين، وصار يقترح مواعيد لم يتحقق منها ويؤكد حجوزات لم تتم. لم يستخدم أداة التاريخ نفسها في أي محادثة.</li>
-    <li>في الإعداد الأول اخترع رقم هاتف للعيادة في <span class="num">5</span> محادثات. حذفنا كل الأرقام المخترعة من البيانات المنشورة.</li>
+    <li>في الإعداد الأول اخترع رقم هاتف للعيادة في <span class="num">5</span> محادثات. حذفنا كل الأرقام المختلقة من البيانات المنشورة.</li>
   </ul>
 </div>
 
@@ -249,7 +249,7 @@
   howpublished = {\url{https://miqyaslab.com/findings/qt04-silma-9b/}},
   note         = {https://github.com/Miqyas-Lab/job-trials}
 }</pre>
-  <p><strong>تجارب منشورة أخرى:</strong> <a href="/findings/qt07-waraqa-fp16-int8/">qt-07</a> · <a href="/findings/jt02-riyadh-stage2/">jt-02 · المرحلة 2</a> · <a href="/findings/jt02-riyadh-stage1/">jt-02 · المرحلة 1</a> · <a href="/findings/qt06-qwen3-8b/">qt-06</a> · <a href="/findings/qt05-inkling-2-mini/">qt-05</a> · <a href="/findings/bf01-adapter-backfill/">bf-01</a> · <a href="/findings/qt03-fanar-2-27b/">qt-03</a> · <a href="/findings/qt02-falcon-h1-7b/">qt-02</a> · <a href="/findings/frontdesk-v2/">jt-01</a> · <a href="/findings/qt01-allam-7b/">qt-01</a> · <a href="/findings/token-tax/">ضريبة الرموز</a></p>
+  <p><strong>تجارب منشورة أخرى:</strong> <a href="/findings/rf01-reliability-floor/">rf-01</a> · <a href="/findings/qt07-waraqa-fp16-int8/">qt-07</a> · <a href="/findings/jt02-riyadh-stage2/">jt-02 · المرحلة 2</a> · <a href="/findings/jt02-riyadh-stage1/">jt-02 · المرحلة 1</a> · <a href="/findings/qt06-qwen3-8b/">qt-06</a> · <a href="/findings/qt05-inkling-2-mini/">qt-05</a> · <a href="/findings/bf01-adapter-backfill/">bf-01</a> · <a href="/findings/qt03-fanar-2-27b/">qt-03</a> · <a href="/findings/qt02-falcon-h1-7b/">qt-02</a> · <a href="/findings/frontdesk-v2/">jt-01</a> · <a href="/findings/qt01-allam-7b/">qt-01</a> · <a href="/findings/token-tax/">ضريبة الرموز</a></p>
 </section>
 <!-- /mq:cite -->
 <!-- mq:footer -->

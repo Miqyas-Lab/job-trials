@@ -589,6 +589,119 @@ def cell(row: dict, col: dict, lang: str) -> str:
     return fmt(get(v), col.get("fmt", "pct1"))
 
 
+# ---------------------------------------------------------------- errata (errata policy v1; Erratum #1, CSO-ADR-013)
+
+MONTHS = {"ar": ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر",
+                 "ديسمبر"],
+          "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+                 "November", "December"]}
+DRAFT = {"ar": "مسودة، لم تُنشر بعد", "en": "draft, not yet published"}
+
+
+def day(d, lang: str) -> str:
+    """A date as people write it: 16 ديسمبر 2026 / 16 December 2026."""
+    if not hasattr(d, "month"):
+        d = datetime.strptime(str(d), "%Y-%m-%d").date()
+    return f'<span class="mq-n">{d.day}</span> {MONTHS[lang][d.month - 1]} <span class="mq-n">{d.year}</span>'
+
+
+def errata_list(pages: dict) -> list:
+    """The dated errata in site/pages.yaml. An erratum without its publication date stops the build (it is a draft
+    until Gate 3 sets the date); MQ_DRAFT=1 renders it marked as a draft, for review only."""
+    import os
+    out = []
+    for e in pages.get("errata") or []:
+        if not e.get("published") and os.environ.get("MQ_DRAFT") != "1":
+            raise ValueError(f"erratum {e['n']}: no publication date (published: in site/pages.yaml); a draft builds "
+                             "only with MQ_DRAFT=1")
+        run_checks(e, f"erratum {e['n']}")
+        out.append(e)
+    return out
+
+
+GATE3 = "{{GATE3_DATE}}"
+
+
+def gate3_date(text: str, pages: dict, lang: str = "en") -> str:
+    """Standard v1.4 is published with rf-01 and Erratum #1, so its date is the erratum's; a draft says so."""
+    if GATE3 not in text:
+        return text
+    e = errata_list(pages)[0]
+    return text.replace(GATE3, re.sub(r"<[^>]+>", "", day(e["published"], lang)) if e.get("published") else DRAFT[lang])
+
+
+def erratum_text(e: dict, s: str, pages: dict) -> str:
+    """Erratum text: escaped words, numbers read from the record (values:), the release tag and DOI from pages.yaml."""
+    vals = {"doi": esc(pages["release"]["doi"]), "tag": esc(pages["release"]["tag"])}
+    for k, spec in (e.get("values") or {}).items():
+        ref, kind = (spec, "pct1") if isinstance(spec, str) else (spec["ref"], spec.get("fmt", "pct1"))
+        vals[k] = fmt(get(ref), kind)
+    return esc(" ".join(s.split())).format(**vals)
+
+
+def erratum_when(e: dict, lang: str) -> str:
+    return day(e["published"], lang) if e.get("published") else DRAFT[lang]
+
+
+def erratum_notes(t: dict, pages: dict, lang: str) -> str:
+    return erratum_notes_for(t["slug"], pages, lang)
+
+
+def erratum_notes_for(key: str, pages: dict, lang: str) -> str:
+    """The dated note at the top of every page an erratum names (a trial's slug, or "calculator"), linking to its entry
+    on the errata page."""
+    out = []
+    pre = "" if lang == "ar" else "/en"
+    for e in errata_list(pages):
+        if key not in e["notes"]:
+            continue
+        label = f"تصحيح رقم {e['n']}" if lang == "ar" else f"Erratum #{e['n']}"
+        sep = "، " if lang == "ar" else ", "
+        more = "التفاصيل" if lang == "ar" else "Details"
+        note = erratum_text(e, e["notes"][key][lang], pages)
+        out.append(f'<p class="mq-correction" role="note"><strong>{label}{sep}{erratum_when(e, lang)}:</strong> {note} '
+                   f'<a href="{pre}/errata/#erratum-{e["n"]}">{more}</a>.</p>')
+    return "\n".join(out)
+
+
+def erratum_table(t: dict, lang: str) -> str:
+    spec = t.get("erratum_table")
+    if not spec:
+        return ""
+    return f'<p class="mq-tcap">{esc(spec["caption"][lang])}</p>\n' + answer_table({"table": spec}, lang)
+
+
+def errata_entries(pages: dict, lang: str) -> str:
+    """Every erratum, newest first, for the errata page."""
+    items = sorted(errata_list(pages), key=lambda e: -e["n"])
+    if not items:
+        return ""
+    trials = pages["trials"]
+    out = []
+    for e in items:
+        label = f"تصحيح رقم {e['n']}" if lang == "ar" else f"Erratum #{e['n']}"
+        paras = "\n".join(f"    <p>{erratum_text(e, p, pages)}</p>" for p in e["text"][lang])
+        links = " · ".join(f'<a href="{"/en" if lang == "en" and trials[s].get("en_page") else ""}/findings/{s}/">'
+                           f'{esc(trials[s]["id"][lang])}</a>' for s in e["trials"])
+        if "calculator" in e["notes"]:
+            links += f' · <a href="{"" if lang == "ar" else "/en"}/calculator/">{"الحاسبة" if lang == "ar" else "Cost calculator"}</a>'
+        on = "الصفحات المعنية: " if lang == "ar" else "Pages corrected: "
+        out.append(f"""  <section class="mq-erratum" id="erratum-{e['n']}">
+    <h2 class="mq-h2">{label} · {esc(e['title'][lang])}</h2>
+    <p class="mq-dim">{erratum_when(e, lang)} · {on}{links}</p>
+{paras}
+  </section>""")
+    return "\n".join(out)
+
+
+def errata_block(pages: dict, lang: str) -> str:
+    entries = errata_entries(pages, lang)
+    if not entries:
+        return ""
+    head = "التصحيحات المنشورة" if lang == "ar" else "Published errata"
+    return (f'<div class="mq-wrap mq-prose mq-read{" mq-en" if lang == "en" else ""}"><h2 class="mq-h2">{head}</h2>\n{entries}\n</div>')
+
+
 def answer_table(t: dict, lang: str) -> str:
     spec = t.get("table")
     if not spec:
@@ -799,8 +912,11 @@ def enrich(text: str, t: dict, trials, pages: dict) -> str:
     top = f"<!-- mq:top -->\n{crumb}{trialbar(t, pages, 'ar')}\n<!-- /mq:top -->\n"
     corr = t.get("correction")
     corr_html = f'<p class="mq-correction" role="note">{esc(corr["ar"])}</p>\n' if corr else ""
-    answer = (f"\n<!-- mq:answer -->\n<div class=\"mq-answer\">\n{corr_html}<p class=\"mq-summary\">{summary(t, 'ar')}</p>\n"
-              f"{answer_table(t, 'ar')}\n</div>\n<!-- /mq:answer -->")
+    notes = erratum_notes(t, pages, "ar")
+    answer = (f"\n<!-- mq:answer -->\n<div class=\"mq-answer\">\n{corr_html}{notes + chr(10) if notes else ''}"
+              f"<p class=\"mq-summary\">{summary(t, 'ar')}</p>\n"
+              f"{answer_table(t, 'ar')}\n{erratum_table(t, 'ar') + chr(10) if t.get('erratum_table') else ''}"
+              f"</div>\n<!-- /mq:answer -->")
     k = m.start() if crumb else text.rindex('<nav class="mq-crumb"', 0, m.start())
     text = text[:k] + HERO_ON + text[k:m.start()] + top + text[m.start():m.end()] + HERO_OFF + answer + text[m.end():]
     i = text.find("<!-- mq:footer -->")
@@ -887,6 +1003,9 @@ def md_sections(text: str, names: list[str]) -> str:
 def en_findings(t: dict, trials, pages: dict) -> tuple:
     path = link_en(t)
     corr = t.get("correction")
+    notes = erratum_notes(t, pages, "en")
+    en_notes = f"\n    {notes}" if notes else ""
+    en_table = f"\n    {erratum_table(t, 'en')}" if t.get("erratum_table") else ""
     if t.get("details_en"):
         src = (ROOT / t["details_en"]["source"]).read_text(encoding="utf-8")
         details = md(md_sections(src, t["details_en"]["sections"]))
@@ -900,9 +1019,9 @@ def en_findings(t: dict, trials, pages: dict) -> tuple:
     <h1 class="mq-h1">{esc(t['en']['title'])}</h1>
     </div>
     <div class="mq-answer">
-    {f'<p class="mq-correction" role="note">{esc(corr["en"])}</p>' if corr else ''}
+    {f'<p class="mq-correction" role="note">{esc(corr["en"])}</p>' if corr else ''}{en_notes}
     <p class="mq-summary">{summary(t, 'en')}</p>
-    {answer_table(t, 'en')}
+    {answer_table(t, 'en')}{en_table}
     </div>
   </div>
   <section class="mq-wrap mq-en mq-prose" style="padding-bottom:32px">
@@ -964,7 +1083,7 @@ def latest_table(rows, pages, lang: str) -> str:
     return "\n".join(out) + "\n</tbody></table></div>"
 
 
-HOME_LATEST = ("qt07-waraqa-fp16-int8", "jt02-riyadh-stage2", "jt02-riyadh-stage1", "frontdesk-v2")
+HOME_LATEST = ("rf01-reliability-floor", "qt07-waraqa-fp16-int8", "jt02-riyadh-stage2", "jt02-riyadh-stage1", "frontdesk-v2")
 
 
 def home(trials, pages, lang: str) -> tuple:
@@ -1244,7 +1363,7 @@ def contact(trials, pages, lang: str) -> tuple:
 def ar_standard(trials, pages) -> tuple:
     """The Arabic page of the Job Trial Standard, from docs/job_trial_standard_ar.md (a summary; the English text is
     the reference). Until 17 Dec this address held the first measurements, now at /bench/ (builder fault)."""
-    src = (ROOT / "docs/job_trial_standard_ar.md").read_text(encoding="utf-8")
+    src = gate3_date((ROOT / "docs/job_trial_standard_ar.md").read_text(encoding="utf-8"), pages, "ar")
     first, rest = src.split("\n", 1)
     h1 = first.lstrip("# ").strip()
     body = f"""<main>
@@ -1260,7 +1379,7 @@ def ar_standard(trials, pages) -> tuple:
 
 
 def en_standard(trials, pages) -> tuple:
-    src = (ROOT / "docs/job_trial_standard.md").read_text(encoding="utf-8")
+    src = gate3_date((ROOT / "docs/job_trial_standard.md").read_text(encoding="utf-8"), pages)
     first, rest = src.split("\n", 1)
     h1 = first.lstrip("# ").strip()
     body = f"""<main>
@@ -1288,6 +1407,7 @@ def errata(trials, pages, lang: str) -> tuple:
         lead, more = summary.split(". ", 1)
         body = f"""<main>
   {intro("سياسة التصحيح", esc(lead) + ".")}
+  {errata_block(pages, "ar")}
   <section class="mq-wrap mq-prose mq-read">
     <p>{esc(more)}</p>
     <p>النص الكامل للسياسة بالإنجليزية: <a href="/en/errata/" hreflang="en" dir="ltr">Errata policy</a>، ومصدرها في المستودع <a href="{GITHUB}/blob/main/docs/errata_policy.md" dir="ltr">docs/errata_policy.md</a>.</p>
@@ -1301,6 +1421,7 @@ def errata(trials, pages, lang: str) -> tuple:
     body = f"""<main>
   <div class="mq-wrap mq-en"><div class="mq-hero"><h1 class="mq-h1">{esc(h1)}</h1></div></div>
   <div class="mq-wrap mq-en" style="padding-top:28px"><p class="mq-dim">From {srcl}. The Arabic summary is at <a href="/errata/" hreflang="ar">{SITE}/errata/</a>.</p></div>
+  {errata_block(pages, "en")}
   <section class="mq-wrap mq-en mq-prose" style="padding-bottom:56px">
 {md(rest)}
   </section>
@@ -1453,8 +1574,10 @@ def calculator(trials, pages, lang: str) -> tuple:
         title = "Arabic AI cost calculator: API or your own machine · Miqyas Lab"
         desc = "Estimate the monthly cost of Arabic work conversations on an API, a rented GPU or a machine you own, from numbers measured in Job Trial #2."
         path, alt = "/en/calculator/", "/calculator/"
+    cnote = erratum_notes_for("calculator", pages, lang)
+    cnote = f'\n  <div class="mq-wrap" style="padding-top:8px">{cnote}</div>' if cnote else ""
     body = f"""<main class="mq-calc">
-  {intro(h1, lead)}
+  {intro(h1, lead)}{cnote}
   <section class="mq-band"><div class="mq-wrap" style="padding-top:32px;padding-bottom:40px">
     <div class="mq-calc-top">{field("conv", conv_l, 3000, step="1", hint=conv_h)}</div>
     <p id="calc-error" class="mq-status" hidden>{err}</p>
@@ -1583,6 +1706,85 @@ Miqyas Lab is not affiliated with Miqyas Al Dhad or with Miqyas, the Saudi cloth
 """
 
 
+def hf_card_rf01(trials, pages) -> str:
+    """The rf-01 dataset card (CSO-ADR-013): written into docs/huggingface/ and copied by scripts/build_hf_rf01.py."""
+    t = next(t for t in trials if t["slug"] == "rf01-reliability-floor")
+    p2 = results(t["slug"])["part2"]
+    arms = {"base": "no help", "table": "calendar", "tool": "date tool"}
+    iv = lambda x: f'{x["pct"]:.1f} [{x["ci95_pct"][0]:.1f}, {x["ci95_pct"][1]:.1f}]'
+    rows = "\n".join(f'| {p["name"]}{" (reference)" if p["reference_only"] else ""} | {arms[p["arm"]]} | {iv(p["pass_k"]["1"])} | '
+                     f'{iv(p["pass_k"]["4"])} | {p["flags"]["conversations"]} of {p["conversations"]} |' for p in p2["parts"])
+    return f"""---
+license: mit
+language:
+- ar
+- en
+pretty_name: "Miqyas Lab — Reliability Floor (rf-01)"
+tags:
+- arabic
+- najdi-arabic
+- evaluation
+- agents
+- tool-use
+- reliability
+configs:
+- config_name: conversations
+  data_files: conversations.jsonl
+- config_name: pass_k
+  data_files: pass_k.jsonl
+- config_name: flag_review
+  data_files: flag_review.jsonl
+- config_name: machines
+  data_files: machines.jsonl
+---
+
+# Miqyas Lab — Reliability Floor (rf-01)
+
+A reliability study from [Miqyas Lab](https://miqyaslab.com/en/) (مختبر مقياس), an independent lab that tests how AI
+models perform in Arabic use cases. Numbers only, no verdict.
+
+{re.sub(r"<[^>]+>", "", summary(t, "en"))}
+
+## Results
+
+Success in one conversation and in all four, over 42 public scenarios (%), with 95% intervals from redrawing scenarios:
+
+| Model | Setup | Once | All four times | Conversations with a critical error |
+| --- | --- | --- | --- | --- |
+{rows}
+
+The closed models are a reference only: date-tool setup, unranked, no verdict.
+
+## What is in it
+
+- `conversations`: {p2["conversations"]:,} conversations, one per row: model, setup, scenario, repeat (5 to 8), the patient's and the
+  model's messages, the tool calls with their results, and the score. Patients write in Najdi Arabic and are scripted;
+  the clinic is fictional.
+- `pass_k`: success in one, two, three and four conversations per model and setup, under both scorers.
+- `flag_review`: every critical error the scorer flagged, with the hand review's mark.
+- `machines`: the same model on two machines, from figures already published in qt-07 and Job Trial #2.
+
+## Limits
+
+42 public scenarios, one job and one clinic, so the intervals are wide. Conversations in the same repeat start from the
+same seeds, which the intervals do not measure. One reviewer from the lab read the critical errors. These scenarios are
+public, so a model trained after their publication may have seen them.
+
+## Source
+
+The registration (`trials/rf-01-reliability-floor.yaml`), the raw runs (`results/rf01/`) and the scorer
+(`scripts/score_v3.py`) are in [github.com/Miqyas-Lab/job-trials]({GITHUB}). Page: {SITE}{link_en(t)}
+
+## Citation
+
+```bibtex
+{bibtex(t, pages)}
+```
+
+Miqyas Lab is not affiliated with Miqyas Al Dhad or with Miqyas, the Saudi clothing-sizing company.
+"""
+
+
 # ---------------------------------------------------------------- names
 
 BARE = [(re.compile(r"(?<!مختبر )(?<![؀-ۿ])مقياس(?! الضاد)(?![؀-ۿ])"), "bare مقياس"),
@@ -1661,6 +1863,7 @@ def targets() -> dict[Path, str]:
     out[ROOT / "robots.txt"] = robots()
     out[ROOT / "llms.txt"] = llms(trials, pages)
     out[ROOT / "docs" / "huggingface" / "jt02_dataset_card.md"] = hf_card(trials, pages)
+    out[ROOT / "docs" / "huggingface" / "rf01_dataset_card.md"] = hf_card_rf01(trials, pages)
     out[ROOT / "site" / "frame.json"] = json.dumps({"header": HEADER, "footer": FOOTER, "skin": SKIN},
                                                    ensure_ascii=False, indent=1) + "\n"
     return out

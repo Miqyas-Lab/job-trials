@@ -13,6 +13,7 @@
 
 ## Trials (raw JSON: findings/<slug>/results.json in the repository)
 
+- [rf-01: If each conversation is run four times, how often does a model succeed all four times?](https://miqyaslab.com/findings/rf01-reliability-floor/); English: https://miqyaslab.com/en/findings/rf01-reliability-floor/
 - [qt-07: Does quantising Waraqa's line reader to INT8 change its accuracy or speed? (FP16 against INT8)](https://miqyaslab.com/findings/qt07-waraqa-fp16-int8/); English: https://miqyaslab.com/en/findings/qt07-waraqa-fp16-int8/
 - [jt-02 · stage 2: Job Trial #2, stage 2: Jais 3 7B and Fanar 2 27B under blind human review](https://miqyaslab.com/findings/jt02-riyadh-stage2/); English: https://miqyaslab.com/en/findings/jt02-riyadh-stage2/
 - [jt-02 · stage 1: Job Trial #2, stage 1: eight open Arabic models (Jais 3, Fanar 2, Qwen3, Falcon-H1, ALLaM, SILMA) on a Riyadh clinic's front desk](https://miqyaslab.com/findings/jt02-riyadh-stage1/); English: https://miqyaslab.com/en/findings/jt02-riyadh-stage1/

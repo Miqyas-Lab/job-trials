@@ -155,6 +155,9 @@
 .mq-sha{display:inline-block;max-width:30ch;font:11px/1.45 var(--mq-mono);word-break:break-all;color:var(--mq-body);
   direction:ltr;unicode-bidi:isolate;text-align:left}
 .mq-tnote{margin:8px 0 0;font-size:13px;line-height:1.6;color:var(--mq-dim)}
+.mq-tcap{margin:24px 0 8px;font-size:15px;font-weight:700;line-height:1.6}
+.mq-erratum{margin:0 0 32px}
+.mq-erratum .mq-h2{font-size:22px;margin-bottom:8px}
 .mq-dim{color:var(--mq-dim)}
 .mq-gov{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;margin:0 0 24px}
 .mq-more a,.mq-prose a,.mq-dim a,.mq-ltr .mq-crumb a{color:var(--mq-nile)}

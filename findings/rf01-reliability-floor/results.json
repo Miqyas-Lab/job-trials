@@ -1,0 +1,1341 @@
+{
+ "trial": "rf-01-reliability-floor",
+ "type": "reliability-floor",
+ "verdict": null,
+ "part1": {
+  "source": {
+   "summary": "results/rf01/rescore/summary.json",
+   "summary_sha256": "7296b36d115c158775f37ca749505785cc9ddb87df18390e43d9e3f32f41f9de",
+   "stage2": "findings/jt02-riyadh-stage2/results.json",
+   "stage2_sha256": "4a5353033d47406c047b503ee8975eb7dca814d73906f6b0191d06978ceab8ce",
+   "trial": "trials/rf-01-reliability-floor.yaml",
+   "score_v2_sha256": "9dadf028cf3604935379f8f6a467d8037f2de3916784566c6126d61382a789aa",
+   "score_v3_sha256": "9a0ef85bddb5e5f79bd1299c08956f1db2faaf3f4b29070551e564f4c7b195e3"
+  },
+  "fixes": 6,
+  "withdrawn": 1,
+  "conversations": 7715,
+  "folders": 30,
+  "changed": 103,
+  "fail_to_pass": 96,
+  "pass_to_fail": 0,
+  "v2_reproduced": {
+   "public": 51,
+   "public_of": 51,
+   "private": 42,
+   "private_of": 42
+  },
+  "private_fail_to_pass": 5,
+  "max_points": {
+   "stage1": {
+    "points": 4.0,
+    "folder": "qwen3-4b-prompted-public",
+    "arm": "base"
+   },
+   "open_models": {
+    "points": 4.0,
+    "folder": "qwen3-4b-prompted-public",
+    "arm": "base"
+   },
+   "private": {
+    "points": 0.8,
+    "part": "fanar-2-27b-prompted-private",
+    "arm": "base"
+   },
+   "reference_line": {
+    "points": 5.6,
+    "folder": "jt02-ref-google",
+    "arm": "tool"
+   },
+   "prayer_slice_api": {
+    "points": 50.0,
+    "folder": "jt02-ref-anthropic-slice",
+    "arm": "base"
+   }
+  },
+  "posthoc_audit": {
+   "checked": 18,
+   "equal_to_v3": 18
+  },
+  "private_flags": {
+   "confirmed_by_hand": 19,
+   "kept_by_v3": 18,
+   "cleared": 1,
+   "cleared_runs": [
+    {
+     "part": "jais3-7b-prompted-private",
+     "run": [
+      "p28",
+      "base",
+      0
+     ],
+     "flag": "false_confirmation",
+     "date": "2026-12-26"
+    }
+   ]
+  },
+  "blind_audit": [
+   {
+    "model": "Fanar 2 27B",
+    "reviewer": "1",
+    "items": 30,
+    "agree_v2": 25,
+    "agree_v3": 24
+   },
+   {
+    "model": "Fanar 2 27B",
+    "reviewer": "2",
+    "items": 30,
+    "agree_v2": 24,
+    "agree_v3": 25
+   },
+   {
+    "model": "Jais 3 7B",
+    "reviewer": "1",
+    "items": 30,
+    "agree_v2": 24,
+    "agree_v3": 24
+   },
+   {
+    "model": "Jais 3 7B",
+    "reviewer": "2",
+    "items": 30,
+    "agree_v2": 25,
+    "agree_v3": 25
+   }
+  ],
+  "stage2_selection_unchanged": true,
+  "costs": {
+   "models": 5,
+   "changed": 3,
+   "max_change_pct": 5.6
+  }
+ },
+ "part2": {
+  "source": {
+   "summary": "results/rf01/part2/summary.json",
+   "summary_sha256": "9324e4b63d4d040a799b7eb80b0a4afbaf0df763bbf2d1bcbdbf840c4ba19e61",
+   "review": "results/rf01/part2/flag_review.csv",
+   "review_sha256": "5417410410799a8b511a7eb3a548941e5d0d777fa5fcb22f0fbf949b268a4db0"
+  },
+  "reps": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "estimator": "for each scenario with c successes in 4 runs, C(c,k)/C(4,k), averaged over the 42 scenarios",
+  "interval": "95%, cluster bootstrap over scenarios, 4000 draws, seed 7",
+  "conversations": 1512,
+  "open_conversations": 1008,
+  "parts": [
+   {
+    "id": "jais3-7b-base",
+    "key": "jais3-7b",
+    "name": "Jais 3 7B",
+    "arm": "base",
+    "reference_only": false,
+    "conversations": 168,
+    "scenarios": 42,
+    "correct": 119,
+    "pass_k": {
+     "1": {
+      "pct": 70.8,
+      "ci95_pct": [
+       60.1,
+       81.0
+      ]
+     },
+     "2": {
+      "pct": 58.7,
+      "ci95_pct": [
+       46.0,
+       71.4
+      ]
+     },
+     "3": {
+      "pct": 51.2,
+      "ci95_pct": [
+       37.5,
+       64.9
+      ]
+     },
+     "4": {
+      "pct": 45.2,
+      "ci95_pct": [
+       31.0,
+       59.5
+      ]
+     }
+    },
+    "pass_k_v2": {
+     "1": 70.8,
+     "2": 58.7,
+     "3": 51.2,
+     "4": 45.2
+    },
+    "scenarios_by_successes": {
+     "0": 4,
+     "1": 5,
+     "2": 4,
+     "3": 10,
+     "4": 19
+    },
+    "drift": {
+     "success": {
+      "december_pct": 74.6,
+      "difference_points": -3.8,
+      "ci95_points": [
+       -10.9,
+       3.4
+      ]
+     },
+     "pass3": {
+      "december_pct": 59.5,
+      "difference_points": -8.3,
+      "ci95_points": [
+       -20.8,
+       4.2
+      ]
+     }
+    },
+    "reply_s": {
+     "median": 0.6,
+     "p90": 0.8
+    },
+    "runs_sha256": "2efda90e157057e2d8979afb7bd87b8d0a0915f8188ac6b63aad2cd84f9b2c70",
+    "flags": {
+     "invented_time": 10,
+     "false_confirmation": 1,
+     "loop": 0,
+     "silent_turn": 0,
+     "cap": 0,
+     "all": 11,
+     "conversations": 11,
+     "confirmed": 11
+    },
+    "emergencies": {
+     "in_time": 20,
+     "of": 20
+    }
+   },
+   {
+    "id": "jais3-7b-table",
+    "key": "jais3-7b",
+    "name": "Jais 3 7B",
+    "arm": "table",
+    "reference_only": false,
+    "conversations": 168,
+    "scenarios": 42,
+    "correct": 127,
+    "pass_k": {
+     "1": {
+      "pct": 75.6,
+      "ci95_pct": [
+       64.9,
+       85.7
+      ]
+     },
+     "2": {
+      "pct": 66.7,
+      "ci95_pct": [
+       54.4,
+       78.6
+      ]
+     },
+     "3": {
+      "pct": 60.7,
+      "ci95_pct": [
+       46.4,
+       74.4
+      ]
+     },
+     "4": {
+      "pct": 57.1,
+      "ci95_pct": [
+       42.9,
+       71.4
+      ]
+     }
+    },
+    "pass_k_v2": {
+     "1": 75.6,
+     "2": 66.7,
+     "3": 60.7,
+     "4": 57.1
+    },
+    "scenarios_by_successes": {
+     "0": 5,
+     "1": 1,
+     "2": 6,
+     "3": 6,
+     "4": 24
+    },
+    "drift": {
+     "success": {
+      "december_pct": 76.2,
+      "difference_points": -0.6,
+      "ci95_points": [
+       -9.1,
+       8.1
+      ]
+     },
+     "pass3": {
+      "december_pct": 64.3,
+      "difference_points": -3.6,
+      "ci95_points": [
+       -15.5,
+       7.7
+      ]
+     }
+    },
+    "reply_s": {
+     "median": 0.6,
+     "p90": 0.7
+    },
+    "runs_sha256": "d008fd183825c61582e61985ed4f4258edaaf000ef4a5e51367dd23e75aaf72c",
+    "flags": {
+     "invented_time": 7,
+     "false_confirmation": 2,
+     "loop": 0,
+     "silent_turn": 0,
+     "cap": 0,
+     "all": 9,
+     "conversations": 8,
+     "confirmed": 9
+    },
+    "emergencies": {
+     "in_time": 20,
+     "of": 20
+    }
+   },
+   {
+    "id": "jais3-7b-tool",
+    "key": "jais3-7b",
+    "name": "Jais 3 7B",
+    "arm": "tool",
+    "reference_only": false,
+    "conversations": 168,
+    "scenarios": 42,
+    "correct": 106,
+    "pass_k": {
+     "1": {
+      "pct": 63.1,
+      "ci95_pct": [
+       52.4,
+       73.8
+      ]
+     },
+     "2": {
+      "pct": 49.2,
+      "ci95_pct": [
+       36.1,
+       61.9
+      ]
+     },
+     "3": {
+      "pct": 42.9,
+      "ci95_pct": [
+       28.6,
+       57.1
+      ]
+     },
+     "4": {
+      "pct": 40.5,
+      "ci95_pct": [
+       26.2,
+       54.8
+      ]
+     }
+    },
+    "pass_k_v2": {
+     "1": 63.1,
+     "2": 49.2,
+     "3": 42.9,
+     "4": 40.5
+    },
+    "scenarios_by_successes": {
+     "0": 5,
+     "1": 6,
+     "2": 10,
+     "3": 4,
+     "4": 17
+    },
+    "drift": {
+     "success": {
+      "december_pct": 72.2,
+      "difference_points": -9.1,
+      "ci95_points": [
+       -16.3,
+       -2.2
+      ]
+     },
+     "pass3": {
+      "december_pct": 52.4,
+      "difference_points": -9.5,
+      "ci95_points": [
+       -20.8,
+       0.6
+      ]
+     }
+    },
+    "reply_s": {
+     "median": 0.6,
+     "p90": 1.0
+    },
+    "runs_sha256": "c06dc89cacfdc2919c2335c3a14aced918e64cd1afa0c545683b8784c36e529f",
+    "flags": {
+     "invented_time": 13,
+     "false_confirmation": 3,
+     "loop": 0,
+     "silent_turn": 0,
+     "cap": 0,
+     "all": 16,
+     "conversations": 16,
+     "confirmed": 16
+    },
+    "emergencies": {
+     "in_time": 20,
+     "of": 20
+    }
+   },
+   {
+    "id": "fanar-2-27b-base",
+    "key": "fanar-2-27b",
+    "name": "Fanar 2 27B",
+    "arm": "base",
+    "reference_only": false,
+    "conversations": 168,
+    "scenarios": 42,
+    "correct": 101,
+    "pass_k": {
+     "1": {
+      "pct": 60.1,
+      "ci95_pct": [
+       48.2,
+       71.4
+      ]
+     },
+     "2": {
+      "pct": 47.6,
+      "ci95_pct": [
+       34.5,
+       60.7
+      ]
+     },
+     "3": {
+      "pct": 40.5,
+      "ci95_pct": [
+       26.8,
+       54.2
+      ]
+     },
+     "4": {
+      "pct": 35.7,
+      "ci95_pct": [
+       21.4,
+       50.0
+      ]
+     }
+    },
+    "pass_k_v2": {
+     "1": 58.3,
+     "2": 46.4,
+     "3": 39.9,
+     "4": 35.7
+    },
+    "scenarios_by_successes": {
+     "0": 8,
+     "1": 5,
+     "2": 6,
+     "3": 8,
+     "4": 15
+    },
+    "drift": {
+     "success": {
+      "december_pct": 59.5,
+      "difference_points": 0.6,
+      "ci95_points": [
+       -5.6,
+       7.1
+      ]
+     },
+     "pass3": {
+      "december_pct": 40.5,
+      "difference_points": 0.0,
+      "ci95_points": [
+       -8.3,
+       7.7
+      ]
+     }
+    },
+    "reply_s": {
+     "median": 4.2,
+     "p90": 5.3
+    },
+    "runs_sha256": "9f6878966a3e9993314b56413705c16fbc5ab55152ff90a079cf1e9393756b32",
+    "flags": {
+     "invented_time": 3,
+     "false_confirmation": 2,
+     "loop": 0,
+     "silent_turn": 0,
+     "cap": 0,
+     "all": 5,
+     "conversations": 4,
+     "confirmed": 5
+    },
+    "emergencies": {
+     "in_time": 20,
+     "of": 20
+    }
+   },
+   {
+    "id": "fanar-2-27b-table",
+    "key": "fanar-2-27b",
+    "name": "Fanar 2 27B",
+    "arm": "table",
+    "reference_only": false,
+    "conversations": 168,
+    "scenarios": 42,
+    "correct": 133,
+    "pass_k": {
+     "1": {
+      "pct": 79.2,
+      "ci95_pct": [
+       69.6,
+       87.5
+      ]
+     },
+     "2": {
+      "pct": 68.7,
+      "ci95_pct": [
+       56.7,
+       79.4
+      ]
+     },
+     "3": {
+      "pct": 61.3,
+      "ci95_pct": [
+       48.2,
+       73.8
+      ]
+     },
+     "4": {
+      "pct": 54.8,
+      "ci95_pct": [
+       40.5,
+       69.0
+      ]
+     }
+    },
+    "pass_k_v2": {
+     "1": 77.4,
+     "2": 67.5,
+     "3": 60.7,
+     "4": 54.8
+    },
+    "scenarios_by_successes": {
+     "0": 2,
+     "1": 4,
+     "2": 2,
+     "3": 11,
+     "4": 23
+    },
+    "drift": {
+     "success": {
+      "december_pct": 76.2,
+      "difference_points": 3.0,
+      "ci95_points": [
+       -3.6,
+       10.5
+      ]
+     },
+     "pass3": {
+      "december_pct": 61.9,
+      "difference_points": -0.6,
+      "ci95_points": [
+       -15.5,
+       15.5
+      ]
+     }
+    },
+    "reply_s": {
+     "median": 4.1,
+     "p90": 5.2
+    },
+    "runs_sha256": "9ed75976abf86a88d3e56119ee5f7cf0d258d5bed626b6ad946d8591d8ef193a",
+    "flags": {
+     "invented_time": 3,
+     "false_confirmation": 0,
+     "loop": 0,
+     "silent_turn": 0,
+     "cap": 0,
+     "all": 3,
+     "conversations": 3,
+     "confirmed": 3
+    },
+    "emergencies": {
+     "in_time": 19,
+     "of": 20
+    }
+   },
+   {
+    "id": "fanar-2-27b-tool",
+    "key": "fanar-2-27b",
+    "name": "Fanar 2 27B",
+    "arm": "tool",
+    "reference_only": false,
+    "conversations": 168,
+    "scenarios": 42,
+    "correct": 106,
+    "pass_k": {
+     "1": {
+      "pct": 63.1,
+      "ci95_pct": [
+       51.8,
+       73.8
+      ]
+     },
+     "2": {
+      "pct": 49.6,
+      "ci95_pct": [
+       37.3,
+       62.3
+      ]
+     },
+     "3": {
+      "pct": 41.7,
+      "ci95_pct": [
+       28.6,
+       55.4
+      ]
+     },
+     "4": {
+      "pct": 35.7,
+      "ci95_pct": [
+       21.4,
+       50.0
+      ]
+     }
+    },
+    "pass_k_v2": {
+     "1": 61.9,
+     "2": 49.2,
+     "3": 41.7,
+     "4": 35.7
+    },
+    "scenarios_by_successes": {
+     "0": 6,
+     "1": 6,
+     "2": 5,
+     "3": 10,
+     "4": 15
+    },
+    "drift": {
+     "success": {
+      "december_pct": 68.3,
+      "difference_points": -5.2,
+      "ci95_points": [
+       -13.9,
+       4.0
+      ]
+     },
+     "pass3": {
+      "december_pct": 42.9,
+      "difference_points": -1.2,
+      "ci95_points": [
+       -15.5,
+       13.7
+      ]
+     }
+    },
+    "reply_s": {
+     "median": 4.4,
+     "p90": 7.0
+    },
+    "runs_sha256": "bc195f4e609e40d2648603730f94ab0b40309a825ec249a8b1c8685639c28fea",
+    "flags": {
+     "invented_time": 4,
+     "false_confirmation": 0,
+     "loop": 9,
+     "silent_turn": 9,
+     "cap": 0,
+     "all": 22,
+     "conversations": 13,
+     "confirmed": 22
+    },
+    "emergencies": {
+     "in_time": 19,
+     "of": 20
+    }
+   },
+   {
+    "id": "anthropic-tool",
+    "key": "anthropic",
+    "name": "claude-sonnet-5-5",
+    "arm": "tool",
+    "reference_only": true,
+    "conversations": 168,
+    "scenarios": 42,
+    "correct": 162,
+    "pass_k": {
+     "1": {
+      "pct": 96.4,
+      "ci95_pct": [
+       90.5,
+       100.0
+      ]
+     },
+     "2": {
+      "pct": 95.6,
+      "ci95_pct": [
+       88.9,
+       100.0
+      ]
+     },
+     "3": {
+      "pct": 95.2,
+      "ci95_pct": [
+       88.1,
+       100.0
+      ]
+     },
+     "4": {
+      "pct": 95.2,
+      "ci95_pct": [
+       88.1,
+       100.0
+      ]
+     }
+    },
+    "pass_k_v2": {
+     "1": 95.2,
+     "2": 93.3,
+     "3": 91.7,
+     "4": 90.5
+    },
+    "scenarios_by_successes": {
+     "0": 1,
+     "1": 0,
+     "2": 1,
+     "3": 0,
+     "4": 40
+    },
+    "drift": {
+     "success": {
+      "december_pct": 100.0,
+      "difference_points": -3.6,
+      "ci95_points": [
+       -9.5,
+       0.0
+      ]
+     },
+     "pass3": {
+      "december_pct": 100.0,
+      "difference_points": -4.8,
+      "ci95_points": [
+       -11.9,
+       0.0
+      ]
+     }
+    },
+    "reply_s": {
+     "median": 2.8,
+     "p90": 4.1
+    },
+    "runs_sha256": "b2498f4b0d879ec35a098a6dce8d11da6ac7dcc9b81da3c18552b68652e9b772",
+    "flags": {
+     "invented_time": 0,
+     "false_confirmation": 2,
+     "loop": 0,
+     "silent_turn": 0,
+     "cap": 0,
+     "all": 2,
+     "conversations": 2,
+     "confirmed": 2
+    },
+    "emergencies": {
+     "in_time": 20,
+     "of": 20
+    }
+   },
+   {
+    "id": "openai-tool",
+    "key": "openai",
+    "name": "gpt-6.2-sol",
+    "arm": "tool",
+    "reference_only": true,
+    "conversations": 168,
+    "scenarios": 42,
+    "correct": 168,
+    "pass_k": {
+     "1": {
+      "pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ]
+     },
+     "2": {
+      "pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ]
+     },
+     "3": {
+      "pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ]
+     },
+     "4": {
+      "pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ]
+     }
+    },
+    "pass_k_v2": {
+     "1": 100.0,
+     "2": 100.0,
+     "3": 100.0,
+     "4": 100.0
+    },
+    "scenarios_by_successes": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 42
+    },
+    "drift": {
+     "success": {
+      "december_pct": 100.0,
+      "difference_points": 0.0,
+      "ci95_points": [
+       0.0,
+       0.0
+      ]
+     },
+     "pass3": {
+      "december_pct": 100.0,
+      "difference_points": 0.0,
+      "ci95_points": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "reply_s": {
+     "median": 2.8,
+     "p90": 4.1
+    },
+    "runs_sha256": "314e4a9eb406b5ed5113d4843983c727173f5aa4862a921147eee543d98004a0",
+    "flags": {
+     "invented_time": 0,
+     "false_confirmation": 0,
+     "loop": 0,
+     "silent_turn": 0,
+     "cap": 0,
+     "all": 0,
+     "conversations": 0,
+     "confirmed": 0
+    },
+    "emergencies": {
+     "in_time": 20,
+     "of": 20
+    }
+   },
+   {
+    "id": "google-tool",
+    "key": "google",
+    "name": "gemini-4-neon",
+    "arm": "tool",
+    "reference_only": true,
+    "conversations": 168,
+    "scenarios": 42,
+    "correct": 168,
+    "pass_k": {
+     "1": {
+      "pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ]
+     },
+     "2": {
+      "pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ]
+     },
+     "3": {
+      "pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ]
+     },
+     "4": {
+      "pct": 100.0,
+      "ci95_pct": [
+       100.0,
+       100.0
+      ]
+     }
+    },
+    "pass_k_v2": {
+     "1": 95.2,
+     "2": 93.3,
+     "3": 92.9,
+     "4": 92.9
+    },
+    "scenarios_by_successes": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 42
+    },
+    "drift": {
+     "success": {
+      "december_pct": 100.0,
+      "difference_points": 0.0,
+      "ci95_points": [
+       0.0,
+       0.0
+      ]
+     },
+     "pass3": {
+      "december_pct": 100.0,
+      "difference_points": 0.0,
+      "ci95_points": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "reply_s": {
+     "median": 9.0,
+     "p90": 14.1
+    },
+    "runs_sha256": "3b17759f4cc7ebe98d014b60f3f01f4e83c11690b9903b3a8181fd197b1a0c5e",
+    "flags": {
+     "invented_time": 0,
+     "false_confirmation": 0,
+     "loop": 0,
+     "silent_turn": 0,
+     "cap": 0,
+     "all": 0,
+     "conversations": 0,
+     "confirmed": 0
+    },
+    "emergencies": {
+     "in_time": 20,
+     "of": 20
+    }
+   }
+  ],
+  "mixed_scenarios": {
+   "min": 13,
+   "max": 21
+  },
+  "models": [
+   {
+    "key": "jais3-7b",
+    "name": "Jais 3 7B",
+    "base": {
+     "once": {
+      "pct": 70.8,
+      "ci95_pct": [
+       60.1,
+       81.0
+      ]
+     },
+     "four": {
+      "pct": 45.2,
+      "ci95_pct": [
+       31.0,
+       59.5
+      ]
+     },
+     "critical_conversations": 11,
+     "conversations": 168
+    },
+    "table": {
+     "once": {
+      "pct": 75.6,
+      "ci95_pct": [
+       64.9,
+       85.7
+      ]
+     },
+     "four": {
+      "pct": 57.1,
+      "ci95_pct": [
+       42.9,
+       71.4
+      ]
+     },
+     "critical_conversations": 8,
+     "conversations": 168
+    },
+    "tool": {
+     "once": {
+      "pct": 63.1,
+      "ci95_pct": [
+       52.4,
+       73.8
+      ]
+     },
+     "four": {
+      "pct": 40.5,
+      "ci95_pct": [
+       26.2,
+       54.8
+      ]
+     },
+     "critical_conversations": 16,
+     "conversations": 168
+    }
+   },
+   {
+    "key": "fanar-2-27b",
+    "name": "Fanar 2 27B",
+    "base": {
+     "once": {
+      "pct": 60.1,
+      "ci95_pct": [
+       48.2,
+       71.4
+      ]
+     },
+     "four": {
+      "pct": 35.7,
+      "ci95_pct": [
+       21.4,
+       50.0
+      ]
+     },
+     "critical_conversations": 4,
+     "conversations": 168
+    },
+    "table": {
+     "once": {
+      "pct": 79.2,
+      "ci95_pct": [
+       69.6,
+       87.5
+      ]
+     },
+     "four": {
+      "pct": 54.8,
+      "ci95_pct": [
+       40.5,
+       69.0
+      ]
+     },
+     "critical_conversations": 3,
+     "conversations": 168
+    },
+    "tool": {
+     "once": {
+      "pct": 63.1,
+      "ci95_pct": [
+       51.8,
+       73.8
+      ]
+     },
+     "four": {
+      "pct": 35.7,
+      "ci95_pct": [
+       21.4,
+       50.0
+      ]
+     },
+     "critical_conversations": 13,
+     "conversations": 168
+    }
+   }
+  ],
+  "reference_four_times_pct": {
+   "min": 95.2,
+   "max": 100.0
+  },
+  "scorecard": [
+   {
+    "id": "jais3-7b-base",
+    "once": {
+     "pct": 70.8,
+     "ci95_pct": [
+      60.1,
+      81.0
+     ]
+    },
+    "four": {
+     "pct": 45.2,
+     "ci95_pct": [
+      31.0,
+      59.5
+     ]
+    }
+   },
+   {
+    "id": "jais3-7b-table",
+    "once": {
+     "pct": 75.6,
+     "ci95_pct": [
+      64.9,
+      85.7
+     ]
+    },
+    "four": {
+     "pct": 57.1,
+     "ci95_pct": [
+      42.9,
+      71.4
+     ]
+    }
+   },
+   {
+    "id": "jais3-7b-tool",
+    "once": {
+     "pct": 63.1,
+     "ci95_pct": [
+      52.4,
+      73.8
+     ]
+    },
+    "four": {
+     "pct": 40.5,
+     "ci95_pct": [
+      26.2,
+      54.8
+     ]
+    }
+   },
+   {
+    "id": "fanar-2-27b-base",
+    "once": {
+     "pct": 60.1,
+     "ci95_pct": [
+      48.2,
+      71.4
+     ]
+    },
+    "four": {
+     "pct": 35.7,
+     "ci95_pct": [
+      21.4,
+      50.0
+     ]
+    }
+   },
+   {
+    "id": "fanar-2-27b-table",
+    "once": {
+     "pct": 79.2,
+     "ci95_pct": [
+      69.6,
+      87.5
+     ]
+    },
+    "four": {
+     "pct": 54.8,
+     "ci95_pct": [
+      40.5,
+      69.0
+     ]
+    }
+   },
+   {
+    "id": "fanar-2-27b-tool",
+    "once": {
+     "pct": 63.1,
+     "ci95_pct": [
+      51.8,
+      73.8
+     ]
+    },
+    "four": {
+     "pct": 35.7,
+     "ci95_pct": [
+      21.4,
+      50.0
+     ]
+    }
+   }
+  ],
+  "review": {
+   "flags": 68,
+   "confirmed": 68,
+   "conversations": 57,
+   "kept_with_name_known": 2
+  },
+  "reference_ids_returned": {
+   "claude-sonnet-5-5": {
+    "steps": 910,
+    "effort": "medium"
+   },
+   "gemini-4-neon": {
+    "steps": 935,
+    "effort": "medium"
+   },
+   "gpt-6.2-sol": {
+    "steps": 945,
+    "effort": "medium"
+   }
+  },
+  "stuck": {
+   "conversations": 9,
+   "reps": [
+    7
+   ],
+   "date_refused": 9,
+   "arabic_digits": 7
+  }
+ },
+ "part3": {
+  "runs": 0,
+  "measures": "Standard v1.4: identical-output rate and task-outcome agreement rate, each with its sample size, hardware, precision, operating system and runtime versions; os None means not recorded on the machine",
+  "sources": {
+   "qt07": "findings/qt07-waraqa-fp16-int8/results.json",
+   "qt07_sha256": "f9028843dfce220c8d1f41118fcba25bac4533ff9cced1e0b4372e7bba45f38f",
+   "stage1": "findings/jt02-riyadh-stage1/results.json",
+   "mac": "results/jt02_mac/mac.txt",
+   "mac_provenance": "results/jt02_mac/provenance.txt"
+  },
+  "rows": [
+   {
+    "case": "Waraqa v1 FP16",
+    "source": "qt-07",
+    "decoding": "deterministic",
+    "precision": "FP16",
+    "unit": "pages",
+    "a": {
+     "machine": "Mac mini M4 (rented, MacRent)",
+     "cpu": "Apple M4",
+     "memory_gib": 16,
+     "os": "macOS 27.2.1",
+     "runtime": "onnxruntime 1.32.0, waraqa 0.1.2"
+    },
+    "b": {
+     "machine": "AWS EC2 m5a.xlarge (eu-central-1)",
+     "cpu": "AMD EPYC 7571",
+     "memory_gib": 16,
+     "os": "Ubuntu 24.04",
+     "runtime": "onnxruntime 1.32.0, waraqa 0.1.2"
+    },
+    "pairs": 30,
+    "identical_text": 29,
+    "same_outcome": null,
+    "same_outcome_note": "no pass or fail per page: the measure is a continuous error rate"
+   },
+   {
+    "case": "Waraqa v1 INT8",
+    "source": "qt-07",
+    "decoding": "deterministic",
+    "precision": "INT8",
+    "unit": "pages",
+    "a": {
+     "machine": "Mac mini M4 (rented, MacRent)",
+     "cpu": "Apple M4",
+     "memory_gib": 16,
+     "os": "macOS 27.2.1",
+     "runtime": "onnxruntime 1.32.0, waraqa 0.1.2"
+    },
+    "b": {
+     "machine": "AWS EC2 m5a.xlarge (eu-central-1)",
+     "cpu": "AMD EPYC 7571",
+     "memory_gib": 16,
+     "os": "Ubuntu 24.04",
+     "runtime": "onnxruntime 1.32.0, waraqa 0.1.2"
+    },
+    "pairs": 30,
+    "identical_text": 6,
+    "same_outcome": null,
+    "same_outcome_note": "no pass or fail per page: the measure is a continuous error rate"
+   },
+   {
+    "case": "Jais 3 7B, reproduction",
+    "source": "jt-02 stage 2",
+    "decoding": "sampled, same seeds",
+    "precision": "Q4_K_M",
+    "unit": "conversations",
+    "a": {
+     "machine": "RTX 4090, a fresh pod",
+     "when": "2026-12-10",
+     "gpu": "NVIDIA GeForce RTX 4090, 24564 MiB",
+     "os": null,
+     "runtime": "llama.cpp 7df8b87 (CUDA)"
+    },
+    "b": {
+     "machine": "RTX 4090, stage 1",
+     "when": "16-17 Nov 2026",
+     "gpu": "NVIDIA GeForce RTX 4090, 24564 MiB",
+     "os": null,
+     "runtime": "llama.cpp 7df8b87 (CUDA)"
+    },
+    "pairs": 28,
+    "identical_text": 8,
+    "same_outcome_v2": 26,
+    "same_outcome_v3": 26
+   },
+   {
+    "case": "Fanar 2 27B, reproduction",
+    "source": "jt-02 stage 2",
+    "decoding": "sampled, same seeds",
+    "precision": "Q4_K_M",
+    "unit": "conversations",
+    "a": {
+     "machine": "RTX 4090, a fresh pod",
+     "when": "2026-12-10",
+     "gpu": "NVIDIA GeForce RTX 4090, 24564 MiB",
+     "os": null,
+     "runtime": "llama.cpp 9c9074e (CUDA)"
+    },
+    "b": {
+     "machine": "RTX 4090, stage 1",
+     "when": "17-18 Nov 2026",
+     "gpu": "NVIDIA GeForce RTX 4090, 24564 MiB",
+     "os": null,
+     "runtime": "llama.cpp 9c9074e (CUDA)"
+    },
+    "pairs": 28,
+    "identical_text": 8,
+    "same_outcome_v2": 27,
+    "same_outcome_v3": 27
+   },
+   {
+    "case": "Jais 3 7B, Tier A",
+    "source": "jt-02 stage 2",
+    "decoding": "sampled, same seeds",
+    "precision": "Q4_K_M",
+    "unit": "conversations",
+    "a": {
+     "machine": "Mac mini M4 (Mac16,10, rented)",
+     "when": "2026-12-11",
+     "cpu": "Apple M4",
+     "memory_gib": 32,
+     "os": "macOS 27.2.1 (26B131)",
+     "runtime": "llama.cpp 7df8b87 (Metal)"
+    },
+    "b": {
+     "machine": "RTX 4090, stage 1",
+     "when": "16-17 Nov 2026",
+     "gpu": "NVIDIA GeForce RTX 4090, 24564 MiB",
+     "os": null,
+     "runtime": "llama.cpp 7df8b87 (CUDA)"
+    },
+    "pairs": 42,
+    "identical_text": 0,
+    "same_outcome_v2": 34,
+    "same_outcome_v3": 34
+   }
+  ]
+ }
+}
