@@ -68,3 +68,8 @@ def test_reference_line_is_labelled_and_nothing_private_goes_out(out):
         for word in ("usd", "api_cost", "price", "founder", "approved_by"):
             assert word not in everything, word
     assert closed == PUB["conversations"] - PUB["open_conversations"] == 504
+
+
+def test_metrics_use_the_shared_registry_ids(out):
+    for log, _, _ in pairs(out):
+        assert [x["metric_config"]["metric_id"] for x in log["evaluation_results"]] == ["pass-at-1", "pass-hat-2", "pass-hat-3", "pass-hat-4"]

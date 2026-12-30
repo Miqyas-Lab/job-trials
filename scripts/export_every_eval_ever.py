@@ -27,6 +27,7 @@ NAME = "miqyas-reliability-floor"
 SITE = "https://miqyaslab.com"
 HF = "Miqyas-Lab/miqyas-reliability-floor"
 CORPUS = ROOT / "corpus/frontdesk_riyadh.jsonl"
+METRIC_ID = {1: "pass-at-1", 2: "pass-hat-2", 3: "pass-hat-3", 4: "pass-hat-4"}   # shared ids, github.com/evaleval/eval-card-registry (0fab8d3)
 SETUP = {"base": "clinic rules in the prompt, no help with dates",
          "table": "clinic rules and a table of dates in the prompt",
          "tool": "clinic rules in the prompt, and a find_date tool"}
@@ -164,7 +165,7 @@ def main(out: Path, created: str) -> None:
                 "metric_config": {
                     "evaluation_description": f"pass^{k}: the chance that {k} of {k} repeats of the same scenario all succeed. Dental clinic front "
                                               f"desk in Riyadh, multi-turn, with tools; patients write Najdi Arabic. Setup: {SETUP[p['arm']]}.",
-                    "metric_id": f"{NAME}.pass_hat_{k}", "metric_name": f"pass^{k}", "metric_kind": "pass_rate", "metric_unit": "proportion",
+                    "metric_id": METRIC_ID[k], "metric_name": f"pass^{k}", "metric_kind": "pass_rate", "metric_unit": "proportion",
                     "metric_parameters": {"k": k, "repeats": len(REPS)}, "lower_is_better": False, "score_type": "continuous",
                     "min_score": 0.0, "max_score": 1.0,
                     "additional_details": {"estimator": "for each scenario with c successes in 4 runs, C(c,k)/C(4,k), averaged over the 42 scenarios"}},
